@@ -85,12 +85,12 @@ Clicking a building (tower, office, warehouse, bag drop) slowly brings the camer
 
 | Mode | What it's about | Starting cash | Length |
 |---|---|---|---|
-| 🎓 **Tutorial** | Empty terminal and 20 guided steps; the first plane lands as soon as you open a check-in desk | $30,000 | untimed |
-| 🏝️ **Normal** | Sandbox: grow your airport at your own pace, with growth goals | $25,000 | untimed |
-| 🛸 **Aliens** | A flying saucer beams up cars and passengers and blocks gates; click it 3 times to chase it off | $25,000 | 5 min |
-| 🧟 **Zombies** | Toy zombies crawl out of the parking lots; click them and evacuate as many passengers as you can | $25,000 | 5 min |
-| ⛈️ **Storm** | Diverted flights unload shaken passengers who need comfort (cafés, benches) | $25,000 | 5 min 30 s |
-| ⚡ **Rush mode** | Rush hour: timed express flights pay a bonus for every on-time departure | $25,000 | 6 min |
+| 🎓 **Tutorial** | Empty terminal and 20 guided steps; the first plane lands as soon as you open a check-in desk | \$30,000 | untimed |
+| 🏝️ **Normal** | Sandbox: grow your airport at your own pace, with growth goals | \$25,000 | untimed |
+| 🛸 **Aliens** | A flying saucer beams up cars and passengers and blocks gates; click it 3 times to chase it off | \$25,000 | 5 min |
+| 🧟 **Zombies** | Toy zombies crawl out of the parking lots; click them and evacuate as many passengers as you can | \$25,000 | 5 min |
+| ⛈️ **Storm** | Diverted flights unload shaken passengers who need comfort (cafés, benches) | \$25,000 | 5 min 30 s |
+| ⚡ **Rush mode** | Rush hour: timed express flights pay a bonus for every on-time departure | \$25,000 | 6 min |
 
 "Start new airport" jumps straight into Normal mode. "Load scenario" starts with the tutorial; the other modes unlock once you finish or skip it.
 
@@ -102,33 +102,33 @@ Clicking a building (tower, office, warehouse, bag drop) slowly brings the camer
 
 | Item | Price | Upkeep / hr | Purpose |
 |---|---|---|---|
-| 🛂 Check-in Desk | $550 | $45 | required step 1 |
-| 🛃 Security Checkpoint | $900 | $70 | required step 2 |
-| ℹ️ Information Desk | $600 | $30 | helps lost passengers |
-| ☕ Croissant Café | $750 | $65 | hunger |
-| 🍝 Bistro Restaurant | $1,800 | $120 | hunger |
-| 🛍️ Duty-Free Shop | $1,100 | $85 | shopping |
-| 🧸 Kids Play Area | $900 | $40 | play (required by Sunny Holidays) |
-| 👑 VIP Lounge | $2,500 | $140 | VIPs (required by Azure Wings) |
-| 🛋️ Comfort Bench | $200 | $5 | rest |
-| 🌿 Potted Plant | $150 | $5 | lifts the mood nearby |
-| 🗑️ Trash Bin | $120 | $3 | less litter |
+| 🛂 Check-in Desk | \$550 | \$45 | required step 1 |
+| 🛃 Security Checkpoint | \$900 | \$70 | required step 2 |
+| ℹ️ Information Desk | \$600 | \$30 | helps lost passengers |
+| ☕ Croissant Café | \$750 | \$65 | hunger |
+| 🍝 Bistro Restaurant | \$1,800 | \$120 | hunger |
+| 🛍️ Duty-Free Shop | \$1,100 | \$85 | shopping |
+| 🧸 Kids Play Area | \$900 | \$40 | play (required by Sunny Holidays) |
+| 👑 VIP Lounge | \$2,500 | \$140 | VIPs (required by Azure Wings) |
+| 🛋️ Comfort Bench | \$200 | \$5 | rest |
+| 🌿 Potted Plant | \$150 | \$5 | lifts the mood nearby |
+| 🗑️ Trash Bin | \$120 | \$3 | less litter |
 
 The restrooms, security room and janitor's closet are fixed rooms on the east side of the hall.
 
 ## 6. Staff
 
-Every staff member has a **salary**, a **skill** level and a **morale** level (efficiency = skill × morale). A heavy workload wears them down; rest and raises bring morale back up. If morale drops too low, they quit. You can give a raise (+15%) or pay for training ($250).
+Every staff member has a **salary**, a **skill** level and a **morale** level (efficiency = skill × morale). A heavy workload wears them down; rest and raises bring morale back up. If morale drops too low, they quit. You can give a raise (+15%) or pay for training (\$250).
 
 | Terminal | Price | Salary / hr | | Ground crew | Price | Salary / hr |
 |---|---|---|---|---|---|---|
-| 🧑‍💼 Check-in Agent | $200 | $18 | | 🦺 Aircraft Marshaller | $200 | $16 |
-| 🎫 Boarding Agent | $250 | $20 | | 🧳 Baggage Handler (tug) | $220 | $18 |
-| 👮 Security Officer | $300 | $30 | | ⛽ Fuel Truck Operator | $260 | $20 |
-| 💁 Information Agent | $200 | $18 | | 🔧 Aircraft Mechanic | $300 | $25 |
-| 🧽 Janitor | $150 | $15 | | 🅿️ Parking Attendant | $180 | $15 |
-| 🤵 VIP Host | $350 | $35 | | 🎧 Air Traffic Controller | $600 | $30 |
-| 💼 Business Manager | $1,500 | $60 | | | | |
+| 🧑‍💼 Check-in Agent | \$200 | \$18 | | 🦺 Aircraft Marshaller | \$200 | \$16 |
+| 🎫 Boarding Agent | \$250 | \$20 | | 🧳 Baggage Handler (tug) | \$220 | \$18 |
+| 👮 Security Officer | \$300 | \$30 | | ⛽ Fuel Truck Operator | \$260 | \$20 |
+| 💁 Information Agent | \$200 | \$18 | | 🔧 Aircraft Mechanic | \$300 | \$25 |
+| 🧽 Janitor | \$150 | \$15 | | 🅿️ Parking Attendant | \$180 | \$15 |
+| 🤵 VIP Host | \$350 | \$35 | | 🎧 Air Traffic Controller | \$600 | \$30 |
+| 💼 Business Manager | \$1,500 | \$60 | | | | |
 
 - Without an agent, a desk serves passengers **2.2 times slower**. Without a ground crew, a slow outside contractor handles the work.
 - **Air traffic controllers** ride the elevator up the tower. The wait between two landing or pushback clearances is 8 s with no controller, 3 s with one, 1.2 s with two and 0.4 s with three.
@@ -147,18 +147,18 @@ Every staff member has a **salary**, a **skill** level and a **morale** level (e
 
 | Airline | Profile | Requirement | Fee / flight | Signing bonus |
 |---|---|---|---|---|
-| 🐦 Pelican Air | budget carrier, big loads | — | $220 | $400 |
-| 🏝️ Island Hopper | small planes, quick turnarounds | — | $180 | $250 |
-| ☀️ Sunny Holidays | families with kids | kids play area | $300 | $600 |
-| ⚡ Polar Express | business shuttles, express flights | 2 security checkpoints | $420 | $800 |
-| 👑 Azure Wings | premium, lots of VIPs | VIP lounge | $520 | $1,200 |
+| 🐦 Pelican Air | budget carrier, big loads | — | \$220 | \$400 |
+| 🏝️ Island Hopper | small planes, quick turnarounds | — | \$180 | \$250 |
+| ☀️ Sunny Holidays | families with kids | kids play area | \$300 | \$600 |
+| ⚡ Polar Express | business shuttles, express flights | 2 security checkpoints | \$420 | \$800 |
+| 👑 Azure Wings | premium, lots of VIPs | VIP lounge | \$520 | \$1,200 |
 
 <img src="docs/screenshots/ui-contracts.png" width="420" align="right" alt="Airline contracts">
 
-- Every plane under contract generates a flight at regular intervals. If no gate is free, the flight circles in a holding pattern; if it waits too long, it gets canceled (−$250) and your relationship with the airline takes a hit. An unhappy airline pulls a plane.
+- Every plane under contract generates a flight at regular intervals. If no gate is free, the flight circles in a holding pattern; if it waits too long, it gets canceled (−\$250) and your relationship with the airline takes a hit. An unhappy airline pulls a plane.
 - The contracts panel shows your **bottleneck** (gates, check-in or security) and how many more planes you can take on.
 - **Ground turnaround**: a plane only leaves once it's **refueled**, all its **bags** are loaded, and it has no mechanical issue (a 15% risk if a mechanic hasn't inspected it).
-- **Delays** cost $12 per game minute. Past a certain point the plane leaves anyway, and everyone left behind counts as missed (−$60 each).
+- **Delays** cost \$12 per game minute. Past a certain point the plane leaves anyway, and everyone left behind counts as missed (−\$60 each).
 - **Conflict-free traffic**: planes and vehicles reserve runways, crossings and stands before they move, and a monitor automatically detects and clears any gridlock. Press **B** to see it (reserved lanes show up in red).
 
 <br clear="right">
@@ -167,10 +167,10 @@ Every staff member has a **salary**, a **skill** level and a **morale** level (e
 
 ## 9. Economy
 
-- **Income**: flight fees; a $45 tax per boarded passenger (×2.5 for VIPs); shop sales (×3 for VIPs); parking; and bonuses (+$400 for a full plane, +$600 for an on-time express flight). The combo multiplies all of it.
-- **Hourly costs** (every game hour, which is 25 seconds of simulation): a $180 base, plus each item's upkeep, plus salaries.
-- **Penalties**: delays, missed passengers, bags left behind (−$30 each), cancellations and broken contracts.
-- **Bankruptcy** at −$5,000: the game stops and offers a $15,000 bailout.
+- **Income**: flight fees; a \$45 tax per boarded passenger (×2.5 for VIPs); shop sales (×3 for VIPs); parking; and bonuses (+\$400 for a full plane, +\$600 for an on-time express flight). The combo multiplies all of it.
+- **Hourly costs** (every game hour, which is 25 seconds of simulation): a \$180 base, plus each item's upkeep, plus salaries.
+- **Penalties**: delays, missed passengers, bags left behind (−\$30 each), cancellations and broken contracts.
+- **Bankruptcy** at −\$5,000: the game stops and offers a \$15,000 bailout.
 
 <img src="docs/screenshots/ui-financial-report.png" width="760" alt="Financial report">
 
