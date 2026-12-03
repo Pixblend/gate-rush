@@ -1,0 +1,1365 @@
+{
+ "GroundNodes": [
+  {
+   "Name": "X0",
+   "X": -28,
+   "Z": -18.85,
+   "Resource": "XING0"
+  },
+  {
+   "Name": "L_bag0",
+   "X": -26.1,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_bag0",
+   "X": -26.1,
+   "Z": -15.3,
+   "Resource": "SVC_bag0"
+  },
+  {
+   "Name": "L_fuel0",
+   "X": -31,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_fuel0",
+   "X": -31,
+   "Z": -12.4,
+   "Resource": "SVC_fuel0"
+  },
+  {
+   "Name": "L_mech0",
+   "X": -29.5,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_mech0",
+   "X": -29.5,
+   "Z": -9.4,
+   "Resource": "SVC_mech0"
+  },
+  {
+   "Name": "L_mar0",
+   "X": -24.8,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_mar0",
+   "X": -24.8,
+   "Z": -8.3,
+   "Resource": "SVC_mar0"
+  },
+  {
+   "Name": "X1",
+   "X": -17,
+   "Z": -18.85,
+   "Resource": "XING1"
+  },
+  {
+   "Name": "L_bag1",
+   "X": -15.1,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_bag1",
+   "X": -15.1,
+   "Z": -15.3,
+   "Resource": "SVC_bag1"
+  },
+  {
+   "Name": "L_fuel1",
+   "X": -20,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_fuel1",
+   "X": -20,
+   "Z": -12.4,
+   "Resource": "SVC_fuel1"
+  },
+  {
+   "Name": "L_mech1",
+   "X": -18.5,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_mech1",
+   "X": -18.5,
+   "Z": -9.4,
+   "Resource": "SVC_mech1"
+  },
+  {
+   "Name": "L_mar1",
+   "X": -13.8,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_mar1",
+   "X": -13.8,
+   "Z": -8.3,
+   "Resource": "SVC_mar1"
+  },
+  {
+   "Name": "X2",
+   "X": -6,
+   "Z": -18.85,
+   "Resource": "XING2"
+  },
+  {
+   "Name": "L_bag2",
+   "X": -4.1,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_bag2",
+   "X": -4.1,
+   "Z": -15.3,
+   "Resource": "SVC_bag2"
+  },
+  {
+   "Name": "L_fuel2",
+   "X": -9,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_fuel2",
+   "X": -9,
+   "Z": -12.4,
+   "Resource": "SVC_fuel2"
+  },
+  {
+   "Name": "L_mech2",
+   "X": -7.5,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_mech2",
+   "X": -7.5,
+   "Z": -9.4,
+   "Resource": "SVC_mech2"
+  },
+  {
+   "Name": "L_mar2",
+   "X": -2.8,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_mar2",
+   "X": -2.8,
+   "Z": -8.3,
+   "Resource": "SVC_mar2"
+  },
+  {
+   "Name": "X3",
+   "X": 5,
+   "Z": -18.85,
+   "Resource": "XING3"
+  },
+  {
+   "Name": "L_bag3",
+   "X": 6.9,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_bag3",
+   "X": 6.9,
+   "Z": -15.3,
+   "Resource": "SVC_bag3"
+  },
+  {
+   "Name": "L_fuel3",
+   "X": 2,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_fuel3",
+   "X": 2,
+   "Z": -12.4,
+   "Resource": "SVC_fuel3"
+  },
+  {
+   "Name": "L_mech3",
+   "X": 3.5,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_mech3",
+   "X": 3.5,
+   "Z": -9.4,
+   "Resource": "SVC_mech3"
+  },
+  {
+   "Name": "L_mar3",
+   "X": 8.2,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_mar3",
+   "X": 8.2,
+   "Z": -8.3,
+   "Resource": "SVC_mar3"
+  },
+  {
+   "Name": "X4",
+   "X": 16,
+   "Z": -18.85,
+   "Resource": "XING4"
+  },
+  {
+   "Name": "L_bag4",
+   "X": 17.9,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_bag4",
+   "X": 17.9,
+   "Z": -15.3,
+   "Resource": "SVC_bag4"
+  },
+  {
+   "Name": "L_fuel4",
+   "X": 13,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_fuel4",
+   "X": 13,
+   "Z": -12.4,
+   "Resource": "SVC_fuel4"
+  },
+  {
+   "Name": "L_mech4",
+   "X": 14.5,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_mech4",
+   "X": 14.5,
+   "Z": -9.4,
+   "Resource": "SVC_mech4"
+  },
+  {
+   "Name": "L_mar4",
+   "X": 19.2,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "S_mar4",
+   "X": 19.2,
+   "Z": -8.3,
+   "Resource": "SVC_mar4"
+  },
+  {
+   "Name": "L_base_bags",
+   "X": -35.6,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "B_bags",
+   "X": -35.6,
+   "Z": -9,
+   "Resource": ""
+  },
+  {
+   "Name": "L_base_fuel",
+   "X": 28.2,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "B_fuel",
+   "X": 28.2,
+   "Z": -15.6,
+   "Resource": ""
+  },
+  {
+   "Name": "L_base_mech",
+   "X": 26.4,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "B_mech",
+   "X": 26.4,
+   "Z": -7.6,
+   "Resource": ""
+  },
+  {
+   "Name": "L_base_ramp",
+   "X": 22.6,
+   "Z": -18.85,
+   "Resource": ""
+  },
+  {
+   "Name": "B_ramp",
+   "X": 22.6,
+   "Z": -7.6,
+   "Resource": ""
+  }
+ ],
+ "GroundEdges": [
+  {
+   "Name": "GE_0",
+   "From": "L_bag0",
+   "To": "S_bag0",
+   "Kind": "spur",
+   "Length": 3.55
+  },
+  {
+   "Name": "GE_1",
+   "From": "S_bag0",
+   "To": "L_bag0",
+   "Kind": "spur",
+   "Length": 3.55
+  },
+  {
+   "Name": "GE_2",
+   "From": "L_fuel0",
+   "To": "S_fuel0",
+   "Kind": "spur",
+   "Length": 6.45
+  },
+  {
+   "Name": "GE_3",
+   "From": "S_fuel0",
+   "To": "L_fuel0",
+   "Kind": "spur",
+   "Length": 6.45
+  },
+  {
+   "Name": "GE_4",
+   "From": "L_mech0",
+   "To": "S_mech0",
+   "Kind": "spur",
+   "Length": 9.45
+  },
+  {
+   "Name": "GE_5",
+   "From": "S_mech0",
+   "To": "L_mech0",
+   "Kind": "spur",
+   "Length": 9.45
+  },
+  {
+   "Name": "GE_6",
+   "From": "L_mar0",
+   "To": "S_mar0",
+   "Kind": "spur",
+   "Length": 10.55
+  },
+  {
+   "Name": "GE_7",
+   "From": "S_mar0",
+   "To": "L_mar0",
+   "Kind": "spur",
+   "Length": 10.55
+  },
+  {
+   "Name": "GE_8",
+   "From": "L_bag1",
+   "To": "S_bag1",
+   "Kind": "spur",
+   "Length": 3.55
+  },
+  {
+   "Name": "GE_9",
+   "From": "S_bag1",
+   "To": "L_bag1",
+   "Kind": "spur",
+   "Length": 3.55
+  },
+  {
+   "Name": "GE_10",
+   "From": "L_fuel1",
+   "To": "S_fuel1",
+   "Kind": "spur",
+   "Length": 6.45
+  },
+  {
+   "Name": "GE_11",
+   "From": "S_fuel1",
+   "To": "L_fuel1",
+   "Kind": "spur",
+   "Length": 6.45
+  },
+  {
+   "Name": "GE_12",
+   "From": "L_mech1",
+   "To": "S_mech1",
+   "Kind": "spur",
+   "Length": 9.45
+  },
+  {
+   "Name": "GE_13",
+   "From": "S_mech1",
+   "To": "L_mech1",
+   "Kind": "spur",
+   "Length": 9.45
+  },
+  {
+   "Name": "GE_14",
+   "From": "L_mar1",
+   "To": "S_mar1",
+   "Kind": "spur",
+   "Length": 10.55
+  },
+  {
+   "Name": "GE_15",
+   "From": "S_mar1",
+   "To": "L_mar1",
+   "Kind": "spur",
+   "Length": 10.55
+  },
+  {
+   "Name": "GE_16",
+   "From": "L_bag2",
+   "To": "S_bag2",
+   "Kind": "spur",
+   "Length": 3.55
+  },
+  {
+   "Name": "GE_17",
+   "From": "S_bag2",
+   "To": "L_bag2",
+   "Kind": "spur",
+   "Length": 3.55
+  },
+  {
+   "Name": "GE_18",
+   "From": "L_fuel2",
+   "To": "S_fuel2",
+   "Kind": "spur",
+   "Length": 6.45
+  },
+  {
+   "Name": "GE_19",
+   "From": "S_fuel2",
+   "To": "L_fuel2",
+   "Kind": "spur",
+   "Length": 6.45
+  },
+  {
+   "Name": "GE_20",
+   "From": "L_mech2",
+   "To": "S_mech2",
+   "Kind": "spur",
+   "Length": 9.45
+  },
+  {
+   "Name": "GE_21",
+   "From": "S_mech2",
+   "To": "L_mech2",
+   "Kind": "spur",
+   "Length": 9.45
+  },
+  {
+   "Name": "GE_22",
+   "From": "L_mar2",
+   "To": "S_mar2",
+   "Kind": "spur",
+   "Length": 10.55
+  },
+  {
+   "Name": "GE_23",
+   "From": "S_mar2",
+   "To": "L_mar2",
+   "Kind": "spur",
+   "Length": 10.55
+  },
+  {
+   "Name": "GE_24",
+   "From": "L_bag3",
+   "To": "S_bag3",
+   "Kind": "spur",
+   "Length": 3.55
+  },
+  {
+   "Name": "GE_25",
+   "From": "S_bag3",
+   "To": "L_bag3",
+   "Kind": "spur",
+   "Length": 3.55
+  },
+  {
+   "Name": "GE_26",
+   "From": "L_fuel3",
+   "To": "S_fuel3",
+   "Kind": "spur",
+   "Length": 6.45
+  },
+  {
+   "Name": "GE_27",
+   "From": "S_fuel3",
+   "To": "L_fuel3",
+   "Kind": "spur",
+   "Length": 6.45
+  },
+  {
+   "Name": "GE_28",
+   "From": "L_mech3",
+   "To": "S_mech3",
+   "Kind": "spur",
+   "Length": 9.45
+  },
+  {
+   "Name": "GE_29",
+   "From": "S_mech3",
+   "To": "L_mech3",
+   "Kind": "spur",
+   "Length": 9.45
+  },
+  {
+   "Name": "GE_30",
+   "From": "L_mar3",
+   "To": "S_mar3",
+   "Kind": "spur",
+   "Length": 10.55
+  },
+  {
+   "Name": "GE_31",
+   "From": "S_mar3",
+   "To": "L_mar3",
+   "Kind": "spur",
+   "Length": 10.55
+  },
+  {
+   "Name": "GE_32",
+   "From": "L_bag4",
+   "To": "S_bag4",
+   "Kind": "spur",
+   "Length": 3.55
+  },
+  {
+   "Name": "GE_33",
+   "From": "S_bag4",
+   "To": "L_bag4",
+   "Kind": "spur",
+   "Length": 3.55
+  },
+  {
+   "Name": "GE_34",
+   "From": "L_fuel4",
+   "To": "S_fuel4",
+   "Kind": "spur",
+   "Length": 6.45
+  },
+  {
+   "Name": "GE_35",
+   "From": "S_fuel4",
+   "To": "L_fuel4",
+   "Kind": "spur",
+   "Length": 6.45
+  },
+  {
+   "Name": "GE_36",
+   "From": "L_mech4",
+   "To": "S_mech4",
+   "Kind": "spur",
+   "Length": 9.45
+  },
+  {
+   "Name": "GE_37",
+   "From": "S_mech4",
+   "To": "L_mech4",
+   "Kind": "spur",
+   "Length": 9.45
+  },
+  {
+   "Name": "GE_38",
+   "From": "L_mar4",
+   "To": "S_mar4",
+   "Kind": "spur",
+   "Length": 10.55
+  },
+  {
+   "Name": "GE_39",
+   "From": "S_mar4",
+   "To": "L_mar4",
+   "Kind": "spur",
+   "Length": 10.55
+  },
+  {
+   "Name": "GE_40",
+   "From": "L_base_bags",
+   "To": "B_bags",
+   "Kind": "spur",
+   "Length": 9.85
+  },
+  {
+   "Name": "GE_41",
+   "From": "B_bags",
+   "To": "L_base_bags",
+   "Kind": "spur",
+   "Length": 9.85
+  },
+  {
+   "Name": "GE_42",
+   "From": "L_base_fuel",
+   "To": "B_fuel",
+   "Kind": "spur",
+   "Length": 3.25
+  },
+  {
+   "Name": "GE_43",
+   "From": "B_fuel",
+   "To": "L_base_fuel",
+   "Kind": "spur",
+   "Length": 3.25
+  },
+  {
+   "Name": "GE_44",
+   "From": "L_base_mech",
+   "To": "B_mech",
+   "Kind": "spur",
+   "Length": 11.25
+  },
+  {
+   "Name": "GE_45",
+   "From": "B_mech",
+   "To": "L_base_mech",
+   "Kind": "spur",
+   "Length": 11.25
+  },
+  {
+   "Name": "GE_46",
+   "From": "L_base_ramp",
+   "To": "B_ramp",
+   "Kind": "spur",
+   "Length": 11.25
+  },
+  {
+   "Name": "GE_47",
+   "From": "B_ramp",
+   "To": "L_base_ramp",
+   "Kind": "spur",
+   "Length": 11.25
+  },
+  {
+   "Name": "GE_48",
+   "From": "L_base_bags",
+   "To": "L_fuel0",
+   "Kind": "lane",
+   "Length": 4.6
+  },
+  {
+   "Name": "GE_49",
+   "From": "L_fuel0",
+   "To": "L_base_bags",
+   "Kind": "lane",
+   "Length": 4.6
+  },
+  {
+   "Name": "GE_50",
+   "From": "L_fuel0",
+   "To": "L_mech0",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_51",
+   "From": "L_mech0",
+   "To": "L_fuel0",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_52",
+   "From": "L_mech0",
+   "To": "X0",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_53",
+   "From": "X0",
+   "To": "L_mech0",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_54",
+   "From": "X0",
+   "To": "L_bag0",
+   "Kind": "lane",
+   "Length": 1.9
+  },
+  {
+   "Name": "GE_55",
+   "From": "L_bag0",
+   "To": "X0",
+   "Kind": "lane",
+   "Length": 1.9
+  },
+  {
+   "Name": "GE_56",
+   "From": "L_bag0",
+   "To": "L_mar0",
+   "Kind": "lane",
+   "Length": 1.3
+  },
+  {
+   "Name": "GE_57",
+   "From": "L_mar0",
+   "To": "L_bag0",
+   "Kind": "lane",
+   "Length": 1.3
+  },
+  {
+   "Name": "GE_58",
+   "From": "L_mar0",
+   "To": "L_fuel1",
+   "Kind": "lane",
+   "Length": 4.8
+  },
+  {
+   "Name": "GE_59",
+   "From": "L_fuel1",
+   "To": "L_mar0",
+   "Kind": "lane",
+   "Length": 4.8
+  },
+  {
+   "Name": "GE_60",
+   "From": "L_fuel1",
+   "To": "L_mech1",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_61",
+   "From": "L_mech1",
+   "To": "L_fuel1",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_62",
+   "From": "L_mech1",
+   "To": "X1",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_63",
+   "From": "X1",
+   "To": "L_mech1",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_64",
+   "From": "X1",
+   "To": "L_bag1",
+   "Kind": "lane",
+   "Length": 1.9
+  },
+  {
+   "Name": "GE_65",
+   "From": "L_bag1",
+   "To": "X1",
+   "Kind": "lane",
+   "Length": 1.9
+  },
+  {
+   "Name": "GE_66",
+   "From": "L_bag1",
+   "To": "L_mar1",
+   "Kind": "lane",
+   "Length": 1.3
+  },
+  {
+   "Name": "GE_67",
+   "From": "L_mar1",
+   "To": "L_bag1",
+   "Kind": "lane",
+   "Length": 1.3
+  },
+  {
+   "Name": "GE_68",
+   "From": "L_mar1",
+   "To": "L_fuel2",
+   "Kind": "lane",
+   "Length": 4.8
+  },
+  {
+   "Name": "GE_69",
+   "From": "L_fuel2",
+   "To": "L_mar1",
+   "Kind": "lane",
+   "Length": 4.8
+  },
+  {
+   "Name": "GE_70",
+   "From": "L_fuel2",
+   "To": "L_mech2",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_71",
+   "From": "L_mech2",
+   "To": "L_fuel2",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_72",
+   "From": "L_mech2",
+   "To": "X2",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_73",
+   "From": "X2",
+   "To": "L_mech2",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_74",
+   "From": "X2",
+   "To": "L_bag2",
+   "Kind": "lane",
+   "Length": 1.9
+  },
+  {
+   "Name": "GE_75",
+   "From": "L_bag2",
+   "To": "X2",
+   "Kind": "lane",
+   "Length": 1.9
+  },
+  {
+   "Name": "GE_76",
+   "From": "L_bag2",
+   "To": "L_mar2",
+   "Kind": "lane",
+   "Length": 1.3
+  },
+  {
+   "Name": "GE_77",
+   "From": "L_mar2",
+   "To": "L_bag2",
+   "Kind": "lane",
+   "Length": 1.3
+  },
+  {
+   "Name": "GE_78",
+   "From": "L_mar2",
+   "To": "L_fuel3",
+   "Kind": "lane",
+   "Length": 4.8
+  },
+  {
+   "Name": "GE_79",
+   "From": "L_fuel3",
+   "To": "L_mar2",
+   "Kind": "lane",
+   "Length": 4.8
+  },
+  {
+   "Name": "GE_80",
+   "From": "L_fuel3",
+   "To": "L_mech3",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_81",
+   "From": "L_mech3",
+   "To": "L_fuel3",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_82",
+   "From": "L_mech3",
+   "To": "X3",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_83",
+   "From": "X3",
+   "To": "L_mech3",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_84",
+   "From": "X3",
+   "To": "L_bag3",
+   "Kind": "lane",
+   "Length": 1.9
+  },
+  {
+   "Name": "GE_85",
+   "From": "L_bag3",
+   "To": "X3",
+   "Kind": "lane",
+   "Length": 1.9
+  },
+  {
+   "Name": "GE_86",
+   "From": "L_bag3",
+   "To": "L_mar3",
+   "Kind": "lane",
+   "Length": 1.3
+  },
+  {
+   "Name": "GE_87",
+   "From": "L_mar3",
+   "To": "L_bag3",
+   "Kind": "lane",
+   "Length": 1.3
+  },
+  {
+   "Name": "GE_88",
+   "From": "L_mar3",
+   "To": "L_fuel4",
+   "Kind": "lane",
+   "Length": 4.8
+  },
+  {
+   "Name": "GE_89",
+   "From": "L_fuel4",
+   "To": "L_mar3",
+   "Kind": "lane",
+   "Length": 4.8
+  },
+  {
+   "Name": "GE_90",
+   "From": "L_fuel4",
+   "To": "L_mech4",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_91",
+   "From": "L_mech4",
+   "To": "L_fuel4",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_92",
+   "From": "L_mech4",
+   "To": "X4",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_93",
+   "From": "X4",
+   "To": "L_mech4",
+   "Kind": "lane",
+   "Length": 1.5
+  },
+  {
+   "Name": "GE_94",
+   "From": "X4",
+   "To": "L_bag4",
+   "Kind": "lane",
+   "Length": 1.9
+  },
+  {
+   "Name": "GE_95",
+   "From": "L_bag4",
+   "To": "X4",
+   "Kind": "lane",
+   "Length": 1.9
+  },
+  {
+   "Name": "GE_96",
+   "From": "L_bag4",
+   "To": "L_mar4",
+   "Kind": "lane",
+   "Length": 1.3
+  },
+  {
+   "Name": "GE_97",
+   "From": "L_mar4",
+   "To": "L_bag4",
+   "Kind": "lane",
+   "Length": 1.3
+  },
+  {
+   "Name": "GE_98",
+   "From": "L_mar4",
+   "To": "L_base_ramp",
+   "Kind": "lane",
+   "Length": 3.4
+  },
+  {
+   "Name": "GE_99",
+   "From": "L_base_ramp",
+   "To": "L_mar4",
+   "Kind": "lane",
+   "Length": 3.4
+  },
+  {
+   "Name": "GE_100",
+   "From": "L_base_ramp",
+   "To": "L_base_mech",
+   "Kind": "lane",
+   "Length": 3.8
+  },
+  {
+   "Name": "GE_101",
+   "From": "L_base_mech",
+   "To": "L_base_ramp",
+   "Kind": "lane",
+   "Length": 3.8
+  },
+  {
+   "Name": "GE_102",
+   "From": "L_base_mech",
+   "To": "L_base_fuel",
+   "Kind": "lane",
+   "Length": 1.8
+  },
+  {
+   "Name": "GE_103",
+   "From": "L_base_fuel",
+   "To": "L_base_mech",
+   "Kind": "lane",
+   "Length": 1.8
+  }
+ ],
+ "AirsideNodes": [
+  {
+   "Name": "APP",
+   "X": -78,
+   "Z": -31
+  },
+  {
+   "Name": "TD",
+   "X": -14,
+   "Z": -31
+  },
+  {
+   "Name": "DEP_END",
+   "X": 34,
+   "Z": -22.5
+  },
+  {
+   "Name": "OUT",
+   "X": 85,
+   "Z": -22.5
+  },
+  {
+   "Name": "R0",
+   "X": -28,
+   "Z": -31
+  },
+  {
+   "Name": "C0",
+   "X": -28,
+   "Z": -22.5
+  },
+  {
+   "Name": "ST0",
+   "X": -28,
+   "Z": -12.5
+  },
+  {
+   "Name": "PB0",
+   "X": -28,
+   "Z": -16.2
+  },
+  {
+   "Name": "R1",
+   "X": -17,
+   "Z": -31
+  },
+  {
+   "Name": "C1",
+   "X": -17,
+   "Z": -22.5
+  },
+  {
+   "Name": "ST1",
+   "X": -17,
+   "Z": -12.5
+  },
+  {
+   "Name": "PB1",
+   "X": -17,
+   "Z": -16.2
+  },
+  {
+   "Name": "R2",
+   "X": -6,
+   "Z": -31
+  },
+  {
+   "Name": "C2",
+   "X": -6,
+   "Z": -22.5
+  },
+  {
+   "Name": "ST2",
+   "X": -6,
+   "Z": -12.5
+  },
+  {
+   "Name": "PB2",
+   "X": -6,
+   "Z": -16.2
+  },
+  {
+   "Name": "R3",
+   "X": 5,
+   "Z": -31
+  },
+  {
+   "Name": "C3",
+   "X": 5,
+   "Z": -22.5
+  },
+  {
+   "Name": "ST3",
+   "X": 5,
+   "Z": -12.5
+  },
+  {
+   "Name": "PB3",
+   "X": 5,
+   "Z": -16.2
+  },
+  {
+   "Name": "R4",
+   "X": 16,
+   "Z": -31
+  },
+  {
+   "Name": "C4",
+   "X": 16,
+   "Z": -22.5
+  },
+  {
+   "Name": "ST4",
+   "X": 16,
+   "Z": -12.5
+  },
+  {
+   "Name": "PB4",
+   "X": 16,
+   "Z": -16.2
+  }
+ ],
+ "AirsideEdges": [
+  {
+   "Name": "AE_0",
+   "From": "APP",
+   "To": "TD",
+   "Kind": "approach",
+   "Resources": "RWY_ARR"
+  },
+  {
+   "Name": "AE_1",
+   "From": "TD",
+   "To": "R0",
+   "Kind": "rollout",
+   "Resources": "RWY_ARR|COL0|STAND0"
+  },
+  {
+   "Name": "AE_2",
+   "From": "R0",
+   "To": "ST0",
+   "Kind": "taxi_in",
+   "Resources": "RWY_DEP|XING0|COL0|STAND0"
+  },
+  {
+   "Name": "AE_3",
+   "From": "ST0",
+   "To": "PB0",
+   "Kind": "pushback",
+   "Resources": "RWY_DEP|XING0|COL0|STAND0"
+  },
+  {
+   "Name": "AE_4",
+   "From": "PB0",
+   "To": "C0",
+   "Kind": "taxi_out",
+   "Resources": "RWY_DEP|XING0|COL0"
+  },
+  {
+   "Name": "AE_5",
+   "From": "C0",
+   "To": "DEP_END",
+   "Kind": "takeoff",
+   "Resources": "RWY_DEP"
+  },
+  {
+   "Name": "AE_6",
+   "From": "TD",
+   "To": "R1",
+   "Kind": "rollout",
+   "Resources": "RWY_ARR|COL1|STAND1"
+  },
+  {
+   "Name": "AE_7",
+   "From": "R1",
+   "To": "ST1",
+   "Kind": "taxi_in",
+   "Resources": "RWY_DEP|XING1|COL1|STAND1"
+  },
+  {
+   "Name": "AE_8",
+   "From": "ST1",
+   "To": "PB1",
+   "Kind": "pushback",
+   "Resources": "RWY_DEP|XING1|COL1|STAND1"
+  },
+  {
+   "Name": "AE_9",
+   "From": "PB1",
+   "To": "C1",
+   "Kind": "taxi_out",
+   "Resources": "RWY_DEP|XING1|COL1"
+  },
+  {
+   "Name": "AE_10",
+   "From": "C1",
+   "To": "DEP_END",
+   "Kind": "takeoff",
+   "Resources": "RWY_DEP"
+  },
+  {
+   "Name": "AE_11",
+   "From": "TD",
+   "To": "R2",
+   "Kind": "rollout",
+   "Resources": "RWY_ARR|COL2|STAND2"
+  },
+  {
+   "Name": "AE_12",
+   "From": "R2",
+   "To": "ST2",
+   "Kind": "taxi_in",
+   "Resources": "RWY_DEP|XING2|COL2|STAND2"
+  },
+  {
+   "Name": "AE_13",
+   "From": "ST2",
+   "To": "PB2",
+   "Kind": "pushback",
+   "Resources": "RWY_DEP|XING2|COL2|STAND2"
+  },
+  {
+   "Name": "AE_14",
+   "From": "PB2",
+   "To": "C2",
+   "Kind": "taxi_out",
+   "Resources": "RWY_DEP|XING2|COL2"
+  },
+  {
+   "Name": "AE_15",
+   "From": "C2",
+   "To": "DEP_END",
+   "Kind": "takeoff",
+   "Resources": "RWY_DEP"
+  },
+  {
+   "Name": "AE_16",
+   "From": "TD",
+   "To": "R3",
+   "Kind": "rollout",
+   "Resources": "RWY_ARR|COL3|STAND3"
+  },
+  {
+   "Name": "AE_17",
+   "From": "R3",
+   "To": "ST3",
+   "Kind": "taxi_in",
+   "Resources": "RWY_DEP|XING3|COL3|STAND3"
+  },
+  {
+   "Name": "AE_18",
+   "From": "ST3",
+   "To": "PB3",
+   "Kind": "pushback",
+   "Resources": "RWY_DEP|XING3|COL3|STAND3"
+  },
+  {
+   "Name": "AE_19",
+   "From": "PB3",
+   "To": "C3",
+   "Kind": "taxi_out",
+   "Resources": "RWY_DEP|XING3|COL3"
+  },
+  {
+   "Name": "AE_20",
+   "From": "C3",
+   "To": "DEP_END",
+   "Kind": "takeoff",
+   "Resources": "RWY_DEP"
+  },
+  {
+   "Name": "AE_21",
+   "From": "TD",
+   "To": "R4",
+   "Kind": "rollout",
+   "Resources": "RWY_ARR|COL4|STAND4"
+  },
+  {
+   "Name": "AE_22",
+   "From": "R4",
+   "To": "ST4",
+   "Kind": "taxi_in",
+   "Resources": "RWY_DEP|XING4|COL4|STAND4"
+  },
+  {
+   "Name": "AE_23",
+   "From": "ST4",
+   "To": "PB4",
+   "Kind": "pushback",
+   "Resources": "RWY_DEP|XING4|COL4|STAND4"
+  },
+  {
+   "Name": "AE_24",
+   "From": "PB4",
+   "To": "C4",
+   "Kind": "taxi_out",
+   "Resources": "RWY_DEP|XING4|COL4"
+  },
+  {
+   "Name": "AE_25",
+   "From": "C4",
+   "To": "DEP_END",
+   "Kind": "takeoff",
+   "Resources": "RWY_DEP"
+  },
+  {
+   "Name": "AE_26",
+   "From": "DEP_END",
+   "To": "OUT",
+   "Kind": "climb",
+   "Resources": ""
+  }
+ ]
+}
