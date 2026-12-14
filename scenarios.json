@@ -30,21 +30,21 @@
     "Steps": [
       {
         "Title": "Open the terminal",
-        "Text": "Click the Terminal button (top right, next to the plane) or press T to lift the roof and see the empty floor.",
+        "Text": "Choose Terminal on the minimap or press T to lift the roof and see the empty floor.",
         "GoalType": "cutaway",
         "GoalItem": "",
         "GoalCount": 1
       },
       {
         "Title": "Build a Check-in desk",
-        "Text": "Open “Building” in the bar on the right, pick Check-in and click a free spot. The blue dot shows where travellers will queue. Your first flight is waiting for it!",
+        "Text": "Choose Building in the bottom bar, select Check-in and click an empty tile. The blue dot marks the queue. Press Esc to finish.",
         "GoalType": "build",
         "GoalItem": "checkin",
         "GoalCount": 1
       },
       {
         "Title": "Assign a check-in agent",
-        "Text": "Desks work at half speed without an agent. Click Inspect (top of the right bar), click your desk, then press “Assign agent”.",
+        "Text": "Desks work at half speed without an agent. Choose Inspect in the bottom bar, click your desk, then press “Assign agent”.",
         "GoalType": "staffed",
         "GoalItem": "checkin",
         "GoalCount": 1

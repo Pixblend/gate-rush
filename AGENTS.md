@@ -1,6 +1,6 @@
 # AGENTS.md — instructions for coding agents (and humans)
 
-Gate Rush is the **Alpha** (Three.js, browser) of *AirPort Mania* (future **Beta** in Unreal Engine 5). It is an R&D prototype: systems are validated here, then ported to UE5. The design reference is [`docs/GDD.md`](docs/GDD.md), and the code architecture is in [`ARCHITECTURE.md`](ARCHITECTURE.md) (French).
+**Gate Rush** is the title of both the browser alpha (Three.js) and the PC game (Unreal Engine 5). It is an R&D prototype: systems are validated here, then ported to UE5. The design reference is [`docs/GDD.md`](docs/GDD.md), and the code architecture is in [`ARCHITECTURE.md`](ARCHITECTURE.md) (French).
 
 ## Golden rules (do not break)
 

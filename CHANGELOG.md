@@ -1,6 +1,13 @@
 # Changelog
 
-All notable changes to the Gate Rush Alpha (Three.js prototype of AirPort Mania).
+All notable changes to the Gate Rush browser alpha (Three.js).
+
+## Alpha 0.11.0 — 2026-12-14
+
+- Redesigned the gate view, terminal glazing, jet bridges, aircraft and apron equipment.
+- Adjusted the HUD for laptop screens and updated tutorial directions.
+- Fixed camera tracking after switching views and restoring saves. Retained pause when resuming from the menu.
+- Embedded Three.js r160 in the HTML for offline play and added a browser simulation test.
 
 ## Alpha 0.10.0 (WIP) — 2026-12-14
 

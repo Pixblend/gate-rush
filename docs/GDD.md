@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Project** | Gate Rush (Alpha, Three.js) → *AirPort Mania* (Beta, Unreal Engine 5) |
+| **Project** | Gate Rush — browser alpha (Three.js) → PC beta and release (Unreal Engine 5) |
 | **Version** | Alpha 0.10.0 (WIP) — December 2026 |
 | **Author** | Alexandre Panizzoli / PixBlend |
 | **Genre** | Airport management / tycoon, real-time with pause |
@@ -357,7 +357,7 @@ The details are in [`ARCHITECTURE.md`](../ARCHITECTURE.md). The agent and contri
 - Save format v2 with migration.
 - Bring the scenery ring into play: a playable second runway, remote stands served by bus, cargo flights.
 
-### Beta (*AirPort Mania*, Unreal Engine 5)
+### Gate Rush Beta (PC, Unreal Engine 5)
 
 - Port the validated systems:
   - traffic core → `GateTrafficCore`;

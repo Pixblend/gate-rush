@@ -3,15 +3,22 @@
 **Build the busiest little airport on the island.**
 Gate Rush is a 3D airport management game that runs in your browser, with a tilt-shift miniature look. Lay out the terminal, hire staff, sign airline contracts, and keep planes moving without gridlock on the runways.
 
-It is the R&D prototype (**Alpha**) of a bigger PC game, **AirPort Mania** (Unreal Engine 5).
+This browser **Alpha** is the R&D prototype for **Gate Rush** on PC. The PC version will run on Unreal Engine 5.
 
-> **Version: Alpha 0.10.0 (WIP)** · JavaScript + Three.js r160 · no framework, nothing to install
+> **Version: Alpha 0.11.0** · JavaScript + Three.js r160 · no framework, nothing to install
 
 <p align="center"><img src="docs/screenshots/scene-over.png" width="900" alt="Gate Rush overview at golden hour"></p>
 
 | Apron | Terminal interior | Night |
 |---|---|---|
 | <img src="docs/screenshots/scene-apron.png" width="290" alt="Apron"> | <img src="docs/screenshots/scene-hall.png" width="290" alt="Terminal interior"> | <img src="docs/screenshots/scene-night.png" width="290" alt="Night mode"> |
+
+### What's new in 0.11
+
+- Start beside the gates. Change views using the selector on the minimap.
+- Explore the glazed terminal gallery, aircraft liveries, jet bridges and service vehicles.
+- Play offline by opening the generated HTML. The bundled engine is Three.js 0.160.0, including the addons listed in `vendor/entry.js`. Its MIT license is embedded in the build.
+- The tutorial now points to the current controls. Save format v1 is unchanged.
 
 ### What's new in 0.10
 
@@ -87,7 +94,7 @@ Clicking a building (tower, office, warehouse, bag drop) slowly brings the camer
 ```
 ┌ ✈ Gate Rush │ Operations · Construction · Finances · Staff · Contracts · Reports ─── ↶ ⏸ ▶ ⏩ ×3  Date/time │ ☀ 24°C 🔊 ⚙ ┐
 │ Airport card (rating, scenario)                                                            Alerts (n) · Log    │
-│ Passengers · Satisfaction · Flights · Cash                                                 Next flights        │
+│ Boarded    · Satisfaction · Flights · Cash                                                 Next flights        │
 │                                          3D view                                           Gate utilization    │
 │ Minimap (click to move, +/−, views)         [ Inspect · Business · Decor · Building · Staff · Contracts · Sell ] │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
@@ -103,6 +110,7 @@ Clicking a building (tower, office, warehouse, bag drop) slowly brings the camer
 - **Airport card**: stars follow satisfaction (one star per 20 %); the bar shows progress to the next star. Click it to open the scenario and its objectives.
 - **Stat rows** are clickable: passengers, satisfaction details, flight board, ledger.
 - **Alerts**: what needs you right now, with how long it has been going on. Click an alert to jump to it. **Log ▾** shows every announcement.
+- **Next Flights** lets you follow an active flight by clicking its row. Select a camera view on the minimap or drag the camera to stop following.
 - **Gate utilization**: one segment per gate: in use (plane taxiing), boarding, turnaround, available.
 - **Minimap**: click to move the camera there; **+/−** zoom, **⤢** enlarges it, the menu switches camera views.
 - **Weather**: click ☀ / 🌙 to switch day and night.
@@ -122,7 +130,7 @@ Clicking a building (tower, office, warehouse, bag drop) slowly brings the camer
 | ⛈️ **Storm** | Diverted flights unload shaken passengers who need comfort (cafés, benches) | \$25,000 | 5 min 30 s |
 | ⚡ **Rush mode** | Rush hour: timed express flights pay a bonus for every on-time departure | \$25,000 | 6 min |
 
-"Start new airport" jumps straight into Normal mode. "Load scenario" starts with the tutorial; the other modes unlock once you finish or skip it.
+"Start new airport" jumps straight into Normal mode. "Start tutorial" unlocks the other modes once you finish or skip the tutorial.
 
 ## 5. Building the terminal
 
@@ -217,13 +225,7 @@ Every staff member has a **salary**, a **skill** level and a **morale** level (e
 
 ### Run it
 
-The whole game lives in a single `index.html`. You just need a static server, since ES modules and JSON files won't load over `file://`:
-
-```bash
-python3 -m http.server 8000      # then open http://localhost:8000
-```
-
-Three.js r160 loads from esm.sh, with jsDelivr as a fallback.
+Open `index.html` directly in a modern desktop browser with WebGL enabled. The engine and data are embedded. When using a server for development, keep both JSON files next to the HTML to override the embedded tables.
 
 ### Build it
 
@@ -252,12 +254,15 @@ When you publish, ship `index.html` **and** any JSON files you changed: the game
 
 ### Tests
 
+Run `CHROME=/path/to/chromium python3 tests/smoke.py` with Python Playwright installed. The smoke test uses the real Three.js scene and advances the game clock with rendering skipped. It checks Normal and Tutorial on Low and High, including placement, undo, save restoration and boarding. This is a simulation test and does not measure FPS.
+
+
 The *AirPort Mania Skills* library provides a test harness (Playwright with a mocked Three.js) and 9 behavior tests covering runway exclusivity, gridlock, the passenger flow, plane phase transitions, placement, the economy and saving.
 
 ## 12. Roadmap
 
 - **Alpha (in progress)**: balancing Normal mode, arrivals and baggage claim, passport control, catering, a star rating system, heat maps, save format v2.
-- **Beta (AirPort Mania)**: port the validated systems to Unreal Engine 5, modular assets (Blender, Substance), a CommonUI interface, and a PC release.
+- **Gate Rush Beta (PC)**: port the validated systems to Unreal Engine 5, modular assets (Blender, Substance), a CommonUI interface, and a PC release.
 
 ---
 
