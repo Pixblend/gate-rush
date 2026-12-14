@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Project** | Gate Rush — browser alpha (Three.js) → PC beta and release (Unreal Engine 5) |
-| **Version** | Alpha 0.10.0 (WIP) — December 2026 |
+| **Version** | Alpha 0.12.1 — December 2026 |
 | **Author** | Alexandre Panizzoli / PixBlend |
 | **Genre** | Airport management / tycoon, real-time with pause |
 | **Platform** | Web browser (Alpha); PC (Beta) |
@@ -60,7 +60,7 @@ Management and tycoon fans who like watching systems run, play 20–60 minute se
   - the apron with jet bridges;
   - the control tower, business office, bag drop and baggage warehouse;
   - the fire station, car parks and the access avenue.
-- **Scenery ring (0.10):**
+- **Scenery ring (0.12)**
   - runways visually extended to 128 m, a parallel north taxiway with loops and a remote apron with parked planes;
   - a maintenance base (hangars), a cargo terminal, a fuel farm and a long-stay car park;
   - a coastal road.
@@ -273,7 +273,8 @@ Rotate: left drag · Pan: right drag · Zoom: wheel or pinch · Rotate item: **R
   - ties for management and controllers;
   - suitcases, briefcases and backpacks for passengers.
 - **UI:** "Ops Dark Glass": navy translucent panels, a blue accent, condensed numerals (Barlow Semi Condensed) and status colors (green ok, amber warning, red problem, blue info).
-- **Constraint (Alpha):** every model is procedural code made of primitives. There are no external assets.
+- **Alpha 0.12** embeds 89 Blender modules and the assembled Terminal A. Passengers, aircraft, traffic logic and shops retain their procedural systems. The building envelope opens to reveal the player's functional ground floor. The static reference terminal can be inspected with all its original furniture from the main menu.
+- **Model gallery** shows catalogue codes, dimensions in metres and component counts. Browsing pauses the active session through the main menu and leaves the layout unchanged. See [asset details](ASSETS.md).
 
 ---
 
@@ -291,8 +292,8 @@ The details are in [`ARCHITECTURE.md`](../ARCHITECTURE.md). The agent and contri
 
 ### 9.1 Alpha stack
 
-- A single-module HTML file (`template.html`), built into `index.html` by `build.py`, which injects `catalog.json` and `scenarios.json`.
-- Three.js r160 from the esm.sh CDN, with jsDelivr as a fallback. There is no bundler and no npm (a deliberate constraint).
+- The build combines `template.html`, `src/render`, `assets/airport.grpack` and the JSON tables in one playable `index.html`.
+- Three.js r160 and the required addons are embedded from `vendor`. A modern browser with WebGL 2 and `DecompressionStream` can play offline.
 - The data tables use Unreal DataTable conventions (rows keyed by `Name`), so they port to UE5 as they are.
 - The traffic core (`src/core/Traffic.js`) has no Three.js dependency, and its graph is exported for Unreal (`TrafficGraph.json`).
 

@@ -7,15 +7,49 @@ with sync_playwright() as pw:
     page = browser.new_page(offline=True)
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
+    page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
     page.add_init_script("""const raf=requestAnimationFrame.bind(window);
         window.requestAnimationFrame=f=>f.name==='frame'?(window.tick=f,1):raf(f)""")
     page.goto((Path(__file__).resolve().parents[1]/'index.html').as_uri())
-    page.wait_for_function('!!window.GateRush')
-    old=json.loads(Path(__file__).with_name("alpha-0.10-save.json").read_text())
-    loaded=page.evaluate("d=>{GateRush.SaveGame.restore(d);return GateRush.SaveGame.serialize()}",old)
-    for k in ['items','eco','scenario','sim','staff']:
-        assert old[k]==loaded[k],k
-    print('Alpha 0.10.0 save imported', flush=True)
+    page.wait_for_function('!!window.GateRush',timeout=90000)
+    page.evaluate("""()=>{
+      const {AirportAssets:A,CollectionView:V,WORLD,Build,Menu,renderer}=GateRush;
+      const check=(v,m)=>{if(!v)throw Error(m)};
+      check(Object.keys(A.labels).length===90,'library');
+      const unitCheck=(object)=>{
+        const {x,y,z}=object.scale;
+        check(Math.abs(x-y)<1e-6&&Math.abs(z-y)<1e-6,object.name+' scale');
+      };
+      for(const name of ['T1_hall','T1_cityHall','AT04_body','AT04_crown'])
+        unitCheck(WORLD.root.getObjectByName(name));
+      check(WORLD.towerSeats.every(s=>Math.abs(s.y-WORLD.lift.top-.2)<1e-6),'tower floor');
+      const oldExposure=renderer.toneMappingExposure;
+      V.enter();V.draw();
+      const f=renderer.info.render.frame;
+      for(let i=0;i<8;i++) V.draw();
+      check(f===renderer.info.render.frame,'idle collection redraw');
+      check(V.active&&document.querySelector('#modelLibrary select').length===90,'gallery');
+      document.querySelector('#modelLibrary [data-action="open"]').click(); V.draw();
+      V.show('VE09');V.draw();V.close();check(!V.active && renderer.toneMappingExposure===oldExposure,'gallery return');
+      for(const b of WORLD.bridges){
+        const z=b.cab.position.z;
+        b.ext=1;WORLD.layoutBridge(b);
+        check(Math.abs(b.seal.position.z-b.doorZ)<1e-6&&b.tunnel.scale.z>0,'gate seal');
+        b.ext=0;WORLD.layoutBridge(b);check(b.cab.position.z>b.doorZ,'retract');
+      }
+      for(const item of ['security','checkin','infodesk','plant','trash','bench']){
+        let count=0;Build.getGhost(item).traverse(p=>{if(p.isMesh&&p.geometry.getAttribute('surfaceData'))count++});
+        check(count>0,item+' Blender ghost');
+      }
+      check(WORLD.bridges.length===5&&A.placed.size===90,'airport coverage');
+    }""")
+    print('90 asset references, collection, cutaway, bridge seals and ghosts OK',flush=True)
+    for version in ('0.10','0.11'):
+        old=json.loads(Path(__file__).with_name(f"alpha-{version}-save.json").read_text())
+        loaded=page.evaluate("d=>{GateRush.SaveGame.restore(d);return GateRush.SaveGame.serialize()}",old)
+        for k in ['items','eco','scenario','sim','staff']:
+            assert old[k]==loaded[k],k
+        print(f'Alpha {version}.0 save imported', flush=True)
     for tier in ['low','high']:
         for mode in ['standard','tutorial']:
             print(tier, mode, page.evaluate("""([tier,mode])=>{
@@ -62,4 +96,5 @@ with sync_playwright() as pw:
               return [Sim.time,Sim.stats.boarded,Sim.stats.flights,Eco.money];
             }""",[tier,mode]),flush=True)
     assert not errors,errors
+    print('Offline browser regression passed',flush=True)
     browser.close()

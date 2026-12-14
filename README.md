@@ -5,13 +5,36 @@ Gate Rush is a 3D airport management game that runs in your browser, with a tilt
 
 This browser **Alpha** is the R&D prototype for **Gate Rush** on PC. The PC version will run on Unreal Engine 5.
 
-> **Version: Alpha 0.11.0** · JavaScript + Three.js r160 · no framework, nothing to install
+> **Version: Alpha 0.12.1** · JavaScript + Three.js r160 · no framework, nothing to install
 
 <p align="center"><img src="docs/screenshots/scene-over.png" width="900" alt="Gate Rush overview at golden hour"></p>
 
 | Apron | Terminal interior | Night |
 |---|---|---|
 | <img src="docs/screenshots/scene-apron.png" width="290" alt="Apron"> | <img src="docs/screenshots/scene-hall.png" width="290" alt="Terminal interior"> | <img src="docs/screenshots/scene-night.png" width="290" alt="Night mode"> |
+
+### Play Alpha 0.12.1
+
+Open **[index.html](index.html)** in a modern desktop browser with WebGL 2 and gzip stream decompression. No server, login or network connection is required. Start a new airport, or open **3D collection** on the main menu. If you have an older airport, export its save from Preferences before moving to a different file or browser. Import the JSON in the new build.
+
+### What's new in 0.12.1
+
+- Two opposing vaulted halls replace the stretched roof. The tower now keeps the proportions of the Blender model.
+- Directional sunlight, softer studio shadows, window reflections, a brushed finish on metal and apron tire marks make the materials easier to distinguish. Mid and High also use depth-based contact shading.
+- The Blender importer reads the English library. Use [the export guide](docs/ASSETS.md) when changing models.
+
+### What's new in 0.12
+
+- The glazed hall, elevated lounge, solar roofs, tower, ground vehicles, signs, runways and service buildings now use the Blender library. All 89 modules and Terminal A ship in the page.
+- Gate bridges move with arrivals and departures. Hire baggage and fuel staff to see the new vehicles in service. Open the hall with **T** and place a check-in desk, scanner, bench, information point, plant or bin.
+- **3D collection** displays the source models at full detail. Drag to orbit, scroll to zoom, use the arrows to switch models and select **Open roof** to inspect Terminal A. Press **Esc** to return.
+- The reference terminal has four gates. The island keeps five working stands, the existing 18 × 9 building grid and v1 saves. The ground floor follows your layout.
+
+| Terminal A | Fuel truck |
+|---|---|
+| ![Terminal A with four bridges](docs/screenshots/scene-collection.png) | ![Fuel truck](docs/screenshots/scene-vehicle.png) |
+
+See [the asset pipeline](docs/ASSETS.md) and [the complete file inventory](RELEASE.json).
 
 ### What's new in 0.11
 
@@ -230,17 +253,20 @@ Open `index.html` directly in a modern desktop browser with WebGL enabled. The e
 ### Build it
 
 ```bash
-python3 build.py    # injects catalog.json and scenarios.json into template.html → index.html
+python3 build.py    # packs the airport, engine and tables into index.html
 ```
 
 | File | Purpose |
 |---|---|
-| `template.html` | the game's **source** (HTML, CSS and JS in a single module) |
+| `template.html` | gameplay, UI, world placement and source insertion points |
 | `index.html` | generated build, the file you publish |
 | `catalog.json` | items, rooms and staff (rows in Unreal DataTable format, keyed by `Name`) |
 | `scenarios.json` | game modes, tutorial, starting staff and contracts |
 | `src/core/Traffic.js` | traffic core (graph, reservations, deadlock prevention), no Three.js dependency |
 | `src/core/TrafficGraph.json` | graph exported for Unreal Engine |
+| `src/render/` | airport mesh decoder, material shader and interactive collection |
+| `assets/` | compressed meshes, model dimensions and source fingerprints |
+| `tools/` | optional Blender re-export and release inventory |
 | `ARCHITECTURE.md` | architecture and Unreal migration plan |
 | `docs/GDD.md` | Game Design Document |
 | `AGENTS.md` / `CLAUDE.md` | rules and workflow for coding agents |
@@ -254,7 +280,7 @@ When you publish, ship `index.html` **and** any JSON files you changed: the game
 
 ### Tests
 
-Run `CHROME=/path/to/chromium python3 tests/smoke.py` with Python Playwright installed. The smoke test uses the real Three.js scene and advances the game clock with rendering skipped. It checks Normal and Tutorial on Low and High, including placement, undo, save restoration and boarding. This is a simulation test and does not measure FPS.
+Run `python3 tests/assets.py` to check the embedded geometry and offline build. Run `CHROME=/path/to/chromium python3 tests/smoke.py` with Python Playwright installed. The smoke test uses the real Three.js scene and renders the collection and advances the game clock without drawing intermediate frames. It checks Normal and Tutorial on Low and High, including placement, undo, save restoration and boarding. This is a simulation test and does not measure FPS.
 
 
 The *AirPort Mania Skills* library provides a test harness (Playwright with a mocked Three.js) and 9 behavior tests covering runway exclusivity, gridlock, the passenger flow, plane phase transitions, placement, the economy and saving.

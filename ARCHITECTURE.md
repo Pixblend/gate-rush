@@ -1,8 +1,19 @@
-# Gate Rush — Architecture & plan de refactoring (Alpha 0.8.2)
+# Gate Rush — Architecture & plan de refactoring (Alpha 0.12.1)
 
 ## 1. État actuel
 
-`index.html` est un monolithe d'environ 4 700 lignes, généré par `build.py` à partir de `template.html` et des DataTables JSON. Les sections sont déjà découpées logiquement, mais Three.js traverse toute la simulation :
+Le script `build.py` assemble le moteur local, les tables, les modules de rendu et les modèles compressés dans `index.html`. Le jeu peut démarrer hors ligne. Le cœur du trafic reste indépendant de Three.js.
+
+### Rendu 3D de la version 0.12.1
+
+- Dans `src/render/airport.js`, chaque pièce référence une géométrie indexée et une palette de matériaux. Le rendu regroupe les surfaces opaques et vitrées séparément. Les pièces mobiles conservent leurs pivots.
+- Dans `src/render/light.js`, la profondeur de la scène sert à renforcer les ombres de contact en qualité Mid et High. Les objets identiques qui restent fixes sur les pistes et les aires de service partagent des instances.
+- Les deux halls du terminal réutilisent les voûtes à échelle uniforme. La hauteur du poste de contrôle détermine le trajet de l’ascenseur.
+- Le terminal jouable conserve le repère du quadrillage et cinq portes. La façade, la mezzanine et la verrière se soulèvent ensemble. Les passagers, l’économie et les sauvegardes utilisent les coordonnées existantes.
+- La collection utilise une scène et une caméra indépendantes. Elle partage le contexte WebGL et libère les géométries d’exposition au changement de modèle. Voir [le format et les commandes](docs/ASSETS.md).
+- `RELEASE.json` inventorie aussi les fichiers sans modification, notamment le moteur, ses mentions de licence et les données de navigation.
+
+### Répartition des responsabilités
 
 | Couche | Modules actuels | Couplage problématique |
 |---|---|---|

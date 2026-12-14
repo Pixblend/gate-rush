@@ -1,0 +1,368 @@
+{
+  "v": 1,
+  "savedAt": 1797264703335,
+  "scenario": "standard",
+  "label": "Normal",
+  "elapsed": 0,
+  "step": 0,
+  "unlocked": true,
+  "night": false,
+  "sim": {
+    "time": 0,
+    "clockMin": 942,
+    "day": 1,
+    "satEMA": 80,
+    "satisfaction": 80,
+    "flightCounter": 386,
+    "lastHour": 15,
+    "stats": {
+      "boarded": 0,
+      "missed": 0,
+      "lost": 0,
+      "expressOnTime": 0,
+      "evacuated": 0,
+      "comforted": 0,
+      "ufoRepelled": 0,
+      "flights": 0
+    }
+  },
+  "eco": {
+    "money": 25000,
+    "start": 25000,
+    "ledger": {
+      "flights": 0,
+      "shops": 0,
+      "parking": 0,
+      "bonuses": 0,
+      "upkeep": 0,
+      "wages": 0,
+      "penalties": 0
+    },
+    "history": [
+      {
+        "h": 0,
+        "money": 25000,
+        "net": 0
+      }
+    ],
+    "hourN": 0,
+    "lastHourNet": 0,
+    "hourIncome": 0
+  },
+  "contracts": [
+    {
+      "n": "pelican",
+      "planes": 1,
+      "rel": 70,
+      "flights": 0,
+      "late": 0,
+      "cancelled": 0
+    },
+    {
+      "n": "island",
+      "planes": 1,
+      "rel": 70,
+      "flights": 0,
+      "late": 0,
+      "cancelled": 0
+    },
+    {
+      "n": "sunny",
+      "planes": 1,
+      "rel": 70,
+      "flights": 0,
+      "late": 0,
+      "cancelled": 0
+    },
+    {
+      "n": "polar",
+      "planes": 0,
+      "rel": 70,
+      "flights": 0,
+      "late": 0,
+      "cancelled": 0
+    },
+    {
+      "n": "azure",
+      "planes": 0,
+      "rel": 70,
+      "flights": 0,
+      "late": 0,
+      "cancelled": 0
+    }
+  ],
+  "items": [
+    {
+      "type": "checkin",
+      "gx": 3,
+      "gz": 5,
+      "rot": 0,
+      "served": 0,
+      "revenue": 0,
+      "noStaff": false
+    },
+    {
+      "type": "checkin",
+      "gx": 11,
+      "gz": 5,
+      "rot": 0,
+      "served": 0,
+      "revenue": 0,
+      "noStaff": false
+    },
+    {
+      "type": "security",
+      "gx": 7,
+      "gz": 3,
+      "rot": 0,
+      "served": 0,
+      "revenue": 0,
+      "noStaff": false
+    },
+    {
+      "type": "cafe",
+      "gx": 12,
+      "gz": 1,
+      "rot": 0,
+      "served": 0,
+      "revenue": 0,
+      "noStaff": false
+    },
+    {
+      "type": "dutyfree",
+      "gx": 1,
+      "gz": 1,
+      "rot": 0,
+      "served": 0,
+      "revenue": 0,
+      "noStaff": false
+    },
+    {
+      "type": "bench",
+      "gx": 4,
+      "gz": 2,
+      "rot": 0,
+      "served": 0,
+      "revenue": 0,
+      "noStaff": false
+    },
+    {
+      "type": "bench",
+      "gx": 10,
+      "gz": 3,
+      "rot": 0,
+      "served": 0,
+      "revenue": 0,
+      "noStaff": false
+    },
+    {
+      "type": "plant",
+      "gx": 0,
+      "gz": 7,
+      "rot": 0,
+      "served": 0,
+      "revenue": 0,
+      "noStaff": false
+    },
+    {
+      "type": "plant",
+      "gx": 14,
+      "gz": 8,
+      "rot": 0,
+      "served": 0,
+      "revenue": 0,
+      "noStaff": false
+    },
+    {
+      "type": "plant",
+      "gx": 6,
+      "gz": 6,
+      "rot": 0,
+      "served": 0,
+      "revenue": 0,
+      "noStaff": false
+    },
+    {
+      "type": "trash",
+      "gx": 14,
+      "gz": 3,
+      "rot": 0,
+      "served": 0,
+      "revenue": 0,
+      "noStaff": false
+    },
+    {
+      "type": "trash",
+      "gx": 5,
+      "gz": 6,
+      "rot": 0,
+      "served": 0,
+      "revenue": 0,
+      "noStaff": false
+    }
+  ],
+  "staff": [
+    {
+      "type": "staff_checkin",
+      "name": "Nora",
+      "skill": 0.593696763534149,
+      "morale": 82.76189729597507,
+      "wageMult": 1,
+      "hiredDay": 1,
+      "tasks": 0,
+      "trained": 0
+    },
+    {
+      "type": "staff_checkin",
+      "name": "Ugo",
+      "skill": 0.6352838356999362,
+      "morale": 73.06944852375642,
+      "wageMult": 1,
+      "hiredDay": 1,
+      "tasks": 0,
+      "trained": 0
+    },
+    {
+      "type": "staff_boarding",
+      "name": "Farid",
+      "skill": 0.6484908521521405,
+      "morale": 76.97797860053714,
+      "wageMult": 1,
+      "hiredDay": 1,
+      "tasks": 0,
+      "trained": 0
+    },
+    {
+      "type": "staff_boarding",
+      "name": "Kenji",
+      "skill": 0.7942935538959026,
+      "morale": 74.41978157133765,
+      "wageMult": 1,
+      "hiredDay": 1,
+      "tasks": 0,
+      "trained": 0
+    },
+    {
+      "type": "staff_boarding",
+      "name": "Emma",
+      "skill": 0.7405944346784782,
+      "morale": 75.11014254502102,
+      "wageMult": 1,
+      "hiredDay": 1,
+      "tasks": 0,
+      "trained": 0
+    },
+    {
+      "type": "staff_security",
+      "name": "Malik",
+      "skill": 0.5600099695352686,
+      "morale": 77.37544801110923,
+      "wageMult": 1,
+      "hiredDay": 1,
+      "tasks": 0,
+      "trained": 0
+    },
+    {
+      "type": "staff_janitor",
+      "name": "Tess",
+      "skill": 0.8013186327497411,
+      "morale": 82.35581300253133,
+      "wageMult": 1,
+      "hiredDay": 1,
+      "tasks": 0,
+      "trained": 0
+    },
+    {
+      "type": "staff_parking",
+      "name": "Inès",
+      "skill": 0.6862147724418974,
+      "morale": 77.55401458934344,
+      "wageMult": 1,
+      "hiredDay": 1,
+      "tasks": 0,
+      "trained": 0
+    },
+    {
+      "type": "staff_controller",
+      "name": "Bruno",
+      "skill": 0.5811740952958158,
+      "morale": 75.73900506329193,
+      "wageMult": 1,
+      "hiredDay": 1,
+      "tasks": 0,
+      "trained": 0
+    },
+    {
+      "type": "staff_mechanic",
+      "name": "Paula",
+      "skill": 0.7409801075427797,
+      "morale": 75.44731372106949,
+      "wageMult": 1,
+      "hiredDay": 1,
+      "tasks": 0,
+      "trained": 0
+    },
+    {
+      "type": "staff_marshal",
+      "name": "Yasmine",
+      "skill": 0.5617460096178759,
+      "morale": 74.58950183672334,
+      "wageMult": 1,
+      "hiredDay": 1,
+      "tasks": 0,
+      "trained": 0
+    },
+    {
+      "type": "staff_marshal",
+      "name": "Vera",
+      "skill": 0.6042803412574108,
+      "morale": 83.42550951703518,
+      "wageMult": 1,
+      "hiredDay": 1,
+      "tasks": 0,
+      "trained": 0
+    },
+    {
+      "type": "staff_baggage",
+      "name": "Wen",
+      "skill": 0.6611922353223216,
+      "morale": 81.52257123590758,
+      "wageMult": 1,
+      "hiredDay": 1,
+      "tasks": 0,
+      "trained": 0
+    },
+    {
+      "type": "staff_baggage",
+      "name": "Léa",
+      "skill": 0.8422699225679839,
+      "morale": 79.12023667393423,
+      "wageMult": 1,
+      "hiredDay": 1,
+      "tasks": 0,
+      "trained": 0
+    },
+    {
+      "type": "staff_fuel",
+      "name": "Rosa",
+      "skill": 0.8120141008386248,
+      "morale": 80.5165068806088,
+      "wageMult": 1,
+      "hiredDay": 1,
+      "tasks": 0,
+      "trained": 0
+    }
+  ],
+  "cam": {
+    "p": [
+      -52,
+      104,
+      98
+    ],
+    "t": [
+      2,
+      0,
+      -6
+    ]
+  }
+}

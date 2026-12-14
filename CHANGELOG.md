@@ -2,6 +2,20 @@
 
 All notable changes to the Gate Rush browser alpha (Three.js).
 
+## Alpha 0.12.1 — 2026-12-14
+
+- Reworked the playable terminal, control tower, lift and boarding bridges. Kept the original four-gate model in the collection and all five simulation gates.
+- Improved day and night lighting, reflections, satin metal, concrete and studio shadows. Added screen-space contact shading with a cheaper Low path.
+- Re-exported the library from both English Blender files. Added rendering and idle checks, and instanced repeated scenery.
+
+## Alpha 0.12.0 — 2026-12-14
+
+- Integrated the two Blender exports as a single offline library of 90 models. The runtime shares geometry and retains per-surface color, roughness, metalness, transparency and emission.
+- Fitted Terminal A to the five active gates, including an independently retractable head and boarding tunnel at each stand. The main hall still opens for construction.
+- Replaced airport furnishings, ground vehicles and runway tiles. Added a remote control tower, northern boarding stands and a baggage carousel beside the warehouse.
+- Added a full-detail 3D collection with dimensions, orbit, zoom and a cutaway view.
+- Retained v1 saves and the traffic graph. Added a 0.11 save fixture and offline asset checks. Rebuilt the HTML and refreshed the screenshots.
+
 ## Alpha 0.11.0 — 2026-12-14
 
 - Redesigned the gate view, terminal glazing, jet bridges, aircraft and apron equipment.

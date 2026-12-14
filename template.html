@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Gate Rush — Airport Tycoon</title>
+<title>Gate Rush — Airport Tycoon · Alpha 0.12.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -246,12 +246,28 @@
   .rtab { width:100%; border-collapse:collapse; } .rtab th { text-align:left; font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; padding:4px 6px; border-bottom:2px solid #e2e8f0; } .rtab td { padding:4px 6px; border-bottom:1px solid #eef2f7; } .rtab td.r, .rtab th.r { text-align:right; }
   /* Main menu */
   #menu { position:fixed; inset:0; z-index:60; display:none; align-items:center; justify-content:center; background:linear-gradient(180deg, rgba(186,230,253,.35), rgba(30,41,59,.35)); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px); }
-  body.in-menu #menu { display:flex; }
+  #modelLibrary{width:100vw;height:100dvh;max-width:none;max-height:none;inset:0;position:fixed;overflow:hidden;padding:0;border:0;margin:0;color:#142f48;background:#d7e3ed}
+  #modelLibrary canvas,#modelLibrary .turntable{position:absolute;inset:0;width:100%!important;height:100%!important}
+  #modelLibrary .turntable{cursor:grab;touch-action:none}#modelLibrary .turntable:active{cursor:grabbing}
+  .collectionHead,.collectionMeta,.collectionBar{display:flex;align-items:center;justify-content:space-between;position:absolute;gap:12px}
+  .collectionHead{top:4.5%;left:4%;right:4%;pointer-events:none}
+  .collectionHead small{font:bold 11px/1.1 Arial;letter-spacing:2px;color:#245787}
+  .collectionHead h2{margin:.16em 0;font:800 clamp(22px,3vw,48px)/1.1 system-ui;letter-spacing:-.04em}
+  .collectionHead button,.collectionBar button,.collectionBar select{font:650 14px/1.35 system-ui;color:#123358;background:#fff;border:1px solid #c8d7e6;border-radius:12px;padding:11px 16px;cursor:pointer;pointer-events:auto}
+  .collectionHead button:hover,.collectionBar button:hover,.collectionBar button[aria-pressed=true]{color:white;background:#0879d5}
+  .collectionBar{bottom:8%;left:50%;transform:translateX(-50%);white-space:nowrap;gap:6px;padding:7px;background:#16314aeb;box-shadow:0 12px 30px #153d6338;border-radius:18px}
+  .collectionBar select{width:min(36vw,340px);font-size:15px}
+  .collectionBar button[data-action=prev],.collectionBar button[data-action=next]{font-size:24px;padding:4px 14px;background:transparent;border-color:transparent;color:#fff}
+  .collectionMeta{bottom:3%;left:4%;right:4%;font:600 13px/1.4 system-ui;color:#294865;pointer-events:none}
+  .collectionBar [hidden]{display:none}
+  @media(max-width:720px),(max-height:520px){.collectionBar{bottom:2%;max-width:98%;flex-wrap:wrap;width:max-content;justify-content:center}.collectionMeta{display:none}.collectionBar button,.collectionBar select,.collectionHead button{padding:7px 9px;font-size:12px}.collectionHead{top:3%}.collectionHead small{font-size:9px}}
+  body.in-menu #menu { display:flex; } .menu-card{max-height:94vh;overflow-y:auto}
   body.in-menu #hud, body.in-menu #world-bubbles, body.in-menu #banner, body.in-menu #tutorial, body.in-menu .modal { display:none !important; }
   .menu-card { border-radius:34px; padding:28px 30px 18px; width:440px; max-width:92vw; text-align:center; animation:pop .45s cubic-bezier(.34,1.56,.64,1); }
   @keyframes pop { from { transform:scale(.85); opacity:0; } to { transform:none; opacity:1; } }
   .menu-card .logo { font-size:44px; font-weight:900; letter-spacing:-.02em; color:#1e293b; text-shadow:0 3px 0 #fbbf24; }
   .menu-card .tag { font-size:13px; font-weight:800; color:#64748b; margin:2px 0 16px; }
+  #menu .menu-card{scrollbar-width:thin} 
   .mbtn { display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:11px 16px; margin-top:10px; border-radius:20px; background:#f8fafc; border:2px solid #fff !important; box-shadow:0 4px 10px rgba(15,23,42,.08); }
   .mbtn[hidden] { display:none; }
   .mbtn .mi { font-size:26px; } .mbtn b { display:block; font-size:16px; font-weight:900; } .mbtn small { display:block; font-size:11.5px; font-weight:800; color:#64748b; }
@@ -853,7 +869,8 @@
     <button class="btn mbtn" id="m-new"><span class="mi">🏗️</span><span><b>Start new airport</b><small>Normal mode · no tutorial · every mode unlocked</small></span></button>
     <button class="btn mbtn" id="m-load"><span class="mi">🎓</span><span><b>Start tutorial</b><small>Starts with the tutorial · other modes unlock when you finish or skip it</small></span></button>
     <button class="btn mbtn" id="m-prefs"><span class="mi">⚙️</span><span><b>Preferences</b><small>System, sound, performance, controls</small></span></button>
-    <div class="ver">Alpha 0.11.0 · made with Three.js · click anywhere to start the music</div>
+    <button class="btn mbtn" id="m-collection"><span class="mi"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="#76dfff" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2 22 7 22 17 12 22 2 17 2 7Z M2 7 12 12 22 7 M12 12V22"/></svg></span><span><b>3D collection</b><small>Explore the terminal and 89 airport models</small></span></button>
+    <div class="ver">Alpha 0.12.1 · Three.js · Offline edition</div>
   </div>
 </div>
 <!-- ===================== PREFERENCES ===================== -->
@@ -1255,14 +1272,14 @@ const COLORS = {
   skyTop: new THREE.Color(0x5f93cc), skyMid: new THREE.Color(0xf2d3ae), skyBot: new THREE.Color(0xffb36e),
   skyTopS: new THREE.Color(0x3c4856), skyMidS: new THREE.Color(0x5d6b7a), skyBotS: new THREE.Color(0x707c88),
   fogClear: new THREE.Color(0xf2ccba), fogStorm: new THREE.Color(0x67788b),
-  sunClear: new THREE.Color(0xffbf89), sunStorm: new THREE.Color(0xb8c7dc),
+  sunClear: new THREE.Color(0xffbf84), sunStorm: new THREE.Color(0xb8c7dc),
   waterClear: new THREE.Color(0xffffff), waterStorm: new THREE.Color(0x7d8d9a),
 };
 Object.assign(COLORS, {
   skyNight: new THREE.Color(0x0e1729), skyTopN: new THREE.Color(0x050b1c), skyMidN: new THREE.Color(0x13213d), skyBotN: new THREE.Color(0x2c2a48),
-  fogNight: new THREE.Color(0x111a2e), moon: new THREE.Color(0x8fa8e0), waterNight: new THREE.Color(0x3a4a66),
+  fogNight: new THREE.Color(0x111a2e), moon: new THREE.Color(0x95baff), waterNight: new THREE.Color(0x3a4a66),
 });
-const LIGHT = { sun: 3.65, hemi: 0.85, fog: 0.0048, fogStorm: 0.011, fogNight: 0.0058 };
+const LIGHT = { sun: 4.65, hemi: 0.56, fog: 0.00365, fogStorm: 0.011, fogNight: 0.0058 };
 // Matériaux partagés allumés la nuit (phares, feux de navigation…) — intensité pilotée par WORLD.setNight
 const NIGHT = {
   head: new THREE.MeshStandardMaterial({ color: 0xfef9c3, roughness: 0.3, emissive: 0xfff1b8, emissiveIntensity: 0 }),
@@ -1292,6 +1309,7 @@ controls.target.set(2, 0, -6);
 controls.minDistance = 12; controls.maxDistance = 210;
 controls.enableZoom = false;   // zoom maison : vitesse adaptée souris ET trackpad
 renderer.domElement.addEventListener('wheel', e => {
+  if (document.getElementById('modelLibrary')?.open) return;
   e.preventDefault();
   let d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1);
   const pad = e.deltaMode === 0 && Math.abs(e.deltaY) < 40;
@@ -1304,15 +1322,15 @@ controls.maxPolarAngle = Math.PI * 0.42; controls.minPolarAngle = 0.25;
 controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
 
 // Lumière dorée de fin d'après-midi (soleil bas à l'ouest, ombres longues)
-const hemi = new THREE.HemisphereLight(0xd3e0ff, 0x897999, LIGHT.hemi); scene.add(hemi);
+const hemi = new THREE.HemisphereLight(0xc3dbff, 0xb7a69b, LIGHT.hemi); scene.add(hemi);
 const sun = new THREE.DirectionalLight(COLORS.sunClear.clone(), LIGHT.sun);
-sun.position.set(-74, 44, -49); sun.castShadow = true;
+sun.position.set(68, 46, -63); sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { near: 5, far: 260, left: -95, right: 95, top: 82, bottom: -82 });
-sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+sun.shadow.bias = -0.00014; sun.shadow.normalBias = 0.015;
 sun.shadow.camera.updateProjectionMatrix();   // sans ça, les ombres ne couvrent qu'une petite zone
 scene.add(sun);
-const rim = new THREE.DirectionalLight(0xa9c4ff, 0.25); rim.position.set(35, 18, 30); scene.add(rim);
+const rim = new THREE.DirectionalLight(0xa9c4ff, 0.25); rim.position.set(-23, 35, 66); scene.add(rim);
 
 // IBL : environnement préfiltré (PMREM) généré à partir d'un ciel procédural — reflets métal/verre/peinture.
 // Trois variantes (jour doré, orage, nuit) ; WORLD.updateStorm choisit la plus proche.
@@ -1328,10 +1346,13 @@ const ENV = (() => {
         vec3 c = h > 0.0 ? mix(mid, top, smoothstep(0.05, 0.7, h)) : mix(bot, gnd, smoothstep(0.0, 0.25, -h));
         c = mix(c, bot, (1.0 - smoothstep(0.0, 0.18, abs(h))) * 0.6);
         float s = max(dot(normalize(vP), normalize(sunDir)), 0.0);
-        c += sunCol * (pow(s, 600.0) * 40.0 + pow(s, 12.0) * 0.6);
+        // Broad sky and narrow luminous horizon for specular highlights.
+        c += sunCol * (pow(s, 490.0) * 27.0 + pow(s, 14.0) * .64);
+        c += mid*1.35*exp(-abs(h-.103)*45.)*(.65+.35*cos(vP.z*16.));
+        c *= .72+.28*smoothstep(-.05,.14,h);
         gl_FragColor = vec4(c, 1.0); }` })));
   const make = (t, m, b, g, sc) => { u.top.value.set(t); u.mid.value.set(m); u.bot.value.set(b); u.gnd.value.set(g); u.sunCol.value.set(sc); return pm.fromScene(es, 0.03).texture; };
-  const E = { day: make(0x8fa3b0, 0xeec7a0, 0xf6a868, 0x4a5a40, 0xffb070), storm: make(0x4a5868, 0x6b7a88, 0x7a8792, 0x2e3a36, 0x202428),
+  const E = { day: make(0x739fd2, 0xd7d6d5, 0xffcc98, 0x454451, 0xffbc82), storm: make(0x4a5868, 0x6b7a88, 0x7a8792, 0x2e3a36, 0x202428),
               night: make(0x050b1c, 0x13213d, 0x2c2a48, 0x080c14, 0x101828) };
   pm.dispose(); scene.environment = E.day; return E;
 })();
@@ -1339,7 +1360,7 @@ const ENV = (() => {
 const TiltShiftShader = {
   uniforms: {
     tDiffuse: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uFocus: { value: 0.5 }, uBand: { value: 0.17 },
-    uMax: { value: 6.0 }, uSat: { value: 1.15 }, uVig: { value: 0.5 }, uOn: { value: 1 }, uN: { value: 16 },
+    uMax: { value: 6.0 }, uSat: { value: 1.026 }, uVig: { value: 0.5 }, uOn: { value: 1 }, uN: { value: 16 },
   },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
   fragmentShader: `
@@ -1360,14 +1381,20 @@ const TiltShiftShader = {
       c.rgb = mix(vec3(l), c.rgb, mix(1.0, uSat, uOn));
       // étalonnage « golden hour » : ombres légèrement bleutées, hautes lumières chaudes
       float k = smoothstep(0.05, 0.9, l) * uOn;
-      c.rgb *= mix(vec3(0.98, 1.0, 1.16), vec3(1.06, 1.01, 0.98), k);
-      { vec3 cl = clamp(c.rgb, 0.0, 1.0); c.rgb = mix(c.rgb, cl * cl * (3.0 - 2.0 * cl) + max(c.rgb - 1.0, 0.0), 0.245 * uOn); }   // léger contraste en S (HDR préservé)
+      c.rgb *= mix(vec3(0.983, 1.0, 1.049), vec3(1.042, 1.005, 0.964), k);
+      { vec3 cl = clamp(c.rgb, 0.0, 1.0); c.rgb = mix(c.rgb, cl * cl * (3.0 - 2.0 * cl) + max(c.rgb - 1.0, 0.0), 0.11 * uOn); }   // léger contraste en S (HDR préservé)
       vec2 v = vUv - 0.5; c.rgb *= 1.0 - dot(v, v) * uVig * uOn;
       gl_FragColor = c;
     }`,
 };
+/*__LIGHT_JS__*/
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.HalfFloatType, samples: 4 }));
 composer.addPass(new RenderPass(scene, camera));
+const contact=contactPass(camera,1.08,.92);
+if(renderer.capabilities.isWebGL2) {
+  attachDepth(composer.renderTarget1);attachDepth(composer.renderTarget2);
+  composer.addPass(contact);
+}
 // Bloom sélectif par seuil : seules les sources très lumineuses (feux, vitrages éclairés, reflets du soleil) diffusent.
 const bloomPass = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.32, 0.6, 0.86);
 composer.addPass(bloomPass);
@@ -1395,7 +1422,7 @@ const shadowed = (m, cast = true, recv = true) => { m.castShadow = cast; m.recei
 // =============================================================================
 // Personnages, véhicules et avions : les pièces fixes (même matériau mat, sans texture ni émissif) sont fusionnées
 // en un seul maillage à couleurs par sommet → 1 appel de dessin au lieu de 10-30 par entité (perf vieux Mac).
-const BAKE_MAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.05, envMapIntensity: 0.5 });
+const BAKE_MAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.43, metalness: 0.08, envMapIntensity: 0.61 });
 const BAKE_KINDS = new Set(['passenger', 'car', 'airplane', 'staff_baggage', 'staff_fuel', 'staff_catering', 'staff_bus', 'staff_tug']);
 const BAKE_SKIP = new Set(['legL', 'legR', 'armL', 'armR', 'gem', 'tool', 'wandL', 'wandR']);
 function bakeColors(g) {
@@ -1575,6 +1602,7 @@ function makeLitter() {
 }
 
 // Véhicules et tenues des équipes au sol (UE5 : SK_BaggageTug, SK_FuelTruck…). Avant du véhicule = +X.
+/*__AIRPORT_JS__*/
 function makeGroundUnit(type) {
   let g;
   const PUT = (m, x, y, z, sc) => { m.position.set(x, y, z); if (sc) m.scale.setScalar(sc); g.add(m); return m; };
@@ -1586,29 +1614,7 @@ function makeGroundUnit(type) {
     if (type === 'staff_mechanic') { const tb = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.2, 0.16), smat(0xdc2626, 0.4)); tb.position.set(0.42, 0.32, 0); g.add(tb); }
     return root;
   }
-  g = new THREE.Group();
-  const wheel = (x, z, r = 0.16) => { const w = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.12, 12), smat(0x111827, 0.8)); w.rotation.x = Math.PI / 2; w.position.set(x, r, z); g.add(w); };
-  if (type === 'staff_baggage') {   // tracteur à bagages + 2 chariots
-    (shadowed(PUT(new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.45, 0.75), smat(0xfacc15, 0.45)), 0, 0.42, 0)));
-    (PUT(new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.06, 0.75), smat(0x1e293b, 0.5)), -0.1, 1.05, 0));
-    [-0.3, 0.1].forEach(x => (PUT(new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.4, 0.05), smat(0x1e293b)), x, 0.84, 0.32)));
-    (PUT(new THREE.Mesh(GEO.headC, smat(pick(SKINS), 0.6)), -0.1, 0.84, 0, 0.62)); (PUT(new THREE.Mesh(GEO.cap, smat(0x1e3a6e, 0.6)), -0.1, 0.87, 0, 0.62));
-    wheel(0.3, 0.38); wheel(0.3, -0.38); wheel(-0.3, 0.38); wheel(-0.3, -0.38);
-    const bagCols = [0xef4444, 0x3b82f6, 0x22c55e, 0xf59e0b, 0xa855f7, 0x0f172a];
-    [-1.15, -2.15].forEach((cx, ci) => {
-      (PUT(new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.08, 0.7), smat(0x94a3b8, 0.5)), cx, 0.32, 0));
-      wheel(cx + 0.28, 0.33, 0.11); wheel(cx + 0.28, -0.33, 0.11); wheel(cx - 0.28, 0.33, 0.11); wheel(cx - 0.28, -0.33, 0.11);
-      for (let k = 0; k < 3; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.26, 0.22), smat(bagCols[ci * 3 + k], 0.6)); b.position.set(cx - 0.22 + (k % 2) * 0.4, 0.5 + (k === 2 ? 0.26 : 0), k === 2 ? 0 : (k ? 0.15 : -0.15)); b.name = 'bag' + (ci * 3 + k); b.visible = false; g.add(b); }
-    });
-  } else if (type === 'staff_fuel') {   // camion avitailleur
-    (shadowed(PUT(new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.8, 0.9), smat(0xdc2626, 0.45)), 0.9, 0.6, 0)));
-    (PUT(new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.35, 0.8), smat(0xbae6fd, 0.1)), 1.31, 0.75, 0));
-    const tank = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 1.9, 16), smat(0xf8fafc, 0.35))); tank.rotation.z = Math.PI / 2; tank.position.set(-0.45, 0.72, 0); g.add(tank);
-    (PUT(new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.1, 0.92), smat(0xdc2626, 0.5)), -0.45, 0.72, 0));
-    (PUT(new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.14, 0.9), smat(0x334155, 0.6)), 0.1, 0.24, 0));
-    wheel(0.9, 0.42, 0.19); wheel(0.9, -0.42, 0.19); wheel(-0.7, 0.42, 0.19); wheel(-0.7, -0.42, 0.19); wheel(-1.15, 0.42, 0.19); wheel(-1.15, -0.42, 0.19);
-    const hose = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.04, 6, 12), smat(0x111827)); hose.position.set(-1.45, 0.55, 0); hose.rotation.y = Math.PI / 2; g.add(hose);
-  }
+  g = AirportAssets.ground(type);
   return wrapEntity(type, g);
 }
 
@@ -1657,7 +1663,7 @@ function makeAirplane(livery = 0x38bdf8, express = false) {
   const at = (o, x, y, z) => { o.position.set(x, y, z); p.add(o); return o; };
   // Fuselage + cheatlines + hublots
   const body = shadowed(new THREE.Mesh(new THREE.LatheGeometry(
-    [[0,-2.62],[.1,-2.54],[.23,-2.2],[.39,-1.82],[.465,-1.52],[.47,-1.35],[.47,1.58],[.45,1.83],[.4,2.01],[.32,2.17],[.22,2.29],[.12,2.36],[0,2.39]].map(([r,a]) => new THREE.Vector2(r,a)), 32), white)); body.rotation.z = -Math.PI / 2; at(body, 0, 1.0, 0);
+    [[0,-2.68],[.065,-2.61],[.135,-2.49],[.245,-2.24],[.364,-1.94],[.43,-1.73],[.465,-1.52],[.47,-1.35],[.47,1.58],[.45,1.83],[.4,2.01],[.32,2.17],[.22,2.29],[.12,2.36],[0,2.39]].map(([r,a]) => new THREE.Vector2(r,a)), 32), white)); body.rotation.z = -Math.PI / 2; at(body, 0, 1.0, 0);
   [-1, 1].forEach(s => {
     at(new THREE.Mesh(new THREE.BoxGeometry(3.04, 0.05, 0.02), liv), 0.05, 0.89, s * 0.457);
     at(new THREE.Mesh(PLANE_WIN.geo, PLANE_WIN.mat), 0, 1.105, s * 0.461).rotation.y = s < 0 ? Math.PI : 0;
@@ -1740,42 +1746,9 @@ function makeUfo() {
 function makeFurniture(type) {
   const g = new THREE.Group();
   const add = (geo, m, x, y, z, cast = true) => { const o = shadowed(new THREE.Mesh(geo, m), cast); o.position.set(x, y, z); g.add(o); return o; };
-  if (type === 'checkin') {
-    add(new THREE.BoxGeometry(2.7, 1.05, 1.0), mat(0xffffff, 0.55), 0, 0.525, 0);
-    add(new THREE.BoxGeometry(2.5, 0.55, 1.04), mat(0x6366f1, 0.5), 0, 0.45, 0);
-    [-0.65, 0.65].forEach(x => { const s = add(new THREE.BoxGeometry(0.55, 0.42, 0.12), mat(0x1e293b, 0.3), x, 1.25, -0.1); s.rotation.x = 0.2; });
-    add(new THREE.BoxGeometry(0.9, 0.08, 0.7), mat(0x94a3b8, 0.6), 1.0, 0.25, 0.75, false);
-    for(const x of [-.68,.68]){
-      add(new THREE.BoxGeometry(.044,.98,.044),smat(0x495061),x,1.52,-.41);
-      add(new THREE.BoxGeometry(1.06,.51,.09),smat(0x172b46),x,2.035,-.41);
-      add(new THREE.BoxGeometry(.98,.417,.093),smat(0x1362ac),x,2.035,-.41);
-      for(let j=0;j<3;j++) add(new THREE.BoxGeometry(.71-j*.095,.034,.099),smat(0xe4efff),x-.035-j*.048,2.13-j*.105,-.41);
-    }
-    add(new THREE.BoxGeometry(2.77,.075,1.04),smat(0x334058),0,1.056,0);
-  } else if (type === 'security') {
-    // Deux couloirs : portique détecteur + tapis rayons X
-    const frameM = mat(0x94a3b8, 0.35, 0.5), blue = mat(0x0ea5e9, 0.45);
-    [-0.6, 0.6].forEach(x => {
-      add(new THREE.BoxGeometry(0.1, 1.55, 0.18), frameM, x - 0.3, 0.78, 0.15);
-      add(new THREE.BoxGeometry(0.1, 1.55, 0.18), frameM, x + 0.3, 0.78, 0.15);
-      add(new THREE.BoxGeometry(0.72, 0.14, 0.2), blue, x, 1.6, 0.15);
-    });
-    add(new THREE.BoxGeometry(2.8, 0.55, 0.5), mat(0x475569, 0.6), 0, 0.3, -0.32);
-    add(new THREE.BoxGeometry(1.0, 0.75, 0.62), mat(0xe2e8f0, 0.5), 0, 0.85, -0.32);
-    add(new THREE.BoxGeometry(0.98, 0.35, 0.05), mat(0x1e293b, 0.4), 0, 0.72, -0.01, false);
-    [-1.0, 1.0].forEach(x => add(new THREE.BoxGeometry(0.4, 0.06, 0.3), mat(0x60a5fa, 0.5), x, 0.6, -0.32, false));
-  } else if (type === 'bench') {
-    add(new THREE.BoxGeometry(2.6, 0.18, 0.45), mat(0x64748b, 0.5), 0, 0.25, 0);
-    [-0.85, 0, 0.85].forEach(x => {
-      add(new THREE.BoxGeometry(0.68, 0.16, 0.65), smat(0x204486, 0.48), x, 0.42, 0.05);
-      add(new THREE.BoxGeometry(0.68, 0.62, 0.16), smat(0x3057a3, 0.48), x, 0.72, -0.22).rotation.x=-.14;
-      for(const side of [-1,1]){
-        add(new THREE.BoxGeometry(.045,.065,.51),smat(0xa6b2be,.3),x+side*.37,.583,.04);
-        add(new THREE.BoxGeometry(.045,.26,.045),smat(0xa6b2be,.3),x+side*.37,.45,.26);
-      }
-      add(new THREE.BoxGeometry(.09,.24,.31),smat(0x374555,.4),x,.12,0);
-    });
-  } else if (type === 'cafe') {
+  const asset = AirportAssets.furniture(type);
+  if (asset) return wrapEntity(type,asset);
+  if (type === 'cafe') {
     add(new THREE.BoxGeometry(2.7, 1.1, 1.1), mat(0xfff7ed, 0.6), 0, 0.55, -0.75);
     const aw = add(new THREE.BoxGeometry(2.85, 0.35, 1.45), mat(0xf97316, 0.55), 0, 1.85, -0.65); aw.rotation.x = 0.18;
     [-1.2, 1.2].forEach(x => add(new THREE.CylinderGeometry(0.08, 0.08, 1.8, 8), mat(0x9a3412, 0.5), x, 0.9, -1.15));
@@ -1824,24 +1797,7 @@ function makeFurniture(type) {
     const cols = [0xef4444, 0x3b82f6, 0xfacc15, 0x22c55e, 0xa855f7];
     for (let i = 0; i < 14; i++) { const a = rand(0, Math.PI * 2), r = rand(0, 0.6); add(new THREE.SphereGeometry(0.1, 8, 6), mat(cols[i % 5], 0.4), 0.6 + Math.cos(a) * r, 0.4, -0.5 + Math.sin(a) * r, false); }
     [[0.9, 0.8, 0xfacc15], [0.45, 0.95, 0x3b82f6], [0.7, 0.85, 0xef4444]].forEach(([x, z, c], i) => add(new THREE.BoxGeometry(0.3, 0.3, 0.3), mat(c, 0.5), x, 0.15 + (i === 2 ? 0.3 : 0), z));
-  } else if (type === 'trash') {
-    add(new THREE.CylinderGeometry(0.26, 0.22, 0.72, 14), mat(0x15803d, 0.55), 0, 0.36, 0);
-    add(new THREE.CylinderGeometry(0.29, 0.29, 0.08, 14), mat(0x334155, 0.5), 0, 0.76, 0);
-    add(new THREE.BoxGeometry(0.2, 0.2, 0.02), mat(0xffffff, 0.5), 0, 0.42, 0.25, false);
-  } else if (type === 'infodesk') {
-    // Comptoir en demi-lune ouvert à l'arrière + mât « i »
-    const curve = add(new THREE.CylinderGeometry(1.05, 1.05, 0.95, 24, 1, true, -Math.PI / 2, Math.PI), mat(0xffffff, 0.5), 0, 0.475, -0.35);
-    curve.material.side = THREE.DoubleSide;
-    add(new THREE.CylinderGeometry(1.12, 1.12, 0.08, 24, 1, false, -Math.PI / 2, Math.PI), mat(0x2563eb, 0.45), 0, 0.98, -0.35);
-    add(new THREE.CylinderGeometry(1.06, 1.06, 0.25, 24, 1, true, -Math.PI / 2, Math.PI), mat(0x60a5fa, 0.5), 0, 0.3, -0.34).material.side = THREE.DoubleSide;
-    add(new THREE.CylinderGeometry(0.04, 0.04, 2.3, 8), mat(0x94a3b8, 0.4, 0.4), 0.95, 1.15, -0.55);
-    const disc = add(new THREE.CylinderGeometry(0.3, 0.3, 0.06, 20), mat(0x2563eb, 0.4), 0.95, 2.45, -0.55); disc.rotation.x = Math.PI / 2;
-    add(new THREE.BoxGeometry(0.07, 0.24, 0.08), mat(0xffffff, 0.4), 0.95, 2.39, -0.5, false); add(new THREE.BoxGeometry(0.08, 0.07, 0.08), mat(0xffffff, 0.4), 0.95, 2.58, -0.5, false);
-    add(new THREE.BoxGeometry(0.4, 0.3, 0.05), mat(0x1e293b, 0.3), -0.3, 1.15, -0.2);
-  } else if (type === 'plant') {
-    add(new THREE.CylinderGeometry(0.42, 0.32, 0.55, 12), mat(0xfb923c, 0.7), 0, 0.275, 0);
-    add(new THREE.DodecahedronGeometry(0.55, 1), mat(0x10b981, 0.75), 0, 0.88, 0);
-    add(new THREE.DodecahedronGeometry(0.35, 1), mat(0x34d399, 0.75), 0.22, 1.25, 0.1);
+
   }
   return wrapEntity(type, g);
 }
@@ -1893,19 +1849,24 @@ const WORLD = (() => {
     grain(x, s, 9000, 0.06);
   });
   grassTex.repeat.set(1 / 28, 1 / 28);
-  const concreteTex = canvasTex(512, (x, s) => {
+  const concreteTex = canvasTex(1024, (x, s) => {
     x.fillStyle = '#d9d5cd'; x.fillRect(0, 0, s, s);
     blobs(x, s, 60, ['rgba(196,192,184,.28)', 'rgba(238,235,228,.3)'], 15, 60);
-    x.strokeStyle = 'rgba(128,122,112,.5)'; x.lineWidth = 1.5;
+    // Expansion joints and different curing tones per concrete pour.
+    for(let i=0;i<8;i++)for(let j=0;j<8;j++){
+      x.fillStyle='rgba(71,64,62,'+(.02+.125*(.5+.5*Math.sin(i*81.6+j*104.1)))+')';
+      x.fillRect(i*s/8,j*s/8,s/8,s/8);
+    }
+    x.strokeStyle = 'rgba(88,80,74,.62)'; x.lineWidth = 1.85;
     for (let i = 0; i <= s; i += s / 8) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, s); x.stroke(); x.beginPath(); x.moveTo(0, i); x.lineTo(s, i); x.stroke(); }
-    blobs(x, s, 3, ['rgba(90,84,74,.10)'], 6, 16); grain(x, s, 3000, 0.035);
+    blobs(x, s, 3, ['rgba(90,84,74,.10)'], 6, 16); grain(x, s, 48000, 0.067);
   });
-  concreteTex.repeat.set(1 / 14, 1 / 14);
+  concreteTex.repeat.set(1 / 18, 1 / 18);
   const asphaltTex = canvasTex(256, (x, s) => { x.fillStyle = '#43454b'; x.fillRect(0, 0, s, s); blobs(x, s, 40, ['rgba(88,88,94,.4)', 'rgba(32,33,38,.4)'], 10, 40); grain(x, s, 3000, 0.08); });
 
   const asphalt = new THREE.MeshStandardMaterial({ color: 0xffffff, map: asphaltTex, roughness: 0.92 });
   const roadMat = mat(0x4d5563, 0.9), white = mat(0xf8fafc, 0.6), yellow = mat(0xfacc15, 0.55);
-  const concreteMat = new THREE.MeshStandardMaterial({ color: 0xafb3c2, map: concreteTex, roughness: 0.44 });
+  const concreteMat = new THREE.MeshStandardMaterial({ color: 0xa39fa2, map: concreteTex, roughness: 0.69,roughnessMap:concreteTex,bumpMap:concreteTex,bumpScale:.036 });
   // Verre éclairé de l'intérieur : carreaux ambrés + meneaux sombres (façades, pignons, verrières, passerelles)
   const paneTex = canvasTex(128, (x, s) => {
     const g = x.createLinearGradient(0, 0, 0, s); g.addColorStop(0, '#ffdc93'); g.addColorStop(1, '#de690f'); x.fillStyle = g; x.fillRect(0, 0, s, s);
@@ -1967,17 +1928,21 @@ const WORLD = (() => {
   // ---------------------------------------------------------------- pistes + balisage
   W.RW_ARR = -31; W.RW_DEP = -22.5;
   const lights = [];
+  const {put,model} = AirportAssets;
   [W.RW_ARR, W.RW_DEP].forEach(zPos => {
     const g = add(new THREE.Group()); g.position.set(-2, 0.21, zPos);
-    box(128, 0.06, 6.5, asphalt, 0, 0, 0, g);   // v0.10 : pistes prolongées (visuel ; la simulation utilise toujours le tronçon central)
-    [-3.1, 3.1].forEach(z => box(128, 0.065, 0.12, white, 0, 0.002, z, g));
-    for (let x = -57; x <= 57; x += 3.2) box(1.8, 0.07, 0.2, white, x, 0.003, 0, g);
-    [-62.4, 62.4].forEach(ex => { for (let z = -2.6; z <= 2.65; z += 0.5) box(1.6, 0.07, 0.24, white, ex, 0.003, z, g); });
-    [-54, -46, 46, 54].forEach(ax => [-1, 1].forEach(s => box(3, 0.07, 0.6, white, ax, 0.003, s * 1.4, g)));
+    // Modular 128 m runway with separate live 09/27 designators.
+    const threshold=model('PI01','threshold',n=>!n.endsWith('_number'));
+    put(g,threshold,60,-.076,0,[.362,.46,.445],Math.PI/2);
+    put(g,threshold.clone(),-60,-.076,0,[.362,.46,.445],-Math.PI/2);
+    const long=zPos===W.RW_ARR, sections=long?14:10;
+    for(let i=0;i<sections;i++)put(g,long?'PI02':'PI03',-56+(i+.5)*112/sections,-.076,0,
+      [(112/sections+.012)/(long?12:18),.46,6.51/(long?18:12)]);
     { const c = document.createElement('canvas'); c.width = 128; c.height = 64; const x2 = c.getContext('2d'); x2.fillStyle = '#fff'; x2.font = '900 54px Nunito, sans-serif'; x2.textAlign = 'center'; x2.textBaseline = 'middle';
       const num = zPos === W.RW_ARR ? ['09R', '27L'] : ['09L', '27R'];
       num.forEach((t, k) => { x2.clearRect(0, 0, 128, 64); x2.fillText(t, 64, 34); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
-        const m = new THREE.Mesh(new THREE.PlaneGeometry(4, 2), new THREE.MeshStandardMaterial({ map: tx, transparent: true, depthWrite: false, roughness: 0.7 })); m.rotation.x = -Math.PI / 2; m.rotation.z = k ? Math.PI / 2 : -Math.PI / 2; m.position.set(k ? 58.5 : -58.5, 0.04, 0); g.add(m); tx.image = (() => { const cc = document.createElement('canvas'); cc.width = 128; cc.height = 64; cc.getContext('2d').drawImage(c, 0, 0); return cc; })(); }); }
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(4, 2), new THREE.MeshStandardMaterial({ map: tx, transparent: true, depthWrite: false, roughness: 0.7 })); m.rotation.x = -Math.PI / 2; m.rotation.z = k ? Math.PI / 2 : -Math.PI / 2; m.position.set(k ? 58.7 : -58.7, 0.057, 0); g.add(m); tx.image = (() => { const cc = document.createElement('canvas'); cc.width = 128; cc.height = 64; cc.getContext('2d').drawImage(c, 0, 0); return cc; })(); }); }
+    AirportAssets.instanceFixed(g);
     for (let x = -65.5; x <= 61.6; x += 3) lights.push([x, zPos + 3.45], [x, zPos - 3.45]);
   });
   asphaltTex.repeat.set(8, 1);
@@ -2019,6 +1984,17 @@ const WORLD = (() => {
   };
   const slab = (shape, m, top, thick = 0.06) => { const o = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: thick, bevelEnabled: false }), m); o.rotation.x = -Math.PI / 2; o.position.y = top - thick; o.receiveShadow = true; return add(o); };
   slab(rrShape(-37, 4.4, 26.5, 17.5, 2.5), concreteMat, 0.2);                // z -17.5 → -4.4
+  // Narrow paired rubber traces along the entry to each stop.
+  const rubberMap=canvasTex(256,(ctx,s)=>{
+    const g=ctx.createLinearGradient(0,0,0,s);
+    for(const [k,c] of [[0,0],[.32,.19],[.62,.31],[1,0]])g.addColorStop(k,'rgba(44,37,35,'+c+')');
+    ctx.fillStyle=g;
+    for(const i of [25,38,72,88,157,175,207,222])ctx.fillRect(i,0,9,s);
+  });
+  const scuff=mat(0x443832,.84,0,{map:rubberMap,transparent:true,opacity:.36,depthWrite:false});
+  const traces=new THREE.InstancedMesh(new THREE.PlaneGeometry(2.42,5.58),scuff,5);
+  CONFIG.gates.xs.forEach((x,i)=>traces.setMatrixAt(i,new THREE.Matrix4().makeRotationX(-Math.PI/2).setPosition(x,.204,-14.5)));
+  add(traces);
   for (let x = -35; x <= 24; x += 2.4) box(1.2, 0.02, 0.1, white, x, 0.205, -16.8);   // voie de service
 
   const GC = CONFIG.gates, PC = CONFIG.plane;
@@ -2027,62 +2003,34 @@ const WORLD = (() => {
   const bridgeMat = mat(0xeef0f2, 0.45), glassDark = mat(0x334155, 0.2, 0.3), steel = mat(0x94a3b8, 0.5, 0.3);
   const CONE_MAT = mat(0xf26b1d, 0.5), RED_PAINT = mat(0xd63a2f, 0.7);
   const rubber = smat(0x18202d), beacon = mat(0xffcf5a,.24,0,{emissive:0xff9d2a,emissiveIntensity:4});
-  const axle = (g,x,y,z,r,dx) => {
-    for(const side of [-1,1]){
-      cyl(r,r,.095,rubber,x+side*dx,y,z,10,g).rotation.z=Math.PI/2;
-      cyl(r*.51,r*.51,.105,steel,x+side*dx,y,z,10,g).rotation.z=Math.PI/2;
-    }
-  };
-  const gse = (x, z) => { // tracteur + chariots bagages + tapis
-    const g = add(new THREE.Group()); g.position.set(x, 0.2, z);
-    box(0.45, 0.32, 0.65, mat(0xfacc15, 0.5), 0, 0.2, 0, g, true);
-    for (let i = 1; i <= 3; i++) { box(0.42, 0.06, 0.55, mat(0x94a3b8, 0.6), 0, 0.12, i * 0.72, g, true); box(0.34, 0.2, 0.42, mat(pick([0x3b82f6, 0xef4444, 0x10b981, 0xf59e0b]), 0.6), 0, 0.27, i * 0.72, g, true); }
-    for(let n=0;n<4;n++){
-      for(const dz of [-.19,.19]) axle(g,0,.097,n*.72+dz,.097,.2);
-      if(n) {
-        box(.06,.046,.2,rubber,0,.12,n*.72-.35,g);
-        for(const side of [-1,1]) box(.44,.19,.025,steel,0,.24,n*.72+side*.26,g);
-      }
-    }
-    box(.43,.23,.37,glassDark,0,.46,.04,g);
-    box(.49,.042,.41,bridgeMat,0,.59,.04,g);
-    cyl(.052,.055,.09,beacon,0,.65,.1,8,g);
-    const belt = box(0.49, 0.08, 1.6, mat(0x475569, 0.6), -0.75, 0.45, -0.4, g, true); belt.rotation.x = 0.35;
-    for(const side of [-1,1]) {
-      box(.045,.13,1.67,yellow,-.75+side*.25,.49,-.4,g).rotation.x=.35;
-      box(.05,.46,.05,steel,-.75+side*.22,.31,-.88,g);
-      axle(g,-.75,.11,-.4+side*.53,.11,.21);
-    }
-    box(.42,.12,1.38,bridgeMat,-.75,.18,-.4,g);
-    bakeColors(g);
-  };
+  const place=(code,x,z,scale,yaw=0,y=.206)=>put(W.root,code,x,y,z,scale,yaw);
   // Passerelle télescopique : tunnel incliné du terminal/jetée (y sol) jusqu'à la porte de l'avion (y = doorY)
   W.bridges = [];
   W.gatePositions.forEach((gp, i) => {
     const doorZ = GC.standZ + PC.doorOffset, x = gp.x - PC.bridgeX;
-    const z0 = Math.abs(gp.x) < 11 ? -4.75 : -6.35;   // façade du terminal ou jetée
-    stand(gp.x, doorZ + 1.6);
-    const g = add(new THREE.Group());
-    const tunnel = shadowed(new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.6, 1), bridgeMat)); g.add(tunnel);
-    const strip = new THREE.Mesh(new THREE.BoxGeometry(1.14, 0.62, 1), W.litGlass); g.add(strip);   // bandeau vitré éclairé
-    const truss = add(new THREE.Group(), tunnel);
-    for(const side of [-1,1]){
-      for(let j=0;j<=6;j++){
-        box(.052,1.56,.016,steel,side*.585,0,j/6-.5,truss);
-        if(j<6) box(.039,.72,.01,glassDark,side*.591,.25,(j+.5)/6-.5,truss).rotation.x=(j%2?1:-1)*.23;
-      }
-    }
-    for(const y of [-.76,-.1,.59,.79]) box(1.21,.055,1,steel,0,y,0,truss);
-    bakeColors(truss);
-    const cab = shadowed(new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.75, 0.9), bridgeMat)); g.add(cab);
-    const cabWin = new THREE.Mesh(new THREE.BoxGeometry(1.44, 0.55, 0.94), W.litGlass); cab.add(cabWin); cabWin.position.y = 0.25;
-    const bellows = add(new THREE.Group(),cab);
-    for(let k=0;k<6;k++) box(.064,1.64,.94,k%2?glassDark:steel,.49+k*.061,0,0,bellows);
-    box(1.52,.07,1.02,steel,0,.88,0,bellows);
-    bakeColors(bellows);
-    // Rotonde au pied de la passerelle (côté terminal)
-    const rot = cyl(0.85, 0.85, 2.1, bridgeMat, x, 1.25, z0 - 0.75, 16); rot.castShadow = true;
-    cyl(0.87, 0.87, 0.6, W.litGlass, x, 1.45, z0 - 0.75, 16); cyl(0.95, 0.95, 0.12, steel, x, 2.36, z0 - 0.75, 16);
+    // Adapt Terminal A to five simulation stands. Keep the entrance, telescoping
+    // corridor and wheeled docking head independent so the aircraft can push back.
+    const z0 = i<2 ? -5.57 : -4.69;
+    stand(gp.x,doorZ+1.6);
+    const g=add(new THREE.Group());
+    const bridgePiece=(key,test,pivot,sx,sz)=>{
+      const part=model('T1','bridge_'+key,(n,c)=>c==='A1'&&test(n.slice(8)));
+      part.position.set(27,0,-pivot);
+      const carrier=new THREE.Group();carrier.add(part);
+      return put(g,carrier,x,.205,z0,[sx,.408,sz],Math.PI);
+    };
+    const slider=n=>/^(bridge_cab_|outer_bellows_|docking_seal)/.test(n);
+    const fixed=bridgePiece('gate',n=>!slider(n)&&!/^bridge_(bogie|tunnel)_|^sign_/.test(n),8.85,.415,.314);
+    const tunnel=bridgePiece('tunnel',n=>n.startsWith('bridge_tunnel_'),14.087,.41,1);
+    const leg=bridgePiece('bogie',n=>n.startsWith('bridge_bogie_'),15.75,.408,.408);
+    const cab=bridgePiece('cab',slider,25.2375,-.382,.327);
+    const seal=put(g,'PA03',x+.557,1.458,doorZ,[.268,.416,.36]);
+    const board=document.createElement('canvas');board.width=192;board.height=88;
+    const pen=board.getContext('2d');pen.fillStyle='#0c2036';pen.fillRect(0,0,192,88);
+    pen.fillStyle='#ffdc89';pen.font='bold 72px Arial';pen.textAlign='center';pen.fillText('G'+(i+1),96,70);
+    const signMap=new THREE.CanvasTexture(board);signMap.colorSpace=THREE.SRGBColorSpace;
+    const plate=new THREE.Mesh(new THREE.PlaneGeometry(1.38,.61),new THREE.MeshBasicMaterial({map:signMap,toneMapped:false}));
+    plate.position.set(x,3.14,z0-1.27);plate.rotation.y=Math.PI;g.add(plate);
     // Habillage du poste : cônes, zone de sécurité rouge autour des engins, numéro peint au sol
     [-1, 1].forEach(sd => [0, 1].forEach(k => { const c = cyl(0.02, 0.13, 0.36, CONE_MAT, gp.x + sd * (3.3 + k * 1.4), 0.38, GC.standZ + 1.0 - k * 2.2, 10); c.castShadow = true; }));
     { const rx = gp.x + 2.6, rz = doorZ - 0.1, w = 1.6, d = 3.6;
@@ -2092,10 +2040,12 @@ const WORLD = (() => {
       x2.fillStyle = '#f2c21b'; x2.fillRect(0, 0, 128, 64); x2.fillStyle = '#1b1f27'; x2.font = '900 44px Nunito, sans-serif'; x2.textAlign = 'center'; x2.textBaseline = 'middle'; x2.fillText('G' + (i + 1), 64, 34);
       const tx = new THREE.CanvasTexture(dc); tx.colorSpace = THREE.SRGBColorSpace;
       const dec = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.8), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.7 })); dec.rotation.x = -Math.PI / 2; dec.position.set(gp.x - 3.5, 0.209, doorZ + 1.4); add(dec); }
-    const leg = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 1, 8), steel)); g.add(leg);
-    const wheels = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.22, 0.35), mat(0x1e293b, 0.7)); g.add(wheels);
-    W.bridges.push({ x, z0, doorZ, ext: 0, tunnel, strip, cab, leg, wheels });
-    gse(gp.x + 2.6, doorZ - 1.2);
+    W.bridges.push({x,z0,doorZ,ext:0,tunnel,cab,leg,fixed,seal});
+    // Ready equipment sits inside marked service bays, clear of the pushback lane.
+    place(['VE07','VE08','VE07','VE11','VE07'][i],gp.x+2.60,doorZ-.1,.334,Math.PI/2);
+    place(['VE10','VE12','VE08','VE12','VE12'][i],gp.x+3.72,-15.52,.32,i%2?Math.PI:0);
+    place(['VE03','VE04','VE05'][i%3],gp.x+1.69,doorZ+.62,.39,Math.PI/2);
+    place(i%2?'VE09':'VE01',gp.x+4.4,-9.22,.317,Math.PI/2);
     // Service crews, reflective safety bands and stacked luggage.
     const crew=add(new THREE.Group());crew.position.set(gp.x,.21,doorZ);
     for(const [x,z,r] of [[3.32,-1.34,.4],[1.56,.84,-.81],[3.1,-4.86,2.2]]){
@@ -2111,18 +2061,9 @@ const WORLD = (() => {
       cyl(.094,.117,.086,rubber,x,.809,z,10,crew);
       box(.156,.032,.17,rubber,x+Math.sin(r)*.079,.8,z+Math.cos(r)*.079,crew).rotation.y=r;
     }
-    for(let j=0;j<3;j++){
-      for(let k=0;k<2;k++){
-        const x=2.6+.092*(k?1:-1),z=-.48+.72*j;
-        box(.169,.234,.354,smat([0xdc5436,0x236abc,0xd78f38,0x203965][j+k]),x,.474,z,crew,true);
-        box(.178,.244,.034,rubber,x,.474,z-.061,crew);
-        box(.034,.04,.16,steel,x,.602,z,crew);
-      }
-    }
+
     bakeColors(crew);
-    const sign = makeLabelSprite('G' + (i + 1), '#062744', '#ffffff', 1.72);
-    sign.position.set(0,1.37,0); cab.add(sign);
-    for(const side of [-1,1]) cyl(.027,.027,.41,steel,.24*side,1.08,0,6,cab);
+
     for(let k=0;k<8;k++) box(1.66,.008,.075,RED_PAINT,gp.x+2.6,.216,doorZ-1.42+k*.38).rotation.y=.36;
     for(const side of [-1,1]){
       box(.059,.01,8.5,white,gp.x+side*5.31,.209,-11.43);
@@ -2136,63 +2077,23 @@ const WORLD = (() => {
     cyl(.035,.058,3.8,steel,tx,2.1,-7,8);
     box(.65,.12,.19,glassDark,tx,4,-7);
     for(const side of [-1,1]) box(.23,.11,.08,beacon,tx+.17*side,3.99,-7.11);
-    // Mobile rear stairs parked just outside the wingtip clearance line.
-    const steps=add(new THREE.Group());
-    steps.position.set(gp.x+3.7,.21,-15.95); steps.rotation.y=Math.PI/2;
-    box(.83,.18,2.53,bridgeMat,0,.24,0,steps);
-    for(const z of [-.91,.91]) axle(steps,0,.17,z,.17,.398);
-    for(let k=0;k<11;k++) box(.74,.132,.23,steel,0,.39+k*.12,-1.06+k*.19,steps);
-    for(const side of [-1,1]){
-      const x=side*.38;
-      for(let k=0;k<4;k++) box(.04,.48,.04,yellow,x,.61+.36*k,-1.06+k*.57,steps);
-      for(const y of [.94,1.39]) box(.06,.069,2.46,yellow,x,y,-.106,steps).rotation.x=-.563;
-      box(.065,1.12,.06,steel,x,.87,.82,steps);
-    }
-    box(.89,.11,.57,white,0,1.61,1.11,steps);
-    bakeColors(steps);
-    if(i!==1){
-      const tanker=add(new THREE.Group()); tanker.position.set(tx,.21,-9.27);
-      box(.76,.14,2.44,glassDark,0,.29,0,tanker,true);
-      box(.73,.65,.59,bridgeMat,0,.55,-.91,tanker,true);
-      box(.745,.22,.52,glassDark,0,.69,-.95,tanker);
-      cyl(.32,.32,1.72,bridgeMat,0,.69,.32,20,tanker).rotation.x=Math.PI/2;
-      box(.654,.11,1.72,RED_PAINT,0,.69,.32,tanker);
-      for(const dz of [-.89,.52,.94]) axle(tanker,0,.165,dz,.165,.35);
-      for(const side of [-1,1]){
-        box(.046,.145,1.72,RED_PAINT,.32*side,.69,.32,tanker);
-        box(.16,.088,.052,beacon,.25*side,.43,-1.222,tanker);
-        box(.05,.28,.05,steel,.24*side,.78,1.21,tanker);
-      }
-      for(let j=0;j<4;j++) box(.48,.03,.046,steel,0,.63+j*.104,1.22,tanker);
-      cyl(.058,.058,.094,beacon,0,.92,-.9,8,tanker);
-      bakeColors(tanker);
-      tanker.scale.setScalar(1.19); tanker.rotation.y=.18;
-    }
+
   });
   W.layoutBridge = b => {
-    const zEnd = lerp(-7.2, b.doorZ + 0.3, b.ext), y0 = CONFIG.floorY, y1 = lerp(1.05, PC.doorY, b.ext);
-    const L = b.z0 - zEnd, rise = y1 - y0, len = Math.hypot(L, rise), ang = Math.atan2(rise, L), midY = (y0 + y1) / 2;
-    [b.tunnel, b.strip].forEach((m, k) => { m.scale.z = len; m.rotation.x = ang; m.position.set(b.x, midY + (k ? 1.05 : 0.8), b.z0 - L / 2); });
-    b.cab.position.set(b.x + 0.15, y1 + 0.85, zEnd - 0.2);
-    b.leg.scale.y = y1; b.leg.position.set(b.x, y1 / 2 + 0.2, zEnd + 0.6); b.wheels.position.set(b.x, 0.32, zEnd + 0.6);
+    const tip = b.doorZ-.34+(1-b.ext)*.95;
+    const start=b.z0-1.64, end=tip+1.62;
+    b.tunnel.position.z=start;
+    b.tunnel.scale.z=Math.max(.025,(start-end+.05)/6.24);
+    b.cab.position.z=tip;
+    b.seal.position.z=tip+.34; b.seal.position.x=b.x+.4+.157*b.ext;
+    b.leg.position.z=start+.99-Math.max(.28,(start-end)*.53);
   };
   W.bridges.forEach(W.layoutBridge);
   // Véhicules de piste animés
-  [[0xfacc15, -20, 1], [0xf97316, 4, -1], [0xffffff, 16, 1]].forEach(([c, x, dir], i) => {
-    const g = add(new THREE.Group()); g.position.set(x, 0.2, -16.8 + (i % 2 ? 0.5 : -0.5));
-    const body = box(i === 2 ? 2.4 : 0.6, i === 2 ? 0.7 : 0.4, 0.5, mat(c, 0.5), 0, i === 2 ? 0.45 : 0.25, 0, g, true);
-    if (i === 2) box(2.2, 0.18, 0.52, mat(0x38bdf8, 0.4), 0, 0.62, 0, g); // bus de piste
-    if (i === 1) cyl(0.25, 0.25, 1.2, mat(0xe5e7eb, 0.4), -0.8, 0.45, 0, 12, g).rotation.z = Math.PI / 2; // camion citerne
-    for(const px of (i===2?[-.82,.82]:i===1?[-1.21,-.85,.13]:[-.18,.18])){
-      for(const side of [-1,1]) cyl(.12,.12,.085,rubber,px,.125,.244*side,10,g).rotation.x=Math.PI/2;
-    }
-    if(i!==2){
-      box(.42,.2,.48,glassDark,0,.53,0,g);
-      box(.48,.04,.5,bridgeMat,0,.65,0,g);
-      cyl(.05,.052,.09,beacon,0,.71,0,8,g);
-    }
-    bakeColors(g);
-    W.movers.push({ g, dir, speed: rand(2.2, 3.2), min: -34, max: 23 });
+  [['VE02',-26,1],['VE08',3,-1],['VE02',16,1]].forEach(([code,x,dir],i)=>{
+    const g=add(new THREE.Group());g.position.set(x,.22,-17.4+(i%2?.62:0));
+    put(g,code,0,0,0,.285,Math.PI);
+    W.movers.push({g,dir,speed:rand(2.2,3.2),min:i===2?0:-34,max:i===0?-1:23});
   });
 
   // ---------------------------------------------------------------- routes, dépose-minute
@@ -2247,20 +2148,7 @@ const WORLD = (() => {
   // Façades vitrées chaudes + meneaux
   const glass = new THREE.MeshStandardMaterial({ color: 0x9fc4d8, roughness: 0.05, metalness: 0.35, transparent: true, opacity: 0.58, emissive: 0xffb15c, emissiveIntensity: 0.65, envMapIntensity: 1.4 });
   const frame = mat(0x465269, 0.32, 0.43);
-  const facade = (len, alongX, cx, cz, gapFrom = null, gapTo = null) => {
-    const segs = gapFrom === null ? [[-len / 2, len / 2]] : [[-len / 2, gapFrom], [gapTo, len / 2]];
-    segs.forEach(([a, b]) => {
-      const l = b - a, mid = (a + b) / 2;
-      const gl = new THREE.Mesh(new THREE.BoxGeometry(alongX ? l : 0.12, 2.5, alongX ? 0.12 : l), glass);
-      gl.position.set(alongX ? cx + mid : cx, 1.55, alongX ? cz : cz + mid); W.terminal.add(gl);
-      for (let s = a; s <= b + 0.01; s += G.cell) box(0.10, 2.5, 0.16, frame, alongX ? cx + s : cx, 1.55, alongX ? cz : cz + s, W.terminal, true);
-    });
-    box(alongX ? len : 0.16, 0.14, alongX ? 0.16 : len, frame, cx, 2.82, cz, W.terminal, true);
-  };
-  facade(fw + 0.4, true, fcx, G.origin.z - 0.15);
-  facade(fd + 0.4, false, G.origin.x - 0.15, fcz);
-  facade(fd + 0.4, false, G.origin.x + fw + 0.15, fcz);
-  facade(fw + 0.4, true, fcx, G.origin.z + fd + 0.15, -2.8 - fcx, 2.8 - fcx);
+  // The cutaway removes the complete envelope in one operation.
   W.glassMat = glass;
   { // Écrans des départs suspendus côté piste (au-dessus des têtes, hors grille de construction)
     const bc = document.createElement('canvas'); bc.width = 512; bc.height = 140; const x = bc.getContext('2d');
@@ -2312,137 +2200,71 @@ const WORLD = (() => {
   box(0.7, 0.6, 0.45, mat(0x64748b, 0.5), RX + 0.6, FY + 0.35, zAt(9) - 0.4, W.terminal, true);
   [['🚻', '#22d3ee', t0, t1], ['🛡️', '#1e3a8a', s0, s1], ['🧹', '#eab308', c0, c1]].forEach(([e, c, a, b]) => { const sg = makeLabelSprite(e, c, '#ffffff', 1.1); sg.position.set(RX - 0.1, FY + 2.75, (a + b) / 2); W.terminal.add(sg); });
 
-  // Toit en plis (folded plates) + crêtes vitrées — se soulève en vue cutaway
-  W.roof = add(new THREE.Group(), W.terminal); W.roof.position.set(fcx, 2.95, fcz);
-  // Bac acier à joints debout (texture procédurale) — tôle gris clair, moins d'albédo que le blanc
-  const seamTex = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d');
-    x.fillStyle = '#ffffff'; x.fillRect(0, 0, 256, 64); for (let i = 0; i < 256; i += 8) { x.fillStyle = 'rgba(70,78,90,.35)'; x.fillRect(i, 0, 1.5, 64); x.fillStyle = 'rgba(255,255,255,.6)'; x.fillRect(i + 2, 0, 1, 64); }
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; })();
-  const roofA = mat(0xb7c7df, 0.38, 0.25, { map: seamTex }), roofB = mat(0xabbad0, 0.42, 0.25, { map: seamTex });
-  const rw = fw + 1.0, rd = fd + 1.1;
-  { // enseigne du terminal principal (suit le toit)
-    const c = document.createElement('canvas'); c.width = 640; c.height = 96; const x = c.getContext('2d');
-    x.fillStyle = '#1e293b'; x.beginPath(); x.roundRect(4, 4, 632, 88, 40); x.fill(); x.fillStyle = '#fbbf24'; x.font = '900 48px Nunito, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('✈️ MAIN TERMINAL', 320, 50);
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthWrite: false })); sp.scale.set(7.4, 1.11, 1); sp.position.set(0, 1.6, rd / 2 - .35); W.roof.add(sp);
+  // The footprint keeps v1 placement cells, entrances and all passenger routes.
+  // Buildable furniture replaces the static lobby; the upper lounge is furnished.
+  W.roof=add(new THREE.Group(),W.terminal); W.roof.position.set(fcx,2.9,fcz);
+  const roofA=mat(0xc3cfdd,.38,.28);
+  // Build two opposed concourses at the library's aspect ratio. The seam
+  // spans the remaining depth of the fixed save grid. Preserve the clearance
+  // of the playable ground floor below the two mezzanines.
+  const unit=(fw+.56)/78, half=(fd+.33)/2, spine=half-18*unit;
+  const level=2.89, upperY=level-2.9-4.5*unit;
+  const skin=(n,c)=>['03','04','05','planters'].includes(c)||
+    (c==='01'&&/^(level_01_|hall_|stairwell_)/.test(n))||
+    c==='N1';
+  const front=model('T1','hall',skin);
+  const rear=model('T1','cityHall',(n,c)=>c!=='N1'&&skin(n,c));
+  const lower=model('T1','ground',(n,c)=>c==='02'&&!n.includes('landside_'));
+  for(const end of [-1,1]){
+    const z=end*(half-9*unit), rot=end<0?Math.PI:0;
+    put(W.roof,end<0?front:rear,0,upperY,z,unit,rot);
+    put(W.roof,end<0?lower:lower.clone(),0,-2.678,z,[unit,(level-.222)/4.5,unit],rot);
   }
-  box(rw + 0.1, 0.1, rd + 0.1, mat(0x64748b, 0.5), 0, -0.05, 0, W.roof);
-  const gallery = add(new THREE.Group(), W.roof);
-  const bronze = mat(0x354153,.32,.52), lamp = mat(0xfff1c8,.22,0,{emissive:0xffae51,emissiveIntensity:3.2});
-  const loungePane = mat(0x6499ba,.13,.43,{transparent:true,opacity:.20});
-  const frontZ = -rd/2 + .75;
-  box(rw-.9,2.64,.08,loungePane,0,1.32,frontZ,gallery);
-  for(const side of [-1,1]) box(.08,2.64,rd-1.5,loungePane,side*(rw/2-.45),1.32,0,gallery);
-  for(let n=0;n<24;n++){
-    const dx = (n-11.5)*(rw-1)/24;
-    box(.062,2.72,.1,bronze,dx,1.32,frontZ-.07,gallery);
-    box((rw-1)/24,2.4,.11,W.litGlass,dx,1.2,frontZ+3,gallery);
-    box(.73,.055,.12,lamp,dx,2.32,frontZ+.9,gallery);
-    if(n%3===0) {
-      box(.14,2.65,.14,frame,dx,1.31,frontZ+.4,gallery,true);
-      box(1.52,.46,.12,smat(0x174184),dx,1.6,frontZ+.6,gallery);
-      for(let j=0;j<3;j++) box(.34,.035,.15,lamp,dx+(j-1)*.44,1.63,frontZ+.6,gallery);
-    }
-    for(let j=0;j<2;j++){
-      const px=dx+j*.47, pz=frontZ+.5+((n*17+j*3)%11)*.16;
-      const h=.73+(n%4)*.038;
-      cyl(.093,.12,h,smat([0x263244,0x457acf,0xdd7337,0xdedacc][(j+n)%4]),px,h/2,pz,7,gallery);
-      cyl(.117,.109,.195,smat(0xab745a),px,h+.096,pz,8,gallery);
-      cyl(.104,.126,.112,bronze,px,h+.204,pz,8,gallery);
+  // Daylight strip between barrel vaults. Both end caps land on the side walls.
+  const span=spine*2+.06, zinc=mat(0x788898,.35,.54);
+  box(fw+.54,.11,span,roofA,0,-.045,0,W.roof,true);
+  box(fw+.6,.14,span,zinc,0,upperY+9.32*unit,0,W.roof,true);
+  box(42*unit,.145,span,zinc,0,upperY+10.61*unit,0,W.roof,true);
+  for(const end of [-1,1]) box(.15,level-.22+4.8*unit,span,roofA,end*39*unit,(level+.22+4.8*unit)/2-2.9,0,W.roof,true);
+
+  // Skylight and balcony lighting are attached to the same retractable assembly.
+  // Recessed strips just behind the two courses of windows.
+  const strip=mat(0xffe2ae,.4,.05,{emissive:0xffae54,emissiveIntensity:2.9});
+  for(const end of [-1,1]){
+    for(let i=-5;i<=5;i++){
+      box(unit*4.86,.044,.065,strip,6*unit*i,-.37,end*(half-.32),W.roof);
+      box(unit*4.86,.05,.082,strip,6*unit*i,1.45,end*(half-1.23),W.roof);
     }
   }
-  for(const y of [.16,.8,2,2.56]) box(rw-.8,.052,.14,bronze,0,y,frontZ-.06,gallery);
-  for(const y of [.06,2.59]) box(rw,.045,.11,lamp,0,y,frontZ-.42,gallery);
-  for(let n=0;n<18;n++) for(const side of [-1,1]) box(.11,2.67,.07,bronze,side*(rw/2-.41),1.33,frontZ+n*(rd-1.5)/17,gallery);
-  // Ground floor shopping arcade, carried by the removable roof.
-  const shop = mat(0xffcb76,.33,.06,{emissive:0xff9a32,emissiveIntensity:1.75});
-  const board = smat(0x14284d);
-  const concourse = add(new THREE.Group(),gallery);
-  const planters = [smat(0x44813e),smat(0x75a448),smat(0x37674d)];
-  for(let n=0;n<18;n++){
-    const dx=(n-8.5)*G.cell;
-    box(1.52,2.44,.09,n%4===0?shop:W.litGlass,dx,-1.37,frontZ+2.2,gallery);
-    box(1.54,.35,.15,n%3?board:bronze,dx,-.81,frontZ+1.86,gallery);
-    box(.96,.065,.16,lamp,dx,-.8,frontZ+1.85,gallery);
-    box(.94,.07,.22,lamp,dx,-.27,frontZ+.34,gallery);
-    box(.055,2.56,.11,bronze,dx,-1.39,frontZ-.4,gallery);
-    for(const y of [-.61,-1.92]) box(1.55,.055,.12,bronze,dx,y,frontZ-.4,gallery);
-    if(n%3===0){
-      box(.85,.33,.48,steel,dx,.175,frontZ+.49,gallery);
-      for(let j=0;j<7;j++){
-        const leaf=cyl(.012,.099,.89-(j%3)*.14,planters[j%3],dx+Math.sin(j)*.25,.57,frontZ+.49+Math.cos(j)*.12,5,gallery);
-        leaf.rotation.z=-Math.sin(j)*.66;
-      }
-    }
-    for(let j=0;j<3;j++){
-      const px=dx+.48*(j-1),pz=frontZ+.16+((n*3+j*5)%9)*.145;
-      const y=-2.63,h=.82+(n+j)%4*.065;
-      const coat=smat([0x263244,0x457acf,0xdd7337,0xdedacc][(j+n)%4]);
-      for(const side of [-1,1]) box(.081,.38,.118,board,px+.06*side,y+.19,pz,concourse);
-      cyl(.132,.12,h-.38,coat,px,y+(h+.38)/2,pz,7,concourse);
-      cyl(.116,.113,.19,smat(0xcd966e),px,y+h+.09,pz,8,concourse);
-      cyl(.1,.118,.098,bronze,px,y+h+.2,pz,8,concourse);
-      if(j===1) box(.185,.31,.215,coat,px+.21,y+.18,pz+.08,concourse);
-    }
-  }
-  bakeColors(concourse);
-  const canopy = add(new THREE.Group(),W.roof); canopy.position.y=2.67;
-  box(rw,.16,rd,steel,0,-.02,0,canopy,true);
-  // Three shallow vaults with continuous curved eaves, clerestories and framed solar arrays.
-  const bays=3, bw=rw/bays, spanCount=16;
-  const solar=W.solarMat ||= mat(0x183a72,.25,.5,{envMapIntensity:1.3});
-  const roofTrim=add(new THREE.Group(),canopy);
-  for(let b=0;b<bays;b++){
-    const bx=(b-1)*bw, rise=b===1?1.38:.97;
-    const point=j=>{const t=2*j/spanCount-1;return [t*bw/2,.12+rise*(1-t*t)];};
-    const outline=new THREE.Shape(); outline.moveTo(-bw/2,0);
-    for(let j=0;j<=spanCount;j++) outline.lineTo(...point(j));
-    outline.lineTo(bw/2,0);outline.closePath();
-    const glazing=new THREE.ShapeGeometry(outline),uv=glazing.attributes.uv;
-    for(let q=0;q<uv.count;q++) uv.setXY(q,uv.getX(q)/1.4,uv.getY(q)/1.22);
-    for(const side of [-1,1]) add(new THREE.Mesh(glazing,W.litGlass),canopy).position.set(bx,0,side*(rd/2-.23));
-    for(let j=0;j<spanCount;j++){
-      const [x,y]=point(j),[ex,ey]=point(j+1),len=Math.hypot(ex-x,ey-y);
-      const angle=Math.atan2(ey-y,ex-x),cx=bx+(x+ex)/2,cy=(y+ey)/2;
-      const panel=(width,h,d,m,offset,z,parent=roofTrim)=>{
-        box(width,h,d,m,cx-Math.sin(angle)*offset,cy+Math.cos(angle)*offset,z,parent,true).rotation.z=angle;
-      };
-      panel(len+.02,.14,rd+.53,b===1?roofA:roofB,0,0,canopy);
-      for(const side of [-1,1]){
-        panel(len+.02,.18,.13,white,0,side*(rd/2+.24));
-        panel(len+.01,.038,.06,lamp,-.086,side*(rd/2+.16),canopy);
-        if(j>=4 && j<12){
-          panel(len-.025,.08,2.77,solar,.121,side*3.44,canopy);
-          for(let k=-3;k<=3;k++) panel(len,.022,.021,steel,.17,side*3.44+k*.45);
-        }
-      }
-      if(j%2===0) box(.052,y,.08,bronze,bx+x,y/2,-rd/2+.17,roofTrim);
-    }
-  }
-  bakeColors(roofTrim);
-  // Airside wayfinding sign faces the apron, attached to the gallery.
-  {
-    const c=document.createElement('canvas');c.width=768;c.height=144;
-    const ctx=c.getContext('2d');ctx.fillStyle='#182338';ctx.fillRect(0,0,768,144);
-    ctx.fillStyle='#ffc238';ctx.fillRect(0,0,12,144);
-    ctx.fillStyle='#fff3d4';ctx.font='bold 110px Arial,sans-serif';ctx.fillText('Terminal 1',83,110);
-    const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
-    const fascia=new THREE.Mesh(new THREE.PlaneGeometry(5.2,.98),new THREE.MeshBasicMaterial({map:tex}));
-    fascia.rotation.y=Math.PI;fascia.position.set(6.6,1.96,frontZ-.35);gallery.add(fascia);
-  }
-  // Auvent côté ville au-dessus du dépose-minute (fixe)
-  box(22, 0.14, 2.8, roofA, 0, 2.6, 11.1, null, true);
+  const fascia=makeBigSign('TERMINAL  1',4.2);fascia.position.set(0,1.91,-6.59);W.roof.add(fascia);
+  // Passenger information, room signs and street-side facilities.
+  put(W.terminal,'SI07',RX-.14,2.18,zAt(1)+.77,.82,-Math.PI/2);
+  put(W.roof,'SI05',-11.61,-.68,6.45,.7,Math.PI);
+  put(W.roof,'SI06',-5.4,-.68,6.45,.78,Math.PI);
+  put(W.roof,'SI03',-11.16,-.74,-6.715,.69);
+  put(W.roof,'SI04',8.21,-.74,-6.715,.69);
+  place('MO08',-7.3,10.26,.78);place('MO07',-5.22,10.44,.78,-.31);
+  place('SI08',4.6,10.22,.84);place('SI12',-3.75,10.22,.84);
+  for(const x of [-10.93,9.28])place('SI09',x,10.26,.87);
+  for(const x of [-8.45,7.36])place('MO03',x,11.38,.84);
+  for(const x of [-9.67,8.59])place('MO04',x,11.39,.64);
+  for(const x of [-2.64,2.64])place('MO09',x,11.73,.85);
+  // Landside canopy can be seen with the roof on or off.
+  W.awning=box(22,.14,2.38,roofA,0,2.6,11.23,null,true);
   [-10, -5, 0, 5, 10].forEach(x => cyl(0.07, 0.07, 2.4, frame, x, 1.4, 12.3, 8));
 
-  // Jetée ouest & aile est (décor extérieur)
-  const pier = (x0, x1) => {
-    const L = x1 - x0, cx = (x0 + x1) / 2;
-    box(L, 0.12, 1.6, mat(0xf5efe6, 0.6), cx, 0.22, -5.5);
-    box(L, 2.1, 1.6, glass, cx, 1.33, -5.5);
-    box(L + 0.2, 0.22, 2.1, roofA, cx, 2.45, -5.5, null, true);
-    for (let x = x0; x <= x1 + 0.01; x += 1.55) box(0.08, 2.1, 1.62, frame, x, 1.33, -5.5, null, true);
-  };
-  pier(-33.5, -12.6); pier(12.6, 17.6);
-
+  // West pier to G1 / G2. Keep the transfer route at the original door cells.
+  const px=-23.06;
+  box(20.8,.13,1.96,mat(0xe4e7e5,.62),px,.215,-4.73);
+  for(let i=0;i<7;i++){
+    const x=px+(i-3)*2.97;
+    place(i===3?'FA05':'FA02',x,-5.58,[i===3?.99:.495,.526,.42],Math.PI,.264);
+    place('FA03',x,-3.86,[.495,.526,.42],0,.264);
+    place(i===2||i===5?'TO03':'TO01',x,-4.72,[.495,.47,.334],0,2.58);
+  }
+  place('FA01',-33.44,-4.72,[.312,.53,.45],-Math.PI/2,.244);
+  place('FA05',16.32,-4.69,[.53,.56,.45],Math.PI,.245);
+  place('TO01',16.32,-4.11,[.269,.48,.244],0,2.64);
   // ---------------------------------------------------------------- portes d'accès (cadre, 2 vantaux vitrés, applique, seuil) ; +Z local = extérieur
   W.winMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.3, emissive: 0xffd9a0, emissiveIntensity: 0 });
   const doorGlass = mat(0x1e3a5f, 0.15, 0.4), doorFrame = mat(0x334155, 0.5, 0.3), doorStep = mat(0xcbd5e1, 0.8);
@@ -2492,50 +2314,45 @@ const WORLD = (() => {
 
   // ---------------------------------------------------------------- tour de contrôle
   const tower = add(new THREE.Group()); tower.position.set(20.6, 0.2, -3.0);
-  const tw = mat(0xf8fafc, 0.5);
-  cyl(1.9, 2.1, 0.9, tw, 0, 0.45, 0, 24, tower);
-  cyl(0.75, 1.05, 8.6, tw, 0, 5.2, 0, 24, tower);
-  cyl(1.15, 1.15, 0.22, mat(0xcbd5e1, 0.5), 0, 6.2, 0, 24, tower);
-  cyl(2.45, 0.9, 0.9, tw, 0, 9.9, 0, 8, tower);
+  const towerUnit=.64, deck=10.19*towerUnit+.08, cabH=12.94*towerUnit-deck;
+  put(tower,model('AT04','body',n=>!n.includes('_radar_')&&!n.includes('_cab_roof')&&!n.includes('_panoramic_windows')),0,0,0,towerUnit);
   // Vigie agrandie : plancher, pupitres, contrôleurs (visible en ouvrant le toit)
-  cyl(2.62, 2.62, 0.14, mat(0xe2e8f0, 0.6), 0, 10.42, 0, 8, tower);
+  cyl(2.62, 2.62, 0.14, mat(0xe2e8f0, 0.6), 0, deck-.07, 0, 8, tower);
   for (let k = 0; k < 4; k++) {   // pupitres en couronne, écrans tournés vers l'intérieur
-    const a = k * Math.PI / 2 + Math.PI / 4, c = new THREE.Group(); c.position.set(Math.sin(a) * 1.75, 10.49, Math.cos(a) * 1.75); c.rotation.y = a + Math.PI; tower.add(c);
+    const a = k * Math.PI / 2 + Math.PI / 4, c = new THREE.Group(); c.position.set(Math.sin(a) * 1.75, deck, Math.cos(a) * 1.75); c.rotation.y = a + Math.PI; tower.add(c);
     box(1.5, 0.7, 0.55, mat(0x334155, 0.5), 0, 0.35, 0, c, true);
     box(1.4, 0.06, 0.6, mat(0x1e293b, 0.4), 0, 0.72, 0.05, c);
     [-0.4, 0.4].forEach(x => box(0.55, 0.36, 0.04, new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: k % 2 ? 0x22c55e : 0x38bdf8, emissiveIntensity: 0.9 }), x, 0.98, -0.18, c));
   }
-  box(0.9, 0.06, 0.9, new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x22c55e, emissiveIntensity: 0.7 }), 0, 11.2, 0, tower);   // écran radar central
+  box(0.9, 0.06, 0.9, new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x22c55e, emissiveIntensity: 0.7 }), 0, deck+.71, 0, tower);   // écran radar central
   cyl(0.08, 0.08, 0.7, mat(0x64748b, 0.5), 0, 10.85, 0, 6, tower);
   // Postes des contrôleurs (staff « Air Traffic Controller ») — coordonnées monde
-  W.towerSeats = [[0.95, 0.6, Math.PI * 0.25], [-0.2, -1.0, Math.PI], [0.2, 1.05, 0]].map(([x, z, r]) => ({ x: 20.6 + x, y: 0.2 + 10.49, z: -3.0 + z, r, who: null }));
+  W.towerSeats = [[0.95, 0.6, Math.PI * 0.25], [-0.2, -1.0, Math.PI], [0.2, 1.05, 0]].map(([x, z, r]) => ({ x: 20.6 + x, y: 0.2 + deck, z: -3.0 + z, r, who: null }));
   // Hall d'entrée au pied de la tour + porte + mini-ascenseur vitré jusqu'à la vigie
   box(1.8, 2.3, 1.8, mat(0xf1f5f9, 0.55), -1.95, 1.15, 0, tower, true);
   box(2.0, 0.14, 2.0, mat(0xf97316, 0.5), -1.95, 2.37, 0, tower, true);
   door(tower, -2.87, 0.02, 0, -Math.PI / 2, 0.95, 1.75, 0xf97316);
   const liftGlass = new THREE.MeshStandardMaterial({ color: 0xbfdbfe, roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.32, depthWrite: false });
-  box(0.74, 8.05, 0.74, liftGlass, -1.38, 6.42, 0, tower);
-  [[-1.75, -0.37], [-1.75, 0.37], [-1.01, -0.37], [-1.01, 0.37]].forEach(([x, z]) => box(0.05, 8.05, 0.05, mat(0xf8fafc, 0.4, 0.4), x, 6.42, z, tower));
+  box(0.74, deck-2.38, 0.74, liftGlass, -1.38, (deck+2.38)/2, 0, tower);
+  [[-1.75, -0.37], [-1.75, 0.37], [-1.01, -0.37], [-1.01, 0.37]].forEach(([x, z]) => box(0.05, deck-2.38, 0.05, mat(0xf8fafc, 0.4, 0.4), x, (deck+2.38)/2, z, tower));
   const lift = new THREE.Group(); lift.position.set(-1.38, 0.05, 0); tower.add(lift);
   box(0.62, 0.06, 0.62, mat(0x475569, 0.5), 0, 0, 0, lift); box(0.62, 0.06, 0.62, mat(0x475569, 0.5), 0, 1.5, 0, lift);
   box(0.6, 0.04, 0.02, mat(0xfacc15, 0.4), 0, 0.75, 0.3, lift);
-  W.lift = { g: lift, y: 0.05, target: 0.05, top: 10.49, bottom: 0.05, rider: null, queue: [] };
+  W.lift = { g: lift, y: 0.05, target: 0.05, top: deck, bottom: 0.05, rider: null, queue: [] };
 
   // Vitrage de la vigie : tube ouvert, transparence pilotée par l'ouverture du toit
-  const cabGlass = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.08, metalness: 0.6, emissive: 0x0b2540, emissiveIntensity: 0.4, transparent: true, opacity: 0.82, depthWrite: false, side: THREE.DoubleSide });
-  const cab = new THREE.Mesh(new THREE.CylinderGeometry(2.72, 2.45, 1.95, 8, 1, true), cabGlass); cab.position.y = 11.45; tower.add(cab);
+  const cabGlass = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.08, metalness: 0.6, emissive: 0x1b4770, emissiveIntensity: 0.5, transparent: true, opacity: 0.72, depthWrite: false, side: THREE.DoubleSide });
+  const cab = new THREE.Mesh(new THREE.CylinderGeometry(3.04, 2.76, cabH, 8, 1, true), cabGlass); cab.position.y = deck+cabH/2; tower.add(cab);
   W.cabMat = cabGlass;
-  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; box(0.08, 1.95, 0.08, mat(0xf8fafc, 0.5), Math.sin(a) * 2.6, 11.45, Math.cos(a) * 2.6, tower); }
+  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; box(0.08, cabH, 0.08, mat(0xf8fafc, 0.5), Math.sin(a) * 2.9, deck+cabH/2, Math.cos(a) * 2.9, tower); }
   // Toit amovible (clic sur la tour)
   const TT = W.towerTop = new THREE.Group(); tower.add(TT);
-  cyl(2.95, 2.8, 0.34, mat(0xf97316, 0.5), 0, 12.6, 0, 8, TT);
-  cyl(1.0, 2.8, 0.55, tw, 0, 13.05, 0, 8, TT);
-  cyl(0.05, 0.05, 2.0, mat(0x94a3b8), 0.6, 14.2, 0, 6, TT);
+  put(TT,model('AT04','crown',n=>n.includes('_cab_roof')||n.includes('_radar_')),0,0,0,towerUnit);
   W.beacon = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), new THREE.MeshStandardMaterial({ color: 0xff3b3b, emissive: 0xff0000, emissiveIntensity: 2 }));
-  W.beacon.position.set(0.6, 15.25, 0); TT.add(W.beacon);
-  W.radar = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.3, 0.16), mat(0xffffff, 0.4)); W.radar.position.y = 13.5; TT.add(W.radar);
+  W.beacon.position.set(0,17.44*towerUnit,0);TT.add(W.beacon);
+  W.radar = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.3, 0.16), mat(0xffffff, 0.4)); W.radar.position.y = 14.8*towerUnit; TT.add(W.radar);
   W.tower = tower; tower.name = 'tower';
-  const tSign = makeBigSign('🗼 CONTROL TOWER', 6); tSign.position.set(0, 16.5, 0); TT.add(tSign);
+  const tSign=makeBigSign('CONTROL TOWER',5.5);tSign.position.set(0,17.95,0);TT.add(tSign);
 
   // ---------------------------------------------------------------- hangars voûtés
   const hangar = (x, z) => {
@@ -2552,11 +2369,7 @@ const WORLD = (() => {
   hangar(25.6, -3.5); hangar(31.8, -3.5);
 
   // ---------------------------------------------------------------- dépôts carburant
-  const tank = (x, z, r = 0.95, h = 1.9) => {
-    cyl(r, r, h, mat(0xffffff, 0.45, 0.1), x, 0.2 + h / 2, z, 24);
-    const d = shadowed(new THREE.Mesh(new THREE.SphereGeometry(r, 24, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat(0xf1f5f9, 0.4, 0.1))); d.scale.y = 0.25; d.position.set(x, 0.2 + h, z); add(d);
-    cyl(r + 0.01, r + 0.01, 0.22, mat(0x94a3b8, 0.5), x, 0.2 + h * 0.75, z, 24);
-  };
+  const tank=(x,z,r=.95,h=1.9)=>place('UT03',x,z,[r*.74,h/2.5,r*.74]);
   const bund = (x0, x1, z0, z1) => { box(x1 - x0, 0.3, 0.15, mat(0xcbd5e1, 0.8), (x0 + x1) / 2, 0.3, z0); box(x1 - x0, 0.3, 0.15, mat(0xcbd5e1, 0.8), (x0 + x1) / 2, 0.3, z1); box(0.15, 0.3, z1 - z0, mat(0xcbd5e1, 0.8), x0, 0.3, (z0 + z1) / 2); box(0.15, 0.3, z1 - z0, mat(0xcbd5e1, 0.8), x1, 0.3, (z0 + z1) / 2); };
   [[31, -12], [33.6, -12], [31, -9.4], [33.6, -9.4], [36.2, -10.7]].forEach(([x, z]) => tank(x, z));
   bund(29.4, 37.6, -13.5, -7.9);
@@ -2591,7 +2404,7 @@ const WORLD = (() => {
     W.whWorker = { pos0: V3(-40 + 1.4, 0.2, -9 + 1.6), pos1: V3(-40 - 0.6 + 0.9, 0.2, -9 - 0.6), t: 0, n: 0 };
     // toit amovible (clic sur l'entrepôt)
     const top = W.warehouseTop = new THREE.Group(); g.add(top);
-    box(6.6, 0.22, 6.6, mat(0x64748b, 0.5), 0, 2.82, 0, top, true);
+    put(top,'TO05',0,2.71,0,[1.09,.67,1.09]);
     const sg = makeBigSign('🧳 BAGGAGE WAREHOUSE', 5.4); sg.position.set(0, 3.8, 0); top.add(sg);
     // tapis roulant : mur ouest du terminal → dépose-bagages → entrepôt (en L), sous un auvent sans murs
     const y = 1.18, z0 = -3.2, xs = G.origin.x - 0.1, xc = -38.6, ze = -6.2;
@@ -2618,8 +2431,7 @@ const WORLD = (() => {
     [-1, 1].forEach(sd => box(0.18, 2.3, 3.2, mat(0xf8fafc, 0.6), sd * 2.7, 1.25, 0, d, true));
     const DT = W.bagDropTop = new THREE.Group(); d.add(DT);                                           // toit amovible (clic)
     box(6.0, 0.2, 3.8, mat(0x0ea5e9, 0.5), 0, 2.5, 0, DT, true);
-    [-1.6, 0, 1.6].forEach(x => { box(1.2, 0.95, 0.6, mat(0xffffff, 0.5), x, 0.55, -0.6, d, true); box(1.0, 0.1, 0.55, mat(0x1e293b, 0.4), x, 0.32, -1.25, d);
-      box(0.6, 0.35, 0.05, mat(0x1e293b, 0.3), x, 1.25, -0.85, d); });
+    put(d,'IN02',0,.08,-.14,[.502,.64,.60]);
     door(d, 0, 0.08, 1.62, 0, 1.6, 1.85, 0x0ea5e9);   // portes automatiques vers le parvis
     [-1, 1].forEach(sd => box(1.75, 2.2, 0.06, glass, sd * 1.82, 1.18, 1.6, d));
     const ds = makeBigSign('🧳 BAG DROP', 3.6); ds.position.set(0, 3.25, 0); DT.add(ds);
@@ -2685,10 +2497,37 @@ const WORLD = (() => {
     taxi([[-60, -46], [-66, -44], [-69, -39], [-68, -33.5], [-64, -31]]);
     taxi([[56, -46], [62, -44], [65, -39], [64, -33.5], [60, -31]]);
     [-44, -8].forEach(x => taxi([[x, -46], [x, -34.3]], 2.2));
+    // Radio, airfield signs and edge markers. The runway graph is unchanged.
+    place('PI16',-33,-25.72,.59,.22,.154);place('PI16',28.43,-37.26,.52,.22,.154);
+    for(const x of [-55,-27,4.2,38,53])place('PI13',x,-34.86,.34,Math.PI,.158);
+    for(const x of [-25.99,-4.32,14.22,29.24])place('PI14',x,-18.95,.57,Math.PI,.158);
+    place('PI15',-48,-47.92,.68);
+    // A branch of the north parallel taxiway, with an exit to the remote apron.
+    for(const [x,code] of [[-55,'PI04'],[-49,'PI05'],[-43,'PI06'],[-37,'PI12'],[-31,'PI08']]){
+      place(code,x,-46,[.5,.30,.245],0,.162);
+    }
     // Aire de stationnement éloignée (nord-ouest) avec avions aux couleurs variées
     slab(rrShape(-58, 48, -14, 62, 2), concreteMat, 0.2);
     taxi([[-12, -46], [-12, -49.5], [-14.5, -52]], 2.2);
     [[0x7c3aed, -50], [0xf472b6, -39], [0x0ea5e9, -28], [0xf97316, -16.5]].forEach(([c, x]) => { decorPlane(c, x, -54.5, Math.PI / 2); box(0.14, 0.02, 7, yellow, x, 0.206, -55); });
+    // Remote passenger stands. Reuse the two original B27 / C10 bridge assemblies.
+    for(const [i,x] of [-50,-39].entries()){
+      place(i?'PA02':'PA01',x+1.6,-60.65,.45);
+      place(i?'PA07':'PA06',x+1.6,-58.28,[i?.248:.23,.408,.38],-Math.PI/2);
+      place(i?'PI11':'PI07',x-3.63,-51.17,[.4,.28,.39],0,.165);
+    }
+    place('PA04',-26.49,-59.43,.414);
+    place('PA05',-26.49,-58,[.40,.41,.388],-Math.PI/2,1.48);
+    place('AT05',-19.85,-60.13,.53);
+    place('VE06',-34.6,-49.59,.334);place('VE01',-36.94,-49.59,.286);
+    // A satellite operations room with a stacked mast, cab and radar.
+    for(const [code,h] of [['AT01',0],['AT02',9],['AT03',14.5]])place(code,-55.5,-59.16,.41,0,.2+h*.41);
+    // Baggage claim adjacent to the existing sorting warehouse.
+    slab(rrShape(-44,1.04,-36.96,5.89,.44),concreteMat,.204);
+    place('IN07',-40.43,-3.55,.512);place('IN05',-37.37,-3.35,.61,Math.PI/2);
+    place('MO02',-43.67,-3.55,.82,Math.PI/2);
+    place('SI11',-38.07,-1.47,.72);place('MO10',-40.24,-1.49,.72);
+
     // Sud-ouest : base de maintenance (hangars) reliée à la boucle ouest
     slab(rrShape(-80, 2, -47, 17, 2), concreteMat, 0.2);
     taxi([[-37, -19], [-41, -17.5], [-47.5, -15], [-52, -14]]);
@@ -2702,6 +2541,15 @@ const WORLD = (() => {
     [54, 63, 72].forEach(x => box(4.2, 2.8, 0.15, darkM, x, 1.6, -2.58));
     [[0xeab308, 52], [0xa855f7, 62.5], [0x22c55e, 73]].forEach(([c, x]) => { decorPlane(c, x, -9.2, -Math.PI / 2); box(0.14, 0.02, 6, yellow, x, 0.206, -6.5); });
     { const uld = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.8, 0.9), mat(0xc9ced6, 0.5, 0.3), 20); let k = 0; const q4 = new THREE.Matrix4();
+    // Keep service equipment on the cargo and utility pads.
+    for(const [x,code] of [[50,'UT02'],[58,'UT01'],[66,'UT02'],[75,'UT01']])place(code,x,.95,.8,0,4.51);
+    place('UT04',46.91,-3.7,.76,Math.PI/2); place('UT05',49,-4.26,.76);
+    place('UT06',76.97,-4.15,.84);place('UT07',73.11,-4.01,.79);
+    place('PI09',69.8,-5.27,[.34,.26,.4],0,.172);
+    place('PI10',57.52,-5.27,[.4,.26,.4],0,.172);
+    place('VE11',69.82,-5.26,.345,Math.PI/2,.235);
+    place('VE08',57.55,-5.25,.354,Math.PI/2,.235);
+    place('VE10',-56.87,-8.6,.41,.6);
       for (let c = 0; c < 20; c++) { q4.makeTranslation(48.2 + c * 1.05, 0.62, -3.6 + (c % 2) * 0); uld.setMatrixAt(k++, q4); } uld.count = 0; add(uld); }
     // Dépôt de carburant (entre le cargo et l'avenue)
     slab(rrShape(48, -12.6, 78, -4.4, 1.5), concreteMat, 0.2);
@@ -2730,6 +2578,7 @@ const WORLD = (() => {
   const nearRoad = (x, z) => { const P = W.coastRoad; for (let i = 1; i < P.length; i++) { const [ax, az] = P[i - 1], [bx, bz] = P[i], dx = bx - ax, dz = bz - az, t = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz), 0, 1);
     if (Math.hypot(x - ax - t * dx, z - az - t * dz) < 2.6) return true; } return false; };
   const EXCL = [
+    [-45,-36,-6.5,-.7],[-34,-31,-28,-23],[26,31,-40,-35],
     [-71, 67, -35.5, -18], [-71, 59, -49, -43], [-71, -58, -49, -28], [56, 67, -49, -28], [-60, -12, -63, -43], [-46, -6, -47, -33],   // pistes prolongées, taxiway nord, aire éloignée
     [-82, -36, -20, 13.5], [33, 50, -20, -12], [42, 82, -19, 13.4], [19, 45, 20.5, 34.5], [-82, 86, 12.7, 17.6], [30.5, 33.5, 15, 21.5],   // maintenance, cargo, carburant, parking, avenue
     [-40, 37, -36, -3.4],   // pistes, taxiways, tarmac
@@ -2771,7 +2620,7 @@ const WORLD = (() => {
     g.addColorStop(0, inner); g.addColorStop(0.35, outer); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
   const glowTex = radial('rgba(255,244,214,1)', 'rgba(255,200,120,.35)'), poolTex = radial('rgba(255,214,150,.9)', 'rgba(255,190,110,.35)');
   // Contact shadows and warm light spilling onto the concrete, including on Low.
-  const shadeMat=new THREE.MeshBasicMaterial({map:radial('rgba(18,16,29,.83)','rgba(28,27,42,.53)'),transparent:true,depthWrite:false});
+  const shadeMat=new THREE.MeshBasicMaterial({map:radial('rgba(14,11,19,.9)','rgba(23,22,33,.64)'),transparent:true,depthWrite:false});
   const washMat=new THREE.MeshBasicMaterial({map:poolTex,transparent:true,opacity:.47,blending:THREE.AdditiveBlending,depthWrite:false});
   const footprint=(x,z,w,d,m=shadeMat)=>{
     const sheet=add(new THREE.Mesh(new THREE.PlaneGeometry(w,d),m));
@@ -2801,25 +2650,27 @@ const WORLD = (() => {
   [-28, -17, -6, 5, 16].forEach(x => { const z = Math.abs(x) < 11 ? -4.9 : -6.5, y = Math.abs(x) < 11 ? 3.2 : 2.7; box(0.7, 0.18, 0.3, W.lampMat, x + 1.5, y, z); lampFx(V3(x + 1.5, y, z - 0.2), 1.6, 0.01); });
   W.nightLights = [];
   const pt = (color, x, y, z, I, dist, decay = 1.2) => { const l = new THREE.PointLight(color, 0, dist, decay); l.position.set(x, y, z); l.userData.I = I; add(l); W.nightLights.push(l); };
-  [-8, -1, 6, 13].forEach(x => pt(0xffd39a, x, 2.5, 2.4, 7, 11));         // hall (chaleureux)
-  [-22, -1, 15].forEach(x => pt(0xffe2b0, x, 7, -11, 20, 24));            // aire de trafic
+  [-8, -1, 6, 13].forEach(x => pt(0xffb258, x, 2.2, -2.05, 7.5, 8));         // hall (chaleureux)
+  [-22, -1, 15].forEach(x => pt(0xffebc8, x, 6, -11, 14, 17));            // aire de trafic
   pt(0xffd28a, 0, 4, 12.5, 12, 16); pt(0xffd28a, 24.5, 5, 8.5, 14, 18);  // dépose-minute, parkings
   // Étoiles
   const starPos = []; for (let i = 0; i < 700; i++) { const t = rand(0, Math.PI * 2), ph = rand(0.08, 1.3); starPos.push(Math.cos(t) * Math.cos(ph) * 280, Math.sin(ph) * 280, Math.sin(t) * Math.cos(ph) * 280); }
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
   W.stars = add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 1.3, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false })));
   W.stars.visible = false;
-  const cabEm = { day: new THREE.Color(0x0b2540), night: new THREE.Color(0x7cc4ff) };
+  const cabEm = { day: new THREE.Color(0x245276), night: new THREE.Color(0x7cc4ff) };
   W.night = -1;
   W.setNight = n => {
     if (Math.abs(n - W.night) < 0.002) return; W.night = n;
+    AirportAssets.night.value=n;
     glass.emissiveIntensity = lerp(0.18, 0.73, n); glass.opacity = lerp(0.34, 0.48, n); W.litGlass.emissiveIntensity = lerp(1.42, 1.85, n);
     W.lampMat.emissiveIntensity = n * 3.2; W.winMat.emissiveIntensity = n * 2.4;
     W.cabMat.emissive.copy(cabEm.day).lerp(cabEm.night, n); W.cabMat.emissiveIntensity = lerp(0.4, 1.6, n);
     lightMesh.material.emissiveIntensity = lerp(1.2, 4.5, n);
     W.glowMat.opacity = n * 0.95; W.poolMat.opacity = n * 0.55; W.nightGroup.visible = n > 0.01;
     W.stars.material.opacity = n * 0.9; W.stars.visible = n > 0.01;
-    W.nightLights.forEach(l => { l.intensity = l.userData.I * n; l.visible = n > 0.01 && W.pointLightsOK !== false; });
+    W.nightLights.forEach(l => { const hall=l.position.z===-2.05;
+      l.intensity=l.userData.I*(hall?lerp(.53,1,n):n);l.visible=(hall||n>.01)&&W.pointLightsOK!==false; });
     NIGHT.head.emissiveIntensity = n * 3; NIGHT.navR.emissiveIntensity = NIGHT.navG.emissiveIntensity = 0.3 + n * 3;
   };
 
@@ -2833,7 +2684,7 @@ const WORLD = (() => {
   W.bagFlow = false;
   W.update = dt => {
     W.t += dt;
-    if(W.roof.visible) concourse.position.x=.36*Math.sin(W.t*.69);
+    W.awning.visible=W.roof.visible;
     W.beacon.material.emissiveIntensity = Math.sin(W.t * 4) > 0.6 ? 3 : 0.2;
     if (W.night <= 0.01) lightMesh.material.emissiveIntensity = 1.2 + Math.sin(W.t * 2) * 0.2;
     { // tapis bagages : avance quand des bagages sont en route vers les avions
@@ -2858,7 +2709,7 @@ const WORLD = (() => {
       }
     }
     { const kt = State.towerRoof = lerp(State.towerRoof || 0, State.towerOpen ? 1 : 0, Math.min(1, dt * 6));
-      W.towerTop.position.y = kt * 7; W.towerTop.visible = kt < 0.96; W.cabMat.opacity = lerp(0.82, 0.18, kt);
+      W.towerTop.position.y = kt * 7; W.towerTop.visible = kt < 0.96; W.cabMat.opacity = lerp(0.72, 0.18, kt);
       const kb = State.bagDropRoof = lerp(State.bagDropRoof || 0, State.bagDropOpen ? 1 : 0, Math.min(1, dt * 8));
       W.bagDropTop.position.y = kb * 4.5; W.bagDropTop.visible = kb < 0.96;
       W.bagAgents.forEach(a => { a.m.rotation.y = Math.sin(W.t * 1.3 + a.ph) * 0.35; });
@@ -3092,7 +2943,7 @@ const Build = {
   getGhost(type) {
     if (!this.ghostCache[type]) {
       const g = makeFurniture(type);
-      g.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.6; o.castShadow = false; } });
+      g.traverse(o=>{if(o.isMesh){o.material=AirportAssets.localMaterial(o.material);o.material.transparent=true;o.material.opacity=.6;o.castShadow=false;}});
       this.ghostCache[type] = g; this.ghostRoot.add(g);
     }
     return this.ghostCache[type];
@@ -4267,8 +4118,8 @@ const Tower = {
         m.position.set(20.6 - 1.38, 0.2 + L.y + 0.06, -3.0);
         if (Math.abs(L.y - L.top) < 0.02) { L.rider = null; L.target = L.bottom; s.state = s.seat ? 'to_seat' : 'at_post'; s.path = s.seat ? [V3(s.seat.x, 0, s.seat.z)] : []; s.pathIdx = 0; }
         break;
-      case 'to_seat': if (Sim.followPath(s, sp * 0.7, dt)) s.state = 'at_post'; m.position.y = 0.2 + 10.49; break;
-      case 'at_post': { s.walkPhase += dt; m.position.y = 0.2 + 10.49;
+      case 'to_seat': if (Sim.followPath(s, sp * 0.7, dt)) s.state = 'at_post'; m.position.y = 0.2 + L.top; break;
+      case 'at_post': { s.walkPhase += dt; m.position.y = 0.2 + L.top;
         if (s.seat) m.rotation.y = s.seat.r + Math.sin(s.walkPhase * 0.6) * 0.5; break; }
     }
     if (s.state === 'walk_in' || s.state === 'to_seat') { const t = s.path[s.pathIdx]; if (t) m.rotation.y = lerpAngle(m.rotation.y, yawChar(t.x - m.position.x, t.z - m.position.z), Math.min(1, dt * 10)); }
@@ -4721,16 +4572,17 @@ const Events = {
     State.nightW = lerp(State.nightW, State.night ? 1 : 0, Math.min(1, dt * 1.6)); if (Math.abs(State.nightW - (State.night ? 1 : 0)) < 0.002) State.nightW = State.night ? 1 : 0;
     const n = State.nightW;
     sun.intensity = lerp(lerp(LIGHT.sun, 0.55, w), 0.7, n); sun.color.copy(COLORS.sunClear).lerp(COLORS.sunStorm, w).lerp(COLORS.moon, n);
-    rim.intensity = lerp(0.65, 0.15, n);
+    rim.intensity = lerp(0.58, 0.28, n);
     const U = WORLD.sky.material.uniforms;
     U.top.value.copy(COLORS.skyTop).lerp(COLORS.skyTopS, w).lerp(COLORS.skyTopN, n); U.mid.value.copy(COLORS.skyMid).lerp(COLORS.skyMidS, w).lerp(COLORS.skyMidN, n); U.bot.value.copy(COLORS.skyBot).lerp(COLORS.skyBotS, w).lerp(COLORS.skyBotN, n);
     hemi.intensity = lerp(lerp(LIGHT.hemi, 0.45, w), 0.32, n) + s.flash * 2.2;
     scene.background.copy(COLORS.skyClear).lerp(COLORS.skyStorm, w).lerp(COLORS.skyNight, n);
     scene.fog.color.copy(COLORS.fogClear).lerp(COLORS.fogStorm, w).lerp(COLORS.fogNight, n); scene.fog.density = lerp(lerp(LIGHT.fog, LIGHT.fogStorm, w), LIGHT.fogNight, n * (1 - w));
     WORLD.waterMat.color.copy(COLORS.waterClear).lerp(COLORS.waterStorm, w).lerp(COLORS.waterNight, n);
-    renderer.toneMappingExposure = lerp(1.04, 1.12, n);
+    renderer.toneMappingExposure = lerp(.9,1.03,n);
     scene.environment = n > 0.5 ? ENV.night : w > 0.5 ? ENV.storm : ENV.day;
-    bloomPass.strength = lerp(0.43, 0.5, n); bloomPass.threshold = lerp(0.86, 0.72, n);
+    // Protect the ivory facade and aircraft paint from broad daylight bloom.
+    bloomPass.strength = lerp(.16,.29,n); bloomPass.threshold = lerp(1.22,.93,n);
     WORLD.setNight(n);
     this.rain.visible = this.clouds.visible = w > 0.02;
     if (this.rain.visible) {
@@ -5393,7 +5245,7 @@ const UI = {
     const st = Staff.list.find(x => text.includes(x.name)); if (st) { this.inspectStaff(st); camFocus(st.mesh.position, 15, st.mesh); return; }
     if (/warehouse|baggage|bag drop|tug/.test(t)) { State.warehouseOpen = true; this.inspectWarehouse(); camFocus(V3(-40, 1.2, -9), 20); return; }
     if (/office|contract|airline|manager/.test(t)) { setOfficeOpen(true); this.inspectOffice(); camFocus(V3(-20.2, 1.4, 8.7), 20); return; }
-    if (/tower|runway|controller|holding|clearance/.test(t)) { this.inspectTowerBuilding(); camFocus(V3(20.6, 9.5, -3.0), 24); return; }
+    if (/tower|runway|controller|holding|clearance/.test(t)) { this.inspectTowerBuilding(); camFocus(V3(20.6, 7.3, -3.0), 24); return; }
     if (/parking|car park|cars?\b/.test(t)) { cameraPreset('parking'); return; }
     if (/fuel|mechanic|marshal|hangar/.test(t)) { cameraPreset('tarmac'); return; }
     // un élément du terminal cité par son nom (Check-in desk, Café…)
@@ -5488,7 +5340,7 @@ function setOfficeOpen(open) { if (State.officeOpen === open) return; State.offi
 function setSpeed(s) { State.speed = s; SoundFX.pop(480); document.querySelectorAll('.sp[data-speed]').forEach(b => b.classList.toggle('on', +b.dataset.speed === s)); }
 const CAM_PRESETS = {
   global: { pos: V3(-52, 104, 98), target: V3(2, 0, -6), roof: false },
-  tarmac: { pos: V3(29.2, 13.1, -32.9), target: V3(.9, 2.06, -10.5), roof: false },
+  tarmac: { pos: V3(-29.6, 15.65, -36.4), target: V3(1.3, 2.22, -9.6), roof: false },
   parking: { pos: V3(6, 24, 36), target: V3(22, 0, 7), roof: false },
   interior: { pos: V3(-13, 16, 25), target: V3(.4, 1, 2.1), roof: true },
   office: { pos: V3(-36, 15, 25), target: V3(-20.2, 1.6, 8.7), roof: false },
@@ -5533,7 +5385,7 @@ renderer.domElement.addEventListener('pointerup', e => {
     const vis = Staff.list.filter(s => s.type === 'staff_manager' ? State.officeOpen : Ground.TYPES.has(s.type) || s.type === 'staff_controller' ? true : State.cutaway).map(s => s.mesh);
     const hitS = vis.length && raycaster.intersectObjects(vis, true)[0];
     if (hitS) { let o = hitS.object; while (o && !o.userData.staff) o = o.parent; if (o) { UI.inspectStaff(o.userData.staff); camFocus(o.position, 15, o); return; } }
-    if (raycaster.intersectObject(WORLD.tower, true).length) { UI.inspectTowerBuilding(); camFocus(V3(20.6, 9.5, -3.0), 24); return; }
+    if (raycaster.intersectObject(WORLD.tower, true).length) { UI.inspectTowerBuilding(); camFocus(V3(20.6, 7.3, -3.0), 24); return; }
     if (raycaster.intersectObject(WORLD.warehouse, true).length) { State.warehouseOpen = true; SoundFX.whoosh(true); UI.inspectWarehouse(); camFocus(V3(-40, 1.2, -9), 20); return; }
     if (raycaster.intersectObject(WORLD.office, true).length) { if (!State.officeOpen) setOfficeOpen(true); UI.inspectOffice(); camFocus(V3(-20.2, 1.4, 8.7), 20); return; }
     if (raycaster.intersectObject(WORLD.bagDrop, true).length) { UI.inspectBagDrop(); camFocus(V3(-18.5, 1.0, -0.45), 18); return; }
@@ -5638,6 +5490,7 @@ const PERF = {
       renderer.shadowMap.type = type; renderer.shadowMap.enabled = T.shadow > 0;
       scene.traverse(o => { const ms = o.material ? [].concat(o.material) : []; ms.forEach(m => m.needsUpdate = true); });
     }
+    contact.enabled = T.bloom;
     bloomPass.enabled = T.bloom; tiltPass.uniforms.uN.value = T.tiltN;
     [composer.renderTarget1, composer.renderTarget2].forEach(rt => { if (rt && rt.samples !== T.msaa) { rt.samples = T.msaa; rt.dispose(); } });
     if (WORLD.treeMesh) WORLD.treeMesh.count = Math.floor(WORLD.treeMax * T.trees / 2) * 2;
@@ -5782,6 +5635,7 @@ const Menu = {
     UI.$('p-export').onclick = () => { if (!Menu.started) { alertBox('Start or continue a game first'); return; } SaveGame.exportFile(); };
     UI.$('p-import').onclick = () => SaveGame.importFile();
     UI.$('m-resume').onclick = () => { this.close(); setSpeed(this.prevSpeed ?? 1); };
+
     this.open();
   },
 };
@@ -6054,17 +5908,21 @@ const OC = {
    // carte du tutoriel sous « Terminal info »
 UI.init();
 Scenario.start('standard');   // décor vivant derrière le menu principal
+AirportAssets.instanceFixed(WORLD.root);
 try { WORLD.batchStats = staticBatch(WORLD.root, WORLD); } catch (e) { console.warn('static batch skipped', e); }
 Prefs.init(); Menu.init();
 try { OC.init(); } catch (e) { console.error('OC layout', e); }
+const GAME_VERSION='0.12.1';
 scene.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { if (m.isMeshStandardMaterial && m.metalness < 0.3 && !m.transparent && m.envMapIntensity === 1) m.envMapIntensity = 0.5; }); });
-window.GateRush = { SaveGame, Undo, Traffic, TrafficOverlay, Prefs, Menu, Contracts, Music, SoundFX, CONFIG, CATALOG, SCENARIOS, Grid, Sim, Eco, Combo, Events, Scenario, Staff, Build, UI, WORLD, State, toggleNight, swapModel, scene, camera, controls, OC, PERF, renderer, composer };
+/*__COLLECTION_JS__*/
+window.GateRush = { version: GAME_VERSION, AirportAssets, CollectionView, SaveGame, Undo, Traffic, TrafficOverlay, Prefs, Menu, Contracts, Music, SoundFX, CONFIG, CATALOG, SCENARIOS, Grid, Sim, Eco, Combo, Events, Scenario, Staff, Build, UI, WORLD, State, toggleNight, swapModel, scene, camera, controls, OC, PERF, renderer, composer };
 
 let last = performance.now(), hudT = 0, fpsN = 0, fpsT = 0;
 function frame(now) {
   requestAnimationFrame(frame);
   if (PERF.fpsCap && now - PERF.lastDraw < 1000 / PERF.fpsCap - 2) return; PERF.lastDraw = now;
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (CollectionView.active) { CollectionView.draw(); return; }
   if (camTween) {
     camTween.t = Math.min(1, camTween.t + dt * (camTween.speed || 2.4)); const e = camTween.smooth ? easeInOut(camTween.t) : 1 - Math.pow(1 - camTween.t, 3);
     if (camTween.obj) { camTween.obj.getWorldPosition(camTween.et); camTween.et.y = 0.6; camTween.ep.copy(camTween.et).add(camTween.off); }   // cible mobile
@@ -6090,6 +5948,7 @@ function frame(now) {
   Build.update(dt);
   State.roof = lerp(State.roof, State.cutaway ? 1 : 0, Math.min(1, dt * 8));
   WORLD.roof.position.y = 2.9 + State.roof * 6.5; WORLD.roof.scale.setScalar(1 - State.roof * 0.12); WORLD.roof.visible = State.roof < 0.96;
+  WORLD.awning.visible = WORLD.roof.visible;
   State.officeRoof = lerp(State.officeRoof, State.officeOpen ? 1 : 0, Math.min(1, dt * 8));
   WORLD.officeTop.position.y = State.officeRoof * 6; WORLD.officeTop.visible = State.officeRoof < 0.96;
   hudT -= dt; if (hudT <= 0) { hudT = 0.2; UI.refresh(); Scenario.tutorialCheck(); OC.update(); }

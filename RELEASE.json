@@ -1,0 +1,360 @@
+{
+  "version": "0.12.1",
+  "entry": "index.html",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "version": "0.12.1",
+      "bytes": 48,
+      "sha256": "8aafaedb1f1f40dc62d1a20846341e2b2debd5e0ccdda36a716652fec2ebfbbd"
+    },
+    {
+      "path": ".gitignore",
+      "version": "0.12.1",
+      "bytes": 13,
+      "sha256": "7150ac9987659039892027707e578e0ac0695c60aae8a17bb8aa13c52b9fdf99"
+    },
+    {
+      "path": "AGENTS.md",
+      "version": "0.12.1",
+      "bytes": 6164,
+      "sha256": "f79241621fd85d8572618970aeb49ecc3e0cd5bc2e1654535051cd52d53d1477"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "version": "0.12.1",
+      "bytes": 13833,
+      "sha256": "302f3aca039a34101c75f43414823588aa6fc7f9bdcd805284e1254fbac683ae"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "version": "0.12.1",
+      "bytes": 5753,
+      "sha256": "49f5fa1b9170b4d1fe6f1ccba9c70edba4fb80dedf47be3a3372242b9fb5fd02"
+    },
+    {
+      "path": "CLAUDE.md",
+      "version": "0.12.1",
+      "bytes": 137,
+      "sha256": "993f45807346c322756b97646f9c53223e97cd3820885dcbb017deee36bb3812"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "version": "0.12.1",
+      "bytes": 3175,
+      "sha256": "c7c50b1cb1812e646091aedf1844b43842e0713049851632e51ecdf63af250a1"
+    },
+    {
+      "path": "LICENSE",
+      "version": "0.12.1",
+      "bytes": 1070,
+      "sha256": "e0eb5b058d934f4bdc4ab422651fc6df98c3600fd6f059665d18e0deb0736344"
+    },
+    {
+      "path": "README.md",
+      "version": "0.12.1",
+      "bytes": 20514,
+      "sha256": "a10398523d62973dbe0849e27ca6198877eea9f0c723671e8ce03cfa7a2d6060"
+    },
+    {
+      "path": "VERSION",
+      "version": "0.12.1",
+      "bytes": 7,
+      "sha256": "f6ee69bf1c4b27a242266ccb5aeb4aa8c8306345b9ebe4ff7335b8c940452b81"
+    },
+    {
+      "path": "assets/airport.grpack",
+      "version": "0.12.1",
+      "bytes": 2425991,
+      "sha256": "f64d771e30de730d6d2bb688e297ac24b07aeaa147026c47bc4d5a4a1e7dbcbb"
+    },
+    {
+      "path": "assets/manifest.json",
+      "version": "0.12.1",
+      "bytes": 24749,
+      "sha256": "48a2cfdd687a6d9cbfb6bc03772b3d69bdaf0fde9513c50f756a9fb1cdddf798"
+    },
+    {
+      "path": "build.py",
+      "version": "0.12.1",
+      "bytes": 1590,
+      "sha256": "3dd19e9bd16645d1815e202f5ab88dad903f5c377d6afc5ef5f952c7a57a8a90"
+    },
+    {
+      "path": "catalog.json",
+      "version": "0.12.1",
+      "bytes": 19910,
+      "sha256": "e3575da00be1a2173af317fe9d0f91ba388869e9f835ee3a13abf43862c55668"
+    },
+    {
+      "path": "docs/ASSETS.md",
+      "version": "0.12.1",
+      "bytes": 4316,
+      "sha256": "d40546b467b8d59fc84935018a1930794467aaa53d962ae521d4e26b2fa0aa9f"
+    },
+    {
+      "path": "docs/GDD.md",
+      "version": "0.12.1",
+      "bytes": 19238,
+      "sha256": "a824f8eb0268c6e01bd8b6af1ec3b3efbef69ee9fdea05c1dfe14f12fbf7922f"
+    },
+    {
+      "path": "docs/screenshots/scene-apron.png",
+      "version": "0.12.1",
+      "bytes": 1593345,
+      "sha256": "34c482c26c7e14a54881a3ffb372759dcd523c3d8207efd3697f23c19f0f1cfa"
+    },
+    {
+      "path": "docs/screenshots/scene-collection.png",
+      "version": "0.12.1",
+      "bytes": 765326,
+      "sha256": "d71b3ad24d961277af89e1510e8e1b1c8388a69799f876f5bedde00b512f2c88"
+    },
+    {
+      "path": "docs/screenshots/scene-cutaway.png",
+      "version": "0.12.1",
+      "bytes": 529850,
+      "sha256": "dd0f1e8e1d3e598d7bdeefd96d1725844b941be821d33295498990bfa795916d"
+    },
+    {
+      "path": "docs/screenshots/scene-hall.png",
+      "version": "0.12.1",
+      "bytes": 1238708,
+      "sha256": "ae57d54ccb22a602ca7c875821a3c5b80e4275d1b6abf831e7e413344962d04f"
+    },
+    {
+      "path": "docs/screenshots/scene-high.png",
+      "version": "0.12.1",
+      "bytes": 1588189,
+      "sha256": "6088961ecb26dd5dba1f2b9fb97382fb7fb65d08622500adf2e92b9299d11a2e"
+    },
+    {
+      "path": "docs/screenshots/scene-low.png",
+      "version": "0.12.1",
+      "bytes": 1439600,
+      "sha256": "f536b6d536506851470298a7b7e0d79fae1dbb9ed79a57359b71dee3adfea28b"
+    },
+    {
+      "path": "docs/screenshots/scene-night.png",
+      "version": "0.12.1",
+      "bytes": 1421324,
+      "sha256": "3443e8fe091cd1ec1bbe64524cadc22b23fadfc8fc269e8efbb6581bc4f068d4"
+    },
+    {
+      "path": "docs/screenshots/scene-over.png",
+      "version": "0.12.1",
+      "bytes": 1640983,
+      "sha256": "c54e6d64c906c91faefcf09d37f024392c41415ca58c783eb6f899bb0a4b91db"
+    },
+    {
+      "path": "docs/screenshots/scene-vehicle.png",
+      "version": "0.12.1",
+      "bytes": 465671,
+      "sha256": "216a28c2b7b85ff05a0f733f4b603795328b821fe1e08ba96b3c15b658063662"
+    },
+    {
+      "path": "docs/screenshots/ui-build-business.png",
+      "version": "0.12.1",
+      "bytes": 81579,
+      "sha256": "42796c01ad495c0be7789c3f98fa9df89809b33d0b9b0207b7cf3b66ee405401"
+    },
+    {
+      "path": "docs/screenshots/ui-clock.png",
+      "version": "0.12.1",
+      "bytes": 10806,
+      "sha256": "b71bdc25b91510e739a6bd2e360fd0aca89220a39ccc862cec4f4cdb5be76eb2"
+    },
+    {
+      "path": "docs/screenshots/ui-contracts.png",
+      "version": "0.12.1",
+      "bytes": 277832,
+      "sha256": "6031ecc8e51f74d3bf938c4c160f5e405aedf0710e96308d67e4da093d75c2ae"
+    },
+    {
+      "path": "docs/screenshots/ui-dock.png",
+      "version": "0.12.1",
+      "bytes": 39972,
+      "sha256": "3c7a7bd9c605c07dc1da6be00515c7f7a64483af47ce0144d1ec4225adc7a049"
+    },
+    {
+      "path": "docs/screenshots/ui-fids.png",
+      "version": "0.12.1",
+      "bytes": 43978,
+      "sha256": "c9524a8b2f3ce0e51db2f78f6462ae673cfb13ba6ddb4fc072bfc62b15a7ee26"
+    },
+    {
+      "path": "docs/screenshots/ui-financial-report.png",
+      "version": "0.12.1",
+      "bytes": 531278,
+      "sha256": "f96c99cd27b2161f8153a610eaa370d1301732f75162d613f392c5b30410b8c4"
+    },
+    {
+      "path": "docs/screenshots/ui-flight-board.png",
+      "version": "0.12.1",
+      "bytes": 40618,
+      "sha256": "45e7c2d20fa1e4619bacdcfac7e222936c450f4410076c1ba6ef85a2b7092607"
+    },
+    {
+      "path": "docs/screenshots/ui-left.png",
+      "version": "0.12.1",
+      "bytes": 70103,
+      "sha256": "20a9d13cf73e1999fe728928ac70ffe6cfa07e116026b824c2f6017aadc92bfe"
+    },
+    {
+      "path": "docs/screenshots/ui-main-menu.png",
+      "version": "0.12.1",
+      "bytes": 137677,
+      "sha256": "f6c3f0a57f13125d1262a0f252b5ed00a705754b58e4eaf946a8d682f8741c07"
+    },
+    {
+      "path": "docs/screenshots/ui-minimap.png",
+      "version": "0.12.1",
+      "bytes": 29531,
+      "sha256": "32b566e9ea73cb4e8c753de2c119f129692a980d35ce64c09d2dcc276906cda4"
+    },
+    {
+      "path": "docs/screenshots/ui-preferences.png",
+      "version": "0.12.1",
+      "bytes": 95992,
+      "sha256": "8ce18c0c9efbfbee2fe21a1b41ee5ed8c120a3ca38ed5884f4653cbb6d8a0de3"
+    },
+    {
+      "path": "docs/screenshots/ui-rail.png",
+      "version": "0.12.1",
+      "bytes": 39972,
+      "sha256": "3c7a7bd9c605c07dc1da6be00515c7f7a64483af47ce0144d1ec4225adc7a049"
+    },
+    {
+      "path": "docs/screenshots/ui-right.png",
+      "version": "0.12.1",
+      "bytes": 100355,
+      "sha256": "87670e0592814d3f3d29a241161643f753579745f2c4e66add9b8916b57ac7f4"
+    },
+    {
+      "path": "docs/screenshots/ui-staff-card.png",
+      "version": "0.12.1",
+      "bytes": 54233,
+      "sha256": "bca6dea14e72f8337451017cf3fc41f44b174bedd5c6797ccfbd7dfa7c71aa15"
+    },
+    {
+      "path": "docs/screenshots/ui-stats.png",
+      "version": "0.12.1",
+      "bytes": 49356,
+      "sha256": "6bc6491e6d3dbeae72703ee77d607186a31de9a6ffc00087b101c3aa55bae14f"
+    },
+    {
+      "path": "docs/screenshots/ui-top.png",
+      "version": "0.12.1",
+      "bytes": 34942,
+      "sha256": "07b08db74d3c30683917c3ccf744c8c75b53e1eb7c280c0714bfd7e435c5cef4"
+    },
+    {
+      "path": "index.html",
+      "version": "0.12.1",
+      "bytes": 4488744,
+      "sha256": "53ca2d8de12bc07777c634af84b0dd34d1c88b6ffb6cdf915d3f8c676265f66b"
+    },
+    {
+      "path": "scenarios.json",
+      "version": "0.12.1",
+      "bytes": 12719,
+      "sha256": "0d6bb185408836d2eadc7e2f5a558761cfb27e827e269c686c69560d1b2154a7"
+    },
+    {
+      "path": "src/core/Traffic.js",
+      "version": "0.12.1",
+      "bytes": 9797,
+      "sha256": "9acdfe648cef3c34a1a5acb4345356fb210ad8f6eb1d35ad76eee2c1f4432221"
+    },
+    {
+      "path": "src/core/TrafficGraph.json",
+      "version": "0.12.1",
+      "bytes": 19994,
+      "sha256": "564536c95733d7aaa9ac9897fd0fb2c9ada0d4834179b306086a45b3fcb5a91f"
+    },
+    {
+      "path": "src/render/airport.js",
+      "version": "0.12.1",
+      "bytes": 12231,
+      "sha256": "17ac9a899dbe504cec242ec8dc9a2cab6f9fae03dfca8605356fd50879d24a6f"
+    },
+    {
+      "path": "src/render/collection.js",
+      "version": "0.12.1",
+      "bytes": 8838,
+      "sha256": "d5066345c11e8460c711a3becb22707f1b2a5d9c53cf412efee7fa15dc3bd5a2"
+    },
+    {
+      "path": "src/render/light.js",
+      "version": "0.12.1",
+      "bytes": 2328,
+      "sha256": "4ef0247ba741e40e44c460979dca9f79b1ba153c1fe1e8af160b1000f2d94a39"
+    },
+    {
+      "path": "template.html",
+      "version": "0.12.1",
+      "bytes": 510083,
+      "sha256": "69464b1688032b22ea7eae18f4b9020ee03c89ff6180d26f2b338f6ac39a801d"
+    },
+    {
+      "path": "tests/alpha-0.10-save.json",
+      "version": "0.12.1",
+      "bytes": 6661,
+      "sha256": "a15a39d52596cdd6f9406db5c8b3334ca3ce7ed3dd6426779a456fb41e9d00fa"
+    },
+    {
+      "path": "tests/alpha-0.11-save.json",
+      "version": "0.12.1",
+      "bytes": 6648,
+      "sha256": "3eba6d561ab38def7aa335396d18c9917b2f092f743ce375a8ca393bd40b54dc"
+    },
+    {
+      "path": "tests/assets.py",
+      "version": "0.12.1",
+      "bytes": 3201,
+      "sha256": "777c5daf790a66c950568db72c813b0781176cc893f0ec4536b2112cd612924e"
+    },
+    {
+      "path": "tests/smoke.py",
+      "version": "0.12.1",
+      "bytes": 6053,
+      "sha256": "95a8fa17b8b7b3d72c4f1615a890a4d8dc8f6a97dbbfd789b5c8b9bfd189aae9"
+    },
+    {
+      "path": "tools/export_airport.py",
+      "version": "0.12.1",
+      "bytes": 7105,
+      "sha256": "6c6ddce254daa89bd9dc1f64bbce2359e487f30ab554403c4c2c0dac27a6dc97"
+    },
+    {
+      "path": "tools/model_names.json",
+      "version": "0.12.1",
+      "bytes": 2537,
+      "sha256": "4c6ac5d434fe215fb33a97c43847bc46f1f1ef22686816f2d040202ffb198c42"
+    },
+    {
+      "path": "tools/release.py",
+      "version": "0.12.1",
+      "bytes": 1766,
+      "sha256": "f067e5ad11ccb74161d36bf807fc56669d53ecff29f3d9289e4babeaee0c97b5"
+    },
+    {
+      "path": "vendor/THREE-LICENSE.txt",
+      "version": "0.12.1",
+      "bytes": 1081,
+      "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+    },
+    {
+      "path": "vendor/entry.js",
+      "version": "0.12.1",
+      "bytes": 470,
+      "sha256": "b7520d32558684ece493302237b73bd467fce69f3e24cd717fd2e1c93214e702"
+    },
+    {
+      "path": "vendor/three-r160.js",
+      "version": "0.12.1",
+      "bytes": 694966,
+      "sha256": "aa626e86b08df1852f363833f1ecc478687d435f5ce9dc05643586e5391ab6b2"
+    }
+  ]
+}
