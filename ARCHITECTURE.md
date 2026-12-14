@@ -104,3 +104,21 @@ Limite connue : dans les cours de dépôt, les véhicules qui arrivent traversen
 3. **Contrats et étoiles.** Réputation 1 à 5 ★ calculée sur la ponctualité, la satisfaction et la propreté ; débloque des compagnies et des slots.
 4. **Crises activables** (pref on/off + fréquence) : grève, panne radar, tempête, VIP.
 5. **Vitesse de jeu** x0/x1/x2/x4 (Clock) et **Save/Load JSON** (étapes 4–5 de la migration).
+
+## Rendu v0.9.0 — refonte visuelle « golden hour » (dream-loop)
+
+- **Lumière** : soleil bas et chaud (`COLORS.sunClear` #ffa35a, `LIGHT.sun` 4.6), hémisphère faible, brume chaude légère (`LIGHT.fog` 0.0015).
+- **IBL** : `ENV` génère trois environnements PMREM (jour, orage, nuit) à partir d'un ciel procédural ; `updateStorm` choisit le plus proche. Matériaux mats à `envMapIntensity` 0.5, métaux à 1.
+- **Post-process** : rendu MSAA 4× (HalfFloat) → `UnrealBloomPass` à seuil (0.86 le jour, 0.72 la nuit) → tilt-shift + étalonnage (split-toning chaud/froid, contraste en S qui préserve le HDR) → `OutputPass`. Le flou du tilt-shift s'atténue quand la caméra se rapproche.
+- **Matériaux** : toit en bac acier à joints debout (texture canvas), panneaux solaires et verrières, vitrages éclairés de l'intérieur, béton d'aire de trafic plus propre, herbe plus verte, mer plus profonde.
+- **Avions** : rangée de hublots (texture partagée `PLANE_WIN`), cheatline élargie.
+- **Personnages** : gabarit « figurine » commun `makeFigure()` (grosse tête, bras, chaussures, cheveux, bouche, 6 teintes de peau). Six profils de passagers (décontracté, affaires, touriste, senior, routard, enfant) ; personnel en tenue par métier (gilet haute visibilité et casque antibruit pour l'équipe au sol, casquettes, cravates, tablette). Les noms `legL/legR/armL/armR/gem` restent ceux qu'utilisent les animations.
+- **UI** : skin « Ops Dark Glass » (verre bleu nuit, accent bleu, chiffres en Barlow Semi Condensed, avec repli sur Nunito ou la police système). Les positions des blocs ne changent pas.
+- **Caméra** : vue d'ensemble plus haute et plus reculée, l'île est entière dans le cadre.
+- Aucune dépendance obligatoire ajoutée (seulement `UnrealBloomPass` des exemples Three.js r160, même CDN). Le format de sauvegarde v1 est inchangé.
+
+### 0.9.1 (WIP) — géométrie et contenu
+- `W.litGlass` (défini avant le tarmac) : verre éclairé à carreaux ambrés et meneaux, partagé par les pignons, les verrières, les passerelles et les rotondes. Son intensité suit `W.setNight`.
+- Le débord du toit passe de `fw + 2.2` à `fw + 1.0` pour que les façades se voient depuis la caméra par défaut.
+- L'habillage des postes (cônes, zone rouge, numéro peint) est purement décoratif : il n'est ni dans la grille ni dans le graphe de trafic.
+- Les écrans des départs du hall sont suspendus à 2,3 m, contre la façade côté piste, donc hors de la grille de construction.
