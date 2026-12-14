@@ -2,6 +2,16 @@
 
 All notable changes to the Gate Rush Alpha (Three.js prototype of AirPort Mania).
 
+## Alpha 0.10.0 (WIP) — 2026-12-14
+
+- **UI "Ops Center"** laid out like the art reference (module `OC`): logo and tabs at the top, time and weather pills at the top right, airport and stats cards on the left, alerts, next flights and gate utilization on the right, a 2D vector minimap (click to move, zoom, views) and the build dock at the bottom. Old HUD elements stay in the DOM with their IDs and handlers; `OC` moves or mirrors them.
+- **Bigger island** (`ISL` 47×40 → 84×64): runways visually extended to 128 m with new thresholds and numbers (09L/27R, 09R/27L), parallel north taxiway with end loops, remote stand apron with 4 parked planes, maintenance base (2 hangars), cargo terminal (3 cargo planes), fuel farm, long-stay car park (instanced cars), extended avenue, coastal road, rocky mountains, surf ring. Scenery only: the simulation, traffic graph and save format are unchanged.
+- **Performance tiers** (`PERF`): Low / Mid / High in Settings. Each tier sets resolution, shadows (none / 2048 PCF / 4096 PCF soft), bloom, MSAA (0 / 2 / 4), tilt-shift samples (6 / 10 / 16), tree density (40 / 75 / 100 %), night point lights and a 30 fps cap on Low. Old GPUs (Intel HD 3000–6000, GT 6xxM…) get Low on first launch, and a slow frame rate for 8 s triggers a suggestion.
+- **Draw calls cut by about 65 %**: `staticBatch()` merges fixed scenery by equivalent material inside each group (animated groups keep working), and `bakeColors()` merges the fixed parts of characters, cars and planes into one vertex-coloured mesh. Night point lights are only enabled at night.
+- Camera: wider default view and a longer zoom range (210); fog, sky and shadow frustum resized for the bigger island.
+- Docs: Game Design Document (`docs/GDD.md`), `AGENTS.md` + `CLAUDE.md` (rules for coding agents), `CONTRIBUTING.md` (build, test, versioning).
+- Test harness mock: added `Shape.holes`, `Path`, `ConeGeometry`, `Matrix3`, `Matrix4.makeRotationY/setPosition`.
+
 ## Alpha 0.9.1 (WIP) — 2026-12-09
 
 Geometry and content pass on top of 0.9.0.

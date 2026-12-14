@@ -595,6 +595,10 @@
   .al-card .logo { box-shadow:inset 0 1px 0 rgba(255,255,255,.2); }
   #report .rp-card h3 { color:#fff !important; }
   .pos { color:#6ee7b7; } .neg { color:#fca5a5; }
+  .perf-seg { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px; }
+  .perf-opt { display:flex; flex-direction:column; gap:4px; align-items:flex-start; text-align:left; padding:10px 12px; border-radius:12px; background:rgba(255,255,255,.06) !important; border:1px solid rgba(160,190,230,.22) !important; color:var(--gl-ink) !important; }
+  .perf-opt b { font-family:var(--num); font-size:18px; letter-spacing:.04em; } .perf-opt small { font-size:10.5px; color:var(--gl-mut); line-height:1.35; font-weight:700; }
+  .perf-opt.on { background:linear-gradient(180deg,#4f8ff7,#2563eb) !important; box-shadow:0 0 14px rgba(59,130,246,.55) !important; } .perf-opt.on small { color:#dbeafe; }
   .kpi .k, .rtab th, .hbar .l { color:var(--gl-mut) !important; } .hbar .tr { background:rgba(255,255,255,.1) !important; } .rtab td, .rtab th { border-color:rgba(160,190,230,.15) !important; }
   .menu-card .logo { color:#fff !important; text-shadow:0 2px 0 #1d4ed8, 0 0 24px rgba(96,165,250,.55) !important; font-family:var(--num); letter-spacing:.01em; }
   .ptab { background:rgba(255,255,255,.07) !important; color:var(--gl-ink) !important; border:1px solid rgba(160,190,230,.22) !important; }
@@ -602,6 +606,96 @@
   #ledger [style*="#dc2626"], #ledger [style*="#b91c1c"], #ledger .neg, #ledger .bad { color:#fca5a5 !important; }
   #ledger [style*="#059669"], #ledger [style*="#047857"], #ledger [style*="#16a34a"], #ledger .pos, #ledger .good { color:#6ee7b7 !important; }
   .fitem .price { background:rgba(251,191,36,.16) !important; color:#fde68a !important; border:1px solid rgba(251,191,36,.35); }
+
+  /* =====================================================================
+     DISPOSITION « OPS CENTER » (v0.10) — calquée sur la maquette de référence
+     ===================================================================== */
+  body.oc .oc-hidden, body.oc #hud #statbar, body.oc #hud .statbar.tp-stats { display:none !important; }
+  .oc-card { background:linear-gradient(180deg, rgba(34,52,84,.80), rgba(14,24,44,.84)); border:1px solid rgba(160,190,230,.28); border-radius:14px;
+    box-shadow:0 14px 30px -12px rgba(2,6,23,.7), inset 0 1px 0 rgba(255,255,255,.10); backdrop-filter:blur(14px) saturate(1.3); -webkit-backdrop-filter:blur(14px) saturate(1.3); color:var(--gl-ink); pointer-events:auto; }
+  #oc-top { position:absolute; top:10px; left:10px; display:flex; gap:10px; align-items:stretch; z-index:12; pointer-events:none; }
+  #oc-logo { display:flex; align-items:center; gap:10px; padding:6px 14px 6px 8px; cursor:pointer; background:none; border:none; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; }
+  #oc-logo .ic { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:24px; color:#fff; background:linear-gradient(180deg,rgba(52,74,112,.95),rgba(22,34,58,.95)); border:1px solid rgba(160,190,230,.35); box-shadow:0 6px 14px -6px rgba(0,0,0,.6); }
+  #oc-logo .t1 { font-family:var(--num); font-weight:700; font-style:italic; font-size:30px; line-height:1; color:#fff; text-shadow:0 2px 6px rgba(0,0,0,.45); }
+  #oc-logo .t2 { font-family:var(--num); font-weight:600; font-size:13px; letter-spacing:.08em; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.5); }
+  #oc-tabs { display:flex; align-items:center; gap:2px; padding:4px; border-radius:12px; }
+  .oc-tab { display:flex; align-items:center; gap:8px; padding:9px 16px; border-radius:9px; border:none; background:none; color:#e6eefb; font-family:var(--num); font-weight:600; font-size:16px; cursor:pointer; white-space:nowrap; }
+  .oc-tab .i { font-size:16px; opacity:.9; } .oc-tab:hover { background:rgba(255,255,255,.08); }
+  .oc-tab + .oc-tab { border-left:1px solid rgba(160,190,230,.14); border-radius:0 9px 9px 0; }
+  .oc-tab.on { background:linear-gradient(180deg,#4f8ff7,#2563eb); color:#fff; border-radius:9px; box-shadow:0 0 0 1px rgba(147,197,253,.7), 0 0 16px rgba(59,130,246,.55); }
+  #oc-tr { position:absolute; top:10px; right:10px; display:flex; gap:8px; align-items:stretch; z-index:12; pointer-events:none; }
+  #oc-time { position:static; display:flex; align-items:center; gap:12px; padding:6px 12px; z-index:12; }
+  #oc-time .sp-row { display:flex; align-items:center; gap:4px; }
+  #oc-time .sp, #oc-time .ck-undo { width:34px !important; height:34px !important; border-radius:50% !important; background:none !important; border:none !important; box-shadow:none !important; color:#e6eefb !important; font-size:15px !important; }
+  #oc-time .sp.on { background:linear-gradient(180deg,#34d399,#059669) !important; color:#fff !important; box-shadow:0 0 12px rgba(16,185,129,.6) !important; }
+  #oc-time .sp[data-speed="0"].on { background:linear-gradient(180deg,#f87171,#dc2626) !important; box-shadow:0 0 12px rgba(239,68,68,.6) !important; }
+  #oc-time .dt { text-align:right; line-height:1.05; } #oc-time .dt .d, #oc-time #ui-date { font-family:var(--num); font-weight:600; font-size:13px; color:#dbe7f7; }
+  #oc-time #ui-clock { font-family:var(--num); font-weight:700; font-size:28px; color:#fff; letter-spacing:.01em; }
+  #oc-wx { position:relative; display:flex; align-items:center; gap:2px; padding:4px 6px; z-index:12; height:52px; box-sizing:border-box; }
+  #oc-wx .wx { display:flex; align-items:center; gap:6px; background:none; border:none; color:#fff; font-family:var(--num); font-size:18px; cursor:pointer; padding:4px 6px; }
+  #oc-wx .wx .wi { font-size:20px; } #oc-wx .vbtn { width:26px; height:26px; font-size:13px; border-radius:8px; }
+  #oc-wx .sndmenu { top:46px !important; right:0 !important; left:auto !important; bottom:auto !important; }
+  #oc-left { position:absolute; top:76px; left:10px; width:268px; display:flex; flex-direction:column; gap:10px; z-index:11; pointer-events:none; }
+  #oc-left > * { pointer-events:auto; }
+  #oc-airport { padding:10px 14px 12px; cursor:pointer; } #oc-airport:hover { border-color:rgba(147,197,253,.6); }
+  #oc-airport .ap-row { display:flex; align-items:center; gap:10px; } #oc-airport .code { font-family:var(--num); font-weight:700; font-size:36px; line-height:1; color:#fff; }
+  #oc-airport .pl { font-size:24px; color:#60a5fa; } #oc-airport .nm { font-family:var(--num); font-weight:600; font-size:16px; color:#e6eefb; margin:2px 0 6px; }
+  #oc-airport .rt { display:flex; align-items:center; gap:10px; } #oc-airport .stars { color:#fbbf24; font-size:19px; letter-spacing:1px; white-space:nowrap; }
+  #oc-airport .bar { flex:1; height:9px; border-radius:99px; background:rgba(255,255,255,.14); overflow:hidden; } #oc-airport .bar i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#38bdf8,#60a5fa); }
+  #oc-stats { padding:4px 0; } .srow { display:grid; grid-template-columns:46px 1fr auto; align-items:center; width:100%; padding:9px 14px; background:none; border:none; color:inherit; text-align:left; cursor:pointer; }
+  .srow + .srow { border-top:1px solid rgba(160,190,230,.14); } .srow:hover { background:rgba(255,255,255,.05); }
+  .srow .si { width:36px; height:36px; display:flex; align-items:center; justify-content:center; font-size:22px; }
+  .srow .sl { display:block; font-family:var(--num); font-weight:600; font-size:14px; color:#dbe7f7; } .srow .sl em { font-style:normal; font-size:11px; color:#fbbf24; margin-left:4px; }
+  .srow b { font-family:var(--num); font-weight:700; font-size:24px; color:#fff; line-height:1.1; }
+  .srow .tr { font-family:var(--num); font-weight:700; font-size:13px; color:var(--gl-mut); align-self:end; padding-bottom:4px; } .srow .tr.up { color:#4ade80; } .srow .tr.dn { color:#f87171; }
+  #oc-left .scen-drop { position:absolute !important; left:278px !important; top:0 !important; bottom:auto !important; right:auto !important; transform:none !important; width:320px; }
+  #oc-right { position:absolute; top:76px; right:10px; width:318px; display:flex; flex-direction:column; gap:10px; z-index:11; pointer-events:none; }
+  #oc-right > * { pointer-events:auto; }
+  #oc-right .hd { display:flex; align-items:center; gap:10px; padding:10px 14px 8px; font-family:var(--num); font-weight:700; font-size:20px; color:#fff; cursor:pointer; }
+  #oc-right .hd .hi { font-size:20px; color:#60a5fa; } #oc-right .hd .ht { flex:1; }
+  #oc-alerts .hd .hi { color:#f87171; } #oc-alerts .lnk { font-size:11px; font-weight:800; padding:3px 8px; border-radius:8px; background:rgba(255,255,255,.08); color:#cfe0f7; border:1px solid rgba(160,190,230,.25); }
+  #oc-right .ls { padding:0 10px 10px; display:flex; flex-direction:column; gap:4px; }
+  .arow { display:grid; grid-template-columns:24px 1fr auto; gap:8px; align-items:center; padding:7px 8px; border-radius:8px; background:rgba(255,255,255,.05); border:none; color:#e6eefb; text-align:left; cursor:pointer; font-family:var(--num); font-size:14px; font-weight:600; }
+  .arow:hover { background:rgba(96,165,250,.16); } .arow .ai { font-size:16px; } .arow .at { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ag { font-family:var(--num); font-size:12px; font-weight:700; padding:2px 7px; border-radius:6px; white-space:nowrap; }
+  .ag.new { background:rgba(96,165,250,.2); color:#bfdbfe; } .ag.warn { background:rgba(251,191,36,.22); color:#fde68a; } .ag.bad { background:rgba(248,113,113,.25); color:#fecaca; }
+  #oc-right .empty { font-size:12.5px; color:var(--gl-mut); padding:6px 8px; font-weight:700; }
+  #oc-alerts .oc-log { display:none !important; margin:0 10px 10px; width:auto !important; max-height:220px; overflow:auto; }
+  #oc-alerts .oc-log.show { display:block !important; } #oc-alerts .oc-log .fids-head { display:none; } #oc-alerts .oc-log .fids-list { display:block !important; max-height:none; }
+  .frow2 { display:grid; grid-template-columns:66px 1fr 44px 76px; gap:8px; align-items:center; padding:6px 4px; font-family:var(--num); font-size:14px; font-weight:600; color:#e6eefb; }
+  .frow2 + .frow2 { border-top:1px solid rgba(160,190,230,.12); } .frow2 b { color:#fff; } .frow2 .dst { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .frow2 .tm { color:#dbe7f7; text-align:right; }
+  .chip { justify-self:end; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:6px; white-space:nowrap; }
+  .chip.board { background:#16a34a; color:#fff; } .chip.ok { color:#4ade80; } .chip.info { color:#7dd3fc; } .chip.warn { background:rgba(251,191,36,.22); color:#fde68a; } .chip.bad { background:rgba(248,113,113,.25); color:#fecaca; } .chip.dim { color:var(--gl-mut); }
+  #oc-gates { padding-bottom:12px; } #oc-gates .gu { display:flex; justify-content:space-between; padding:0 14px; font-family:var(--num); font-size:15px; font-weight:600; color:#dbe7f7; } #oc-gates .gu b { font-size:20px; color:#fff; }
+  #oc-gates .gseg { display:flex; gap:3px; margin:6px 14px 10px; height:14px; } #oc-gates .gseg i { display:block; flex:1; border-radius:3px; }
+  #oc-gates .lg { display:grid; grid-template-columns:1fr 1fr; gap:6px 10px; padding:0 14px; font-family:var(--num); font-size:13px; font-weight:600; color:#dbe7f7; }
+  #oc-gates .lg i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  .c-use { background:#34d399; } .c-board { background:#38bdf8; } .c-turn { background:#fbbf24; } .c-free { background:#64748b; }
+  #oc-mini { position:absolute; left:10px; bottom:10px; width:288px; padding:8px; z-index:11; box-sizing:border-box; }
+  #oc-mini.big { width:536px; } #oc-mini canvas { display:block; width:100%; height:auto; border-radius:8px; cursor:crosshair; }
+  #oc-mini .north { position:absolute; top:14px; left:14px; width:26px; height:34px; border-radius:13px; background:rgba(15,23,42,.6); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:9px; line-height:1; pointer-events:none; }
+  #oc-mini .north b { font-family:var(--num); font-size:12px; }
+  #oc-mini .mb { width:28px; height:28px; border-radius:8px; background:rgba(15,23,42,.6) !important; color:#fff !important; border:1px solid rgba(255,255,255,.25) !important; font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  #oc-mini .exp { position:absolute; top:14px; right:14px; } #oc-mini .zm { position:absolute; left:14px; bottom:14px; display:flex; flex-direction:column; gap:2px; }
+  #oc-mini select { position:absolute; right:14px; bottom:14px; background:rgba(15,23,42,.75); color:#fff; border:1px solid rgba(255,255,255,.25); border-radius:8px; font-family:var(--num); font-weight:700; font-size:13px; padding:4px 6px; }
+  #oc-dock { position:absolute; left:50%; bottom:10px; transform:translateX(-50%); padding:6px; z-index:11; border-radius:16px; }
+  #oc-dock .buildbar { display:flex !important; flex-direction:row !important; gap:4px; background:none !important; border:none !important; box-shadow:none !important; padding:0 !important; position:static !important; transform:none !important; backdrop-filter:none !important; }
+  #oc-dock .cat, #oc-dock .cat:nth-child(n) { width:86px !important; height:72px !important; border-radius:12px !important; display:flex !important; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+    background:transparent !important; border:1px solid transparent !important; box-shadow:none !important; position:relative; }
+  #oc-dock .cat::after { display:none !important; } #oc-dock .cat + .cat::before { content:''; position:absolute; left:-3px; top:14px; bottom:14px; width:1px; background:rgba(160,190,230,.16); }
+  #oc-dock .cat .em { font-size:26px !important; width:auto !important; height:auto !important; background:none !important; box-shadow:none !important; }
+  #oc-dock .cat .nm { display:block !important; font-family:var(--num); font-weight:600; font-size:14px; color:#e6eefb; position:static !important; opacity:1 !important; }
+  #oc-dock .cat:nth-child(n):hover { background:rgba(255,255,255,.07) !important; }
+  #oc-dock .cat:nth-child(n).open, #oc-dock .cat:nth-child(n).active { background:linear-gradient(180deg,#4f8ff7,#2563eb) !important; border-color:rgba(147,197,253,.8) !important; box-shadow:0 0 18px rgba(59,130,246,.6) !important; }
+  #oc-dock .cat.open .nm, #oc-dock .cat.active .nm { color:#fff; }
+  body.oc .flyout { left:50% !important; right:auto !important; top:auto !important; bottom:100px !important; transform:translateX(-50%) !important; width:min(560px, 60vw) !important; max-height:calc(100vh - 220px) !important; }
+  body.oc .insp { right:338px !important; left:auto !important; top:76px !important; transform:none !important; }
+  body.oc #alerts-pop, body.oc #info-pop, body.oc #ledger { left:288px !important; right:auto !important; top:76px !important; bottom:auto !important; transform:none !important; }
+  body.oc .corner.bc { bottom:100px !important; } body.oc #fps { top:70px !important; bottom:auto !important; right:12px !important; }
+  body.oc #banner { top:76px !important; }
+  @media (max-width: 1580px) { .oc-tab { padding:8px 10px; font-size:14px; gap:6px; } #oc-logo .t1 { font-size:24px; } #oc-logo .t2 { font-size:11px; } #oc-time #ui-clock { font-size:24px; } }
+  @media (max-width: 1380px) { .oc-tab { padding:7px 9px; font-size:13.5px; } #oc-logo > div:last-child { display:none; } #oc-logo { padding-right:2px; } #oc-dock .cat, #oc-dock .cat:nth-child(n) { width:70px !important; height:64px !important; } #oc-right { width:288px; } #oc-left { width:250px; } }
+  @media (max-width: 1220px) { .oc-tab { font-size:0; gap:0; padding:8px 10px; } .oc-tab .i { font-size:17px; } #oc-logo > div:last-child { display:none; } #oc-dock .cat .nm { font-size:12px !important; } }
 </style>
 </head>
 <body>
@@ -748,13 +842,13 @@
     <button class="btn mbtn" id="m-new"><span class="mi">🏗️</span><span><b>Start new airport</b><small>Normal mode · no tutorial · every mode unlocked</small></span></button>
     <button class="btn mbtn" id="m-load"><span class="mi">🎓</span><span><b>Load scenario</b><small>Starts with the tutorial · other modes unlock when you finish or skip it</small></span></button>
     <button class="btn mbtn" id="m-prefs"><span class="mi">⚙️</span><span><b>Preferences</b><small>System, sound, performance, controls</small></span></button>
-    <div class="ver">Alpha 0.9.1 · made with Three.js · click anywhere to start the music</div>
+    <div class="ver">Alpha 0.10.0 · made with Three.js · click anywhere to start the music</div>
   </div>
 </div>
 <!-- ===================== PREFERENCES ===================== -->
 <div id="prefs" class="pill">
   <div class="ct-head"><span style="font-size:22px">⚙️</span><span class="ttl">Preferences</span><button class="btn icon-btn" id="p-close">✕</button></div>
-  <div class="ptabs"><button class="btn ptab on" data-pt="system">🖥️ System</button><button class="btn ptab" data-pt="sound">🔊 Sound</button><button class="btn ptab" data-pt="perf">🎨 Graphics &amp; performance</button><button class="btn ptab" data-pt="controls">🖱️ Controls</button></div>
+  <div class="ptabs"><button class="btn ptab on" data-pt="system">🖥️ System</button><button class="btn ptab" data-pt="sound">🔊 Sound</button><button class="btn ptab" data-pt="perf">⚡ Graphics &amp; performance</button><button class="btn ptab" data-pt="controls">🖱️ Controls</button></div>
   <div class="psec on" data-ps="system">
     <label class="prow"><span>Night mode</span><input type="checkbox" data-pref="night"></label>
     <label class="prow"><span>Interface size</span><select data-pref="uiScale"><option value="0.85">Small</option><option value="1">Normal</option><option value="1.15">Large</option></select></label>
@@ -771,8 +865,12 @@
   </div>
   <div class="psec" data-ps="perf">
     <label class="prow"><span>🎞️ Tilt-shift (miniature look)</span><input type="checkbox" data-pref="tilt"></label>
-    <label class="prow"><span>Graphics quality</span><select data-pref="quality"><option value="low">Low — fastest</option><option value="medium">Medium</option><option value="high">High — sharpest</option></select></label>
-    <div class="pnote">Low: no shadows, lower resolution, no tilt-shift. High: sharper image and shadows, needs a good GPU.</div>
+    <div class="prow" style="display:block"><span>⚡ Performance</span> <b id="perf-fps" style="float:right;font-variant-numeric:tabular-nums">— fps</b>
+      <select data-pref="quality" id="perf-select" hidden><option value="low">Low</option><option value="medium">Mid</option><option value="high">High</option></select>
+      <div class="perf-seg"><button class="btn perf-opt" data-q="low"><b>Low</b><small>Older Macs &amp; laptops<br>30 fps cap · no shadows · no bloom · fewer trees</small></button>
+        <button class="btn perf-opt" data-q="medium"><b>Mid</b><small>Most computers<br>Light shadows · bloom · 2× anti-aliasing</small></button>
+        <button class="btn perf-opt" data-q="high"><b>High</b><small>Recent GPU<br>Sharp shadows · Retina · 4× anti-aliasing</small></button></div></div>
+    <div class="pnote">If the game stutters, pick Low. The change applies right away and is remembered.</div>
   </div>
   <div class="psec" data-ps="controls">
     <label class="prow"><span>Zoom speed</span><input type="range" min="0.4" max="2.5" step="0.1" data-pref="zoom"></label>
@@ -1140,6 +1238,7 @@ addEventListener('pointerdown', () => { if (Music.enabled && !Music.playing) Mus
 // =============================================================================
 const container = document.getElementById('canvas-container');
 const scene = new THREE.Scene();
+{ const _rm = scene.remove.bind(scene); scene.remove = (...objs) => { objs.forEach(o => o?.traverse?.(c => { if (c.userData?.baked) c.geometry.dispose(); })); return _rm(...objs); }; }   // libère les maillages fusionnés
 const COLORS = {
   skyClear: new THREE.Color(0xf1cfa6), skyStorm: new THREE.Color(0x56667a),
   skyTop: new THREE.Color(0x5f93cc), skyMid: new THREE.Color(0xf2d3ae), skyBot: new THREE.Color(0xffb36e),
@@ -1152,7 +1251,7 @@ Object.assign(COLORS, {
   skyNight: new THREE.Color(0x0e1729), skyTopN: new THREE.Color(0x050b1c), skyMidN: new THREE.Color(0x13213d), skyBotN: new THREE.Color(0x2c2a48),
   fogNight: new THREE.Color(0x111a2e), moon: new THREE.Color(0x8fa8e0), waterNight: new THREE.Color(0x3a4a66),
 });
-const LIGHT = { sun: 4.6, hemi: 0.3, fog: 0.0015, fogStorm: 0.011, fogNight: 0.0058 };
+const LIGHT = { sun: 4.6, hemi: 0.3, fog: 0.0011, fogStorm: 0.011, fogNight: 0.0058 };
 // Matériaux partagés allumés la nuit (phares, feux de navigation…) — intensité pilotée par WORLD.setNight
 const NIGHT = {
   head: new THREE.MeshStandardMaterial({ color: 0xfef9c3, roughness: 0.3, emissive: 0xfff1b8, emissiveIntensity: 0 }),
@@ -1164,8 +1263,8 @@ const NIGHT = {
 scene.background = COLORS.skyClear.clone();
 scene.fog = new THREE.FogExp2(COLORS.fogClear.clone(), LIGHT.fog);
 
-const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.5, 340);
-camera.position.set(-34, 64, 62);
+const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.5, 760);
+camera.position.set(-52, 104, 98);
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setSize(innerWidth, innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
@@ -1178,8 +1277,8 @@ container.appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.06;
-controls.target.set(3, 0, -3);
-controls.minDistance = 12; controls.maxDistance = 115;
+controls.target.set(2, 0, -6);
+controls.minDistance = 12; controls.maxDistance = 210;
 controls.enableZoom = false;   // zoom maison : vitesse adaptée souris ET trackpad
 renderer.domElement.addEventListener('wheel', e => {
   e.preventDefault();
@@ -1196,9 +1295,9 @@ controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, R
 // Lumière dorée de fin d'après-midi (soleil bas à l'ouest, ombres longues)
 const hemi = new THREE.HemisphereLight(0xffe3c2, 0x4a5e40, LIGHT.hemi); scene.add(hemi);
 const sun = new THREE.DirectionalLight(COLORS.sunClear.clone(), LIGHT.sun);
-sun.position.set(-58, 27, -16); sun.castShadow = true;
+sun.position.set(-87, 40, -24); sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
-Object.assign(sun.shadow.camera, { near: 5, far: 180, left: -62, right: 62, top: 58, bottom: -58 });
+Object.assign(sun.shadow.camera, { near: 5, far: 260, left: -95, right: 95, top: 82, bottom: -82 });
 sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
 sun.shadow.camera.updateProjectionMatrix();   // sans ça, les ombres ne couvrent qu'une petite zone
 scene.add(sun);
@@ -1229,18 +1328,19 @@ const ENV = (() => {
 const TiltShiftShader = {
   uniforms: {
     tDiffuse: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uFocus: { value: 0.5 }, uBand: { value: 0.17 },
-    uMax: { value: 6.0 }, uSat: { value: 1.15 }, uVig: { value: 0.5 }, uOn: { value: 1 },
+    uMax: { value: 6.0 }, uSat: { value: 1.15 }, uVig: { value: 0.5 }, uOn: { value: 1 }, uN: { value: 16 },
   },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
   fragmentShader: `
-    uniform sampler2D tDiffuse; uniform vec2 uRes; uniform float uFocus, uBand, uMax, uSat, uVig, uOn; varying vec2 vUv;
+    uniform sampler2D tDiffuse; uniform vec2 uRes; uniform float uFocus, uBand, uMax, uSat, uVig, uOn, uN; varying vec2 vUv;
     void main(){
       vec4 c = texture2D(tDiffuse, vUv);
       float amt = smoothstep(uBand, uBand + 0.32, abs(vUv.y - uFocus)) * uMax * uOn;
       if (amt > 0.05) {
         vec2 px = amt / uRes; vec4 acc = c; float tot = 1.0;
         for (int i = 0; i < 16; i++) {
-          float a = float(i) * 2.39996; float r = sqrt(float(i) + 0.5) / 4.0;
+          if (float(i) >= uN) break;
+          float a = float(i) * 2.39996; float r = sqrt(float(i) + 0.5) / sqrt(uN);
           acc += texture2D(tDiffuse, vUv + vec2(cos(a), sin(a)) * r * px); tot += 1.0;
         }
         c = acc / tot;
@@ -1282,7 +1382,37 @@ const shadowed = (m, cast = true, recv = true) => { m.castShadow = cast; m.recei
 // 4. ENTITY FACTORY — chaque entité = THREE.Group (pivot y=0) + enfant "model"
 //    swapModel(root, gltf.scene) remplace la primitive par un modèle Blender baké.
 // =============================================================================
+// Personnages, véhicules et avions : les pièces fixes (même matériau mat, sans texture ni émissif) sont fusionnées
+// en un seul maillage à couleurs par sommet → 1 appel de dessin au lieu de 10-30 par entité (perf vieux Mac).
+const BAKE_MAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.05, envMapIntensity: 0.5 });
+const BAKE_KINDS = new Set(['passenger', 'car', 'airplane', 'staff_baggage', 'staff_fuel', 'staff_catering', 'staff_bus', 'staff_tug']);
+const BAKE_SKIP = new Set(['legL', 'legR', 'armL', 'armR', 'gem', 'tool', 'wandL', 'wandR']);
+function bakeColors(g) {
+  const list = g.children.filter(m => m.isMesh && !m.isInstancedMesh && !BAKE_SKIP.has(m.name) && !/^bag\d/.test(m.name) && !m.children.length && m.visible
+    && m.material && !Array.isArray(m.material) && m.material.isMeshStandardMaterial && !m.material.transparent && !m.material.map
+    && !(m.material.emissiveIntensity > 0 && (m.material.emissive.r + m.material.emissive.g + m.material.emissive.b) > 0)
+    && m.geometry.attributes.normal);
+  if (list.length < 2) return;
+  let nv = 0, ni = 0; list.forEach(m => { const ge = m.geometry; nv += ge.attributes.position.count; ni += ge.index ? ge.index.count : ge.attributes.position.count; });
+  const P = new Float32Array(nv * 3), N = new Float32Array(nv * 3), C = new Float32Array(nv * 3), I = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
+  let vo = 0, io = 0; const v = new THREE.Vector3(), nm = new THREE.Matrix3();
+  for (const m of list) {
+    m.updateMatrix(); nm.getNormalMatrix(m.matrix); const ge = m.geometry, pa = ge.attributes.position, na = ge.attributes.normal, col = m.material.color;
+    for (let i = 0; i < pa.count; i++) {
+      v.fromBufferAttribute(pa, i).applyMatrix4(m.matrix); P[(vo + i) * 3] = v.x; P[(vo + i) * 3 + 1] = v.y; P[(vo + i) * 3 + 2] = v.z;
+      v.fromBufferAttribute(na, i).applyMatrix3(nm).normalize(); N[(vo + i) * 3] = v.x; N[(vo + i) * 3 + 1] = v.y; N[(vo + i) * 3 + 2] = v.z;
+      C[(vo + i) * 3] = col.r; C[(vo + i) * 3 + 1] = col.g; C[(vo + i) * 3 + 2] = col.b;
+    }
+    if (ge.index) for (let i = 0; i < ge.index.count; i++) I[io++] = ge.index.getX(i) + vo; else for (let i = 0; i < pa.count; i++) I[io++] = i + vo;
+    vo += pa.count;
+  }
+  const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.BufferAttribute(P, 3)); bg.setAttribute('normal', new THREE.BufferAttribute(N, 3)); bg.setAttribute('color', new THREE.BufferAttribute(C, 3)); bg.setIndex(new THREE.BufferAttribute(I, 1));
+  bg.computeBoundingSphere();
+  const baked = new THREE.Mesh(bg, BAKE_MAT); baked.castShadow = true; baked.receiveShadow = true; baked.userData.baked = true;
+  list.forEach(m => g.remove(m)); g.add(baked);
+}
 function wrapEntity(kind, model) {
+  if (BAKE_KINDS.has(kind) || STAFF_LOOK?.[kind]) { try { bakeColors(model); } catch (e) { console.warn('bake', kind, e); } }
   const root = new THREE.Group();
   const def = CATALOG[kind];
   root.name = kind;
@@ -1744,10 +1874,10 @@ const WORLD = (() => {
     fragmentShader: `uniform vec3 top, mid, bot; varying vec3 vP;
       void main(){ float h = vP.y; vec3 c = h > 0.1 ? mix(mid, top, smoothstep(0.1, 0.65, h)) : mix(bot, mid, smoothstep(-0.08, 0.1, h)); gl_FragColor = vec4(c, 1.0); }`,
   });
-  W.sky = add(new THREE.Mesh(new THREE.SphereGeometry(300, 32, 16), skyMat));
+  W.sky = add(new THREE.Mesh(new THREE.SphereGeometry(620, 32, 16), skyMat));
 
   // ---------------------------------------------------------------- presqu'île organique
-  const ISL = { cx: 1, cz: -1, rx: 47, rz: 40 };
+  const ISL = { cx: 2, cz: -4, rx: 84, rz: 64 };   // île agrandie (v0.10) — l'aéroport jouable reste au centre
   const islandPt = (t, off = 0) => {
     const c = Math.cos(t), s = Math.sin(t);
     const sx = Math.sign(c) * Math.pow(Math.abs(c), 0.5), sz = Math.sign(s) * Math.pow(Math.abs(s), 0.5);
@@ -1760,14 +1890,18 @@ const WORLD = (() => {
   const flat = (geo, m, y) => { const o = new THREE.Mesh(geo, m); o.rotation.x = -Math.PI / 2; o.position.y = y; o.receiveShadow = true; return add(o); };
 
   // Océan : dégradé turquoise près des côtes → bleu profond au large
-  const oceanGeo = new THREE.PlaneGeometry(460, 460, 70, 70), col = [], P = oceanGeo.attributes.position;
+  const oceanGeo = new THREE.PlaneGeometry(1300, 1300, 90, 90), col = [], P = oceanGeo.attributes.position;
   const near = new THREE.Color(0x26a2b8), far = new THREE.Color(0x14497e), tmp = new THREE.Color();
-  for (let i = 0; i < P.count; i++) { const d = Math.hypot((P.getX(i) - 1) / 1.2, P.getY(i) - 1); tmp.copy(near).lerp(far, Math.pow(clamp((d - 40) / 120, 0, 1), 0.7)); col.push(tmp.r, tmp.g, tmp.b); }
+  for (let i = 0; i < P.count; i++) { const d = Math.hypot((P.getX(i) - 1) / 1.2, P.getY(i) - 1); tmp.copy(near).lerp(far, Math.pow(clamp((d - 75) / 120, 0, 1), 0.7)); col.push(tmp.r, tmp.g, tmp.b); }
   oceanGeo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   W.waterMat = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.1, metalness: 0.3, envMapIntensity: 1.2 });
   flat(oceanGeo, W.waterMat, -0.6);
   flat(new THREE.ShapeGeometry(toShape(outline(11))), new THREE.MeshStandardMaterial({ color: 0x5cc4c0, transparent: true, opacity: 0.45, depthWrite: false, roughness: 0.2 }), -0.53);
   flat(new THREE.ShapeGeometry(toShape(outline(5.5))), new THREE.MeshStandardMaterial({ color: 0xa6e8da, transparent: true, opacity: 0.4, depthWrite: false, roughness: 0.2 }), -0.5);
+  { // Écume au bord de la plage (anneau entre deux contours)
+    const sh = toShape(outline(5.2)); sh.holes.push(new THREE.Path(outline(3.6).map(p => new THREE.Vector2(p.x, -p.z))));
+    flat(new THREE.ShapeGeometry(sh), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, depthWrite: false, roughness: 0.4 }), -0.46);
+  }
   const extr = (shape, depth, bt, bs, m, top) => {
     const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: bt, bevelSize: bs, bevelSegments: 4, curveSegments: 6 });
     const o = new THREE.Mesh(g, m); o.rotation.x = -Math.PI / 2; o.position.y = top - depth - bt; o.receiveShadow = true; return add(o);
@@ -1776,7 +1910,7 @@ const WORLD = (() => {
   extr(toShape(outline(0)), 0.5, 0.3, 0.9, new THREE.MeshStandardMaterial({ color: 0xffffff, map: grassTex, roughness: 0.95 }), 0.15); // herbe
 
   // Collines boisées (coin nord-est comme sur la référence)
-  W.hills = [{ x: 43, z: -31, r: 6.5, h: 4.2 }, { x: 45.5, z: -17, r: 5.5, h: 2.8 }, { x: 31, z: -40, r: 5, h: 2.4 }, { x: -39, z: 27, r: 7, h: 2.6 }];
+  W.hills = [{ x: 31, z: -40, r: 5, h: 2.4 }, { x: -62, z: 40, r: 10, h: 3.6 }, { x: 74, z: -54, r: 12, h: 4.5 }, { x: 46, z: -62, r: 8, h: 3 }, { x: -39, z: 27, r: 7, h: 2.6 }];
   const hillMat = mat(0x4f7d39, 0.95);
   W.hills.forEach(h => { const m = shadowed(new THREE.Mesh(new THREE.SphereGeometry(1, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), hillMat)); m.scale.set(h.r, h.h, h.r); m.position.set(h.x, 0.1, h.z); add(m); });
   const hillY = (x, z) => W.hills.reduce((m, h) => { const d = Math.hypot(x - h.x, z - h.z) / h.r; return Math.max(m, d < 1 ? h.h * Math.sqrt(1 - d * d) : 0); }, 0);
@@ -1786,12 +1920,16 @@ const WORLD = (() => {
   const lights = [];
   [W.RW_ARR, W.RW_DEP].forEach(zPos => {
     const g = add(new THREE.Group()); g.position.set(-2, 0.21, zPos);
-    box(64, 0.06, 6.5, asphalt, 0, 0, 0, g);
-    [-3.1, 3.1].forEach(z => box(64, 0.065, 0.12, white, 0, 0.002, z, g));
-    for (let x = -26; x <= 26; x += 3.2) box(1.8, 0.07, 0.2, white, x, 0.003, 0, g);
-    [-30.4, 30.4].forEach(ex => { for (let z = -2.6; z <= 2.65; z += 0.5) box(1.6, 0.07, 0.24, white, ex, 0.003, z, g); });
-    [-24, 24].forEach(ax => [-1, 1].forEach(s => box(3, 0.07, 0.6, white, ax, 0.003, s * 1.4, g)));
-    for (let x = -33.5; x <= 29.6; x += 3) lights.push([x, zPos + 3.45], [x, zPos - 3.45]);
+    box(128, 0.06, 6.5, asphalt, 0, 0, 0, g);   // v0.10 : pistes prolongées (visuel ; la simulation utilise toujours le tronçon central)
+    [-3.1, 3.1].forEach(z => box(128, 0.065, 0.12, white, 0, 0.002, z, g));
+    for (let x = -57; x <= 57; x += 3.2) box(1.8, 0.07, 0.2, white, x, 0.003, 0, g);
+    [-62.4, 62.4].forEach(ex => { for (let z = -2.6; z <= 2.65; z += 0.5) box(1.6, 0.07, 0.24, white, ex, 0.003, z, g); });
+    [-54, -46, 46, 54].forEach(ax => [-1, 1].forEach(s => box(3, 0.07, 0.6, white, ax, 0.003, s * 1.4, g)));
+    { const c = document.createElement('canvas'); c.width = 128; c.height = 64; const x2 = c.getContext('2d'); x2.fillStyle = '#fff'; x2.font = '900 54px Nunito, sans-serif'; x2.textAlign = 'center'; x2.textBaseline = 'middle';
+      const num = zPos === W.RW_ARR ? ['09R', '27L'] : ['09L', '27R'];
+      num.forEach((t, k) => { x2.clearRect(0, 0, 128, 64); x2.fillText(t, 64, 34); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(4, 2), new THREE.MeshStandardMaterial({ map: tx, transparent: true, depthWrite: false, roughness: 0.7 })); m.rotation.x = -Math.PI / 2; m.rotation.z = k ? Math.PI / 2 : -Math.PI / 2; m.position.set(k ? 58.5 : -58.5, 0.04, 0); g.add(m); tx.image = (() => { const cc = document.createElement('canvas'); cc.width = 128; cc.height = 64; cc.getContext('2d').drawImage(c, 0, 0); return cc; })(); }); }
+    for (let x = -65.5; x <= 61.6; x += 3) lights.push([x, zPos + 3.45], [x, zPos - 3.45]);
   });
   asphaltTex.repeat.set(8, 1);
   const lightMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 6, 4), new THREE.MeshStandardMaterial({ color: 0xfff7d6, emissive: 0xffc46b, emissiveIntensity: 1.4 }), lights.length);
@@ -2278,7 +2416,70 @@ const WORLD = (() => {
   // ---------------------------------------------------------------- forêt instanciée (des centaines d'arbres ronds)
   const trees = [];
   const addTree = (x, z, s) => trees.push({ x, z, s, y: 0.15 + hillY(x, z) });
+  // ---------------------------------------------------------------- extension de l'île (décor, hors simulation)
+  // Pistes prolongées, taxiway parallèle nord, aire de stationnement éloignée, base de maintenance, cargo, carburant, parkings, routes, montagnes.
+  {
+    const steelM = mat(0xd5d9de, 0.42, 0.45), darkM = mat(0x3b4350, 0.6), whiteM = mat(0xf3f4f6, 0.55), bundM = mat(0xb9b2a5, 0.9);
+    const hangar = (x, z, L, r) => {
+      const h = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(r, r, L, 26, 1, true, -Math.PI / 2, Math.PI), steelM)); h.rotation.x = -Math.PI / 2; h.position.set(x, 0.2, z); add(h);
+      box(r * 2, r * 0.95, 0.2, darkM, x, 0.2 + r * 0.47, z - L / 2, null, true);
+      box(r * 1.7, 0.3, 0.22, W.litGlass, x, 0.2 + r * 0.98, z - L / 2 - 0.02);
+      const back = new THREE.Mesh(new THREE.CircleGeometry(r, 20, 0, Math.PI), steelM); back.position.set(x, 0.2, z + L / 2); back.rotation.y = Math.PI; add(back);
+    };
+    const decorPlane = (livery, x, z, yaw) => { const p = makeAirplane(livery).children[0]; p.position.set(x, 0.22, z); p.rotation.y = yaw; p.name = 'decorPlane'; add(p); return p; };
+    const taxi = (pts, w = 2.6) => { ribbon(pts, w, 0.215, taxiMat, 0.6); ribbon(pts, 0.14, 0.222, lineMat, 0.6); };
+    // Taxiway parallèle au nord des pistes, raccordé aux extrémités
+    taxi([[-60, -46], [-20, -46], [20, -46], [56, -46]]);
+    taxi([[-60, -46], [-66, -44], [-69, -39], [-68, -33.5], [-64, -31]]);
+    taxi([[56, -46], [62, -44], [65, -39], [64, -33.5], [60, -31]]);
+    [-44, -8].forEach(x => taxi([[x, -46], [x, -34.3]], 2.2));
+    // Aire de stationnement éloignée (nord-ouest) avec avions aux couleurs variées
+    slab(rrShape(-58, 48, -14, 62, 2), concreteMat, 0.2);
+    taxi([[-12, -46], [-12, -49.5], [-14.5, -52]], 2.2);
+    [[0x7c3aed, -50], [0xf472b6, -39], [0x0ea5e9, -28], [0xf97316, -16.5]].forEach(([c, x]) => { decorPlane(c, x, -54.5, Math.PI / 2); box(0.14, 0.02, 7, yellow, x, 0.206, -55); });
+    // Sud-ouest : base de maintenance (hangars) reliée à la boucle ouest
+    slab(rrShape(-80, 2, -47, 17, 2), concreteMat, 0.2);
+    taxi([[-37, -19], [-41, -17.5], [-47.5, -15], [-52, -14]]);
+    hangar(-58, 6, 11, 4.6); hangar(-70, 6, 11, 4.6);
+    decorPlane(0x16a34a, -64, -9.5, -Math.PI / 2);
+    // Est : terminal cargo + avions cargo
+    slab(rrShape(44, 3, 80, 17, 2), concreteMat, 0.2);
+    taxi([[34, -19], [38, -17.5], [43, -15.5], [48, -14]]);
+    box(30, 4, 6, whiteM, 63, 2.2, 0.5, null, true); box(30.6, 0.3, 6.6, steelM, 63, 4.35, 0.5, null, true);
+    box(28, 0.6, 0.1, W.litGlass, 63, 3.4, -2.56);
+    [54, 63, 72].forEach(x => box(4.2, 2.8, 0.15, darkM, x, 1.6, -2.58));
+    [[0xeab308, 52], [0xa855f7, 62.5], [0x22c55e, 73]].forEach(([c, x]) => { decorPlane(c, x, -9.2, -Math.PI / 2); box(0.14, 0.02, 6, yellow, x, 0.206, -6.5); });
+    { const uld = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.8, 0.9), mat(0xc9ced6, 0.5, 0.3), 20); let k = 0; const q4 = new THREE.Matrix4();
+      for (let c = 0; c < 20; c++) { q4.makeTranslation(48.2 + c * 1.05, 0.62, -3.6 + (c % 2) * 0); uld.setMatrixAt(k++, q4); } uld.count = 0; add(uld); }
+    // Dépôt de carburant (entre le cargo et l'avenue)
+    slab(rrShape(48, -12.6, 78, -4.4, 1.5), concreteMat, 0.2);
+    [[52, 8.5], [57.5, 8.5], [63, 8.5], [68.5, 8.5], [74, 8.5]].forEach(([x, z]) => { cyl(2.1, 2.1, 2.8, whiteM, x, 1.6, z, 24).castShadow = true; cyl(2.15, 1.9, 0.35, steelM, x, 3.15, z, 24); });
+    [[63, 4.9], [63, 12.1]].forEach(([x, z]) => box(29, 0.45, 0.3, bundM, x, 0.42, z)); [[48.6, 8.5], [77.4, 8.5]].forEach(([x, z]) => box(0.3, 0.45, 7.4, bundM, x, 0.42, z));
+    // Parking longue durée (voitures instanciées : 2 appels de dessin)
+    slab(rrShape(20, -33, 44, -21, 1.5), roadMat, 0.2);
+    { const n = 48, bodyI = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.42, 0.78), new THREE.MeshStandardMaterial({ roughness: 0.4, metalness: 0.3 }), n), cabI = new THREE.InstancedMesh(new THREE.BoxGeometry(0.75, 0.34, 0.7), mat(0x334155, 0.25, 0.4), n);
+      const q4 = new THREE.Matrix4(), cc = new THREE.Color(); let k = 0;
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 16; c++) { if (Math.random() < 0.18) continue; const x = 21.5 + c * 1.4, z = 23.5 + r * 3.6;
+        q4.makeRotationY(Math.PI / 2).setPosition(x, 0.47, z); bodyI.setMatrixAt(k, q4); q4.makeRotationY(Math.PI / 2).setPosition(x, 0.82, z + 0.12); cabI.setMatrixAt(k, q4);
+        bodyI.setColorAt(k, cc.set(pick([0xef4444, 0x3b82f6, 0xf59e0b, 0x10b981, 0xf8fafc, 0x94a3b8, 0x1f2937]))); k++; }
+      bodyI.count = cabI.count = k; bodyI.castShadow = true; add(bodyI); add(cabI);
+      for (let r = 0; r < 3; r++) box(22.4, 0.012, 0.1, white, 32, 0.206, 25.3 + r * 3.6); }
+    // Routes : prolongement de l'avenue + boucle côtière sud
+    box(40, 0.06, 3.2, roadMat, -58, 0.18, 15.0); box(40, 0.06, 3.2, roadMat, 62, 0.18, 15.0);
+    W.coastRoad = [[-76, 15], [-76, 30], [-62, 45], [-20, 51], [20, 51], [62, 45], [80, 30], [80, 15]];
+    ribbon(W.coastRoad, 3.0, 0.19, roadMat, 0.8);
+    ribbon([[32, 16.6], [32, 21]], 2.6, 0.19, roadMat);
+    // Montagnes rocheuses au nord-est
+    const rock = new THREE.MeshStandardMaterial({ color: 0xa8987f, roughness: 1, flatShading: true });
+    W.peaks = [[74, -54, 8, 10], [64, -60, 6.5, 7.5], [82, -45, 5.5, 6.5]];
+    W.peaks.forEach(([x, z, r, h]) => { const m = shadowed(new THREE.Mesh(new THREE.ConeGeometry(r, h, 7, 2), rock)); m.position.set(x, h / 2 + 0.2, z); m.rotation.y = rand(0, 6); add(m); });
+  }
+  W.mapIsland = outline(0, 160).map(p => [p.x, p.z]); W.mapBeach = outline(3.2, 160).map(p => [p.x, p.z]);
+  const nearRoad = (x, z) => { const P = W.coastRoad; for (let i = 1; i < P.length; i++) { const [ax, az] = P[i - 1], [bx, bz] = P[i], dx = bx - ax, dz = bz - az, t = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz), 0, 1);
+    if (Math.hypot(x - ax - t * dx, z - az - t * dz) < 2.6) return true; } return false; };
   const EXCL = [
+    [-71, 67, -35.5, -18], [-71, 59, -49, -43], [-71, -58, -49, -28], [56, 67, -49, -28], [-60, -12, -63, -43], [-46, -6, -47, -33],   // pistes prolongées, taxiway nord, aire éloignée
+    [-82, -36, -20, 13.5], [33, 50, -20, -12], [42, 82, -19, 13.4], [19, 45, 20.5, 34.5], [-82, 86, 12.7, 17.6], [30.5, 33.5, 15, 21.5],   // maintenance, cargo, carburant, parking, avenue
     [-40, 37, -36, -3.4],   // pistes, taxiways, tarmac
     [-15, 17, -5, 12.9],    // terminal agrandi, dépose-minute
     [-24.5, -12, -4.6, 13.2], // dépose-bagages, Business Office + couloir, tapis
@@ -2290,16 +2491,17 @@ const WORLD = (() => {
     [-27, -12.6, 18, 28.4], // carburant sud
     [-42.5, -38.4, -3, 13], [41, 45.8, -3, 13.5], [-35, -12, -6.8, -3.4], // routes côtières, jetée
   ];
-  const excluded = (x, z) => EXCL.some(([x0, x1, z0, z1]) => x > x0 && x < x1 && z > z0 && z < z1);
+  const excluded = (x, z) => EXCL.some(([x0, x1, z0, z1]) => x > x0 && x < x1 && z > z0 && z < z1) || nearRoad(x, z) || W.peaks.some(([px, pz, r]) => Math.hypot(x - px, z - pz) < r + 0.5);
   const inner = outline(-1.6, 160);
-  for (let x = -46; x <= 50; x += 1.7) for (let z = -38; z <= 40; z += 1.7) {
+  for (let x = -84; x <= 88; x += 1.8) for (let z = -70; z <= 62; z += 1.8) {
     const px = x + rand(-0.7, 0.7), pz = z + rand(-0.7, 0.7);
     if (Math.random() < 0.08 || !inPoly(inner, px, pz) || excluded(px, pz)) continue;
     addTree(px, pz, rand(0.75, 1.3));
   }
   for (let z = 0.5; z <= 15; z += 1.5) addTree(30.8 + rand(-0.2, 0.2), z, rand(0.5, 0.7));      // haie parkings
   for (let x = -12; x <= 12; x += 3) if (Math.abs(x) > 3) addTree(x, 13.1, 0.45);                // alignement dépose-minute
-  const crown = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 7), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 }), trees.length * 2);
+  for (let i = trees.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [trees[i], trees[j]] = [trees[j], trees[i]]; }   // ordre aléatoire : la densité « Performance » éclaircit uniformément
+  const crown = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 9, 6), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 }), trees.length * 2);
   const greens = [0x2a5a2c, 0x346a2f, 0x40783a, 0x22502a, 0x4c8238, 0x2e6433, 0x55862f].map(c => new THREE.Color(c));
   const q = new THREE.Quaternion(), sc = V3(1, 1, 1), ps = V3(0, 0, 0); let k = 0;
   for (const t of trees) {
@@ -2308,7 +2510,7 @@ const WORLD = (() => {
     const a = rand(0, Math.PI * 2), o = t.s * 0.5;
     ps.set(t.x + Math.cos(a) * o, t.y + t.s * 1.55, t.z + Math.sin(a) * o); sc.setScalar(t.s * rand(0.55, 0.7)); m4.compose(ps, q, sc); crown.setMatrixAt(k, m4); crown.setColorAt(k++, c.clone().offsetHSL(0, 0, 0.05));
   }
-  crown.castShadow = crown.receiveShadow = true; add(crown);
+  crown.castShadow = crown.receiveShadow = true; add(crown); W.treeMesh = crown; W.treeMax = trees.length * 2;
   W.treeCount = trees.length;
 
   // ---------------------------------------------------------------- éclairage de nuit
@@ -2350,7 +2552,7 @@ const WORLD = (() => {
     lightMesh.material.emissiveIntensity = lerp(1.2, 4.5, n);
     W.glowMat.opacity = n * 0.95; W.poolMat.opacity = n * 0.55; W.nightGroup.visible = n > 0.01;
     W.stars.material.opacity = n * 0.9; W.stars.visible = n > 0.01;
-    W.nightLights.forEach(l => l.intensity = l.userData.I * n);
+    W.nightLights.forEach(l => { l.intensity = l.userData.I * n; l.visible = n > 0.01 && W.pointLightsOK !== false; });
     NIGHT.head.emissiveIntensity = n * 3; NIGHT.navR.emissiveIntensity = NIGHT.navG.emissiveIntensity = 0.3 + n * 3;
   };
 
@@ -4911,6 +5113,7 @@ const UI = {
   /** Clic sur une ligne du Terminal info : retrouve l'objet évoqué et y amène la caméra */
   feedGo(text, target) {
     SoundFX.pop(600); this.closeInspect();
+    if (target?.prefs) { Prefs.open(); document.querySelector('.ptab[data-pt="perf"]')?.click(); return; }
     if (target?.isVector3) { camFocus(target, 20); return; }
     const t = text.toLowerCase();
     const code = text.match(/\b([A-Z]{2}-\d{2,4})\b/)?.[1];
@@ -5015,7 +5218,7 @@ function setCutaway(open) {
 function setOfficeOpen(open) { if (State.officeOpen === open) return; State.officeOpen = open; SoundFX.whoosh(open); UI.$('cam-office').classList.toggle('on', open); }
 function setSpeed(s) { State.speed = s; SoundFX.pop(480); document.querySelectorAll('.sp[data-speed]').forEach(b => b.classList.toggle('on', +b.dataset.speed === s)); }
 const CAM_PRESETS = {
-  global: { pos: V3(-34, 64, 62), target: V3(3, 0, -3), roof: false },
+  global: { pos: V3(-52, 104, 98), target: V3(2, 0, -6), roof: false },
   tarmac: { pos: V3(-38, 24, 2), target: V3(-6, 0, -16), roof: false },
   parking: { pos: V3(6, 24, 36), target: V3(22, 0, 7), roof: false },
   interior: { pos: V3(-10, 20, 22), target: V3(1.5, 0.8, 2.5), roof: true },
@@ -5148,22 +5351,62 @@ const TrafficOverlay = {   // touche B : chemins en direct des avions, véhicule
 // =============================================================================
 // 15. PRÉFÉRENCES (sauvegardées dans le navigateur) + MENU PRINCIPAL
 // =============================================================================
+// Niveaux de performance (Settings › Performance) — Low vise les vieux Mac (Intel HD 4000 / GT 650M)
+const PERF = {
+  TIERS: {
+    low:    { pr: () => Math.min(devicePixelRatio, 1) * 0.8, shadow: 0,    soft: false, bloom: false, msaa: 0, tiltN: 6,  trees: 0.4,  lights: false, fpsCap: 30, label: 'Low' },
+    medium: { pr: () => Math.min(devicePixelRatio, 1),       shadow: 1024, soft: false, bloom: true,  msaa: 2, tiltN: 10, trees: 0.75, lights: true,  fpsCap: 0,  label: 'Mid' },
+    high:   { pr: () => Math.min(devicePixelRatio, 2),       shadow: 4096, soft: true,  bloom: true,  msaa: 4, tiltN: 16, trees: 1,    lights: true,  fpsCap: 0,  label: 'High' },
+  },
+  tier: null, fpsCap: 0, lastDraw: 0, n: 0, t0: 0, fps: 60, slowFor: 0, warned: false,
+  apply(key) {
+    const T = this.TIERS[key] || this.TIERS.medium; if (this.tier === key) return; this.tier = key;
+    const pr = T.pr(); if (renderer.getPixelRatio() !== pr) { renderer.setPixelRatio(pr); resize(); }
+    sun.castShadow = T.shadow > 0;
+    if (T.shadow && sun.shadow.mapSize.x !== T.shadow) { sun.shadow.mapSize.set(T.shadow, T.shadow); sun.shadow.map?.dispose(); sun.shadow.map = null; }
+    const type = T.soft ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
+    if (renderer.shadowMap.type !== type || renderer.shadowMap.enabled !== T.shadow > 0) {
+      renderer.shadowMap.type = type; renderer.shadowMap.enabled = T.shadow > 0;
+      scene.traverse(o => { const ms = o.material ? [].concat(o.material) : []; ms.forEach(m => m.needsUpdate = true); });
+    }
+    bloomPass.enabled = T.bloom; tiltPass.uniforms.uN.value = T.tiltN;
+    [composer.renderTarget1, composer.renderTarget2].forEach(rt => { if (rt && rt.samples !== T.msaa) { rt.samples = T.msaa; rt.dispose(); } });
+    if (WORLD.treeMesh) WORLD.treeMesh.count = Math.floor(WORLD.treeMax * T.trees / 2) * 2;
+    WORLD.pointLightsOK = T.lights; WORLD.night = -1; WORLD.setNight?.(State.nightW || 0);
+    this.fpsCap = T.fpsCap; this.slowFor = 0;
+    document.querySelectorAll('.perf-opt').forEach(b => b.classList.toggle('on', b.dataset.q === key));
+  },
+  /** Mesure les FPS ; propose le niveau Low si le jeu rame longtemps */
+  sample(now) {
+    this.n++; if (!this.t0) this.t0 = now;
+    if (now - this.t0 < 1000) return;
+    this.fps = this.n * 1000 / (now - this.t0); this.n = 0; this.t0 = now;
+    const el = document.getElementById('perf-fps'); if (el) el.textContent = Math.round(this.fps) + ' fps';
+    if (!Menu.started || document.hidden) return;
+    this.slowFor = this.fps < 24 && this.tier !== 'low' ? this.slowFor + 1 : 0;
+    if (this.slowFor >= 8 && !this.warned) { this.warned = true; UI.feed('⚡', 'The game is running slowly: switch Performance to Low in Settings', 'warn', { prefs: true }); }
+  },
+  /** Premier lancement : vieux GPU détectés → Low d'office */
+  guess() {
+    try { const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
+      const name = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '';
+      if (/HD Graphics (3000|4000|5000|5100|5200|6000)|Iris( Pro)? (Graphics )?(5100|5200|6100)|GeForce (GT|GTX) ?[3-7]\d\dM|Radeon (HD|Pro) ?[4-6]\d\d\dM|SwiftShader|llvmpipe/i.test(name)) return 'low';
+    } catch (e) {}
+    return 'medium';
+  },
+};
 const Prefs = {
   data: { tilt: true, night: false, uiScale: '1', fps: false, music: true, musicVol: 0.8, track: '0', sfx: true, sfxVol: 1, quality: 'medium', zoom: 1 },
-  load() { try { Object.assign(this.data, JSON.parse(localStorage.getItem('gaterush.prefs') || '{}')); } catch (e) {} },
+  load() { try { const raw = localStorage.getItem('gaterush.prefs'); if (raw) Object.assign(this.data, JSON.parse(raw)); else this.data.quality = PERF.guess(); } catch (e) {} },
   save() { try { localStorage.setItem('gaterush.prefs', JSON.stringify(this.data)); } catch (e) {} },
   apply() {
     const d = this.data;
-    State.tilt = d.tilt && d.quality !== 'low'; tiltPass.uniforms.uOn.value = State.tilt ? 1 : 0; UI.$('btn-tilt').style.opacity = State.tilt ? 1 : 0.5;
+    State.tilt = !!d.tilt; tiltPass.uniforms.uOn.value = State.tilt ? 1 : 0; UI.$('btn-tilt').style.opacity = State.tilt ? 1 : 0.5;
     if (!!d.night !== State.night) toggleNight(!!d.night);
     UI.$('hud').style.zoom = d.uiScale; UI.$('fps').hidden = !d.fps;
     if (d.music !== Music.enabled) Music.toggle(); Music.setVolume(+d.musicVol); if (+d.track !== Music.track) Music.setTrack(+d.track);
     SoundFX.muted = !d.sfx; SoundFX.setVolume(+d.sfxVol); UI.refreshSound();
-    const pr = { low: 1, medium: Math.min(devicePixelRatio, 1.5), high: Math.min(devicePixelRatio, 2) }[d.quality];
-    if (renderer.getPixelRatio() !== pr) { renderer.setPixelRatio(pr); resize(); }
-    const size = d.quality === 'high' ? 4096 : 2048;
-    sun.castShadow = d.quality !== 'low';
-    if (sun.shadow.mapSize.x !== size) { sun.shadow.mapSize.set(size, size); sun.shadow.map?.dispose(); sun.shadow.map = null; }
+    PERF.apply(d.quality);
   },
   sync() {   // panneau ← données
     document.querySelectorAll('[data-pref]').forEach(el => { const v = this.data[el.dataset.pref]; if (el.type === 'checkbox') el.checked = !!v; else el.value = v; });
@@ -5178,6 +5421,7 @@ const Prefs = {
     UI.$('p-close').onclick = UI.$('p-done').onclick = () => this.close();
     UI.$('p-menu').onclick = () => { this.close(); Menu.open(); };
     UI.$('btn-prefs').onclick = () => this.open();
+    document.querySelectorAll('.perf-opt').forEach(b => b.onclick = () => { this.data.quality = b.dataset.q; this.sync(); this.apply(); this.save(); SoundFX.pop(600); });
     this.load(); this.sync(); this.apply();
   },
   open() {   // garder les réglages rapides (boutons du HUD) en phase
@@ -5284,16 +5528,258 @@ document.getElementById('topleft').appendChild(document.getElementById('tutorial
   document.querySelector('#tp-clock .speeds').prepend(UI._undoBtn); UI._undoBtn.classList.add('ck-undo'); UI.refreshUndo(); $('btn-night').classList.add('ck-night'); $('btn-tilt').style.display = 'none'; document.body.appendChild($('btn-tilt'));
   document.querySelector('.viewbar').remove();
 }
+
+
+// Regroupement statique (v0.10) : fusionne les maillages fixes qui partagent un matériau → bien moins d'appels de dessin
+// (crucial sur les vieux Mac). Ne touche ni aux objets référencés par WORLD, ni aux objets nommés / porteurs de userData,
+// ni aux matériaux transparents ou multiples. Les groupes animés restent animés : la fusion se fait à l'intérieur de chaque groupe.
+function staticBatch(root, W) {
+  const keep = new Set(), seen = new Set(), special = new Set(NIGHT ? Object.values(NIGHT) : []);
+  const scan = (v, d) => { if (!v || typeof v !== 'object' || seen.has(v) || d > 3) return; seen.add(v);
+    if (v.isObject3D) { keep.add(v); return; } if (v.isMaterial) { special.add(v); return; } if (Array.isArray(v)) v.forEach(x => scan(x, d + 1)); else if (v.constructor === Object) Object.values(v).forEach(x => scan(x, d + 1)); };
+  Object.entries(W).forEach(([k, v]) => { if (k !== 'tiles') scan(v, 0); }); keep.delete(root);   // les dalles du terminal ne changent plus après l'init
+  let before = 0, after = 0;
+  const groups = []; root.traverse(o => { if ((o.isGroup || o === root) && o.children.length > 1) groups.push(o); });
+  for (const g of groups) {
+    const buckets = new Map();
+    for (const m of g.children) {
+      if (!m.isMesh || m.isInstancedMesh || keep.has(m) || m.name || Object.keys(m.userData).length || m.children.length || !m.visible) continue;
+      const mt = m.material; if (!mt || Array.isArray(mt) || mt.transparent || !(mt.isMeshStandardMaterial || mt.isMeshBasicMaterial)) continue;
+      const ge = m.geometry; if (!ge?.attributes?.position || !ge.attributes.normal || !ge.attributes.uv || ge.morphAttributes?.position) continue;
+      // matériaux équivalents (mêmes réglages) fusionnés ensemble ; ceux que le jeu modifie (référencés par WORLD) restent à part
+      const sig = special.has(mt) ? mt.uuid : [mt.type, mt.color?.getHex(), mt.roughness, mt.metalness, mt.emissive?.getHex(), mt.emissiveIntensity, mt.map?.uuid, mt.envMapIntensity, mt.side, mt.flatShading, mt.vertexColors, mt.opacity].join(',');
+      const k = sig + '|' + m.castShadow + m.receiveShadow; if (!buckets.has(k)) buckets.set(k, []); buckets.get(k).push(m);
+    }
+    for (const list of buckets.values()) {
+      if (list.length < 2) continue;
+      let nv = 0, ni = 0; list.forEach(m => { const ge = m.geometry; nv += ge.attributes.position.count; ni += ge.index ? ge.index.count : ge.attributes.position.count; });
+      const P = new Float32Array(nv * 3), N = new Float32Array(nv * 3), U = new Float32Array(nv * 2), I = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
+      let vo = 0, io = 0; const v3 = new THREE.Vector3(), nm = new THREE.Matrix3();
+      for (const m of list) {
+        m.updateMatrix(); nm.getNormalMatrix(m.matrix); const ge = m.geometry, pa = ge.attributes.position, na = ge.attributes.normal, ua = ge.attributes.uv;
+        for (let i = 0; i < pa.count; i++) {
+          v3.fromBufferAttribute(pa, i).applyMatrix4(m.matrix); P.set([v3.x, v3.y, v3.z], (vo + i) * 3);
+          v3.fromBufferAttribute(na, i).applyMatrix3(nm).normalize(); N.set([v3.x, v3.y, v3.z], (vo + i) * 3);
+          U[(vo + i) * 2] = ua.getX(i); U[(vo + i) * 2 + 1] = ua.getY(i);
+        }
+        if (ge.index) for (let i = 0; i < ge.index.count; i++) I[io++] = ge.index.getX(i) + vo; else for (let i = 0; i < pa.count; i++) I[io++] = i + vo;
+        vo += pa.count;
+      }
+      const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.BufferAttribute(P, 3)); mg.setAttribute('normal', new THREE.BufferAttribute(N, 3)); mg.setAttribute('uv', new THREE.BufferAttribute(U, 2)); mg.setIndex(new THREE.BufferAttribute(I, 1));
+      mg.computeBoundingSphere();
+      const merged = new THREE.Mesh(mg, list[0].material); merged.castShadow = list[0].castShadow; merged.receiveShadow = list[0].receiveShadow; merged.name = '';
+      list.forEach(m => g.remove(m)); g.add(merged); before += list.length; after++;
+    }
+  }
+  return { before, after };
+}
+// =============================================================================
+// v0.10 — DISPOSITION « OPS CENTER » (d'après la maquette de référence)
+// Logo + onglets en haut à gauche · temps + météo en haut à droite · colonne gauche (aéroport, stats)
+// · colonne droite (alertes, prochains vols, occupation des portes) · minicarte en bas à gauche · dock de construction en bas au centre.
+// Les anciens éléments restent dans le DOM (identifiants et gestionnaires inchangés) : ce module les déplace ou les reflète.
+// =============================================================================
+const OC = {
+  hist: [], seen: new Map(), mini: null,
+  el(html) { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; },
+  init() {
+    const hud = document.getElementById('hud'), $ = id => document.getElementById(id);
+    document.body.classList.add('oc');
+    // --- haut gauche : logo + onglets
+    const top = this.el(`<div id="oc-top"><div id="oc-logo" class="oc-card" title="Main menu"><div class="ic">✈</div><div><div class="t1">Gate Rush</div><div class="t2">AIRPORT MANAGEMENT</div></div></div>
+      <nav id="oc-tabs" class="oc-card">
+        <button class="oc-tab on" data-tab="ops"><span class="i">✈</span>Operations</button><button class="oc-tab" data-tab="build"><span class="i">⬡</span>Construction</button>
+        <button class="oc-tab" data-tab="fin"><span class="i">▥</span>Finances</button><button class="oc-tab" data-tab="staff"><span class="i">👥</span>Staff</button>
+        <button class="oc-tab" data-tab="contracts"><span class="i">📑</span>Contracts</button><button class="oc-tab" data-tab="reports"><span class="i">📋</span>Reports</button></nav></div>`);
+    hud.appendChild(top);
+    $('oc-logo').onclick = () => Menu.open();
+    top.querySelectorAll('.oc-tab').forEach(b => b.onclick = () => this.tab(b.dataset.tab));
+    // --- haut droite : temps + météo/système
+    const trw = this.el(`<div id="oc-tr"></div>`); hud.appendChild(trw);
+    const time = this.el(`<div id="oc-time" class="oc-card"><div class="sp-row"></div><div class="dt"><div class="d"></div><div class="t"></div></div></div>`);
+    trw.appendChild(time);
+    const spRow = time.querySelector('.sp-row'); spRow.appendChild(UI._undoBtn);
+    document.querySelectorAll('.sp[data-speed]').forEach(b => spRow.appendChild(b));
+    time.querySelector('.d').appendChild($('ui-date')); time.querySelector('.t').appendChild($('ui-clock'));
+    const wx = this.el(`<div id="oc-wx" class="oc-card"><button class="btn wx" id="oc-weather" title="Day / night [N]"><span class="wi">☀️</span><b id="oc-temp">24°C</b></button></div>`);
+    trw.appendChild(wx);
+    $('oc-weather').onclick = () => $('btn-night').click();
+    wx.appendChild($('btn-sound').parentElement); wx.appendChild($('btn-prefs')); $('btn-export').style.display = 'none';
+    // --- colonne gauche : carte aéroport + statistiques (+ tutoriel)
+    const left = this.el(`<div id="oc-left">
+      <div id="oc-airport" class="oc-card" title="Scenario: mode, objectives"><div class="ap-row"><span class="code">GRI</span><span class="pl">✈</span></div>
+        <div class="nm" id="oc-apname">Gate Rush Island</div><div class="rt"><span class="stars" id="oc-stars"></span><span class="bar"><i id="oc-rbar"></i></span></div></div>
+      <div id="oc-stats" class="oc-card">
+        <button class="srow" data-go="pax"><span class="si">👥</span><span class="sv"><span class="sl">Passengers</span><b id="oc-pax">0</b></span><span class="tr" id="oc-pax-tr"></span></button>
+        <button class="srow" data-go="sat"><span class="si" id="oc-sat-ico">😊</span><span class="sv"><span class="sl">Satisfaction <em id="oc-mult">x1</em></span><b id="oc-sat">80%</b></span><span class="tr" id="oc-sat-tr"></span></button>
+        <button class="srow" data-go="flights"><span class="si">✈️</span><span class="sv"><span class="sl">Flights (today)</span><b id="oc-flt">0</b></span><span class="tr" id="oc-flt-tr"></span></button>
+        <button class="srow" data-go="money"><span class="si">💵</span><span class="sv"><span class="sl">Cash</span><b id="oc-cash">$0</b></span><span class="tr" id="oc-cash-tr"></span></button>
+      </div></div>`);
+    hud.appendChild(left);
+    left.appendChild($('scen-drop')); left.appendChild($('tutorial'));
+    $('oc-airport').onclick = () => UI.toggleScen();
+    left.querySelectorAll('.srow').forEach(b => b.onclick = () => ({ pax: () => $('btn-pax').click(), sat: () => $('btn-sat').click(), flights: () => UI.toggleTower(), money: () => $('btn-ledger').click() })[b.dataset.go]());
+    // --- colonne droite : alertes, prochains vols, portes
+    const right = this.el(`<div id="oc-right">
+      <div id="oc-alerts" class="oc-card"><div class="hd"><span class="hi">⚠️</span><span class="ht">Alerts (<span id="oc-al-n">0</span>)</span><button class="btn lnk" id="oc-log" title="Terminal info: every announcement">Log ▾</button></div><div class="ls" id="oc-al-list"></div></div>
+      <div id="oc-flights" class="oc-card"><div class="hd"><span class="hi">✈</span><span class="ht">Next Flights</span></div><div class="ls" id="oc-fl-list"></div></div>
+      <div id="oc-gates" class="oc-card"><div class="hd"><span class="hi">▦</span><span class="ht">Gate Utilization</span></div>
+        <div class="gu"><span>Gates</span><b id="oc-gu-pct">0%</b></div><div class="gseg" id="oc-gu-seg"></div>
+        <div class="lg"><span><i class="c-use"></i>In use (<b id="oc-g-use">0</b>)</span><span><i class="c-board"></i>Boarding (<b id="oc-g-board">0</b>)</span><span><i class="c-turn"></i>Turnaround (<b id="oc-g-turn">0</b>)</span><span><i class="c-free"></i>Available (<b id="oc-g-free">0</b>)</span></div></div></div>`);
+    hud.appendChild(right);
+    right.querySelector('#oc-alerts .hd .ht').onclick = () => $('btn-alerts').click();
+    right.querySelector('#oc-flights .hd').onclick = () => UI.toggleTower();
+    const fids = $('fids'); right.querySelector('#oc-alerts').appendChild(fids); fids.classList.add('oc-log');
+    $('oc-log').onclick = e => { e.stopPropagation(); fids.classList.toggle('show'); };
+    // --- bas gauche : minicarte · bas centre : dock de construction
+    const mini = this.el(`<div id="oc-mini" class="oc-card"><canvas id="oc-map" width="272" height="184"></canvas>
+      <span class="north" id="oc-north">▲<b>N</b></span><button class="btn mb exp" id="oc-mexp" title="Larger map">⤢</button>
+      <div class="zm"><button class="btn mb" id="oc-zin" title="Zoom in">+</button><button class="btn mb" id="oc-zout" title="Zoom out">−</button></div>
+      <select id="oc-view" title="Camera views"><option value="global">Overview</option><option value="tarmac">Runway</option><option value="interior">Terminal</option><option value="office">Office</option><option value="warehouse">Baggage</option><option value="parking">Car park</option></select></div>`);
+    hud.appendChild(mini);
+    const dock = this.el(`<div id="oc-dock" class="oc-card"></div>`); hud.appendChild(dock); dock.appendChild($('buildbar'));
+    $('oc-view').onchange = e => { cameraPreset(e.target.value); };
+    $('oc-zin').onclick = () => this.zoom(0.8); $('oc-zout').onclick = () => this.zoom(1.25);
+    $('oc-mexp').onclick = () => { mini.classList.toggle('big'); this.drawMini(true); };
+    $('oc-map').addEventListener('pointerdown', e => this.mapClick(e));
+    ['tp-nav', 'tp-rail', 'tp-bottom', 'tp-clock', 'statbar', 'topleft'].forEach(id => { const n = $(id); if (n) n.classList.add('oc-hidden'); });
+    try { this.initMini(); } catch (e) { console.warn('minimap off', e); this.mini = null; }
+    this.update(true);
+  },
+  tab(t) {
+    document.querySelectorAll('.oc-tab').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); SoundFX.pop(560);
+    const $ = id => document.getElementById(id);
+    if (t === 'ops') { UI.openMenu(null); UI.toggleTower(); }
+    else if (t === 'build') UI.openMenu(UI.menu === 'Building' ? null : 'Building');
+    else if (t === 'fin') $('btn-ledger').click();
+    else if (t === 'staff') UI.openMenu(UI.menu === 'Staff' ? null : 'Staff');
+    else if (t === 'contracts') UI.toggleContracts();
+    else if (t === 'reports') UI.openReport();
+  },
+  zoom(k) { const off = camera.position.clone().sub(controls.target); off.setLength(clamp(off.length() * k, controls.minDistance, controls.maxDistance)); camera.position.copy(controls.target).add(off); SoundFX.pop(520); },
+  // ---------------- minicarte : vue de dessus rendue une fois (ACES + sRGB en JS), avions et caméra dessinés par-dessus
+  B: { x0: -95, x1: 97, z0: -70, z1: 62 },
+  initMini() {   // minicarte vectorielle (Canvas 2D) : aucun rendu WebGL supplémentaire, donc gratuite sur les vieux GPU
+    this.mini = { base: document.createElement('canvas'), t: 0, night: -1 };
+  },
+  renderMiniBase() {
+    const m = this.mini, W = WORLD, cv = m.base, S = 3;   // dessin en 3 px par mètre / 64 → net même agrandi
+    cv.width = (this.B.x1 - this.B.x0) * S; cv.height = (this.B.z1 - this.B.z0) * S;
+    const c = cv.getContext('2d'), P = (x, z) => [(x - this.B.x0) * S, (z - this.B.z0) * S];
+    const poly = (pts, fill) => { c.beginPath(); pts.forEach(([x, z], i) => { const [a, b] = P(x, z); i ? c.lineTo(a, b) : c.moveTo(a, b); }); c.closePath(); c.fillStyle = fill; c.fill(); };
+    const rect = (x0, z0, x1, z1, fill, r = 1) => { const [a, b] = P(x0, z0), [a2, b2] = P(x1, z1); c.fillStyle = fill; c.beginPath(); c.roundRect(a, b, a2 - a, b2 - b, r * S); c.fill(); };
+    const line = (pts, w, col, dash) => { c.beginPath(); pts.forEach(([x, z], i) => { const [a, b] = P(x, z); i ? c.lineTo(a, b) : c.moveTo(a, b); }); c.lineWidth = w * S; c.strokeStyle = col; c.lineJoin = c.lineCap = 'round'; c.setLineDash(dash || []); c.stroke(); c.setLineDash([]); };
+    const g = c.createRadialGradient(cv.width / 2, cv.height / 2, cv.width * 0.25, cv.width / 2, cv.height / 2, cv.width * 0.7); g.addColorStop(0, '#2aa3b6'); g.addColorStop(1, '#174f80');
+    c.fillStyle = g; c.fillRect(0, 0, cv.width, cv.height);
+    poly(W.mapBeach, '#e9d39f'); poly(W.mapIsland, '#2f6a33');
+    rect(-74, -50, 70, 14, '#5f9a45', 6);                                     // pelouses de l'aéroport
+    W.peaks?.forEach(([x, z, r]) => { const [a, b] = P(x, z); c.fillStyle = '#9c8c74'; c.beginPath(); c.moveTo(a, b - r * S); c.lineTo(a + r * S, b + r * 0.8 * S); c.lineTo(a - r * S, b + r * 0.8 * S); c.fill(); });
+    // routes
+    line([[-78, 15], [82, 15]], 3.2, '#4d5563'); line(W.coastRoad || [], 3, '#4d5563'); line([[17.5, -1], [17.5, 15.5]], 3, '#4d5563');
+    // aires de trafic, parkings, bâtiments
+    [[-37, -17.5, 26.5, -4.4], [-58, -62, -14, -48], [-80, -17, -47, -2], [44, -17, 80, -3], [48, 4.4, 78, 12.6]].forEach(r => rect(...r, '#cfc9bf', 2));
+    rect(20, 21, 44, 33, '#59606c', 1.5); rect(19, -1, 30, 13, '#59606c', 1);
+    const Gd = CONFIG.grid; rect(Gd.origin.x - 0.5, Gd.origin.z - 0.5, Gd.origin.x + Gd.cols * Gd.cell + 0.5, Gd.origin.z + Gd.rows * Gd.cell + 0.5, '#d6d0c6', 1);
+    for (let k = 0; k < 4; k++) { const x = Gd.origin.x + Gd.cols * Gd.cell * (k + 0.5) / 4; line([[x, Gd.origin.z + 1.5], [x, Gd.origin.z + Gd.rows * Gd.cell - 1.5]], 1.2, '#f2b15f'); }
+    rect(48, -2.5, 78, 3.5, '#f3f4f6', 0.5); [-58, -70].forEach(x => rect(x - 4.6, 0.5, x + 4.6, 11.5, '#d5d9de', 4));
+    [52, 57.5, 63, 68.5, 74].forEach(x => { const [a, b] = P(x, 8.5); c.fillStyle = '#f3f4f6'; c.beginPath(); c.arc(a, b, 2.1 * S, 0, 7); c.fill(); });
+    // pistes et taxiways
+    [W.RW_ARR, W.RW_DEP].forEach(z => { rect(-66, z - 3.25, 62, z + 3.25, '#3a3f47', 0.5); line([[-60, z], [58, z]], 0.25, '#f8fafc', [3 * S, 2 * S]); });
+    const tx = [[[-60, -46], [56, -46]], [[-60, -46], [-66, -44], [-69, -39], [-68, -33.5], [-64, -31]], [[56, -46], [62, -44], [65, -39], [64, -33.5], [60, -31]], [[-44, -46], [-44, -34.3]], [[-8, -46], [-8, -34.3]],
+      [[-37, -21.8], [-37, -28.4]], [[34, -21.6], [34, -28.4]], [[-37, -26.75], [-47, -26.75]], [[34, -26.75], [48, -26.75]], [[-37, -19], [-52, -14]], [[34, -19], [48, -14]]];
+    tx.forEach(p => line(p, 2.4, '#4b5361')); tx.forEach(p => line(p, 0.3, '#facc15'));
+    c.fillStyle = '#e8473c'; { const [a, b] = P(17, -38); c.fillRect(a, b, 4 * S, 3 * S); }   // caserne
+    m.night = State.nightW;
+    if (State.nightW > 0.5) { c.fillStyle = 'rgba(8,16,40,.55)'; c.fillRect(0, 0, cv.width, cv.height); }
+  },
+  toMap(x, z, cv) { const B = this.B; return [(x - B.x0) / (B.x1 - B.x0) * cv.width, (z - B.z0) / (B.z1 - B.z0) * cv.height]; },
+  drawMini(force) {
+    const m = this.mini, cv = document.getElementById('oc-map'); if (!cv) return;
+    const big = document.getElementById('oc-mini').classList.contains('big'), w = big ? 520 : 272, h = Math.round(w * (this.B.z1 - this.B.z0) / (this.B.x1 - this.B.x0));
+    if (cv.width !== w) { cv.width = w; cv.height = h; }
+    const ctx = cv.getContext('2d');
+    if (m) { if (m.night < 0 || Math.abs(m.night - State.nightW) > 0.5) this.renderMiniBase(); ctx.drawImage(m.base, 0, 0, w, h); }
+    else { ctx.fillStyle = '#1d5d86'; ctx.fillRect(0, 0, w, h); }
+    // avions
+    for (const f of Sim.flights) { const pm = f.plane?.mesh; if (!pm || f.plane.dead) continue; const [x, y] = this.toMap(pm.position.x, pm.position.z, cv);
+      ctx.fillStyle = f.state === 'boarding' ? '#34d399' : '#fbbf24'; ctx.beginPath(); ctx.arc(x, y, big ? 4 : 2.6, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 1; ctx.stroke(); }
+    // emprise de la caméra (cible + direction)
+    const t = controls.target, [cx, cy] = this.toMap(t.x, t.z, cv), az = Math.atan2(camera.position.x - t.x, camera.position.z - t.z), d = camera.position.distanceTo(t);
+    const r = clamp(d * 0.35, 6, 60) * w / 272;
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-az); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.strokeRect(-r, -r * 0.6, r * 2, r * 1.2); ctx.restore();
+    const nb = document.getElementById('oc-north'); if (nb) nb.style.transform = `rotate(${-az * 180 / Math.PI + 180}deg)`;
+  },
+  mapClick(e) {
+    const cv = e.currentTarget, r = cv.getBoundingClientRect(), B = this.B;
+    const x = B.x0 + (e.clientX - r.left) / r.width * (B.x1 - B.x0), z = B.z0 + (e.clientY - r.top) / r.height * (B.z1 - B.z0);
+    const off = camera.position.clone().sub(controls.target); controls.target.set(x, 0, z); camera.position.copy(controls.target).add(off); SoundFX.pop(560);
+  },
+  // ---------------- mise à jour (≈ 4 fois / s)
+  fmtAgo(min) { min = Math.max(0, Math.round(min)); return min < 60 ? `${min} min` : `${Math.floor(min / 60)} h`; },
+  trend(el, v, fmt = x => (x >= 0 ? '+' : '') + x) { el.textContent = v === 0 ? '—' : (v > 0 ? '▲ ' : '▼ ') + fmt(v).replace(/^[+-]/, ''); el.className = 'tr ' + (v > 0 ? 'up' : v < 0 ? 'dn' : ''); },
+  update(force) {
+    const $ = id => document.getElementById(id);
+    if (!$('oc-left')) return;
+    const sat = Math.round(Sim.satisfaction), today = Sim.flightLog.filter(l => l.day === Sim.day && !l.cancelled), dep = today.filter(l => l.dep != null);
+    // historique (pour les tendances) : un point par seconde de simulation, ~60 s
+    const now = Sim.time; if (!this.hist.length || now - this.hist[this.hist.length - 1].t >= 1) { this.hist.push({ t: now, pax: Sim.stats.boarded, sat: Sim.satisfaction }); if (this.hist.length > 61) this.hist.shift(); }
+    const h0 = this.hist[0] || { pax: 0, sat };
+    $('oc-pax').textContent = Sim.stats.boarded.toLocaleString('en-US'); this.trend($('oc-pax-tr'), Sim.stats.boarded - h0.pax);
+    $('oc-sat').textContent = sat + '%'; this.trend($('oc-sat-tr'), Math.round(Sim.satisfaction - h0.sat), v => v + '%');
+    $('oc-sat-ico').textContent = sat >= 75 ? '😊' : sat >= 45 ? '😐' : '😟'; $('oc-mult').textContent = document.getElementById('ui-mult')?.textContent || 'x1';
+    $('oc-flt').textContent = today.length; const lastH = dep.filter(l => Sim.clockMin - l.dep <= 60).length; $('oc-flt-tr').textContent = lastH ? `▲ ${lastH} /h` : '—'; $('oc-flt-tr').className = 'tr ' + (lastH ? 'up' : '');
+    $('oc-cash').textContent = fmt$(Eco.money); $('oc-cash').style.color = Eco.money < 0 ? '#fca5a5' : ''; this.trend($('oc-cash-tr'), Math.round(Eco.lastHourNet), v => fmt$(Math.abs(v)) + '/h');
+    // carte aéroport : étoiles = satisfaction / 20, barre = progression vers l'étoile suivante
+    const st = Sim.satisfaction / 20, full = Math.floor(st); $('oc-stars').textContent = '★'.repeat(full) + '☆'.repeat(5 - full); $('oc-rbar').style.width = (st >= 5 ? 100 : (st - full) * 100) + '%';
+    $('oc-apname').textContent = 'Gate Rush Island · ' + (Scenario.def?.Label || 'Normal');
+    // alertes
+    const iss = Sim.issues || [], keys = new Set(iss.map(i => i.key)); for (const k of [...this.seen.keys()]) if (!keys.has(k)) this.seen.delete(k);
+    iss.forEach(i => { if (!this.seen.has(i.key)) this.seen.set(i.key, Sim.clockMin); });
+    $('oc-al-n').textContent = iss.length;
+    const sigA = iss.slice(0, 4).map(i => i.key + Math.round((Sim.clockMin - this.seen.get(i.key)) / 5)).join('|');
+    if (force || sigA !== this._sigA) { this._sigA = sigA;
+      $('oc-al-list').innerHTML = iss.length ? iss.slice(0, 4).map((i, k) => { const ago = Sim.clockMin - this.seen.get(i.key), cls = ago >= 30 ? 'bad' : ago >= 10 ? 'warn' : 'new';
+        return `<button class="arow" data-i="${k}"><span class="ai">${i.icon}</span><span class="at">${(i.text || i.funny).replace(/</g, '&lt;')}</span><span class="ag ${cls}">${this.fmtAgo(ago)}</span></button>`; }).join('')
+        : `<div class="empty">✅ All clear — nothing needs you right now</div>`;
+      $('oc-al-list').querySelectorAll('.arow').forEach(b => b.onclick = () => { const i = iss[+b.dataset.i]; if (i?.go) UI.goTo(i.go); else $('btn-alerts').click(); }); }
+    document.getElementById('oc-alerts').classList.toggle('hot', iss.length > 0);
+    // prochains vols
+    const hm = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
+    const rows = today.filter(l => l.dep == null).sort((a, b) => a.sched - b.sched).map(l => { const f = l.f; let s = ['On time', 'ok'];
+      if (f?.blocked) s = ['Blocked', 'bad']; else if (f?.state === 'inbound') s = ['Landing', 'info']; else if (f?.state === 'boarding') s = Sim.time > f.deadline ? ['Delayed', 'warn'] : f.plane.phase === 'parked' ? ['Boarding', 'board'] : ['Taxiing', 'info']; else if (f) s = ['Pushback', 'info'];
+      return { code: l.code, dest: l.dest, t: hm(l.sched), s }; });
+    for (const c of Contracts.list) { if (!c.planes || rows.length >= 6) continue; const every = c.a.RotationSec / c.planes, next = (1 - c.acc) * every;
+      rows.push({ code: `${c.a.Code}-${Sim.flightCounter}`, dest: c.a.Dests?.[0] ?? '—', t: hm(Sim.clockMin + next * CONFIG.time.gameMinPerSimSec), s: ['Scheduled', 'dim'] }); }
+    const sigF = rows.slice(0, 4).map(r => r.code + r.s[0]).join('|');
+    if (force || sigF !== this._sigF) { this._sigF = sigF;
+      $('oc-fl-list').innerHTML = rows.slice(0, 4).map(r => `<div class="frow2"><b>${r.code}</b><span class="dst">${r.dest}</span><span class="tm">${r.t}</span><span class="chip ${r.s[1]}">${r.s[0]}</span></div>`).join('') || '<div class="empty">No flight scheduled — sign contracts</div>'; }
+    // occupation des portes
+    const G = Sim.gates || [], cnt = { use: 0, board: 0, turn: 0, free: 0 };
+    const cls = G.map(g => { const f = g.flight, pl = f?.plane; let k = 'free';
+      if (f) k = pl?.phase === 'parked' ? (f.boarded > 0 ? 'board' : 'turn') : 'use'; cnt[k]++; return k; });
+    $('oc-gu-pct').textContent = G.length ? Math.round((G.length - cnt.free) / G.length * 100) + '%' : '—';
+    const sigG = cls.join(','); if (force || sigG !== this._sigG) { this._sigG = sigG; $('oc-gu-seg').innerHTML = cls.map((k, i) => `<i class="c-${k}" title="G${i + 1}"></i>`).join(''); }
+    ['use', 'board', 'turn', 'free'].forEach(k => $('oc-g-' + k).textContent = cnt[k]);
+    // météo
+    const hr = (Sim.clockMin ?? 0) / 60, temp = Math.round(19 + 6 * Math.sin((hr - 9) / 24 * Math.PI * 2) - (Events.storm?.w ?? 0) * 5);
+    $('oc-temp').textContent = temp + '°C'; document.querySelector('#oc-weather .wi').textContent = State.night ? '🌙' : (Events.storm?.w ?? 0) > 0.5 ? '🌧️' : '☀️';
+    // minicarte
+    this.drawMini();
+  },
+};
    // carte du tutoriel sous « Terminal info »
 UI.init();
 Scenario.start('standard');   // décor vivant derrière le menu principal
+try { WORLD.batchStats = staticBatch(WORLD.root, WORLD); } catch (e) { console.warn('static batch skipped', e); }
 Prefs.init(); Menu.init();
+try { OC.init(); } catch (e) { console.error('OC layout', e); }
 scene.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { if (m.isMeshStandardMaterial && m.metalness < 0.3 && !m.transparent && m.envMapIntensity === 1) m.envMapIntensity = 0.5; }); });
-window.GateRush = { SaveGame, Undo, Traffic, TrafficOverlay, Prefs, Menu, Contracts, Music, SoundFX, CONFIG, CATALOG, SCENARIOS, Grid, Sim, Eco, Combo, Events, Scenario, Staff, Build, UI, WORLD, State, toggleNight, swapModel, scene, camera, controls };
+window.GateRush = { SaveGame, Undo, Traffic, TrafficOverlay, Prefs, Menu, Contracts, Music, SoundFX, CONFIG, CATALOG, SCENARIOS, Grid, Sim, Eco, Combo, Events, Scenario, Staff, Build, UI, WORLD, State, toggleNight, swapModel, scene, camera, controls, OC, PERF, renderer, composer };
 
 let last = performance.now(), hudT = 0, fpsN = 0, fpsT = 0;
 function frame(now) {
   requestAnimationFrame(frame);
+  if (PERF.fpsCap && now - PERF.lastDraw < 1000 / PERF.fpsCap - 2) return; PERF.lastDraw = now;
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (camTween) {
     camTween.t = Math.min(1, camTween.t + dt * (camTween.speed || 2.4)); const e = camTween.smooth ? easeInOut(camTween.t) : 1 - Math.pow(1 - camTween.t, 3);
@@ -5320,9 +5806,10 @@ function frame(now) {
   WORLD.roof.position.y = 2.9 + State.roof * 6.5; WORLD.roof.scale.setScalar(1 - State.roof * 0.12); WORLD.roof.visible = State.roof < 0.96;
   State.officeRoof = lerp(State.officeRoof, State.officeOpen ? 1 : 0, Math.min(1, dt * 8));
   WORLD.officeTop.position.y = State.officeRoof * 6; WORLD.officeTop.visible = State.officeRoof < 0.96;
-  hudT -= dt; if (hudT <= 0) { hudT = 0.2; UI.refresh(); Scenario.tutorialCheck(); }
+  hudT -= dt; if (hudT <= 0) { hudT = 0.2; UI.refresh(); Scenario.tutorialCheck(); OC.update(); }
   tiltPass.uniforms.uMax.value = 6.5 * clamp((camera.position.distanceTo(controls.target) - 16) / 60, 0.22, 1);
-  composer.render();
+  if (!bloomPass.enabled && !State.tilt) renderer.render(scene, camera); else composer.render();
+  PERF.sample(now);
 }
 requestAnimationFrame(frame);
 document.getElementById('boot').style.display = 'none';

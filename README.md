@@ -5,13 +5,22 @@ Gate Rush is a 3D airport management game that runs in your browser, with a tilt
 
 It is the R&D prototype (**Alpha**) of a bigger PC game, **AirPort Mania** (Unreal Engine 5).
 
-> **Version: Alpha 0.9.1 (WIP)** · JavaScript + Three.js r160 · no framework, nothing to install
+> **Version: Alpha 0.10.0 (WIP)** · JavaScript + Three.js r160 · no framework, nothing to install
 
 <p align="center"><img src="docs/screenshots/scene-over.png" width="900" alt="Gate Rush overview at golden hour"></p>
 
 | Apron | Terminal interior | Night |
 |---|---|---|
 | <img src="docs/screenshots/scene-apron.png" width="290" alt="Apron"> | <img src="docs/screenshots/scene-hall.png" width="290" alt="Terminal interior"> | <img src="docs/screenshots/scene-night.png" width="290" alt="Night mode"> |
+
+### What's new in 0.10
+
+- **Ops Center interface** laid out like the art reference: logo and tabs (Operations, Construction, Finances, Staff, Contracts, Reports) at the top, time and weather at the top right, airport and stats cards on the left, alerts, next flights and gate utilization on the right, a minimap at the bottom left and the build dock at the bottom.
+- **Bigger island:** runways twice as long, a parallel north taxiway with loops, a remote stand apron, a maintenance base with hangars, a cargo terminal, a fuel farm, a long-stay car park, a coastal road and mountains. It is scenery only, so gameplay and saves are unchanged.
+- **Performance: Low / Mid / High** in Settings › Graphics & performance. Low targets older Macs (30 fps cap, no shadows, no bloom, fewer trees, lower resolution). Older GPUs get Low automatically on first launch, and the game suggests Low if it runs slowly.
+- **Fewer draw calls:** fixed scenery is merged by material, and characters, cars and planes are baked into one mesh each, which cuts draw calls by about 65 % (2,487 → 809 on Low).
+
+<p align="center"><img src="docs/screenshots/scene-low.png" width="600" alt="Low performance setting"><br><sub>The Low setting: no shadows, thinner forest, 30 fps cap.</sub></p>
 
 ### What's new in 0.9
 
@@ -44,7 +53,7 @@ It is the R&D prototype (**Alpha**) of a bigger PC game, **AirPort Mania** (Unre
 
 ## 1. The game at a glance
 
-- **A model-kit airport** on a small peninsula: a 5-gate terminal, two runways (arrivals and departures), a control tower, a business office for airline deals, a baggage warehouse, hangars, a fire station and parking lots.
+- **A model-kit airport** on an island: a 5-gate terminal, two runways (arrivals and departures), a control tower, a business office for airline deals, a baggage warehouse, hangars, a fire station and parking lots.
 - **You build the terminal** on an 18 × 9 grid: check-in desks, security, shops, restaurants, a VIP lounge, a kids' play area, benches, plants, and more.
 - **Passengers** arrive by car, go through check-in and then security, wander around based on what they want and how much time they have left, and finally board. How happy they are directly affects your income.
 - **Planes** land, taxi, park, get refueled, loaded and inspected, then take off again. A traffic control system makes sure nothing ever conflicts on the runways.
@@ -69,31 +78,38 @@ It is the R&D prototype (**Alpha**) of a bigger PC game, **AirPort Mania** (Unre
 | Show plane, vehicle and passenger paths | **B** |
 | Music | **M** |
 | Close panels | **Esc** |
+| Move the camera from the minimap | click on the minimap |
 
 Clicking a building (tower, office, warehouse, bag drop) slowly brings the camera in and lifts its roof. Clicking a staff member or a vehicle opens their card and follows them.
 
 ## 3. Interface
 
 ```
-┌ Terminal info (clickable feed) ──────────── Cameras: island · runways · terminal · tower · office · parking ┐
-│ + tutorial                                                                          Build menu (rail) ▐ │
-│                                                                                 Sound · Save · Prefs ▐ │
-│                                          3D view                                                        │
-│ Money + alerts                                                                                          │
-│ Passengers · Satisfaction · Happiness          [ Scenario ]             Date · ↶ ⏸ ▶ ×2 ×3 🌙             │
-└─────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌ ✈ Gate Rush │ Operations · Construction · Finances · Staff · Contracts · Reports ─── ↶ ⏸ ▶ ⏩ ×3  Date/time │ ☀ 24°C 🔊 ⚙ ┐
+│ Airport card (rating, scenario)                                                            Alerts (n) · Log    │
+│ Passengers · Satisfaction · Flights · Cash                                                 Next flights        │
+│                                          3D view                                           Gate utilization    │
+│ Minimap (click to move, +/−, views)         [ Inspect · Business · Decor · Building · Staff · Contracts · Sell ] │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-| Stats | Clock and speed | Build rail |
-|---|---|---|
-| <img src="docs/screenshots/ui-stats.png" width="300"> | <img src="docs/screenshots/ui-clock.png" width="200"> | <img src="docs/screenshots/ui-rail.png" width="44"> |
+<img src="docs/screenshots/ui-top.png" width="900" alt="Top bar">
 
-- **Terminal info**: every message is a card (red = problem, gold = combo) that you can **click** to jump the camera to the plane, gate, staff member or building it's about.
-- **Right rail**: Inspect, Business, Decor, Building, Staff, Contracts, Sell.
-
-| Terminal info | Build menu | Staff card |
+| Airport and stats | Alerts, flights, gates | Minimap |
 |---|---|---|
-| <img src="docs/screenshots/ui-fids.png" width="240"> | <img src="docs/screenshots/ui-build-business.png" width="260"> | <img src="docs/screenshots/ui-staff-card.png" width="240"> |
+| <img src="docs/screenshots/ui-left.png" width="240"> | <img src="docs/screenshots/ui-right.png" width="270"> | <img src="docs/screenshots/ui-minimap.png" width="260"> |
+
+- **Tabs**: Operations opens the control tower flight board, Construction opens the Building menu, Finances shows the ledger, Staff opens hiring, Contracts lists the airlines, Reports opens the full financial report.
+- **Airport card**: stars follow satisfaction (one star per 20 %); the bar shows progress to the next star. Click it to open the scenario and its objectives.
+- **Stat rows** are clickable: passengers, satisfaction details, flight board, ledger.
+- **Alerts**: what needs you right now, with how long it has been going on. Click an alert to jump to it. **Log ▾** shows every announcement.
+- **Gate utilization**: one segment per gate: in use (plane taxiing), boarding, turnaround, available.
+- **Minimap**: click to move the camera there; **+/−** zoom, **⤢** enlarges it, the menu switches camera views.
+- **Weather**: click ☀ / 🌙 to switch day and night.
+
+| Build menu | Staff card |
+|---|---|
+| <img src="docs/screenshots/ui-build-business.png" width="420"> | <img src="docs/screenshots/ui-staff-card.png" width="240"> |
 
 ## 4. Game modes
 
@@ -191,6 +207,7 @@ Every staff member has a **salary**, a **skill** level and a **morale** level (e
 ## 10. Saving
 
 - **Autosave** in your browser every 30 seconds and when you close the page. Pick up where you left off with **Continue** on the main menu.
+- **Performance**: Preferences → Graphics & performance → **Low / Mid / High**. Pick Low on older computers.
 - **Save file**: Preferences → System → ⬇️ Export / ⬆️ Import (`.json`), to keep a backup or move to another computer.
 - What gets saved: the mode, cash and accounts, your layout, staff, contracts, day and time, stats, night mode and camera. Planes and passengers in progress are not saved; traffic restarts when you load.
 
@@ -223,6 +240,9 @@ python3 build.py    # injects catalog.json and scenarios.json into template.html
 | `src/core/Traffic.js` | traffic core (graph, reservations, deadlock prevention), no Three.js dependency |
 | `src/core/TrafficGraph.json` | graph exported for Unreal Engine |
 | `ARCHITECTURE.md` | architecture and Unreal migration plan |
+| `docs/GDD.md` | Game Design Document |
+| `AGENTS.md` / `CLAUDE.md` | rules and workflow for coding agents |
+| `CONTRIBUTING.md` | how to build, test, version and tag |
 
 When you publish, ship `index.html` **and** any JSON files you changed: the game reads the external files first.
 
