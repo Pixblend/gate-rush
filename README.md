@@ -5,7 +5,21 @@ Gate Rush is a 3D airport management game that runs in your browser, with a tilt
 
 It is the R&D prototype (**Alpha**) of a bigger PC game, **AirPort Mania** (Unreal Engine 5).
 
-> **Version: Alpha 0.8.8** · JavaScript + Three.js r160 · no framework, nothing to install
+> **Version: Alpha 0.9.1 (WIP)** · JavaScript + Three.js r160 · no framework, nothing to install
+
+<p align="center"><img src="docs/screenshots/scene-over.png" width="900" alt="Gate Rush overview at golden hour"></p>
+
+| Apron | Terminal interior | Night |
+|---|---|---|
+| <img src="docs/screenshots/scene-apron.png" width="290" alt="Apron"> | <img src="docs/screenshots/scene-hall.png" width="290" alt="Terminal interior"> | <img src="docs/screenshots/scene-night.png" width="290" alt="Night mode"> |
+
+### What's new in 0.9
+
+- **Golden-hour look:** low warm sun, image-based lighting, selective bloom, 4× MSAA and a warm color grade on top of the tilt-shift.
+- **Terminal and gates:** standing-seam metal roof with lit glazed gables and skylights, glass jet bridges with rotundas, cones, red safety zones and stand numbers painted on the ground.
+- **Characters:** figurine-style passengers (casual, business, tourist, senior, backpacker, child) and staff in role uniforms (hi-vis vests, caps, ties), with 6 skin tones.
+- **UI:** "Ops Dark Glass" skin with navy glass panels, a blue accent and condensed numerals. Panel positions are unchanged.
+- Save format v1 is unchanged, so existing saves still load. See [CHANGELOG.md](CHANGELOG.md).
 
 <p align="center"><img src="docs/screenshots/ui-main-menu.png" width="420" alt="Main menu"></p>
 
@@ -227,4 +241,4 @@ The *AirPort Mania Skills* library provides a test harness (Playwright with a mo
 
 ---
 
-*Interface screenshots show the UI only, without the 3D scene. © Alexandre Panizzoli / PixBlend.*
+*All screenshots are captured from the real-time Three.js build (software rendering, so a GPU will look slightly sharper). © Alexandre Panizzoli / PixBlend.*
