@@ -3659,7 +3659,7 @@
     "Title": "A kid lost their family",
     "Text": "A small child in a red bobble hat has been left behind while the whole family flew to {dest}. The child seems… delighted. They've already ordered three sundaes on the family credit card.",
     "Weight": 1.5,
-    "When": "boarded:5000",
+    "When": "boarded:100",
     "TimeOfDay": "any",
     "MinElapsedSec": 60,
     "CooldownSec": 900,
