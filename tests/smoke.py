@@ -42,8 +42,15 @@ with sync_playwright() as pw:
         check(count>0,item+' Blender ghost');
       }
       check(WORLD.bridges.length===5&&A.placed.size===90,'airport coverage');
+      // Sandbox: pose, chevauchement refusé, rangée, gomme, annulation ; la partie et sa sauvegarde ne bougent pas
+      const S=GateRush.Sandbox, gameSave=localStorage.getItem('gateRush.save.v2'), exp=renderer.toneMappingExposure;
+      S.enter();check(S.active,'sandbox open');
+      check(S.placeAt('PI10',0,0,0)&&!S.placeAt('PI10',1,1,0),'sandbox overlap');
+      check(S.placeAt('MO01',0,0,0),'sandbox object on slab');
+      const n=S.items.length;S.undo();check(S.items.length===n-1,'sandbox undo');
+      S.frame(0.05,0);S.close();check(!S.active&&renderer.toneMappingExposure===exp&&localStorage.getItem('gateRush.save.v2')===gameSave,'sandbox leaves the game alone');
     }""")
-    print('90 asset references, collection, cutaway, bridge seals and ghosts OK',flush=True)
+    print('90 asset references, collection, sandbox, cutaway, bridge seals and ghosts OK',flush=True)
     import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
     from export_layout import dump
     layout=json.loads((Path(__file__).resolve().parents[1]/'layout.json').read_text()); layout.pop('Comment')
