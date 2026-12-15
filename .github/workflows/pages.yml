@@ -1,0 +1,132 @@
+# Publishes the playable game on GitHub Pages (branch gh-pages).
+#   main        -> https://pixblend.github.io/gate-rush/
+#   open PR #N  -> https://pixblend.github.io/gate-rush/pr-N/
+# Every push to main rebuilds the main page and the previews of all open PRs.
+# Opening or updating a PR rebuilds its preview; closing it removes the preview.
+# gh-pages is rewritten as a single commit each time, so it never grows.
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Previews only for branches of this repository (a fork's PR gets no write token).
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          NAME="${REPO#*/}"
+          BASE_URL="https://$(echo "$OWNER" | tr '[:upper:]' '[:lower:]').github.io/$NAME"
+          SITE="$(mktemp -d)"
+
+          # Start from what is online now, so untouched pages stay as they are.
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
+            git fetch -q --depth=1 origin gh-pages
+            git archive FETCH_HEAD | tar -x -C "$SITE"
+          fi
+
+          # build <ref> <dest dir>: run build.py on that ref and copy index.html.
+          # If build.py fails, fall back to the index.html committed on that ref.
+          build() {
+            local wt; wt="$(mktemp -d)"
+            git fetch -q --depth=1 origin "$1"
+            git worktree add -q --detach "$wt" FETCH_HEAD
+            if ! (cd "$wt" && python3 build.py); then
+              echo "::warning::build.py failed on $1, using the committed index.html"
+            fi
+            mkdir -p "$2"
+            cp "$wt/index.html" "$2/index.html"
+            git worktree remove --force "$wt"
+          }
+
+          # Post the preview link on the PR, or update our earlier comment.
+          comment() {
+            local n="$1" marker="<!-- gate-rush-pages-preview -->" body id
+            body="$marker"$'\n'"▶ **Play this PR:** $BASE_URL/pr-$n/"$'\n\n'"Rebuilt on every push to this PR. The main game is at $BASE_URL/"
+            id="$(gh api "repos/$REPO/issues/$n/comments?per_page=100" \
+                   --jq "[.[] | select(.body | startswith(\"$marker\"))][0].id // empty")"
+            if [ -n "$id" ]; then
+              gh api -X PATCH "repos/$REPO/issues/comments/$id" -f body="$body" >/dev/null
+            else
+              gh api "repos/$REPO/issues/$n/comments" -f body="$body" >/dev/null
+            fi
+          }
+
+          if [ "$EVENT" = "pull_request" ]; then
+            if [ "$ACTION" = "closed" ]; then
+              rm -rf "$SITE/pr-$PR"
+            else
+              build "pull/$PR/head" "$SITE/pr-$PR"
+              comment "$PR" || echo "::warning::could not comment on PR #$PR"
+            fi
+          else
+            # Main game at the root, then every open PR of this repository.
+            build "$GITHUB_SHA" "$SITE.main"
+            cp "$SITE.main/index.html" "$SITE/index.html"
+            open_prs="$(gh api "repos/$REPO/pulls?state=open&per_page=100" \
+                         --jq ".[] | select(.head.repo.full_name == \"$REPO\") | .number")"
+            for d in "$SITE"/pr-*; do
+              [ -e "$d" ] || continue
+              n="${d##*/pr-}"
+              echo "$open_prs" | grep -qx "$n" || rm -rf "$d"
+            done
+            for n in $open_prs; do
+              build "pull/$n/head" "$SITE/pr-$n"
+              comment "$n" || echo "::warning::could not comment on PR #$n"
+            done
+          fi
+
+          # A small page that lists the open previews.
+          {
+            echo '<!DOCTYPE html><meta charset="utf-8"><title>Gate Rush previews</title>'
+            echo '<body style="font:16px system-ui;margin:40px;background:#0f1a2b;color:#e6eefc">'
+            echo "<h1>Gate Rush</h1><p><a style=\"color:#7fb4ff\" href=\"$BASE_URL/\">Main game</a></p><h2>Pull request previews</h2><ul>"
+            for d in "$SITE"/pr-*; do
+              [ -e "$d" ] || continue
+              n="${d##*/pr-}"
+              echo "<li><a style=\"color:#7fb4ff\" href=\"$BASE_URL/pr-$n/\">PR #$n</a></li>"
+            done
+            echo '</ul></body>'
+          } > "$SITE/previews.html"
+          touch "$SITE/.nojekyll"
+
+          # Publish as one fresh commit on gh-pages.
+          export GIT_INDEX_FILE="$(mktemp -u)"
+          git --work-tree="$SITE" add -A
+          tree="$(git write-tree)"
+          commit="$(git commit-tree "$tree" -m "Pages: $EVENT ${PR:+#$PR }($GITHUB_SHA)")"
+          git push -f origin "$commit:refs/heads/gh-pages"
+          echo "Published $BASE_URL/"
