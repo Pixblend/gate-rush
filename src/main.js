@@ -1,3 +1,6 @@
+// =============================================================================
+// 14. DÉMARRAGE ET BOUCLE PRINCIPALE
+// =============================================================================
 UI.init();
 Scenario.start('standard');   // décor vivant derrière le menu principal
 AirportAssets.instanceFixed(WORLD.root);

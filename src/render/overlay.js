@@ -1,7 +1,4 @@
 // =============================================================================
-// 14. BOUCLE PRINCIPALE
-// =============================================================================
-// =============================================================================
 // 14b. TRAFFIC OVERLAY (rendu de debug, touche G) : graphe sol + airside, rouge = réservé
 // =============================================================================
 const TrafficOverlay = {   // touche B : chemins en direct des avions, véhicules et de la foule + réseau (rouge = réservé)

@@ -7188,6 +7188,14 @@ const Build = {
   },
   cancelMove() { if (this.moving) this.dropMoving(0, 0, true); },
   moveClick() { if (this.moving) this.dropMoving(this.hover.x, this.hover.z); else this.pickUp(Grid.itemAt(this.hover.x, this.hover.z)); },
+};
+Build.init();
+
+// =============================================================================
+// VFX — construction : pose élastique, poussière, onde de choc. Purement visuel.
+//     UE5 : Niagara (poussière, anneau) + Timeline (pose élastique).
+// =============================================================================
+Object.assign(Build, {
   juice(pos, color) {
     for (let i = 0; i < 12; i++) {
       const p = new THREE.Mesh(GEO.puff, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.85 }));
@@ -7214,9 +7222,10 @@ const Build = {
       if (r >= 1) { scene.remove(f.mesh); f.mesh.material.dispose(); if (f.kind === 'ring') f.mesh.geometry.dispose(); this.fx.splice(i, 1); }
     }
   },
-};
-Build.init();
-
+});
+// Gate Rush — SimulationCore/Traffic (pur JS, aucune dépendance Three.js)
+// Source unique : build.py insère ce fichier dans index.html. Usage hors navigateur :
+// import { Traffic } from './core/Traffic.js'
 // =============================================================================
 // 8b. TRAFFIC CORE — graphe de navigation, réservations, anti-deadlock
 //     Logique PURE (aucune dépendance Three.js) : nœuds {id,x,z}, arêtes orientées, ressources.
@@ -7344,6 +7353,7 @@ const Traffic = (() => {
   return T;
 })();
 
+export { Traffic };
 // =============================================================================
 // 9. SIMULATION ENGINE — horloge, vols, avions, voitures, passagers (Sims-like)
 // =============================================================================
@@ -7429,6 +7439,65 @@ class SimulationEngine {
     this.createFlight(pick(free), Math.random() < this.sc.ExpressRatio ? 'express' : 'normal');
     this.nextFlightT = this.sc.FlightIntervalSec * rand(0.8, 1.2);
   }
+  updateSatisfaction() {
+    const live = this.passengers.filter(p => !p.dead && p.state !== 'leaving' && p.state !== 'outside');
+    const avg = live.length ? live.reduce((s, p) => s + p.sat, 0) / live.length : this.satEMA;
+    this.satisfaction = live.length ? avg * 0.55 + this.satEMA * 0.45 : this.satEMA;
+  }
+  onGridChanged() {
+    this.litter.filter(l => !Grid.walkable(l.cell.x, l.cell.z)).forEach(l => this.removeLitter(l));
+    Staff.reassign();
+    for (const p of this.passengers) if (p.inside && ['to_service', 'to_gate', 'wait_service'].includes(p.state)) { if (p.state === 'to_gate') this.goGate(p); else this.decide(p); } }
+  onItemRemoved(it) {
+    UI.bubbles.release(it.sbubble); it.sbubble = null;
+    for (const p of this.passengers) if (p.targetItem === it) { p.targetItem = null; p.slot = -1; p.mesh.position.y = CONFIG.floorY; this.decide(p); }
+    it.queue = []; it.slots.fill(null);
+  }
+  updateAlerts() {
+    const issues = [], A = (key, icon, text, funny, tip, go = '') => issues.push({ key, icon, text, funny, tip, go });   // go = action du lien bleu
+    if (!Grid.byNeed('checkin').length) A('nocheckin', '🛂', 'No check-in desk!', 'No check-in desk. Passengers have started checking each other in. It is not going well.', 'Building → Check-in, then Inspect → Assign agent.', 'menu:Building:checkin');
+    else if (!Grid.byNeed('security').length) A('nosecurity', '🛃', 'No security checkpoint — passengers are stuck!', 'No security. Travellers are “self-screening”. Nobody feels safer.', 'Building → Security, then Inspect → Assign officer.', 'menu:Building:security');
+    for (const it of Grid.items.values()) if (it.queue.length >= 6) A('queue' + it.type, '🐌', `Queue overflowing: ${it.def.FullName}`, `The queue at the ${it.def.Label} now has its own postcode.`, `Build another ${it.def.Label}, and check it has an agent.`, it.def.StaffType && !Staff.isStaffed(it) ? 'inspect:' + it.id : `menu:${it.def.Menu}:${it.type}`);
+    this.flights.forEach(f => {
+      if (f.state === 'boarding' && this.time > f.deadline) A('delay' + f.code, '⚠️', '', `Flight ${f.code} is late. The pilot is pretending to check the tyres.`, 'More desks upstream and a Boarding agent at the gate.', 'menu:Staff:staff_boarding');
+      if (f.blocked) A('ufo' + f.code, '🛸', '', `A saucer is parked over gate G${f.gate.idx + 1}. It did not pay for parking.`, 'Click the saucer 3 times to chase it away.', 'cam:tarmac');
+      if (f.state === 'boarding' && !Staff.isGateStaffed(f.gate.idx) && !Staff.hasAssigned('gate' + f.gate.idx)) A('noagent' + f.gate.idx, '🎫', `Gate G${f.gate.idx + 1} has no boarding agent — slow boarding`, `Gate G${f.gate.idx + 1}: no agent, so passengers are boarding by vibes.`, 'Staff → hire a Boarding agent.', 'menu:Staff:staff_boarding');
+    });
+    if (Events.zombies.length) A('zombies', '🧟', '', `${Events.zombies.length} zombie(s) wandering about. None of them have a ticket.`, 'Click zombies to bonk them (+$40 each).', 'cam:interior');
+    for (const it of Grid.items.values()) {
+      if (it.def.StaffType && !Staff.isStaffed(it) && !Staff.hasAssigned(it.id)) {
+        const ag = CATALOG[it.def.StaffType];
+        A('nostaff' + it.def.StaffType, ag.Icon, it.def.NoStaffMode === 'slow' ? `${it.def.FullName} has no ${ag.Label} — half speed` : `${it.def.FullName} is closed — no ${ag.Label}`,
+          `${it.def.FullName}: the “back in 5 minutes” sign has been up for an hour.`, `Inspect → click the ${it.def.Label} → Assign.`, 'inspect:' + it.id);
+      }
+      if (it.type === 'toilets' && it.clean < CONFIG.hygiene.dirtyAt) A('wc', '🚻', 'The toilets are filthy — hire a Janitor', 'The toilets have achieved sentience. Not in a good way.', 'Staff → hire a Janitor.', 'menu:Staff:staff_janitor');
+    }
+    if (this.litter.length >= 8) A('litter', '🗑️', 'Litter is piling up — add Trash bins & Janitors', 'Litter is piling up. A pigeon has started a family in it.', 'Trash bins next to cafés, plus a Janitor.', 'menu:Decor:trash');
+    this.issues = issues; this.alerts = issues.length;
+    for (const i of issues) {
+      if (!i.text) continue;
+      if ((this.alertCooldown[i.key] ?? -99) < this.time - 20) { this.alertCooldown[i.key] = this.time; UI.feed(i.icon, i.text, 'bad'); }
+    }
+  }
+}
+// Les méthodes de chaque domaine sont écrites dans leur propre fichier (classe « mixin »)
+// puis copiées sur SimulationEngine : vols et avions (flights.js), arrivées et passagers
+// (passengers.js), animation des passagers (anim/passengers.js). UE5 : un composant par domaine.
+function mixin(target, source) {
+  for (const k of Object.getOwnPropertyNames(source.prototype)) if (k !== 'constructor')
+    Object.defineProperty(target.prototype, k, Object.getOwnPropertyDescriptor(source.prototype, k));
+}
+const Sim = new SimulationEngine();
+
+{ // responsable bagages dans l'entrepôt (animation)
+  const w = makeStaff('wh_worker'); scene.add(w); WORLD.whWorker.mesh = w;
+  const bag = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.3, 0.26), new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.6 })); bag.position.set(0.32, 0.5, 0.12); w.children[0].add(bag); WORLD.whWorker.carry = bag;
+}
+// =============================================================================
+// 9a. VOLS ET AVIONS — création des vols, escale (sol), départs, cinématique des avions
+//     Méthodes de SimulationEngine (voir mixin dans sim.js). État avion : pl.s = {x,y,z,yaw,rz,rx}.
+// =============================================================================
+class SimFlights {
   createFlight(gate, type, opts = {}) {
     const c = opts.airline ?? (type !== 'diverted' && !this.sc.StartEmpty ? Contracts.randomContract() : null), A = c?.a;
     const prefix = A ? A.Code : { express: 'EX', diverted: 'DV', normal: 'GR' }[type];
@@ -7648,6 +7717,13 @@ class SimulationEngine {
     UI.feed('⛈️', `${f.code}: ${f.paxTarget} shaken passengers disembark`, 'info');
   }
   // ---------------------------------------------------------------- cars
+}
+mixin(SimulationEngine, SimFlights);
+// =============================================================================
+// 9a-bis. PASSAGERS — voitures et dépose, parcours (enregistrement, sûreté, besoins, porte),
+//         files d'attente, satisfaction, auras et déchets. Méthodes de SimulationEngine.
+// =============================================================================
+class SimPassengers {
   spawnParkedCar(slot) {
     const mesh = makeCar(); mesh.position.copy(slot.pos); scene.add(mesh);
     const c = { mesh, slot, flight: null, k: 0, path: [], idx: 0, state: 'parked', timer: rand(10, 90), dead: false, abducted: false, dropped: true };
@@ -7918,6 +7994,36 @@ class SimulationEngine {
     p.sat = clamp(p.sat, 0, 100);
     if (!p.dead) this.drawPassenger(p, dt);
   }
+  applyAuras(dt) {
+    const plants = []; for (const it of Grid.items.values()) if (it.def.ComfortRadius > 0 && Staff.canServe(it)) plants.push({ c: itemCenter(it), r: it.def.ComfortRadius, g: it.def.ComfortPerSec });
+    const H = CONFIG.hygiene;
+    for (const p of this.passengers) {
+      if (!p.inside || p.dead) continue;
+      for (const pl of plants) if (p.mesh.position.distanceTo(pl.c) < pl.r) p.sat = Math.min(100, p.sat + pl.g * dt);
+      let n = 0; for (const l of this.litter) if (p.mesh.position.distanceTo(l.pos) < H.litterRadius && ++n >= 2) break;
+      if (n) p.sat = Math.max(0, p.sat - H.litterDrain * n * dt);
+    }
+  }
+  // ---------------------------------------------------------------- déchets (ramassés par les agents d'entretien)
+  spawnLitter(pos) {
+    const H = CONFIG.hygiene;
+    for (const it of Grid.items.values()) if (it.def.LitterRadius > 0 && itemCenter(it).distanceTo(pos) < it.def.LitterRadius) return;   // une poubelle proche absorbe
+    if (Math.random() > H.litterChance || this.litter.length >= H.litterMax) return;
+    const c0 = Grid.clampCell(Grid.worldToCell(pos)); let cell = null;
+    for (let r = 0; r <= 2 && !cell; r++) { const opts = []; for (let x = c0.x - r; x <= c0.x + r; x++) for (let z = c0.z - r; z <= c0.z + r; z++) if (Grid.walkable(x, z) && !Grid.reserved[x][z] && !this.roomAt(Grid.cellCenter(x, z))) opts.push({ x, z }); if (opts.length) cell = pick(opts); }
+    if (!cell) return;
+    const v = Grid.cellCenter(cell.x, cell.z, CONFIG.floorY + 0.01); v.x += rand(-0.45, 0.45); v.z += rand(-0.45, 0.45);
+    const mesh = makeLitter(); mesh.position.copy(v); mesh.rotation.y = rand(0, 6); scene.add(mesh);
+    this.litter.push({ mesh, pos: v, cell, claimed: null, dead: false });
+  }
+  removeLitter(l) { if (l.dead) return; l.dead = true; scene.remove(l.mesh); this.litter = this.litter.filter(x => x !== l); }
+}
+mixin(SimulationEngine, SimPassengers);
+// =============================================================================
+// ANIMATION — passagers : marche, orientation, pierre d'humeur (gem), bulles façon Sims
+//     Lit l'état du passager, ne change aucune règle de jeu. UE5 : AnimBlueprint + widget.
+// =============================================================================
+class SimPassengerAnim {
   drawPassenger(p, dt) {
     const m = p.mesh, model = m.children[0];
     if (p.state !== 'abducted') {
@@ -7950,77 +8056,8 @@ class SimulationEngine {
     if (p.vip && html) html = '👑' + html;
     UI.bubbles.place(p.bubble, m.position, 1.95, html, show && !!html, p.vip ? 'vip' : p.panic ? 'warn' : '');
   }
-  applyAuras(dt) {
-    const plants = []; for (const it of Grid.items.values()) if (it.def.ComfortRadius > 0 && Staff.canServe(it)) plants.push({ c: itemCenter(it), r: it.def.ComfortRadius, g: it.def.ComfortPerSec });
-    const H = CONFIG.hygiene;
-    for (const p of this.passengers) {
-      if (!p.inside || p.dead) continue;
-      for (const pl of plants) if (p.mesh.position.distanceTo(pl.c) < pl.r) p.sat = Math.min(100, p.sat + pl.g * dt);
-      let n = 0; for (const l of this.litter) if (p.mesh.position.distanceTo(l.pos) < H.litterRadius && ++n >= 2) break;
-      if (n) p.sat = Math.max(0, p.sat - H.litterDrain * n * dt);
-    }
-  }
-  // ---------------------------------------------------------------- déchets (ramassés par les agents d'entretien)
-  spawnLitter(pos) {
-    const H = CONFIG.hygiene;
-    for (const it of Grid.items.values()) if (it.def.LitterRadius > 0 && itemCenter(it).distanceTo(pos) < it.def.LitterRadius) return;   // une poubelle proche absorbe
-    if (Math.random() > H.litterChance || this.litter.length >= H.litterMax) return;
-    const c0 = Grid.clampCell(Grid.worldToCell(pos)); let cell = null;
-    for (let r = 0; r <= 2 && !cell; r++) { const opts = []; for (let x = c0.x - r; x <= c0.x + r; x++) for (let z = c0.z - r; z <= c0.z + r; z++) if (Grid.walkable(x, z) && !Grid.reserved[x][z] && !this.roomAt(Grid.cellCenter(x, z))) opts.push({ x, z }); if (opts.length) cell = pick(opts); }
-    if (!cell) return;
-    const v = Grid.cellCenter(cell.x, cell.z, CONFIG.floorY + 0.01); v.x += rand(-0.45, 0.45); v.z += rand(-0.45, 0.45);
-    const mesh = makeLitter(); mesh.position.copy(v); mesh.rotation.y = rand(0, 6); scene.add(mesh);
-    this.litter.push({ mesh, pos: v, cell, claimed: null, dead: false });
-  }
-  removeLitter(l) { if (l.dead) return; l.dead = true; scene.remove(l.mesh); this.litter = this.litter.filter(x => x !== l); }
-  updateSatisfaction() {
-    const live = this.passengers.filter(p => !p.dead && p.state !== 'leaving' && p.state !== 'outside');
-    const avg = live.length ? live.reduce((s, p) => s + p.sat, 0) / live.length : this.satEMA;
-    this.satisfaction = live.length ? avg * 0.55 + this.satEMA * 0.45 : this.satEMA;
-  }
-  onGridChanged() {
-    this.litter.filter(l => !Grid.walkable(l.cell.x, l.cell.z)).forEach(l => this.removeLitter(l));
-    Staff.reassign();
-    for (const p of this.passengers) if (p.inside && ['to_service', 'to_gate', 'wait_service'].includes(p.state)) { if (p.state === 'to_gate') this.goGate(p); else this.decide(p); } }
-  onItemRemoved(it) {
-    UI.bubbles.release(it.sbubble); it.sbubble = null;
-    for (const p of this.passengers) if (p.targetItem === it) { p.targetItem = null; p.slot = -1; p.mesh.position.y = CONFIG.floorY; this.decide(p); }
-    it.queue = []; it.slots.fill(null);
-  }
-  updateAlerts() {
-    const issues = [], A = (key, icon, text, funny, tip, go = '') => issues.push({ key, icon, text, funny, tip, go });   // go = action du lien bleu
-    if (!Grid.byNeed('checkin').length) A('nocheckin', '🛂', 'No check-in desk!', 'No check-in desk. Passengers have started checking each other in. It is not going well.', 'Building → Check-in, then Inspect → Assign agent.', 'menu:Building:checkin');
-    else if (!Grid.byNeed('security').length) A('nosecurity', '🛃', 'No security checkpoint — passengers are stuck!', 'No security. Travellers are “self-screening”. Nobody feels safer.', 'Building → Security, then Inspect → Assign officer.', 'menu:Building:security');
-    for (const it of Grid.items.values()) if (it.queue.length >= 6) A('queue' + it.type, '🐌', `Queue overflowing: ${it.def.FullName}`, `The queue at the ${it.def.Label} now has its own postcode.`, `Build another ${it.def.Label}, and check it has an agent.`, it.def.StaffType && !Staff.isStaffed(it) ? 'inspect:' + it.id : `menu:${it.def.Menu}:${it.type}`);
-    this.flights.forEach(f => {
-      if (f.state === 'boarding' && this.time > f.deadline) A('delay' + f.code, '⚠️', '', `Flight ${f.code} is late. The pilot is pretending to check the tyres.`, 'More desks upstream and a Boarding agent at the gate.', 'menu:Staff:staff_boarding');
-      if (f.blocked) A('ufo' + f.code, '🛸', '', `A saucer is parked over gate G${f.gate.idx + 1}. It did not pay for parking.`, 'Click the saucer 3 times to chase it away.', 'cam:tarmac');
-      if (f.state === 'boarding' && !Staff.isGateStaffed(f.gate.idx) && !Staff.hasAssigned('gate' + f.gate.idx)) A('noagent' + f.gate.idx, '🎫', `Gate G${f.gate.idx + 1} has no boarding agent — slow boarding`, `Gate G${f.gate.idx + 1}: no agent, so passengers are boarding by vibes.`, 'Staff → hire a Boarding agent.', 'menu:Staff:staff_boarding');
-    });
-    if (Events.zombies.length) A('zombies', '🧟', '', `${Events.zombies.length} zombie(s) wandering about. None of them have a ticket.`, 'Click zombies to bonk them (+$40 each).', 'cam:interior');
-    for (const it of Grid.items.values()) {
-      if (it.def.StaffType && !Staff.isStaffed(it) && !Staff.hasAssigned(it.id)) {
-        const ag = CATALOG[it.def.StaffType];
-        A('nostaff' + it.def.StaffType, ag.Icon, it.def.NoStaffMode === 'slow' ? `${it.def.FullName} has no ${ag.Label} — half speed` : `${it.def.FullName} is closed — no ${ag.Label}`,
-          `${it.def.FullName}: the “back in 5 minutes” sign has been up for an hour.`, `Inspect → click the ${it.def.Label} → Assign.`, 'inspect:' + it.id);
-      }
-      if (it.type === 'toilets' && it.clean < CONFIG.hygiene.dirtyAt) A('wc', '🚻', 'The toilets are filthy — hire a Janitor', 'The toilets have achieved sentience. Not in a good way.', 'Staff → hire a Janitor.', 'menu:Staff:staff_janitor');
-    }
-    if (this.litter.length >= 8) A('litter', '🗑️', 'Litter is piling up — add Trash bins & Janitors', 'Litter is piling up. A pigeon has started a family in it.', 'Trash bins next to cafés, plus a Janitor.', 'menu:Decor:trash');
-    this.issues = issues; this.alerts = issues.length;
-    for (const i of issues) {
-      if (!i.text) continue;
-      if ((this.alertCooldown[i.key] ?? -99) < this.time - 20) { this.alertCooldown[i.key] = this.time; UI.feed(i.icon, i.text, 'bad'); }
-    }
-  }
 }
-const Sim = new SimulationEngine();
-
-{ // responsable bagages dans l'entrepôt (animation)
-  const w = makeStaff('wh_worker'); scene.add(w); WORLD.whWorker.mesh = w;
-  const bag = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.3, 0.26), new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.6 })); bag.position.set(0.32, 0.5, 0.12); w.children[0].add(bag); WORLD.whWorker.carry = bag;
-}
-
+mixin(SimulationEngine, SimPassengerAnim);
 // =============================================================================
 // 9b. STAFF MANAGER — agents d'embarquement, sûreté, info, entretien
 //     Données : lignes Category="Staff" de catalog.json (Cost = embauche, UpkeepPerHour = salaire)
@@ -8229,6 +8266,12 @@ const Staff = {
       UI.bubbles.place(it.sbubble, itemCenter(it), 2.6, `${CATALOG[it.def.StaffType].Icon}❓ no staff`, State.cutaway && !this.staffed.has(it.id), 'warn');
     }
   },
+};
+
+// =============================================================================
+// ANIMATION — personnel : marche, outils, bâtons de placeur. Lit l'état, ne change aucune règle.
+// =============================================================================
+Object.assign(Staff, {
   draw(s, dt) {
     const m = s.mesh, model = m.children[0];
     m.rotation.y = lerpAngle(m.rotation.y, s.yawT, Math.min(1, dt * 10));
@@ -8242,8 +8285,7 @@ const Staff = {
     const sel = UI.inspItem?.staff === s, txt = sel ? `⭐ ${s.name}` : s.state === 'working' ? '🧽' : s.morale < CONFIG.hr.quitAt + 8 ? '😤' : '';
     UI.bubbles.place(s.bubble, m.position, 1.9, txt, (State.cutaway || sel) && !!txt, sel ? 'vip' : s.morale < CONFIG.hr.quitAt + 8 ? 'warn' : '');
   },
-};
-
+});
 // =============================================================================
 // 9b-bis. GROUND CREW — placeurs, bagagistes (tracteurs), avitailleurs, mécaniciens, gardien de parking
 //         Déplacements en ligne droite sur l'aire de trafic via une voie de service derrière les avions (LANE)
@@ -9568,9 +9610,6 @@ addEventListener('keydown', e => {
 });
 
 // =============================================================================
-// 14. BOUCLE PRINCIPALE
-// =============================================================================
-// =============================================================================
 // 14b. TRAFFIC OVERLAY (rendu de debug, touche G) : graphe sol + airside, rouge = réservé
 // =============================================================================
 const TrafficOverlay = {   // touche B : chemins en direct des avions, véhicules et de la foule + réseau (rouge = réservé)
@@ -10060,6 +10099,9 @@ const OC = {
   },
 };
    // carte du tutoriel sous « Terminal info »
+// =============================================================================
+// 14. DÉMARRAGE ET BOUCLE PRINCIPALE
+// =============================================================================
 UI.init();
 Scenario.start('standard');   // décor vivant derrière le menu principal
 AirportAssets.instanceFixed(WORLD.root);

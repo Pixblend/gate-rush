@@ -1,3 +1,6 @@
+// Gate Rush — SimulationCore/Traffic (pur JS, aucune dépendance Three.js)
+// Source unique : build.py insère ce fichier dans index.html. Usage hors navigateur :
+// import { Traffic } from './core/Traffic.js'
 // =============================================================================
 // 8b. TRAFFIC CORE — graphe de navigation, réservations, anti-deadlock
 //     Logique PURE (aucune dépendance Three.js) : nœuds {id,x,z}, arêtes orientées, ressources.
@@ -125,3 +128,4 @@ const Traffic = (() => {
   return T;
 })();
 
+export { Traffic };
