@@ -46,7 +46,7 @@ const Staff = {
   spawn(type) {
     const ground = Ground.TYPES.has(type);
     const ctrl = type === 'staff_controller';
-    const def = CATALOG[type], sp = type === 'staff_manager' ? WORLD.managerSpot : ctrl ? Tower.spawnPos() : ground ? Ground.base(type, this.count(type)) : spick(this.homeSpots(type));
+    const def = CATALOG[type], sp = type === 'staff_manager' ? LAYOUT.managerSpot : ctrl ? Tower.spawnPos() : ground ? Ground.base(type, this.count(type)) : spick(this.homeSpots(type));
     const body = new Body(type === 'staff_manager' || ground || ctrl ? sp : V3(sp.x + srand(-0.2, 0.2), CONFIG.floorY, sp.z + srand(-0.2, 0.2)));
     const used = new Set(this.list.map(x => x.name)), free = CONFIG.hr.names.filter(n => !used.has(n));
     const s = { type, def, body, post: null, state: 'idle', path: [], pathIdx: 0, moving: false, yawT: srand(0, 6), walkPhase: srand(0, 6), task: null, timer: 0, thinkT: srand(0, 0.6), inside: true,
@@ -56,7 +56,7 @@ const Staff = {
     this.list.push(s); Bus.emit('agent:spawn', 'staff', s); return s;
   },
   homeType(type) { return type === 'staff_security' ? 'secroom' : 'closet'; },
-  homeSpots(type) { return type === 'staff_security' ? WORLD.secSpots : WORLD.closetSpots; },
+  homeSpots(type) { return type === 'staff_security' ? LAYOUT.secSpots : LAYOUT.closetSpots; },
   assignedTo(it) { return this.list.find(s => s.post && s.post.key === it.id) || null; },
   /** Inspect → « Assign » : prend un agent libre, sinon en embauche un. */
   assignTo(it) {
@@ -76,7 +76,7 @@ const Staff = {
   dispose(s) { if (s.type === 'staff_controller') Tower.leave(s); Bus.emit('agent:despawn', 'staff', s); if (s.task) s.task.ref.claimed = null; if (s.job) Ground.release(s); if (s.agent) Traffic.unregister(s.agent); },
   hire(type, noAssign = false) {
     const def = CATALOG[type];
-    const max = type === 'staff_manager' ? 1 : type === 'staff_controller' ? WORLD.towerSeats.length : CONFIG.staff.maxPerType;
+    const max = type === 'staff_manager' ? 1 : type === 'staff_controller' ? Tower.seats.length : CONFIG.staff.maxPerType;
     if (this.count(type) >= max) { Bus.emit('sfx', 'error'); Bus.emit('feed', '🚫', `Max ${max} × ${def.Label}`, 'bad'); return null; }
     if (!Eco.canAfford(def.Cost)) { Bus.emit('sfx', 'error'); Bus.emit('feed', '❌', 'Not enough money!', 'bad'); return null; }
     Eco.money -= def.Cost; const s = this.spawn(type);
@@ -170,7 +170,7 @@ const Staff = {
       if (Ground.TYPES.has(s.type)) { Ground.update(s, dt); continue; }
       if (s.type === 'staff_controller') { Tower.update(s, dt); continue; }
       if (s.type === 'staff_manager') {   // reste à son bureau de l'Business Office ; petite animation de travail
-        s.walkPhase += dt; s.body.position.set(WORLD.managerSpot.x, 0.3, WORLD.managerSpot.z); s.body.rotation.y = Math.sin(s.walkPhase * 0.7) * 0.5; continue;
+        s.walkPhase += dt; s.body.position.set(LAYOUT.managerSpot.x, 0.3, LAYOUT.managerSpot.z); s.body.rotation.y = Math.sin(s.walkPhase * 0.7) * 0.5; continue;
       }
       switch (s.state) {
         case 'to_post': if (Sim.followPath(s, sp, dt)) s.state = 'at_post'; break;

@@ -67,8 +67,9 @@ const Views = {
   },
   /** Corps → mesh (interpolé entre le pas précédent et le pas courant, k = alpha), puis animation. dt = temps de simulation de l'image (0 en pause). */
   update(dt, k = 1) {
-    if (WORLD.lift?.g) WORLD.lift.g.position.y = WORLD.lift.y;   // cabine de l'ascenseur de la tour
-    WORLD.drawBridges?.();                                         // passerelles télescopiques
+    WORLD.lift.g.position.y = Tower.lift.y;   // cabine de l'ascenseur de la tour
+    WORLD.drawBridges(Sim.bridges);            // passerelles télescopiques
+    if (WORLD.boothArm) { const g = Staff.list.find(s => s.type === 'staff_parking'); if (g) WORLD.boothArm.rotation.z = Math.max(0, Math.sin(g.walkPhase * 0.9)) * 1.2; }   // barrière du parking
     for (const K of Object.values(this.kinds)) {
       if (!K.list) continue;
       for (const a of K.list()) {
@@ -85,3 +86,10 @@ const Views = {
 };
 Bus.on('agent:spawn', (kind, a) => Views.spawn(kind, a));
 Bus.on('agent:despawn', (kind, a) => Views.despawn(kind, a));
+// Décor lié aux règles : tuiles des portes et de l'entrée (cases réservées par la grille).
+CONFIG.gates.doorCells.forEach(x => WORLD.tiles[x][0].material = WORLD.tileMats.gate);
+ENTRANCE_CELLS.forEach(([x, z]) => WORLD.tiles[x][z].material = WORLD.tileMats.entrance);
+{ // responsable bagages dans l'entrepôt (animation)
+  const w = makeStaff('wh_worker'); scene.add(w); WORLD.whWorker.mesh = w;
+  const bag = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.3, 0.26), new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.6 })); bag.position.set(0.32, 0.5, 0.12); w.children[0].add(bag); WORLD.whWorker.carry = bag;
+}

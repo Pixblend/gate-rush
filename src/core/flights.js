@@ -102,7 +102,7 @@ class SimFlights {
     const livery = f.type === 'diverted' ? 0x64748b : f.airline ? f.airline.a.Color : spick([0x38bdf8, 0xf43f5e, 0xfacc15, 0xa855f7, 0x10b981, 0xf97316]);
     const i = f.gate.idx, agent = Traffic.register('plane', f.code, f.type === 'diverted' ? 30 : 20);
     // état cinématique pur (x,y,z,yaw…) → le mesh n'est qu'une vue (render/views.js)
-    const pl = { livery, flight: f, phase: atGate ? 'parked' : 'holding', t: 0, speed: 0, agent, s: { x: -78, y: 12, z: WORLD.RW_ARR, yaw: 0, rz: 0, rx: 0 },
+    const pl = { livery, flight: f, phase: atGate ? 'parked' : 'holding', t: 0, speed: 0, agent, s: { x: -78, y: 12, z: LAYOUT.RW_ARR, yaw: 0, rz: 0, rx: 0 },
       dead: false, hold: srand(0, 6) };
     if (atGate) { Object.assign(pl.s, { x: f.gate.x, y: 0.25, z: f.gate.standZ, yaw: -Math.PI / 2 }); Traffic.acquire(agent, [`STAND${i}`]); Traffic.agents.get(agent).parked = true; }
     this.planes.push(pl); Bus.emit('agent:spawn', 'plane', pl); return pl;
@@ -134,9 +134,9 @@ class SimFlights {
     pl.t += dt; if (ag) { ag.legitWait = false; ag.parked = false; }
     switch (pl.phase) {
       case 'holding': {   // circuit d'attente hors de l'île tant que la piste/colonne/poste ne sont pas libres
-        pl.hold += dt * 0.6; Object.assign(st, { x: -86 + Math.cos(pl.hold) * 7, z: WORLD.RW_ARR + Math.sin(pl.hold) * 7, y: 12, yaw: -pl.hold - Math.PI / 2, rz: 0.25, rx: 0 });
+        pl.hold += dt * 0.6; Object.assign(st, { x: -86 + Math.cos(pl.hold) * 7, z: LAYOUT.RW_ARR + Math.sin(pl.hold) * 7, y: 12, yaw: -pl.hold - Math.PI / 2, rz: 0.25, rx: 0 });
         if (ag) ag.legitWait = true;
-        if (dt > 0 && Tower.ready() && Traffic.acquire(A, ['RWY_ARR', `COL${i}`, `STAND${i}`, ...Traffic.zones(-44, g.x + 6)], 'landing clearance')) { Tower.granted(); pl.phase = 'approach'; pl.t = 0; Object.assign(st, { x: -78, z: WORLD.RW_ARR, y: 12, yaw: 0, rz: 0 }); }
+        if (dt > 0 && Tower.ready() && Traffic.acquire(A, ['RWY_ARR', `COL${i}`, `STAND${i}`, ...Traffic.zones(-44, g.x + 6)], 'landing clearance')) { Tower.granted(); pl.phase = 'approach'; pl.t = 0; Object.assign(st, { x: -78, z: LAYOUT.RW_ARR, y: 12, yaw: 0, rz: 0 }); }
         break;
       }
       case 'approach': {
@@ -155,8 +155,8 @@ class SimFlights {
       case 'taxi_in': {
         const k = f.marshal?.state === 'working' ? 1.4 : Staff.count('staff_marshal') ? 1 : 0.8;   // placeur présent : roulage plus rapide
         const done = this.stepTo(st, g.x, g.standZ, 4.2 * k, dt);
-        if (st.z - HALF > WORLD.RW_ARR + 3.3) Traffic.release(A, 'RWY_ARR');          // la queue a dégagé la piste d'arrivée
-        if (st.z - HALF > WORLD.RW_DEP + 3.3) { Traffic.release(A, 'RWY_DEP'); Traffic.zones(-44, 40).forEach(r => Traffic.release(A, r)); }   // … puis la piste de départ
+        if (st.z - HALF > LAYOUT.RW_ARR + 3.3) Traffic.release(A, 'RWY_ARR');          // la queue a dégagé la piste d'arrivée
+        if (st.z - HALF > LAYOUT.RW_DEP + 3.3) { Traffic.release(A, 'RWY_DEP'); Traffic.zones(-44, 40).forEach(r => Traffic.release(A, r)); }   // … puis la piste de départ
         if (done) {
           Traffic.release(A, 'RWY_ARR'); Traffic.release(A, 'RWY_DEP'); Traffic.release(A, `XING${i}`); Traffic.release(A, `COL${i}`); Traffic.zones(-44, 40).forEach(r => Traffic.release(A, r));
           pl.phase = 'parked'; st.yaw = -Math.PI / 2; f.state = 'boarding';
@@ -174,10 +174,10 @@ class SimFlights {
         if (this.stepTo(st, g.x, CONFIG.gates.pushbackZ, 1.8, dt, true, 0)) { pl.phase = 'taxi_out'; Traffic.release(A, `STAND${i}`); if (g.flight === f) g.flight = null; }
         break;
       case 'taxi_out':   // s'arrête nez sur la piste de départ (jamais sur la piste d'arrivée)…
-        if (this.stepTo(st, g.x, WORLD.RW_DEP + 2.6, 4.5, dt)) { pl.phase = 'lineup'; pl.t = 0; }
+        if (this.stepTo(st, g.x, LAYOUT.RW_DEP + 2.6, 4.5, dt)) { pl.phase = 'lineup'; pl.t = 0; }
         break;
       case 'lineup':     // … puis vire vers l'est en rejoignant l'axe
-        st.yaw = lerpAngle(st.yaw, 0, Math.min(1, dt * 4)); st.z = lerp(st.z, WORLD.RW_DEP, Math.min(1, dt * 4)); st.x += dt * 1.5;
+        st.yaw = lerpAngle(st.yaw, 0, Math.min(1, dt * 4)); st.z = lerp(st.z, LAYOUT.RW_DEP, Math.min(1, dt * 4)); st.x += dt * 1.5;
         if (pl.t > 0.8) { pl.phase = 'takeoff'; pl.speed = 3; pl.t = 0; Traffic.release(A, `COL${i}`); Traffic.release(A, `XING${i}`); }
         break;
       case 'takeoff':

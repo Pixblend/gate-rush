@@ -9,7 +9,7 @@ Events.register({
   onWave(w) { this.spawn(w.Count); },
   spawn(n) {
     for (let i = 0; i < n; i++) {
-      const s = spick(WORLD.parkingSlots);
+      const s = spick(Sim.parking);
       const z = { body: new Body(V3(s.pos.x + srand(-0.5, 0.5), -1.3, s.pos.z + 1.2)), rise: 0, life: 60, target: null, retarget: 0, pause: 0, t: srand(0, 6), dead: false };
       this.list.push(z); Bus.emit('agent:spawn', 'zombie', z);
       Bus.emit('juice', V3(z.body.position.x, 0.2, z.body.position.z), 0x86efac);

@@ -44,6 +44,11 @@ with sync_playwright() as pw:
       check(WORLD.bridges.length===5&&A.placed.size===90,'airport coverage');
     }""")
     print('90 asset references, collection, cutaway, bridge seals and ghosts OK',flush=True)
+    import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
+    from export_layout import dump
+    layout=json.loads((Path(__file__).resolve().parents[1]/'layout.json').read_text()); layout.pop('Comment')
+    assert dump(page)==layout, 'layout.json and the 3D world disagree: run tools/export_layout.py'
+    print('layout.json matches the 3D world',flush=True)
     for version in ('0.10','0.11'):
         old=json.loads(Path(__file__).with_name(f"alpha-{version}-save.json").read_text())
         loaded=page.evaluate("d=>{GateRush.SaveGame.restore(d);return GateRush.SaveGame.serialize()}",old)

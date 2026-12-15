@@ -8,7 +8,7 @@ class SimPassengers {
     slot.car = c; this.cars.push(c); Bus.emit('agent:spawn', 'car', c); return c;
   }
   spawnCar(flight, k) {
-    const free = WORLD.parkingSlots.filter(s => !s.car);
+    const free = this.parking.filter(s => !s.car);
     const park = free.length && (!flight || SimRNG.next() < (flight.type === 'express' ? 0.15 : 0.62)); // Express : dépose-minute
     if (!park && !flight) return;
     const c = { body: new Body(V3(-36, 0.22, 15)), flight, k, slot: null, state: 'driving', timer: 0, dead: false, abducted: false, dropped: false, idx: 0, speed: srand(7.5, 9.5) };
@@ -210,7 +210,7 @@ class SimPassengers {
   }
   startBoarding(p) {
     // Porte → (couloir de jetée) → passerelle inclinée → porte avant gauche de l'avion
-    const g = p.flight.gate, b = WORLD.bridges[g.idx], door = Grid.cellCenter(g.cell.x, 0), Y = CONFIG.floorY;
+    const g = p.flight.gate, b = this.bridges[g.idx], door = Grid.cellCenter(g.cell.x, 0), Y = CONFIG.floorY;
     const pts = [door, V3(door.x, Y, -4.35)];
     if (b.z0 < -5) { const side = g.x < 0 ? -1 : 1; pts.push(V3(side * 13, Y, -5.5), V3(b.x, Y, -5.5)); }
     pts.push(V3(b.x, Y, b.z0), V3(b.x, Y, b.doorZ + 0.25), V3(g.x - CONFIG.plane.doorSide + 0.3, Y, b.doorZ));
@@ -256,7 +256,7 @@ class SimPassengers {
       case 'to_gate': if (this.followPath(p, speed, dt)) { p.state = 'at_gate'; p.retryT = 2; } break;
       case 'at_gate':
         this.followPath(p, speed, dt);
-        if (f.state === 'boarding' && !f.blocked && f.plane.phase === 'parked' && WORLD.bridges[f.gate.idx].ext > 0.98 && this.time >= f.gate.nextBoardT) {
+        if (f.state === 'boarding' && !f.blocked && f.plane.phase === 'parked' && this.bridges[f.gate.idx].ext > 0.98 && this.time >= f.gate.nextBoardT) {
           // Agent d'embarquement présent : flux rapide ; sinon un passager toutes les 1,5 s
           const ag = Staff.list.find(s => s.post?.key === 'gate' + f.gate.idx && s.state === 'at_post'); if (ag) { ag.tasks++; ag.skill = Math.min(1, ag.skill + CONFIG.hr.xpPerTask * 0.3); }
           f.gate.nextBoardT = this.time + (ag ? CONFIG.staff.boardGapStaffed * Staff.speed(ag) : CONFIG.staff.boardGapUnstaffed);
