@@ -2,6 +2,7 @@
 // 11. SCENARIO MANAGER — objectifs, chrono, vagues, victoire/défaite
 // =============================================================================
 const Scenario = {
+  view: { cutaway: false },   // gestes d'interface utiles au tutoriel (mis à jour par l'interface)
   def: null, elapsed: 0, waves: [], ended: false, objectives: [], checkT: 0,
   step: 0,
   start(name) {
@@ -27,7 +28,7 @@ const Scenario = {
   tutorialCheck() {
     const st = this.def?.Steps?.[this.step]; if (!st || this.ended) return;
     let v = 0;
-    if (st.GoalType === 'cutaway') v = State.cutaway ? 1 : 0;
+    if (st.GoalType === 'cutaway') v = this.view.cutaway ? 1 : 0;   // geste d'interface signalé par la vue
     else if (st.GoalType === 'build') v = [...Grid.items.values()].filter(i => i.type === st.GoalItem).length;
     else if (st.GoalType === 'boarded') v = Sim.stats.boarded;
     else if (st.GoalType === 'combo') v = Combo.best;
@@ -51,7 +52,7 @@ const Scenario = {
   },
   end(win) {
     this.ended = true; Sim.halted = true; Bus.emit('sfx', 'fanfare', win);
-    if (win && this.def.Name === 'tutorial' && !State.unlocked) { unlockModes(); Bus.emit('feed', '🔓', 'All modes unlocked: Normal, Aliens, Zombies, Storm, Rush', 'gold'); }
+    if (win && this.def.Name === 'tutorial') Bus.emit('tutorialWon');   // l'interface débloque les modes
     const s = Sim.stats;
     Bus.emit('openEnd', win, this.def, [
       ['✈️ Flights operated', s.flights], ['🧳 Boarded', s.boarded], ['😡 Missed', s.missed], ['👻 Lost', s.lost],

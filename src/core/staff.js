@@ -80,7 +80,7 @@ const Staff = {
     if (this.count(type) >= max) { Bus.emit('sfx', 'error'); Bus.emit('feed', '🚫', `Max ${max} × ${def.Label}`, 'bad'); return null; }
     if (!Eco.canAfford(def.Cost)) { Bus.emit('sfx', 'error'); Bus.emit('feed', '❌', 'Not enough money!', 'bad'); return null; }
     Eco.money -= def.Cost; const s = this.spawn(type);
-    Undo.push(`${def.FullName} hired`, () => { if (!this.list.includes(s)) return false; this.dispose(s); this.list.splice(this.list.indexOf(s), 1); Eco.money += def.Cost; this.reassign(); Bus.emit('refreshStaff'); });
+    Bus.emit('undoable', `${def.FullName} hired`, () => { if (!this.list.includes(s)) return false; this.dispose(s); this.list.splice(this.list.indexOf(s), 1); Eco.money += def.Cost; this.reassign(); Bus.emit('refreshStaff'); });
     Bus.emit('sfx', 'pop', 620); Bus.emit('float', s.body.position, '-' + fmt$(def.Cost), 'loss');
     Bus.emit('feed', def.Icon, `${def.FullName} hired (-${fmt$(def.Cost)} · ${fmt$(def.UpkeepPerHour)}/h)`, 'neutral');
     if (!noAssign) this.reassign(); Bus.emit('refreshStaff'); return s;
@@ -90,7 +90,7 @@ const Staff = {
     const s = mine.find(x => !x.post) || mine[mine.length - 1];
     this.dispose(s); this.list.splice(this.list.indexOf(s), 1);
     Bus.emit('sfx', 'pop', 300); Bus.emit('feed', '👋', `${s.def.FullName} let go`, 'neutral');
-    Undo.push(`${s.def.FullName} let go`, () => { const n = this.spawn(type); Object.assign(n, { name: s.name, skill: s.skill, morale: s.morale, wageMult: s.wageMult, hiredAt: s.hiredAt, hiredDay: s.hiredDay, tasks: s.tasks, trained: s.trained }); this.reassign(); Bus.emit('refreshStaff'); });
+    Bus.emit('undoable', `${s.def.FullName} let go`, () => { const n = this.spawn(type); Object.assign(n, { name: s.name, skill: s.skill, morale: s.morale, wageMult: s.wageMult, hiredAt: s.hiredAt, hiredDay: s.hiredDay, tasks: s.tasks, trained: s.trained }); this.reassign(); Bus.emit('refreshStaff'); });
     this.reassign(); Bus.emit('refreshStaff');
   },
   // ---------- postes
@@ -188,17 +188,6 @@ const Staff = {
           break;
         case 'working': s.timer -= dt; if (s.timer <= 0) this.finishTask(s); break;
       }
-    }
-    // Bulles d'état des postes (visibles en vue intérieure)
-    for (const it of Grid.items.values()) {
-      if (it.type === 'toilets') {
-        if (!it.sbubble) it.sbubble = UI.bubbles.acquire('');
-        UI.bubbles.place(it.sbubble, roomDoor(it), 2.7, `🚻 ${Math.round(it.clean)}%${it.clean < CONFIG.hygiene.dirtyAt ? ' 🤢' : ''}`, State.cutaway && it.clean < 75, it.clean < CONFIG.hygiene.dirtyAt ? 'warn' : '');
-        continue;
-      }
-      if (!it.def.StaffType) continue;
-      if (!it.sbubble) it.sbubble = UI.bubbles.acquire('warn');
-      UI.bubbles.place(it.sbubble, itemCenter(it), 2.6, `${CATALOG[it.def.StaffType].Icon}❓ no staff`, State.cutaway && !this.staffed.has(it.id), 'warn');
     }
   },
 };

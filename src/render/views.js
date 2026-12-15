@@ -69,6 +69,17 @@ const Views = {
   update(dt, k = 1) {
     WORLD.lift.g.position.y = Tower.lift.y;   // cabine de l'ascenseur de la tour
     WORLD.drawBridges(Sim.bridges);            // passerelles télescopiques
+    // Bulles d'état des postes (visibles en vue intérieure)
+    for (const it of Grid.items.values()) {
+      if (it.type === 'toilets') {
+        if (!it.sbubble) it.sbubble = UI.bubbles.acquire('');
+        UI.bubbles.place(it.sbubble, roomDoor(it), 2.7, `🚻 ${Math.round(it.clean)}%${it.clean < CONFIG.hygiene.dirtyAt ? ' 🤢' : ''}`, State.cutaway && it.clean < 75, it.clean < CONFIG.hygiene.dirtyAt ? 'warn' : '');
+        continue;
+      }
+      if (!it.def.StaffType) continue;
+      if (!it.sbubble) it.sbubble = UI.bubbles.acquire('warn');
+      UI.bubbles.place(it.sbubble, itemCenter(it), 2.6, `${CATALOG[it.def.StaffType].Icon}❓ no staff`, State.cutaway && !Staff.staffed.has(it.id), 'warn');
+    }
     if (WORLD.boothArm) { const g = Staff.list.find(s => s.type === 'staff_parking'); if (g) WORLD.boothArm.rotation.z = Math.max(0, Math.sin(g.walkPhase * 0.9)) * 1.2; }   // barrière du parking
     for (const K of Object.values(this.kinds)) {
       if (!K.list) continue;
@@ -93,3 +104,4 @@ ENTRANCE_CELLS.forEach(([x, z]) => WORLD.tiles[x][z].material = WORLD.tileMats.e
   const w = makeStaff('wh_worker'); scene.add(w); WORLD.whWorker.mesh = w;
   const bag = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.3, 0.26), new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.6 })); bag.position.set(0.32, 0.5, 0.12); w.children[0].add(bag); WORLD.whWorker.carry = bag;
 }
+Bus.on('item:removed', it => { UI.bubbles.release(it.sbubble); it.sbubble = null; });

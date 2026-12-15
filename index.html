@@ -7115,6 +7115,7 @@ const Combo = {
 // 8. BUILD CONTROLLER — ghost preview, pose élastique, poussière, onde de choc
 // =============================================================================
 // Annuler (Ctrl/Cmd+Z ou bouton ↶) : les 3 dernières actions de gestion — construire, vendre, déplacer, embaucher, licencier
+// Le gameplay propose une action annulable par Bus.emit('undoable', libellé, fonction).
 const Undo = {
   stack: [], MAX: 3, busy: false,
   push(label, undo) { if (this.busy) return; this.stack.push({ label, undo }); if (this.stack.length > this.MAX) this.stack.shift(); UI.refreshUndo?.(); },
@@ -7186,7 +7187,7 @@ const Build = {
     m.position.copy(pos); m.rotation.y = item.rot * Math.PI / 2; this.furnitureRoot.add(m); this.meshes.set(item.id, m);
     if (animate) { m.scale.setScalar(0.05); m.position.y = pos.y + 0.9; this.anims.push({ mesh: m, y: pos.y, t: 0, dur: 0.6 }); }
   },
-  placeFree(type, gx, gz, rot) { const it = Grid.place(type, gx, gz, rot); if (it) this.spawnMesh(it, false); return it; },
+  placeFree(type, gx, gz, rot) { const it = Grid.place(type, gx, gz, rot); if (it) Bus.emit('item:placed', it, false); return it; },
   tryPlace() {
     const type = this.tool, def = CATALOG[type], { x, z } = this.hover;
     if (!Eco.canAfford(def.Cost)) { Bus.emit('sfx', 'error'); Bus.emit('feed', '❌', 'Not enough money!', 'bad'); return; }
@@ -7254,6 +7255,12 @@ const Build = {
   moveClick() { if (this.moving) this.dropMoving(this.hover.x, this.hover.z); else this.pickUp(Grid.itemAt(this.hover.x, this.hover.z)); },
 };
 Build.init();
+Bus.on('undoable', (label, undo) => Undo.push(label, undo));
+Bus.on('item:placed', (it, animate) => Build.spawnMesh(it, animate));
+Bus.on('items:clear', () => {
+  for (const it of Grid.items.values()) { const m = Build.meshes.get(it.id); if (m) Build.furnitureRoot.remove(m); UI.bubbles.release(it.sbubble); }
+  Undo.reset(); Build.meshes.clear(); Build.hoverItem = null; Build.anims = [];
+});
 
 // =============================================================================
 // VFX — construction : pose élastique, poussière, onde de choc. Purement visuel.
@@ -7439,9 +7446,8 @@ class SimulationEngine {
     this.planes.forEach(pl => Bus.emit('agent:despawn', 'plane', pl)); this.planes = []; this.flights = [];
     this.atcNext = 0; Traffic.reset(); Traffic.build(this.gates, { ...LAYOUT.ground, RW_ARR: LAYOUT.RW_ARR, RW_DEP: LAYOUT.RW_DEP, pushbackZ: CONFIG.gates.pushbackZ }); this.trafficT = 0;
     this.gates.forEach(g => g.flight = null);
-    for (const it of Grid.items.values()) { const m = Build.meshes.get(it.id); if (m) Build.furnitureRoot.remove(m); }
-    for (const it of Grid.items.values()) UI.bubbles.release(it.sbubble);
-    Undo.reset(); Build.meshes.clear(); Grid.clear(); placeRooms(); Build.hoverItem = null; Build.anims = [];
+    Bus.emit('items:clear');   // vues des objets (meshes, bulles), annulations
+    Grid.clear(); placeRooms();
     (this.litter || []).forEach(l => Bus.emit('agent:despawn', 'litter', l)); this.litter = [];
     this.gates.forEach(g => g.nextBoardT = 0);
     this.parking.forEach(s => s.car = null);
@@ -7452,7 +7458,7 @@ class SimulationEngine {
     Eco.reset(sc.StartMoney); Combo.reset(); Contracts.reset(sc);
     // Aménagement de départ (le tutoriel démarre avec un terminal vide)
     if (!sc.StartEmpty) [['checkin', 3, 5], ['checkin', 11, 5], ['security', 7, 3], ['cafe', 12, 1], ['dutyfree', 1, 1], ['bench', 4, 2], ['bench', 10, 3], ['plant', 0, 7], ['plant', 14, 8], ['plant', 6, 6], ['trash', 14, 3], ['trash', 5, 6]]
-      .forEach(([t, x, z]) => { if (!Build.placeFree(t, x, z, 0)) console.warn('starter item not placed', t, x, z); });
+      .forEach(([t, x, z]) => { const it = Grid.place(t, x, z, 0); if (it) Bus.emit('item:placed', it, false); else console.warn('starter item not placed', t, x, z); });
     // Parkings déjà bien remplis
     this.parking.forEach(s => { if (SimRNG.next() < 0.85) this.spawnParkedCar(s); });
     // Avions déjà en embarquement + un en approche
@@ -7524,7 +7530,7 @@ class SimulationEngine {
     Staff.reassign();
     for (const p of this.passengers) if (p.inside && ['to_service', 'to_gate', 'wait_service'].includes(p.state)) { if (p.state === 'to_gate') this.goGate(p); else this.decide(p); } }
   onItemRemoved(it) {
-    UI.bubbles.release(it.sbubble); it.sbubble = null;
+    Bus.emit('item:removed', it);
     for (const p of this.passengers) if (p.targetItem === it) { p.targetItem = null; p.slot = -1; p.body.position.y = CONFIG.floorY; this.decide(p); }
     it.queue = []; it.slots.fill(null);
   }
@@ -8190,7 +8196,7 @@ const Staff = {
     if (this.count(type) >= max) { Bus.emit('sfx', 'error'); Bus.emit('feed', '🚫', `Max ${max} × ${def.Label}`, 'bad'); return null; }
     if (!Eco.canAfford(def.Cost)) { Bus.emit('sfx', 'error'); Bus.emit('feed', '❌', 'Not enough money!', 'bad'); return null; }
     Eco.money -= def.Cost; const s = this.spawn(type);
-    Undo.push(`${def.FullName} hired`, () => { if (!this.list.includes(s)) return false; this.dispose(s); this.list.splice(this.list.indexOf(s), 1); Eco.money += def.Cost; this.reassign(); Bus.emit('refreshStaff'); });
+    Bus.emit('undoable', `${def.FullName} hired`, () => { if (!this.list.includes(s)) return false; this.dispose(s); this.list.splice(this.list.indexOf(s), 1); Eco.money += def.Cost; this.reassign(); Bus.emit('refreshStaff'); });
     Bus.emit('sfx', 'pop', 620); Bus.emit('float', s.body.position, '-' + fmt$(def.Cost), 'loss');
     Bus.emit('feed', def.Icon, `${def.FullName} hired (-${fmt$(def.Cost)} · ${fmt$(def.UpkeepPerHour)}/h)`, 'neutral');
     if (!noAssign) this.reassign(); Bus.emit('refreshStaff'); return s;
@@ -8200,7 +8206,7 @@ const Staff = {
     const s = mine.find(x => !x.post) || mine[mine.length - 1];
     this.dispose(s); this.list.splice(this.list.indexOf(s), 1);
     Bus.emit('sfx', 'pop', 300); Bus.emit('feed', '👋', `${s.def.FullName} let go`, 'neutral');
-    Undo.push(`${s.def.FullName} let go`, () => { const n = this.spawn(type); Object.assign(n, { name: s.name, skill: s.skill, morale: s.morale, wageMult: s.wageMult, hiredAt: s.hiredAt, hiredDay: s.hiredDay, tasks: s.tasks, trained: s.trained }); this.reassign(); Bus.emit('refreshStaff'); });
+    Bus.emit('undoable', `${s.def.FullName} let go`, () => { const n = this.spawn(type); Object.assign(n, { name: s.name, skill: s.skill, morale: s.morale, wageMult: s.wageMult, hiredAt: s.hiredAt, hiredDay: s.hiredDay, tasks: s.tasks, trained: s.trained }); this.reassign(); Bus.emit('refreshStaff'); });
     this.reassign(); Bus.emit('refreshStaff');
   },
   // ---------- postes
@@ -8298,17 +8304,6 @@ const Staff = {
           break;
         case 'working': s.timer -= dt; if (s.timer <= 0) this.finishTask(s); break;
       }
-    }
-    // Bulles d'état des postes (visibles en vue intérieure)
-    for (const it of Grid.items.values()) {
-      if (it.type === 'toilets') {
-        if (!it.sbubble) it.sbubble = UI.bubbles.acquire('');
-        UI.bubbles.place(it.sbubble, roomDoor(it), 2.7, `🚻 ${Math.round(it.clean)}%${it.clean < CONFIG.hygiene.dirtyAt ? ' 🤢' : ''}`, State.cutaway && it.clean < 75, it.clean < CONFIG.hygiene.dirtyAt ? 'warn' : '');
-        continue;
-      }
-      if (!it.def.StaffType) continue;
-      if (!it.sbubble) it.sbubble = UI.bubbles.acquire('warn');
-      UI.bubbles.place(it.sbubble, itemCenter(it), 2.6, `${CATALOG[it.def.StaffType].Icon}❓ no staff`, State.cutaway && !this.staffed.has(it.id), 'warn');
     }
   },
 };
@@ -8425,6 +8420,17 @@ const Views = {
   update(dt, k = 1) {
     WORLD.lift.g.position.y = Tower.lift.y;   // cabine de l'ascenseur de la tour
     WORLD.drawBridges(Sim.bridges);            // passerelles télescopiques
+    // Bulles d'état des postes (visibles en vue intérieure)
+    for (const it of Grid.items.values()) {
+      if (it.type === 'toilets') {
+        if (!it.sbubble) it.sbubble = UI.bubbles.acquire('');
+        UI.bubbles.place(it.sbubble, roomDoor(it), 2.7, `🚻 ${Math.round(it.clean)}%${it.clean < CONFIG.hygiene.dirtyAt ? ' 🤢' : ''}`, State.cutaway && it.clean < 75, it.clean < CONFIG.hygiene.dirtyAt ? 'warn' : '');
+        continue;
+      }
+      if (!it.def.StaffType) continue;
+      if (!it.sbubble) it.sbubble = UI.bubbles.acquire('warn');
+      UI.bubbles.place(it.sbubble, itemCenter(it), 2.6, `${CATALOG[it.def.StaffType].Icon}❓ no staff`, State.cutaway && !Staff.staffed.has(it.id), 'warn');
+    }
     if (WORLD.boothArm) { const g = Staff.list.find(s => s.type === 'staff_parking'); if (g) WORLD.boothArm.rotation.z = Math.max(0, Math.sin(g.walkPhase * 0.9)) * 1.2; }   // barrière du parking
     for (const K of Object.values(this.kinds)) {
       if (!K.list) continue;
@@ -8449,6 +8455,7 @@ ENTRANCE_CELLS.forEach(([x, z]) => WORLD.tiles[x][z].material = WORLD.tileMats.e
   const w = makeStaff('wh_worker'); scene.add(w); WORLD.whWorker.mesh = w;
   const bag = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.3, 0.26), new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.6 })); bag.position.set(0.32, 0.5, 0.12); w.children[0].add(bag); WORLD.whWorker.carry = bag;
 }
+Bus.on('item:removed', it => { UI.bubbles.release(it.sbubble); it.sbubble = null; });
 // =============================================================================
 // 9b-bis. GROUND CREW — placeurs, bagagistes (tracteurs), avitailleurs, mécaniciens, gardien de parking
 //         Déplacements en ligne droite sur l'aire de trafic via une voie de service derrière les avions (LANE)
@@ -9065,6 +9072,7 @@ const Environment = {
 // 11. SCENARIO MANAGER — objectifs, chrono, vagues, victoire/défaite
 // =============================================================================
 const Scenario = {
+  view: { cutaway: false },   // gestes d'interface utiles au tutoriel (mis à jour par l'interface)
   def: null, elapsed: 0, waves: [], ended: false, objectives: [], checkT: 0,
   step: 0,
   start(name) {
@@ -9090,7 +9098,7 @@ const Scenario = {
   tutorialCheck() {
     const st = this.def?.Steps?.[this.step]; if (!st || this.ended) return;
     let v = 0;
-    if (st.GoalType === 'cutaway') v = State.cutaway ? 1 : 0;
+    if (st.GoalType === 'cutaway') v = this.view.cutaway ? 1 : 0;   // geste d'interface signalé par la vue
     else if (st.GoalType === 'build') v = [...Grid.items.values()].filter(i => i.type === st.GoalItem).length;
     else if (st.GoalType === 'boarded') v = Sim.stats.boarded;
     else if (st.GoalType === 'combo') v = Combo.best;
@@ -9114,7 +9122,7 @@ const Scenario = {
   },
   end(win) {
     this.ended = true; Sim.halted = true; Bus.emit('sfx', 'fanfare', win);
-    if (win && this.def.Name === 'tutorial' && !State.unlocked) { unlockModes(); Bus.emit('feed', '🔓', 'All modes unlocked: Normal, Aliens, Zombies, Storm, Rush', 'gold'); }
+    if (win && this.def.Name === 'tutorial') Bus.emit('tutorialWon');   // l'interface débloque les modes
     const s = Sim.stats;
     Bus.emit('openEnd', win, this.def, [
       ['✈️ Flights operated', s.flights], ['🧳 Boarded', s.boarded], ['😡 Missed', s.missed], ['👻 Lost', s.lost],
@@ -9130,6 +9138,7 @@ const Scenario = {
 // =============================================================================
 const State = { officeOpen: false, officeRoof: 0, speed: 1, cutaway: false, roof: 0, tilt: true, night: false, nightW: 0, unlocked: false };
 function unlockModes() { State.unlocked = true; UI.refreshLocks(); }
+Bus.on('tutorialWon', () => { if (!State.unlocked) { unlockModes(); UI.feed('🔓', 'All modes unlocked: Normal, Aliens, Zombies, Storm, Rush', 'gold'); } });
 function toggleNight(force) {
   State.night = force ?? !State.night; SoundFX.whoosh(!State.night);
   const b = document.getElementById('btn-night'); b.textContent = State.night ? '☀️' : '🌙'; b.classList.toggle('on', State.night);
@@ -9778,7 +9787,7 @@ const UI = {
 // 13. INPUT, CAMÉRA, CUTAWAY
 // =============================================================================
 function setCutaway(open) {
-  if (State.cutaway === open) return; State.cutaway = open; SoundFX.whoosh(open);
+  if (State.cutaway === open) return; State.cutaway = open; Scenario.view.cutaway = open; SoundFX.whoosh(open);
   UI.$('cam-terminal').classList.toggle('on', open);
 }
 function setOfficeOpen(open) { if (State.officeOpen === open) return; State.officeOpen = open; SoundFX.whoosh(open); UI.$('cam-office').classList.toggle('on', open); }

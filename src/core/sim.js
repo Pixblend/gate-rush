@@ -18,9 +18,8 @@ class SimulationEngine {
     this.planes.forEach(pl => Bus.emit('agent:despawn', 'plane', pl)); this.planes = []; this.flights = [];
     this.atcNext = 0; Traffic.reset(); Traffic.build(this.gates, { ...LAYOUT.ground, RW_ARR: LAYOUT.RW_ARR, RW_DEP: LAYOUT.RW_DEP, pushbackZ: CONFIG.gates.pushbackZ }); this.trafficT = 0;
     this.gates.forEach(g => g.flight = null);
-    for (const it of Grid.items.values()) { const m = Build.meshes.get(it.id); if (m) Build.furnitureRoot.remove(m); }
-    for (const it of Grid.items.values()) UI.bubbles.release(it.sbubble);
-    Undo.reset(); Build.meshes.clear(); Grid.clear(); placeRooms(); Build.hoverItem = null; Build.anims = [];
+    Bus.emit('items:clear');   // vues des objets (meshes, bulles), annulations
+    Grid.clear(); placeRooms();
     (this.litter || []).forEach(l => Bus.emit('agent:despawn', 'litter', l)); this.litter = [];
     this.gates.forEach(g => g.nextBoardT = 0);
     this.parking.forEach(s => s.car = null);
@@ -31,7 +30,7 @@ class SimulationEngine {
     Eco.reset(sc.StartMoney); Combo.reset(); Contracts.reset(sc);
     // Aménagement de départ (le tutoriel démarre avec un terminal vide)
     if (!sc.StartEmpty) [['checkin', 3, 5], ['checkin', 11, 5], ['security', 7, 3], ['cafe', 12, 1], ['dutyfree', 1, 1], ['bench', 4, 2], ['bench', 10, 3], ['plant', 0, 7], ['plant', 14, 8], ['plant', 6, 6], ['trash', 14, 3], ['trash', 5, 6]]
-      .forEach(([t, x, z]) => { if (!Build.placeFree(t, x, z, 0)) console.warn('starter item not placed', t, x, z); });
+      .forEach(([t, x, z]) => { const it = Grid.place(t, x, z, 0); if (it) Bus.emit('item:placed', it, false); else console.warn('starter item not placed', t, x, z); });
     // Parkings déjà bien remplis
     this.parking.forEach(s => { if (SimRNG.next() < 0.85) this.spawnParkedCar(s); });
     // Avions déjà en embarquement + un en approche
@@ -103,7 +102,7 @@ class SimulationEngine {
     Staff.reassign();
     for (const p of this.passengers) if (p.inside && ['to_service', 'to_gate', 'wait_service'].includes(p.state)) { if (p.state === 'to_gate') this.goGate(p); else this.decide(p); } }
   onItemRemoved(it) {
-    UI.bubbles.release(it.sbubble); it.sbubble = null;
+    Bus.emit('item:removed', it);
     for (const p of this.passengers) if (p.targetItem === it) { p.targetItem = null; p.slot = -1; p.body.position.y = CONFIG.floorY; this.decide(p); }
     it.queue = []; it.slots.fill(null);
   }
