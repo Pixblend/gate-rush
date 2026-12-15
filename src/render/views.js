@@ -19,7 +19,8 @@ const Views = {
       make: pl => { pl.bubble = UI.bubbles.acquire('plane'); return makeAirplane(pl.livery, pl.flight.type === 'express'); },
       drop: pl => UI.bubbles.release(pl.bubble),
       list: () => Sim.planes,
-      sync: pl => { const m = pl.mesh, s = pl.s; m.position.set(s.x, s.y, s.z); m.rotation.set(s.rx, s.yaw, s.rz); },
+      sync: (pl, k = 1) => { const m = pl.mesh, s = pl.s, p = pl.prev && k < 1 ? pl.prev : s;
+        m.position.set(lerp(p.x, s.x, k), lerp(p.y, s.y, k), lerp(p.z, s.z, k)); m.rotation.set(lerp(p.rx, s.rx, k), lerpAngle(p.yaw, s.yaw, k), lerp(p.rz, s.rz, k)); },
       draw: pl => {
         const f = pl.flight, g = f.gate, m = pl.mesh;
         let html = '', cls = 'plane';
@@ -53,17 +54,30 @@ const Views = {
     if (K.sync) K.sync(a); else { m.position.copy(a.body.position); m.rotation.y = a.body.rotation.y; } scene.add(m);
   },
   despawn(kind, a) { if (!a.mesh || !a.mesh.parent) return; scene.remove(a.mesh); this.kinds[kind].drop?.(a); },
-  /** Corps → mesh, puis animation. dt = temps de simulation de l'image (0 en pause). */
-  update(dt) {
+  /** Avant chaque pas de simulation : mémorise la pose courante, pour interpoler l'affichage. */
+  snapshot() {
+    for (const K of Object.values(this.kinds)) {
+      if (!K.list) continue;
+      for (const a of K.list()) {
+        const p = a.prev || (a.prev = {}), s = a.s;
+        if (s) { p.x = s.x; p.y = s.y; p.z = s.z; p.yaw = s.yaw; p.rx = s.rx; p.rz = s.rz; }
+        else if (a.body) { const b = a.body.position; p.x = b.x; p.y = b.y; p.z = b.z; p.yaw = a.body.rotation.y; }
+      }
+    }
+  },
+  /** Corps → mesh (interpolé entre le pas précédent et le pas courant, k = alpha), puis animation. dt = temps de simulation de l'image (0 en pause). */
+  update(dt, k = 1) {
     if (WORLD.lift?.g) WORLD.lift.g.position.y = WORLD.lift.y;   // cabine de l'ascenseur de la tour
+    WORLD.drawBridges?.();                                         // passerelles télescopiques
     for (const K of Object.values(this.kinds)) {
       if (!K.list) continue;
       for (const a of K.list()) {
         if (a.dead || !a.mesh) continue;
-        if (K.sync) { K.sync(a); K.draw?.(a, dt); continue; }
-        a.mesh.position.copy(a.body.position);
+        if (K.sync) { K.sync(a, k); K.draw?.(a, dt); continue; }
+        const b = a.body.position, p = a.prev;
+        if (p && k < 1) a.mesh.position.set(lerp(p.x, b.x, k), lerp(p.y, b.y, k), lerp(p.z, b.z, k)); else a.mesh.position.copy(b);
         if (a.beamK != null) { a.mesh.rotation.y += dt * 4; a.mesh.scale.setScalar(1 - a.beamK * 0.6); }   // aspiré par une soucoupe
-        else { if (a.mesh.scale.x !== 1) a.mesh.scale.setScalar(1); if (typeof K.rot === 'function' ? K.rot(a) : K.rot) a.mesh.rotation.y = a.body.rotation.y; }
+        else { if (a.mesh.scale.x !== 1) a.mesh.scale.setScalar(1); if (typeof K.rot === 'function' ? K.rot(a) : K.rot) a.mesh.rotation.y = p && k < 1 ? lerpAngle(p.yaw, a.body.rotation.y, k) : a.body.rotation.y; }
         K.draw?.(a, dt);
       }
     }

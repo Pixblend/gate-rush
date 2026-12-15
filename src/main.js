@@ -11,7 +11,7 @@ try { OC.init(); } catch (e) { console.error('OC layout', e); }
 const GAME_VERSION='0.12.1';
 scene.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { if (m.isMeshStandardMaterial && m.metalness < 0.3 && !m.transparent && m.envMapIntensity === 1) m.envMapIntensity = 0.5; }); });
 /*__COLLECTION_JS__*/
-window.GateRush = { version: GAME_VERSION, Bus, SimRNG, Views, Environment, AirportAssets, CollectionView, SaveGame, Undo, Traffic, TrafficOverlay, Prefs, Menu, Contracts, Music, SoundFX, CONFIG, CATALOG, SCENARIOS, Grid, Sim, Eco, Combo, Events, Scenario, Staff, Build, UI, WORLD, State, toggleNight, swapModel, scene, camera, controls, OC, PERF, renderer, composer };
+window.GateRush = { version: GAME_VERSION, Bus, SimRNG, Clock, Views, Environment, AirportAssets, CollectionView, SaveGame, Undo, Traffic, TrafficOverlay, Prefs, Menu, Contracts, Music, SoundFX, CONFIG, CATALOG, SCENARIOS, Grid, Sim, Eco, Combo, Events, Scenario, Staff, Build, UI, WORLD, State, toggleNight, swapModel, scene, camera, controls, OC, PERF, renderer, composer };
 
 let last = performance.now(), hudT = 0, fpsN = 0, fpsT = 0;
 function frame(now) {
@@ -36,8 +36,11 @@ function frame(now) {
   fpsN++; fpsT += dt; if (fpsT >= 0.5) { if (Prefs.data.fps) UI.$('fps').textContent = Math.round(fpsN / fpsT) + ' fps'; fpsN = 0; fpsT = 0; }
   const running = State.speed > 0 && !Sim.halted;
   const sdt = running ? dt * State.speed : 0;
-  if (running) { Sim.update(sdt); Events.update(sdt); Scenario.update(sdt); WORLD.update(sdt); }
-  Views.update(sdt);   // corps des agents → meshes, animations et bulles
+  if (running) {   // règles : pas fixes (core/clock.js) ; décor animé : à chaque image
+    Clock.advance(dt, State.speed, h => { if (Sim.halted) return; Views.snapshot(); Sim.update(h); Events.update(h); Scenario.update(h); });
+    WORLD.update(sdt);
+  }
+  Views.update(sdt, Clock.alpha);   // corps des agents → meshes (interpolés entre deux pas), animations et bulles
   Events.updateView(dt, running); Environment.update(dt);   // pluie, éclairs, puis lumière jour / orage / nuit
   // Preserve visibility when the overview camera backs away from the island.
   scene.fog.density *= Math.min(1, 38 / Math.max(1,camera.position.distanceTo(controls.target)));

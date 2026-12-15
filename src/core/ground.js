@@ -119,8 +119,8 @@ const Ground = {
   },
   /** Résolutions anti-deadlock */
   yieldTo(s) {   // libère ses réservations, recule d'1 m et recalcule un itinéraire en pénalisant le nœud disputé
-    const now = performance.now() / 1000; if (now - (s.yieldAt || 0) > 30) s.yields = 0; s.yieldAt = now;
-    if (++s.yields >= 3) { s.yields = 0; s.ghostT = 2.5; const ag = Traffic.agents.get(s.agent); if (ag) { ag.prio = 99; setTimeout(() => { if (Traffic.agents.get(s.agent)) ag.prio = 10; }, 6000); } return; }
+    const now = Sim.time; if (now - (s.yieldAt || 0) > 30) s.yields = 0; s.yieldAt = now;
+    if (++s.yields >= 3) { s.yields = 0; s.ghostT = 2.5; const ag = Traffic.agents.get(s.agent); if (ag) { ag.prio = 99; s.prioUntil = Sim.time + 6; } return; }
     for (const h of [...(s.heldNodes || [])]) Traffic.release(s.agent, Traffic.nodes.get(h)?.res); s.heldNodes?.clear();
     const m = s.body; m.position.x -= Math.sin(m.rotation.y) * 1.0; m.position.z -= Math.cos(m.rotation.y) * 1.0;
     if (s.target) { const fp = s.path[s.path.length - 1]; Traffic.penalty = new Map([[s.pathNodes[s.pathIdx], 40]]); this.routeTo(s, s.target, s.pathNodes[s.pathNodes.length - 1] === null ? fp : null); Traffic.penalty = null; }
@@ -159,6 +159,7 @@ const Ground = {
   },
   update(s, dt) {
     const m = s.body;
+    if (s.prioUntil && Sim.time >= s.prioUntil) { s.prioUntil = 0; const ag = Traffic.agents.get(s.agent); if (ag) ag.prio = 10; }   // fin de la priorité anti-famine
     if (s.type === 'staff_parking') {   // le gardien reste à sa cabine ; la barrière se lève de temps en temps
       s.state = 'at_post'; s.jobText = 'At the car park booth'; s.walkPhase += dt;
       m.position.copy(WORLD.ground.booth); m.rotation.y = Math.sin(s.walkPhase * 0.5) * 0.6 + Math.PI / 2;

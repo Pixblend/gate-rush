@@ -104,6 +104,15 @@ with sync_playwright() as pw:
       try { return run()===run(); } finally { G.SimRNG.fixed=null; G.renderer.render=r; G.composer.render=c; }
     }""")
     assert same, 'same seed and steps must give the same game'
+    fps = page.evaluate("""()=>{   // pas fixes : 20 ou 60 images par seconde donnent la même partie
+      const G=GateRush, r=G.renderer.render, c=G.composer.render; G.renderer.render=G.composer.render=()=>{};
+      const run=ms=>{G.SimRNG.fixed=11; G.Menu.start('standard'); let now=window.testTime||performance.now();
+        for(let t=0;t<120000;t+=ms) tick(now+=ms); window.testTime=now;
+        return JSON.stringify([G.Clock.steps>0, G.Sim.stats, Math.round(G.Eco.money), G.Sim.passengers.map(p=>[p.state, p.body.position.x.toFixed(3), p.body.position.z.toFixed(3)])]);};
+      try { const a=run(50), b=run(1000/60); return a===b || [a.slice(0,300), b.slice(0,300)]; } finally { G.SimRNG.fixed=null; G.renderer.render=r; G.composer.render=c; }
+    }""")
+    assert fps is True, fps
+    print('Same game at 20 and 60 frames per second (fixed step)',flush=True)
     print('Seeded simulation is reproducible',flush=True)
     modes = page.evaluate("""()=>{
       const G=GateRush, out={}; G.renderer.render=G.composer.render=()=>{}; G.State.unlocked=true;
@@ -126,6 +135,7 @@ with sync_playwright() as pw:
       const G=GateRush; G.renderer.render=G.composer.render=()=>{};
       G.Menu.start('standard'); let now=window.testTime||performance.now();
       for(let i=0;i<600;i++) tick(now+=50);
+      G.Views.update(0,1);   // fin d'interpolation : les vues doivent coïncider avec les corps
       const same=a=>a.mesh.position.x===a.body.position.x&&a.mesh.position.z===a.body.position.z;
       if(!G.Sim.passengers.filter(p=>!p.dead&&p.state!=='abducted').every(same)||!G.Staff.list.every(same)) return 'views out of sync';
       // Sans vues (serveur, tests Node) : passagers, voitures et personnel tournent sans mesh

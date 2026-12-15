@@ -9,6 +9,7 @@ class SimulationEngine {
   // ---------------------------------------------------------------- reset
   reset(sc) {
     this.sc = sc;
+    Clock.reset();
     this.seed = SimRNG.seed(SimRNG.fixed ?? Math.random() * 2 ** 32);   // nouvelle partie = nouvelle graine (non sauvegardée en v1)
     this.passengers.forEach(p => this.disposePassenger(p)); this.passengers = [];
     this.cars.forEach(c => Bus.emit('agent:despawn', 'car', c)); this.cars = [];
@@ -34,7 +35,7 @@ class SimulationEngine {
     // Avions déjà en embarquement + un en approche
     if (!sc.StartEmpty) { [0, 1, 3].forEach(g => this.createFlight(this.gates[g], 'normal', { atGate: true })); this.createFlight(this.gates[2], 'normal'); }
     Staff.reset(sc);
-    WORLD.bridges.forEach((b, i) => { b.ext = this.gates[i].flight?.plane.phase === 'parked' ? 1 : 0; WORLD.layoutBridge(b); });
+    WORLD.bridges.forEach((b, i) => { b.ext = this.gates[i].flight?.plane.phase === 'parked' ? 1 : 0; });
     this.flights.forEach(f => { const k = Math.min(3, f.toSpawn); f.toSpawn -= k; for (let i = 0; i < k; i++) this.spawnPassenger(f, V3(srand(-6, 6), CONFIG.groundY, srand(10.1, 10.5)), null); });
   }
   // ---------------------------------------------------------------- update
@@ -50,7 +51,7 @@ class SimulationEngine {
     this.updateScheduler(dt); this.updateSpawner(dt);
     this.updateFlights(dt);
     this.planes.forEach(pl => this.updatePlane(pl, dt));
-    WORLD.updateBridges(this.gates, dt);
+    this.updateBridges(dt);
     this.cars.forEach(c => this.updateCar(c, dt));
     this.passengers.forEach(p => this.updatePassenger(p, dt));
     Staff.update(dt);
@@ -60,6 +61,13 @@ class SimulationEngine {
     this.sweep();
     this.updateSatisfaction(); this.updateAlerts();
     if (Eco.money <= CONFIG.economy.bankruptcyAt) { this.halted = true; Bus.emit('sfx', 'fanfare', false); Bus.emit('openModal', 'modal-bankrupt'); }
+  }
+  /** Passerelles : se déploient vers l'avion garé (0 → 1 en 1,25 s) ; l'embarquement attend ext > 0,98. */
+  updateBridges(dt) {
+    WORLD.bridges.forEach((b, i) => {
+      const f = this.gates[i].flight; b.target = f && f.plane && f.plane.phase === 'parked' && f.state !== 'departing' ? 1 : 0;
+      b.ext = clamp(b.ext + Math.sign(b.target - b.ext) * dt * 0.8, 0, 1);
+    });
   }
   sweep() {
     if (this.passengers.some(p => p.dead)) this.passengers = this.passengers.filter(p => !p.dead);

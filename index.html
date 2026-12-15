@@ -4873,6 +4873,24 @@ const Bus = {
   emit(type, ...args) { const h = this.handlers.get(type); if (h) for (const fn of h) fn(...args); },
 };
 // =============================================================================
+// 0c. HORLOGE À PAS FIXE — la simulation avance par pas de STEP secondes, quel que soit
+//     le nombre d'images par seconde et la vitesse (×1, ×2, ×3). Mêmes pas + même graine
+//     = même partie, sur n'importe quelle machine (prérequis du jeu en ligne).
+//     L'affichage interpole entre les deux derniers pas avec alpha (render/views.js).
+//     UE5 : fixed tick d'un UTickableWorldSubsystem.
+// =============================================================================
+const Clock = {
+  STEP: 1 / 20, MAX_STEPS: 12, acc: 0, alpha: 1, steps: 0,
+  /** Ajoute dt × vitesse et lance autant de pas que nécessaire. Retourne le nombre de pas. */
+  advance(dt, speed, step) {
+    this.acc += dt * speed; let n = 0;
+    while (this.acc >= this.STEP - 1e-9 && n < this.MAX_STEPS) { step(this.STEP); this.acc -= this.STEP; n++; this.steps++; }
+    if (n === this.MAX_STEPS) this.acc = 0;   // machine trop lente : on ralentit plutôt que d'accumuler du retard
+    this.alpha = Math.min(1, Math.max(0, this.acc / this.STEP)); return n;
+  },
+  reset() { this.acc = 0; this.alpha = 1; },
+};
+// =============================================================================
 // 1. CONFIG — règles globales (1 unité = 1 mètre)
 // =============================================================================
 const CONFIG = {
@@ -6859,12 +6877,8 @@ const WORLD = (() => {
   };
 
   // ---------------------------------------------------------------- animation du décor
-  W.updateBridges = (gates, dt) => W.bridges.forEach((b, i) => {
-    const f = gates[i].flight, target = f && f.plane && f.plane.phase === 'parked' && f.state !== 'departing' ? 1 : 0;
-    b.shade.visible=!!target;
-    const e = THREE.MathUtils.clamp(b.ext + Math.sign(target - b.ext) * dt * 0.8, 0, 1);
-    if (e !== b.ext) { b.ext = e; W.layoutBridge(b); }
-  });
+  // Passerelles : l'extension b.ext est une règle (core/sim.js, updateBridges) ; ici, seulement leur dessin.
+  W.drawBridges = () => W.bridges.forEach(b => { b.shade.visible = !!b.target; if (b.drawnExt !== b.ext) { b.drawnExt = b.ext; W.layoutBridge(b); } });
   W.bagFlow = false;
   W.update = dt => {
     W.t += dt;
@@ -7396,6 +7410,7 @@ class SimulationEngine {
   // ---------------------------------------------------------------- reset
   reset(sc) {
     this.sc = sc;
+    Clock.reset();
     this.seed = SimRNG.seed(SimRNG.fixed ?? Math.random() * 2 ** 32);   // nouvelle partie = nouvelle graine (non sauvegardée en v1)
     this.passengers.forEach(p => this.disposePassenger(p)); this.passengers = [];
     this.cars.forEach(c => Bus.emit('agent:despawn', 'car', c)); this.cars = [];
@@ -7421,7 +7436,7 @@ class SimulationEngine {
     // Avions déjà en embarquement + un en approche
     if (!sc.StartEmpty) { [0, 1, 3].forEach(g => this.createFlight(this.gates[g], 'normal', { atGate: true })); this.createFlight(this.gates[2], 'normal'); }
     Staff.reset(sc);
-    WORLD.bridges.forEach((b, i) => { b.ext = this.gates[i].flight?.plane.phase === 'parked' ? 1 : 0; WORLD.layoutBridge(b); });
+    WORLD.bridges.forEach((b, i) => { b.ext = this.gates[i].flight?.plane.phase === 'parked' ? 1 : 0; });
     this.flights.forEach(f => { const k = Math.min(3, f.toSpawn); f.toSpawn -= k; for (let i = 0; i < k; i++) this.spawnPassenger(f, V3(srand(-6, 6), CONFIG.groundY, srand(10.1, 10.5)), null); });
   }
   // ---------------------------------------------------------------- update
@@ -7437,7 +7452,7 @@ class SimulationEngine {
     this.updateScheduler(dt); this.updateSpawner(dt);
     this.updateFlights(dt);
     this.planes.forEach(pl => this.updatePlane(pl, dt));
-    WORLD.updateBridges(this.gates, dt);
+    this.updateBridges(dt);
     this.cars.forEach(c => this.updateCar(c, dt));
     this.passengers.forEach(p => this.updatePassenger(p, dt));
     Staff.update(dt);
@@ -7447,6 +7462,13 @@ class SimulationEngine {
     this.sweep();
     this.updateSatisfaction(); this.updateAlerts();
     if (Eco.money <= CONFIG.economy.bankruptcyAt) { this.halted = true; Bus.emit('sfx', 'fanfare', false); Bus.emit('openModal', 'modal-bankrupt'); }
+  }
+  /** Passerelles : se déploient vers l'avion garé (0 → 1 en 1,25 s) ; l'embarquement attend ext > 0,98. */
+  updateBridges(dt) {
+    WORLD.bridges.forEach((b, i) => {
+      const f = this.gates[i].flight; b.target = f && f.plane && f.plane.phase === 'parked' && f.state !== 'departing' ? 1 : 0;
+      b.ext = clamp(b.ext + Math.sign(b.target - b.ext) * dt * 0.8, 0, 1);
+    });
   }
   sweep() {
     if (this.passengers.some(p => p.dead)) this.passengers = this.passengers.filter(p => !p.dead);
@@ -8337,7 +8359,8 @@ const Views = {
       make: pl => { pl.bubble = UI.bubbles.acquire('plane'); return makeAirplane(pl.livery, pl.flight.type === 'express'); },
       drop: pl => UI.bubbles.release(pl.bubble),
       list: () => Sim.planes,
-      sync: pl => { const m = pl.mesh, s = pl.s; m.position.set(s.x, s.y, s.z); m.rotation.set(s.rx, s.yaw, s.rz); },
+      sync: (pl, k = 1) => { const m = pl.mesh, s = pl.s, p = pl.prev && k < 1 ? pl.prev : s;
+        m.position.set(lerp(p.x, s.x, k), lerp(p.y, s.y, k), lerp(p.z, s.z, k)); m.rotation.set(lerp(p.rx, s.rx, k), lerpAngle(p.yaw, s.yaw, k), lerp(p.rz, s.rz, k)); },
       draw: pl => {
         const f = pl.flight, g = f.gate, m = pl.mesh;
         let html = '', cls = 'plane';
@@ -8371,17 +8394,30 @@ const Views = {
     if (K.sync) K.sync(a); else { m.position.copy(a.body.position); m.rotation.y = a.body.rotation.y; } scene.add(m);
   },
   despawn(kind, a) { if (!a.mesh || !a.mesh.parent) return; scene.remove(a.mesh); this.kinds[kind].drop?.(a); },
-  /** Corps → mesh, puis animation. dt = temps de simulation de l'image (0 en pause). */
-  update(dt) {
+  /** Avant chaque pas de simulation : mémorise la pose courante, pour interpoler l'affichage. */
+  snapshot() {
+    for (const K of Object.values(this.kinds)) {
+      if (!K.list) continue;
+      for (const a of K.list()) {
+        const p = a.prev || (a.prev = {}), s = a.s;
+        if (s) { p.x = s.x; p.y = s.y; p.z = s.z; p.yaw = s.yaw; p.rx = s.rx; p.rz = s.rz; }
+        else if (a.body) { const b = a.body.position; p.x = b.x; p.y = b.y; p.z = b.z; p.yaw = a.body.rotation.y; }
+      }
+    }
+  },
+  /** Corps → mesh (interpolé entre le pas précédent et le pas courant, k = alpha), puis animation. dt = temps de simulation de l'image (0 en pause). */
+  update(dt, k = 1) {
     if (WORLD.lift?.g) WORLD.lift.g.position.y = WORLD.lift.y;   // cabine de l'ascenseur de la tour
+    WORLD.drawBridges?.();                                         // passerelles télescopiques
     for (const K of Object.values(this.kinds)) {
       if (!K.list) continue;
       for (const a of K.list()) {
         if (a.dead || !a.mesh) continue;
-        if (K.sync) { K.sync(a); K.draw?.(a, dt); continue; }
-        a.mesh.position.copy(a.body.position);
+        if (K.sync) { K.sync(a, k); K.draw?.(a, dt); continue; }
+        const b = a.body.position, p = a.prev;
+        if (p && k < 1) a.mesh.position.set(lerp(p.x, b.x, k), lerp(p.y, b.y, k), lerp(p.z, b.z, k)); else a.mesh.position.copy(b);
         if (a.beamK != null) { a.mesh.rotation.y += dt * 4; a.mesh.scale.setScalar(1 - a.beamK * 0.6); }   // aspiré par une soucoupe
-        else { if (a.mesh.scale.x !== 1) a.mesh.scale.setScalar(1); if (typeof K.rot === 'function' ? K.rot(a) : K.rot) a.mesh.rotation.y = a.body.rotation.y; }
+        else { if (a.mesh.scale.x !== 1) a.mesh.scale.setScalar(1); if (typeof K.rot === 'function' ? K.rot(a) : K.rot) a.mesh.rotation.y = p && k < 1 ? lerpAngle(p.yaw, a.body.rotation.y, k) : a.body.rotation.y; }
         K.draw?.(a, dt);
       }
     }
@@ -8510,8 +8546,8 @@ const Ground = {
   },
   /** Résolutions anti-deadlock */
   yieldTo(s) {   // libère ses réservations, recule d'1 m et recalcule un itinéraire en pénalisant le nœud disputé
-    const now = performance.now() / 1000; if (now - (s.yieldAt || 0) > 30) s.yields = 0; s.yieldAt = now;
-    if (++s.yields >= 3) { s.yields = 0; s.ghostT = 2.5; const ag = Traffic.agents.get(s.agent); if (ag) { ag.prio = 99; setTimeout(() => { if (Traffic.agents.get(s.agent)) ag.prio = 10; }, 6000); } return; }
+    const now = Sim.time; if (now - (s.yieldAt || 0) > 30) s.yields = 0; s.yieldAt = now;
+    if (++s.yields >= 3) { s.yields = 0; s.ghostT = 2.5; const ag = Traffic.agents.get(s.agent); if (ag) { ag.prio = 99; s.prioUntil = Sim.time + 6; } return; }
     for (const h of [...(s.heldNodes || [])]) Traffic.release(s.agent, Traffic.nodes.get(h)?.res); s.heldNodes?.clear();
     const m = s.body; m.position.x -= Math.sin(m.rotation.y) * 1.0; m.position.z -= Math.cos(m.rotation.y) * 1.0;
     if (s.target) { const fp = s.path[s.path.length - 1]; Traffic.penalty = new Map([[s.pathNodes[s.pathIdx], 40]]); this.routeTo(s, s.target, s.pathNodes[s.pathNodes.length - 1] === null ? fp : null); Traffic.penalty = null; }
@@ -8550,6 +8586,7 @@ const Ground = {
   },
   update(s, dt) {
     const m = s.body;
+    if (s.prioUntil && Sim.time >= s.prioUntil) { s.prioUntil = 0; const ag = Traffic.agents.get(s.agent); if (ag) ag.prio = 10; }   // fin de la priorité anti-famine
     if (s.type === 'staff_parking') {   // le gardien reste à sa cabine ; la barrière se lève de temps en temps
       s.state = 'at_post'; s.jobText = 'At the car park booth'; s.walkPhase += dt;
       m.position.copy(WORLD.ground.booth); m.rotation.y = Math.sin(s.walkPhase * 0.5) * 0.6 + Math.PI / 2;
@@ -10445,7 +10482,7 @@ const CollectionView = (() => {
     draw(){if(aspect!==innerWidth/innerHeight)fit();if(dirty){paint();dirty=false;}}};
 })();
 
-window.GateRush = { version: GAME_VERSION, Bus, SimRNG, Views, Environment, AirportAssets, CollectionView, SaveGame, Undo, Traffic, TrafficOverlay, Prefs, Menu, Contracts, Music, SoundFX, CONFIG, CATALOG, SCENARIOS, Grid, Sim, Eco, Combo, Events, Scenario, Staff, Build, UI, WORLD, State, toggleNight, swapModel, scene, camera, controls, OC, PERF, renderer, composer };
+window.GateRush = { version: GAME_VERSION, Bus, SimRNG, Clock, Views, Environment, AirportAssets, CollectionView, SaveGame, Undo, Traffic, TrafficOverlay, Prefs, Menu, Contracts, Music, SoundFX, CONFIG, CATALOG, SCENARIOS, Grid, Sim, Eco, Combo, Events, Scenario, Staff, Build, UI, WORLD, State, toggleNight, swapModel, scene, camera, controls, OC, PERF, renderer, composer };
 
 let last = performance.now(), hudT = 0, fpsN = 0, fpsT = 0;
 function frame(now) {
@@ -10470,8 +10507,11 @@ function frame(now) {
   fpsN++; fpsT += dt; if (fpsT >= 0.5) { if (Prefs.data.fps) UI.$('fps').textContent = Math.round(fpsN / fpsT) + ' fps'; fpsN = 0; fpsT = 0; }
   const running = State.speed > 0 && !Sim.halted;
   const sdt = running ? dt * State.speed : 0;
-  if (running) { Sim.update(sdt); Events.update(sdt); Scenario.update(sdt); WORLD.update(sdt); }
-  Views.update(sdt);   // corps des agents → meshes, animations et bulles
+  if (running) {   // règles : pas fixes (core/clock.js) ; décor animé : à chaque image
+    Clock.advance(dt, State.speed, h => { if (Sim.halted) return; Views.snapshot(); Sim.update(h); Events.update(h); Scenario.update(h); });
+    WORLD.update(sdt);
+  }
+  Views.update(sdt, Clock.alpha);   // corps des agents → meshes (interpolés entre deux pas), animations et bulles
   Events.updateView(dt, running); Environment.update(dt);   // pluie, éclairs, puis lumière jour / orage / nuit
   // Preserve visibility when the overview camera backs away from the island.
   scene.fog.density *= Math.min(1, 38 / Math.max(1,camera.position.distanceTo(controls.target)));

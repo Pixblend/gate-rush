@@ -855,12 +855,8 @@ const WORLD = (() => {
   };
 
   // ---------------------------------------------------------------- animation du décor
-  W.updateBridges = (gates, dt) => W.bridges.forEach((b, i) => {
-    const f = gates[i].flight, target = f && f.plane && f.plane.phase === 'parked' && f.state !== 'departing' ? 1 : 0;
-    b.shade.visible=!!target;
-    const e = THREE.MathUtils.clamp(b.ext + Math.sign(target - b.ext) * dt * 0.8, 0, 1);
-    if (e !== b.ext) { b.ext = e; W.layoutBridge(b); }
-  });
+  // Passerelles : l'extension b.ext est une règle (core/sim.js, updateBridges) ; ici, seulement leur dessin.
+  W.drawBridges = () => W.bridges.forEach(b => { b.shade.visible = !!b.target; if (b.drawnExt !== b.ext) { b.drawnExt = b.ext; W.layoutBridge(b); } });
   W.bagFlow = false;
   W.update = dt => {
     W.t += dt;
