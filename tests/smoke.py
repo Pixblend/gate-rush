@@ -105,6 +105,23 @@ with sync_playwright() as pw:
     }""")
     assert same, 'same seed and steps must give the same game'
     print('Seeded simulation is reproducible',flush=True)
+    modes = page.evaluate("""()=>{
+      const G=GateRush, out={}; G.renderer.render=G.composer.render=()=>{}; G.State.unlocked=true;
+      let now=window.testTime||performance.now();
+      for (const mode of ['aliens','zombies','storm','express']) {
+        G.Menu.start(mode); let zombies=0, ufo=0, storm=0;
+        for(let i=0;i<4000;i++){ tick(now+=50);
+          zombies=Math.max(zombies,G.Events.zombies.length); storm=Math.max(storm,G.Events.storm.w);
+          if(G.Events.ufo){ ufo++; if(i%60===0) G.Events.modules.get('ufo').hit(); }
+          if(i%300===0) for(const z of G.Events.zombies) if(z.rise>=1&&!z.dead) G.Events.modules.get('zombies').bonk(z);
+        }
+        out[mode]={zombies, ufo, storm:+storm.toFixed(2), boarded:G.Sim.stats.boarded, evacuated:G.Sim.stats.evacuated, repelled:G.Sim.stats.ufoRepelled};
+      }
+      window.testTime=now; return out; }""")
+    assert modes['zombies']['zombies']>0 and modes['zombies']['evacuated']>0, modes
+    assert modes['aliens']['ufo']>0 and modes['aliens']['repelled']>0, modes
+    assert modes['storm']['storm']>0.9 and all(m['boarded']>0 for m in modes.values()), modes
+    print('Event modes', modes, flush=True)
     meshless = page.evaluate("""()=>{
       const G=GateRush; G.renderer.render=G.composer.render=()=>{};
       G.Menu.start('standard'); let now=window.testTime||performance.now();

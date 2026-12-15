@@ -11,10 +11,9 @@ const Views = {
       make: p => { p.bubble = UI.bubbles.acquire(p.vip ? 'vip' : ''); return makePassenger(p.vip); },
       drop: p => { p.mesh.getObjectByName('gem')?.material.dispose(); UI.bubbles.release(p.bubble); },
       list: () => Sim.passengers, rot: false,                       // l'orientation est lissée par l'animation
-      frozen: p => p.state === 'abducted',                          // la soucoupe anime le mesh elle-même
       draw: (p, dt) => Sim.drawPassenger(p, dt),
     },
-    car: { make: () => makeCar(), list: () => Sim.cars, rot: true, frozen: c => c.abducted },
+    car: { make: () => makeCar(), list: () => Sim.cars, rot: true },
     litter: { make: () => makeLitter(), rot: true },                // immobile : placé une fois
     staff: {
       make: s => {
@@ -39,7 +38,9 @@ const Views = {
       if (!K.list) continue;
       for (const a of K.list()) {
         if (a.dead || !a.mesh) continue;
-        if (!K.frozen?.(a)) { a.mesh.position.copy(a.body.position); if (typeof K.rot === 'function' ? K.rot(a) : K.rot) a.mesh.rotation.y = a.body.rotation.y; }
+        a.mesh.position.copy(a.body.position);
+        if (a.beamK != null) { a.mesh.rotation.y += dt * 4; a.mesh.scale.setScalar(1 - a.beamK * 0.6); }   // aspiré par une soucoupe
+        else { if (a.mesh.scale.x !== 1) a.mesh.scale.setScalar(1); if (typeof K.rot === 'function' ? K.rot(a) : K.rot) a.mesh.rotation.y = a.body.rotation.y; }
         K.draw?.(a, dt);
       }
     }

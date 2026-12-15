@@ -222,7 +222,8 @@ class SimPassengers {
     if (p.sat >= C.happyAt) Combo.hit(); else if (p.sat < C.breakAt) Combo.break('unhappy passenger');
     Eco.earn('flights', CONFIG.economy.taxPerPax * (p.vip ? CONFIG.economy.vipTaxMult : 1) * Combo.mult, V3(f.gate.x, 3.5, f.gate.standZ + 3), p.vip ? 'gold' : 'gain');
     this.stats.boarded++; this.recordSat(p.sat);
-    if (Events.type === 'zombies' && this.sc.EvacBonusPerPax) { this.stats.evacuated++; Eco.earn('bonuses', this.sc.EvacBonusPerPax); }
+    if (this.sc.EvacBonusPerPax) {   // modes d'évacuation (zombies)
+      this.stats.evacuated++; Eco.earn('bonuses', this.sc.EvacBonusPerPax); }
     p.flight = null; this.removePassenger(p);
   }
   recordSat(s) { this.satEMA = this.satEMA * 0.92 + clamp(s, 0, 100) * 0.08; }

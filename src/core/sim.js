@@ -108,7 +108,7 @@ class SimulationEngine {
       if (f.blocked) A('ufo' + f.code, '🛸', '', `A saucer is parked over gate G${f.gate.idx + 1}. It did not pay for parking.`, 'Click the saucer 3 times to chase it away.', 'cam:tarmac');
       if (f.state === 'boarding' && !Staff.isGateStaffed(f.gate.idx) && !Staff.hasAssigned('gate' + f.gate.idx)) A('noagent' + f.gate.idx, '🎫', `Gate G${f.gate.idx + 1} has no boarding agent — slow boarding`, `Gate G${f.gate.idx + 1}: no agent, so passengers are boarding by vibes.`, 'Staff → hire a Boarding agent.', 'menu:Staff:staff_boarding');
     });
-    if (Events.zombies.length) A('zombies', '🧟', '', `${Events.zombies.length} zombie(s) wandering about. None of them have a ticket.`, 'Click zombies to bonk them (+$40 each).', 'cam:interior');
+    Events.alerts(A);   // alertes propres au mode (zombies…)
     for (const it of Grid.items.values()) {
       if (it.def.StaffType && !Staff.isStaffed(it) && !Staff.hasAssigned(it.id)) {
         const ag = CATALOG[it.def.StaffType];
