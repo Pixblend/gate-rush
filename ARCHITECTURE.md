@@ -1,47 +1,67 @@
 # Gate Rush — Architecture & plan de refactoring (Alpha 0.12.1)
 
-## 0. Organisation du code par domaine (depuis la branche de séparation du cœur)
+## 0. Organisation du code par domaine
 
-Le code du jeu n'est plus dans `template.html` : chaque domaine a son fichier dans `src/`. `template.html` garde le HTML, le CSS et une ligne `/*@include src/….js*/` par fichier, dans l'ordre de chargement. `build.py` remplace ces lignes par les fichiers. Le premier découpage a produit un `index.html` identique à l'octet près.
+Le code du jeu est dans `src/`, un fichier par domaine. `template.html` garde le HTML, le CSS et une ligne `/*@include src/….js*/` par fichier, dans l'ordre de chargement ; `build.py` les assemble dans `index.html`.
 
-| Domaine | Fichiers | État (portabilité UE5 / serveur) |
+Trois couches, qui ne se parlent que dans un sens :
+
+1. **Règles** (`src/core`, la partie *règles* de `src/modes`) : état du jeu et pas de simulation. Aucun mesh, aucun DOM, aucun son. Tourne dans le navigateur **et dans Node** (`tests/node_sim.mjs`) : c'est ce qui tournera sur un serveur commun aux versions web et Unreal.
+2. **Annonces** (`src/core/bus.js`) : les règles émettent des événements (`feed`, `sfx`, `agent:spawn`, `item:placed`…). Sans abonné, ils sont ignorés.
+3. **Présentation** (`render`, `anim`, `fx`, `audio`, `ui`, la partie *vue* de `src/modes`) : lit l'état, écoute le bus, ne change aucune règle. C'est la couche refaite dans Unreal.
+
+| Domaine | Fichiers | Couche |
 |---|---|---|
-| Données | `catalog.json`, `scenarios.json`, `src/core/data.js` | Pur. DataTables UE5 telles quelles. |
-| Bus d'événements | `src/core/bus.js` | Pur. Le gameplay annonce (`feed`, `banner`, `float`, `sfx`…), la présentation écoute. |
-| Règles, hasard | `src/core/config.js` | Pur. `SimRNG` (graine) pour le gameplay, `rand`/`pick` pour le cosmétique. |
-| Bâtiments (grille) | `src/core/grid.js` | Pur (une ligne colore les tuiles des portes au chargement). |
-| Économie | `src/core/economy.js` | Pur, passe par le bus. Volet séparable. |
-| Trafic sol et air | `src/core/Traffic.js` | Pur, source unique, importable dans Node. |
-| Boucle de simulation | `src/core/sim.js` | Horloge, planificateur, alertes. Passe par le bus. |
-| Vols et avions | `src/core/flights.js` | Logique + création du mesh avion. État avion déjà hors mesh (`pl.s`). |
-| Passagers, voitures, déchets | `src/core/passengers.js` | Logique pure : chaque agent a un corps `body` (position + orientation). Aucun mesh. |
-| Personnel | `src/core/staff.js`, `src/core/ground.js` | Logique sur `body`, sans mesh. Tour de contrôle dans `ground.js` (l'ascenseur bouge encore son mesh). |
-| Contrats | `src/core/contracts.js` | Pur, passe par le bus. |
-| Construction (commandes joueur) | `src/construction/build.js` | Contrôleur : fantôme, pose, vente, déplacement, annulation. |
-| Vues des agents | `src/render/views.js` | Crée le mesh et la bulle sur `agent:spawn`, recopie `body` → mesh à chaque image, lance l'animation. |
-| Animation | `src/anim/passengers.js`, `src/anim/staff.js` | Lit l'état, ne change aucune règle. UE5 : AnimBlueprint. |
-| VFX | `src/fx/build-fx.js` | Poussière, onde de choc, pose élastique. Orage et pluie encore dans `modes/events.js`. |
-| Modes, tutoriel | `src/modes/scenario.js`, `src/modes/events.js` | Objectifs pilotés par `scenarios.json`. Les événements (OVNI, zombies, orage) mélangent règles et visuels. |
-| Son et musique | `src/audio/sfx.js`, `src/audio/music.js` | Synthèse Web Audio ; écoute l'événement `sfx`. |
-| Sauvegarde | `src/save/save.js` | Format v1 inchangé. Le chargement passe encore par `Build` et `Staff`. |
-| Rendu, lumière, matériaux | `src/render/renderer.js`, `light.js`, `world.js`, `entities.js`, `airport.js`, `collection.js`, `perf.js`, `batch.js`, `overlay.js` | Spécifique à Three.js, à refaire dans tout autre moteur. |
-| UI et UX | `src/ui/ui.js`, `ops-center.js`, `menu.js`, `prefs.js`, `input.js` | DOM. S'abonne au bus. |
-| Démarrage, boucle | `src/main.js` | Initialisation, boucle d'image, `window.GateRush`. |
+| Données de jeu | `catalog.json`, `scenarios.json` (DataTables UE5), `src/core/data.js` | Règles |
+| Terrain (positions) | `layout.json`, `src/core/layout.js` | Règles. `tools/export_layout.py` le régénère ; `tests/smoke.py` vérifie qu'il concorde avec le décor 3D. |
+| Horloge | `src/core/clock.js` | Règles. Pas fixe de 1/20 s, quel que soit le nombre d'images par seconde. |
+| Bus d'événements | `src/core/bus.js` | Lien règles → présentation |
+| Règles globales, hasard | `src/core/config.js` | Règles. `SimRNG` (graine) pour le gameplay, `rand`/`pick` pour le cosmétique. `Body` = position + orientation d'un agent. |
+| Bâtiments (grille) | `src/core/grid.js` | Règles |
+| Économie | `src/core/economy.js` | Règles |
+| Trafic sol et air | `src/core/Traffic.js` | Règles (importable seul dans Node) |
+| Boucle de simulation | `src/core/sim.js` | Règles : planificateur, passerelles, alertes, parkings |
+| Vols et avions | `src/core/flights.js` | Règles. État avion `pl.s = {x,y,z,yaw,rz,rx}`. |
+| Passagers, voitures, déchets | `src/core/passengers.js` | Règles. `agent.body`. |
+| Personnel, équipe au sol, tour | `src/core/staff.js`, `src/core/ground.js` | Règles. `Tower.seats`, `Tower.lift`. |
+| Contrats | `src/core/contracts.js` | Règles |
+| Modes de jeu | `src/modes/director.js` + un fichier par mode (`zombies.js`, `ufo.js`, `storm.js`, `rush.js`) | Règles + vue, dans le même fichier mais séparées |
+| Scénarios, tutoriel, objectifs | `src/modes/scenario.js` | Règles (piloté par `scenarios.json`) |
+| Construction (commandes du joueur) | `src/construction/build.js` | Présentation + commandes : fantôme, pose, vente, déplacement, annulation |
+| Vues des agents | `src/render/views.js` | Présentation : crée meshes et bulles sur `agent:spawn`, interpole `body` → mesh entre deux pas |
+| Animation | `src/anim/passengers.js`, `src/anim/staff.js` | Présentation (UE5 : AnimBlueprint) |
+| VFX | `src/fx/build-fx.js`, vues des modes (pluie, éclairs, rayon) | Présentation (UE5 : Niagara) |
+| Lumière, ciel, nuit | `src/render/environment.js`, `renderer.js`, `light.js` | Présentation |
+| Décor 3D, modèles | `src/render/world.js`, `entities.js`, `airport.js`, `collection.js`, `batch.js`, `perf.js`, `overlay.js`, `assets/` | Présentation |
+| Son et musique | `src/audio/sfx.js`, `src/audio/music.js` | Présentation (écoute `sfx`) |
+| Sauvegarde | `src/save/save.js` | Format **v2** (graine + état du hasard), migration v1 → v2, fixture `tests/save-v2.json` |
+| Interface | `src/ui/ui.js`, `ops-center.js`, `menu.js`, `prefs.js`, `input.js` | Présentation (DOM) |
+| Démarrage, boucle d'image | `src/main.js` | Lance les pas fixes, puis les vues |
 
-Les méthodes de `SimulationEngine` sont réparties par domaine : chaque fichier déclare une classe (`SimFlights`, `SimPassengers`, `SimPassengerAnim`) copiée sur `SimulationEngine` par `mixin()`. `Staff.draw` et les effets de `Build` sont ajoutés par `Object.assign`.
+**Ce que garantissent les tests** (`tests/smoke.py`, `node tests/node_sim.mjs`) :
+- même graine + mêmes pas = même partie, positions des passagers comprises ;
+- 20 ou 60 images par seconde donnent la même partie (pas fixe) ;
+- **Node et le navigateur jouent exactement la même partie** pour une même graine ;
+- avec les vues coupées (aucun mesh), les passagers continuent d'embarquer ;
+- chaque mode (aliens, zombies, orage, rush) se joue ; `layout.json` concorde avec le décor ; la fixture v2 se recharge et une sauvegarde v1 est migrée.
 
-**Déterminisme.** Avec la même graine (`GateRush.SimRNG.fixed`) et les mêmes pas de temps, deux parties sont identiques, positions des passagers comprises (`tests/smoke.py` le vérifie). La graine n'est pas sauvegardée : le format v1 ne change pas.
+### Créer un mode de jeu (ex. « fin du monde »)
 
-**Contenus des joueurs (cible).** Les joueurs pourront importer leurs propres bâtiments et objets 3D, mais pas changer les règles. C'est déjà la forme du code : les règles (`src/core`) ne connaissent que des types (`catalog.json`) et des corps ; l'apparence est choisie par les vues (`render/views.js`, `construction/build.js`). Prochaine étape côté données : une colonne du catalogue qui pointe vers un modèle externe (glTF), avec repli sur le modèle d'origine.
+1. Copier `src/modes/zombies.js` en `src/modes/apocalypse.js` et changer `name` (`'apocalypse'`) et `waves` (`['Meteor']`, par exemple).
+2. Partie **règles** : `reset()` (vider), `start()` (si le mode est celui du scénario), `onWave(w)` (une vague arrive), `update(dt)` (temps de simulation), `alerts(A)`. Utiliser `srand`/`spick` pour le hasard, `Body` pour les positions, `Bus.emit` pour tout ce qui se voit ou s'entend. Jamais de mesh ici.
+3. Partie **vue** : `views: { meteor: { make, drop, list, draw } }` pour les entités, `view: { init, update, click }` pour les effets et les clics.
+4. Ajouter `/*@include src/modes/apocalypse.js*/` dans `template.html`, après `rush.js`.
+5. Ajouter une ligne dans `scenarios.json` (`"EventType": "apocalypse"`, `"Waves": [{"AtSec": 30, "Type": "Meteor", "Count": 3}]`, objectifs…). Le mode apparaît dans le menu des scénarios.
+6. Ajouter le mode à `tests/node_sim.mjs` (liste `CORE`) pour qu'il tourne aussi sur le serveur.
 
-### Reste à faire, dans l'ordre (une étape = un build jouable)
+**Contenus des joueurs (cible).** Les joueurs pourront importer leurs propres bâtiments et objets 3D, sans changer les règles : les règles ne connaissent que des types (`catalog.json`) et des corps, l'apparence est choisie par les vues. Prochaine étape côté données : une colonne du catalogue qui pointe vers un modèle externe (glTF), avec repli sur le modèle d'origine.
 
-1. **État des agents hors mesh** : ✅ passagers, voitures, déchets et personnel (`body` + `render/views.js`, vérifié sans vues par `tests/smoke.py`). Reste : création du mesh des avions (`flights.js`), zombies et soucoupe (`events.js`), ascenseur de la tour, bulles des postes (`staff.js`).
-2. **Horloge à pas fixe** (10 à 20 Hz) avec interpolation à l'affichage. Elle dépend de l'étape 1, sinon le mouvement saccade.
-3. **`Layout.json`** : les points métier (dépôts, pistes, voie de service, places de parking) quittent `WORLD`.
-4. **Cœur exécutable dans Node** : `src/core` sans `THREE` ni `scene`, pour des tests sans navigateur et un serveur de jeu en ligne.
-5. **Sauvegarde v2** avec la graine et l'état complet, migration v1 → v2 et fixture.
-6. **Événements** : séparer les règles (OVNI, zombies, orage) de leurs visuels (`fx/`).
+### Reste à faire
+
+- **Commandes** : faire passer toutes les actions du joueur (construire, embaucher, signer) par une liste de commandes sérialisables, la porte d'entrée d'un serveur en ligne. Aujourd'hui `build.js` et l'interface appellent encore directement `Grid`, `Staff` et `Contracts`.
+- **Sauvegarde complète** : avions et passagers en vol ne sont toujours pas sauvegardés ; le chargement passe encore par `Build` et `Staff`.
+- **Tests Node** : ajouter des vérifications de règles (files, économie, contrats) qui tournent sans navigateur.
+- Le décor 3D pourrait lire `layout.json` au lieu d'avoir ses propres coordonnées (aujourd'hui un test vérifie qu'ils concordent).
 
 ## 1. État actuel
 

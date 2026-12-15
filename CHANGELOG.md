@@ -6,9 +6,15 @@ All notable changes to the Gate Rush browser alpha (Three.js).
 
 - Split the game code into one file per domain under `src/` (core, construction, modes, save, animation, VFX, audio, render, UI). `build.py` assembles them; the first split built a byte-identical `index.html`.
 - Added an event bus: gameplay no longer calls the UI or the sound directly.
-- Seeded the simulation's randomness: the same seed and time steps replay the same game. Save format v1 is unchanged.
+- Seeded the simulation's randomness: the same seed and time steps replay the same game. 
 - `src/core/Traffic.js` is now the single source of the traffic core.
 - Passengers, cars, litter and staff keep their state in a `body` (position and heading). Meshes, bubbles and animation are views created from bus events (`src/render/views.js`); the simulation runs without them.
+- Game modes are separate modules registered with a director (`src/modes/director.js`): zombies, UFO, storm and rush each keep their rules and their visuals apart. A new mode is one file, one include line and one `scenarios.json` row.
+- Planes, the tower lift, jet bridges and storm lighting are views; the simulation only keeps their state.
+- The simulation runs in fixed steps of 1/20 s with interpolated views: the same game at any frame rate.
+- Gameplay positions moved to `layout.json`.
+- The gameplay core runs in Node (`tests/node_sim.mjs`) and plays the same game as the browser.
+- Save format v2 stores the seed and random state. v1 saves are migrated on load; added a v2 fixture.
 
 ## Alpha 0.12.1 — 2026-12-14
 
