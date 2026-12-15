@@ -83,7 +83,7 @@ class SimPassengers {
     if (p.path.length === 0 && p.inside) p.state = 'idle';
     else if (p.path) p.path.push(Grid.cellCenter(p.path.length && p.path[p.path.length - 1].x > 0 ? 8 : 7, 8));
     f.pax.add(p); this.passengers.push(p);
-    if (vip) { SoundFX.vip(); if (this.vipFeedT <= 0) { UI.feed('👑', `VIP passenger for ${f.code} — spends ×${CONFIG.economy.vipSpendMult}`, 'gold'); this.vipFeedT = 8; } }
+    if (vip) { Bus.emit('sfx', 'vip'); if (this.vipFeedT <= 0) { Bus.emit('feed', '👑', `VIP passenger for ${f.code} — spends ×${CONFIG.economy.vipSpendMult}`, 'gold'); this.vipFeedT = 8; } }
     return p;
   }
   disposePassenger(p) { scene.remove(p.mesh); p.mesh.getObjectByName('gem')?.material.dispose(); UI.bubbles.release(p.bubble); }
@@ -169,7 +169,7 @@ class SimPassengers {
     it.served = (it.served || 0) + 1;
     if (def.Revenue > 0) it.revenue = (it.revenue || 0) + Eco.earn('shops', def.Revenue * (p.vip ? CONFIG.economy.vipSpendMult : 1) * Combo.mult, p.mesh.position, p.vip ? 'gold' : 'gain');
     let gain = def.SatisfactionGain;
-    if (it.type === 'toilets') { if (it.clean < CONFIG.hygiene.dirtyAt) { gain = -8; UI.float(p.mesh.position, '🤢', 'loss'); } it.clean = Math.max(0, it.clean - CONFIG.hygiene.toiletWear); }
+    if (it.type === 'toilets') { if (it.clean < CONFIG.hygiene.dirtyAt) { gain = -8; Bus.emit('float', p.mesh.position, '🤢', 'loss'); } it.clean = Math.max(0, it.clean - CONFIG.hygiene.toiletWear); }
     p.sat = clamp(p.sat + gain * (p.stressed && gain > 0 ? 1.6 : 1), 0, 100);
     if ((def.NeedType === 'hunger' || def.NeedType === 'rest') && !p.comforted) { p.comforted = true; this.stats.comforted++; }
     if (def.NeedType === 'hunger') this.spawnLitter(p.mesh.position);
@@ -209,7 +209,7 @@ class SimPassengers {
   }
   scare(p) {
     if (['boarding', 'leaving', 'abducted'].includes(p.state)) return false;
-    this.stats.lost++; p.sat = 0; this.recordSat(0); this.sendLeaving(p, '😱'); SoundFX.groan(); return true;
+    this.stats.lost++; p.sat = 0; this.recordSat(0); this.sendLeaving(p, '😱'); Bus.emit('sfx', 'groan'); return true;
   }
   startBoarding(p) {
     // Porte → (couloir de jetée) → passerelle inclinée → porte avant gauche de l'avion

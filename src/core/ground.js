@@ -188,9 +188,9 @@ const Ground = {
         s.timer -= dt;
         if (j.kind === 'mech') m.rotation.y += dt * 2;
         if (s.timer <= 0) {
-          if (j.kind === 'bags') { Sim.stats.bagsLoaded = (Sim.stats.bagsLoaded || 0) + j.load; f.bagsLoaded += j.load; f.bagsTransit -= j.load; for (let k = 0; k < 6; k++) { const b = m.getObjectByName('bag' + k); if (b) b.visible = false; } UI.float(m.position, `🧳 +${j.load}`, 'info'); }
-          else if (j.kind === 'fuel') { f.fueled = true; f.fuelClaimed = null; UI.float(m.position, '⛽ Full', 'info'); }
-          else if (j.kind === 'mech') { f.inspected = true; f.mechClaimed = null; if (f.techHold > Sim.time) { f.techHold = 0; UI.feed('🔧', `${f.code}: fixed by the mechanic`, 'good'); } UI.float(m.position, '🔧 OK', 'info'); }
+          if (j.kind === 'bags') { Sim.stats.bagsLoaded = (Sim.stats.bagsLoaded || 0) + j.load; f.bagsLoaded += j.load; f.bagsTransit -= j.load; for (let k = 0; k < 6; k++) { const b = m.getObjectByName('bag' + k); if (b) b.visible = false; } Bus.emit('float', m.position, `🧳 +${j.load}`, 'info'); }
+          else if (j.kind === 'fuel') { f.fueled = true; f.fuelClaimed = null; Bus.emit('float', m.position, '⛽ Full', 'info'); }
+          else if (j.kind === 'mech') { f.inspected = true; f.mechClaimed = null; if (f.techHold > Sim.time) { f.techHold = 0; Bus.emit('feed', '🔧', `${f.code}: fixed by the mechanic`, 'good'); } Bus.emit('float', m.position, '🔧 OK', 'info'); }
           s.job = null; s.tasks++; s.skill = Math.min(1, s.skill + CONFIG.hr.xpPerTask);
           if (!this.findJob(s)) this.goHome(s);
         }

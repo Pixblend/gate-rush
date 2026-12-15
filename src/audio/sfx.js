@@ -53,4 +53,4 @@ const SoundFX = {
     seq.forEach((f, i) => this.tone({ type: 'triangle', f0: f, dur: 0.3, vol: 0.09, delay: i * 0.14 }));
   },
 };
-
+Bus.on('sfx', (name, ...args) => SoundFX[name](...args));

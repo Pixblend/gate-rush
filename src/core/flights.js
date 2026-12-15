@@ -18,7 +18,7 @@ class SimFlights {
     f.log = { day: this.day, code: f.code, icon: A ? A.Icon : type === 'diverted' ? '⛈️' : '✈️', airline: A ? A.Label : type === 'diverted' ? 'Diverted' : type === 'express' ? 'Express charter' : 'Charter',
       dest: f.dest, gate: gate.idx + 1, arr: this.clockMin, sched: isFinite(f.deadline) ? this.clockMin + (f.deadline - this.time) * CONFIG.time.gameMinPerSimSec : null, f };
     this.flightLog.push(f.log); if (this.flightLog.length > 300) this.flightLog.shift();
-    if (!opts.atGate && type !== 'diverted') UI.feed(A ? A.Icon : type === 'express' ? '⚡' : '🛬', `${A ? A.Label + ' ' : 'Flight '}${f.code} inbound → gate G${gate.idx + 1}`, 'info');
+    if (!opts.atGate && type !== 'diverted') Bus.emit('feed', A ? A.Icon : type === 'express' ? '⚡' : '🛬', `${A ? A.Label + ' ' : 'Flight '}${f.code} inbound → gate G${gate.idx + 1}`, 'info');
     return f;
   }
   updateFlights(dt) {
@@ -28,7 +28,7 @@ class SimFlights {
       if (f.state !== 'boarding') continue;
       const allIn = f.toSpawn === 0 && f.reserved === 0 && f.pax.size === 0;
       if (this.time > f.deadline) {
-        if (!f.delay && this.sc.DelayPenaltyScale > 0) UI.feed('⚠️', `Flight ${f.code} is delayed!`, 'bad');
+        if (!f.delay && this.sc.DelayPenaltyScale > 0) Bus.emit('feed', '⚠️', `Flight ${f.code} is delayed!`, 'bad');
         f.delay += dt;
         f.penaltyAcc += CONFIG.economy.delayPenaltyPerGameMin * CONFIG.time.gameMinPerSimSec * dt * this.sc.DelayPenaltyScale;
         if (f.penaltyAcc >= 25) { Eco.spend('penalties', f.penaltyAcc, f.plane.mesh.position, 'delay'); f.penaltyAcc = 0; }
@@ -37,7 +37,7 @@ class SimFlights {
       if (f.plane.phase === 'parked') this.groundService(f, dt);
       if (allIn && f.plane.phase === 'parked' && !f.techRolled) {   // sans inspection mécanicien : risque de panne technique
         f.techRolled = true;
-        if (!f.inspected && Math.random() < 0.15) { f.techHold = this.time + 10; UI.feed('🔧', `${f.code}: technical issue! Waiting for a mechanic`, 'bad'); }
+        if (!f.inspected && Math.random() < 0.15) { f.techHold = this.time + 10; Bus.emit('feed', '🔧', `${f.code}: technical issue! Waiting for a mechanic`, 'bad'); }
       }
       if (allIn && f.plane.phase === 'parked' && this.groundReady(f)) this.depart(f, false);
       else if (f.delay > this.sc.MaxDelaySec) this.depart(f, true);
@@ -49,13 +49,13 @@ class SimFlights {
     return {
       yieldAgent: (id, why) => {
         const { pl, st } = find(id);
-        if (st) { Ground.yieldTo(st); UI.feed('🚦', `Ground control: ${st.def.Label} ${st.name} gives way (${why})`, 'info'); }
-        else if (pl && (pl.phase === 'approach' || pl.phase === 'holding')) { Traffic.releaseAll(id); pl.phase = 'go_around'; UI.feed('🛫', `${pl.flight.code}: go-around ordered by the tower`, 'info'); }
+        if (st) { Ground.yieldTo(st); Bus.emit('feed', '🚦', `Ground control: ${st.def.Label} ${st.name} gives way (${why})`, 'info'); }
+        else if (pl && (pl.phase === 'approach' || pl.phase === 'holding')) { Traffic.releaseAll(id); pl.phase = 'go_around'; Bus.emit('feed', '🛫', `${pl.flight.code}: go-around ordered by the tower`, 'info'); }
         else if (pl) { const keep = pl.phase === 'parked' || pl.phase === 'pushback_wait' ? [`STAND${pl.flight.gate.idx}`] : []; for (const r of [...(Traffic.agents.get(id)?.held || [])]) if (!keep.includes(r)) Traffic.release(id, r); }
       },
       recover: (id, why) => {
         const { pl, st } = find(id);
-        if (st) { Ground.recover(st); UI.feed('🛠️', `Ground control cleared a stuck ${st.def.Label.toLowerCase()} (${why})`, 'info'); }
+        if (st) { Ground.recover(st); Bus.emit('feed', '🛠️', `Ground control cleared a stuck ${st.def.Label.toLowerCase()} (${why})`, 'info'); }
         else if (pl) { const ag = Traffic.agents.get(id); if (ag) ag.stillT = 0; }   // avion : les attentes de clairance sont toujours légitimes
       },
     };
@@ -82,7 +82,7 @@ class SimFlights {
     });
     if (missed.length) { Eco.spend('penalties', missed.length * CONFIG.economy.missedPaxPenalty, f.plane.mesh.position, 'missed'); Combo.break(`${missed.length} missed passenger(s)`); }
     const lostBags = Math.ceil(f.bags - f.bagsLoaded - 0.001);
-    if (lostBags > 0) { this.stats.bagsLost = (this.stats.bagsLost || 0) + lostBags; Eco.spend('penalties', lostBags * 30); UI.feed('🧳', `${f.code} left ${lostBags} bag(s) behind (-${fmt$(lostBags * 30)})`, 'bad'); }
+    if (lostBags > 0) { this.stats.bagsLost = (this.stats.bagsLost || 0) + lostBags; Eco.spend('penalties', lostBags * 30); Bus.emit('feed', '🧳', `${f.code} left ${lostBags} bag(s) behind (-${fmt$(lostBags * 30)})`, 'bad'); }
     const pos = f.plane.mesh.position;
     const fee = Eco.earn('flights', f.airline ? f.airline.a.Fee * (Staff.hasManager() ? CONFIG.manager.feeMult : 1) : CONFIG.economy.landingFee);
     if (f.airline) f.airline.revenue = (f.airline.revenue || 0) + fee;
@@ -90,10 +90,10 @@ class SimFlights {
     Contracts.onDepart(f, late);
     if (f.log) Object.assign(f.log, { dep: this.clockMin, late, boarded: f.boarded, target: f.paxTarget, f: null });
     let icon = '🛫', msg = `${f.code} takes off — ${f.boarded}/${f.paxTarget} on board`;
-    if (f.boarded >= f.paxTarget && f.paxTarget >= 4) { Eco.earn('bonuses', CONFIG.economy.fullPlaneBonus * Combo.mult, pos, 'gold'); icon = '🎉'; msg = `Full plane! ${f.code} (+${fmt$(CONFIG.economy.fullPlaneBonus * Combo.mult)})`; SoundFX.chime(1); }
-    if (f.type === 'express' && !late) { this.stats.expressOnTime++; Eco.earn('bonuses', CONFIG.economy.punctualityBonus * Combo.mult, V3(pos.x, pos.y + 1, pos.z), 'gold'); icon = '⚡'; msg = `${f.code} right on time! Punctuality bonus`; SoundFX.cash(); }
+    if (f.boarded >= f.paxTarget && f.paxTarget >= 4) { Eco.earn('bonuses', CONFIG.economy.fullPlaneBonus * Combo.mult, pos, 'gold'); icon = '🎉'; msg = `Full plane! ${f.code} (+${fmt$(CONFIG.economy.fullPlaneBonus * Combo.mult)})`; Bus.emit('sfx', 'chime', 1); }
+    if (f.type === 'express' && !late) { this.stats.expressOnTime++; Eco.earn('bonuses', CONFIG.economy.punctualityBonus * Combo.mult, V3(pos.x, pos.y + 1, pos.z), 'gold'); icon = '⚡'; msg = `${f.code} right on time! Punctuality bonus`; Bus.emit('sfx', 'cash'); }
     if (late) { icon = '🐢'; msg = `${f.code} left late (${Math.round(f.delay)}s)`; }
-    UI.feed(icon, msg, late ? 'bad' : 'good');
+    Bus.emit('feed', icon, msg, late ? 'bad' : 'good');
     this.stats.flights++;
     f.plane.phase = 'pushback_wait';
   }
@@ -162,7 +162,7 @@ class SimFlights {
           Traffic.release(A, 'RWY_ARR'); Traffic.release(A, 'RWY_DEP'); Traffic.release(A, `XING${i}`); Traffic.release(A, `COL${i}`); Traffic.zones(-44, 40).forEach(r => Traffic.release(A, r));
           pl.phase = 'parked'; st.yaw = -Math.PI / 2; f.state = 'boarding';
           if (f.type === 'diverted') this.unloadDiverted(f);
-          else UI.feed('🛬', `${f.code} at gate G${i + 1} — now boarding`, 'info');
+          else Bus.emit('feed', '🛬', `${f.code} at gate G${i + 1} — now boarding`, 'info');
         }
         break;
       }
@@ -219,7 +219,7 @@ class SimFlights {
       p.flowStep = CONFIG.pax.flow.length; p.needs.hunger = rand(0.7, 1); p.needs.rest = rand(0.7, 1); p.needs.shopping = rand(0, 0.3); p.stressed = true;
       this.decide(p);
     }
-    UI.feed('⛈️', `${f.code}: ${f.paxTarget} shaken passengers disembark`, 'info');
+    Bus.emit('feed', '⛈️', `${f.code}: ${f.paxTarget} shaken passengers disembark`, 'info');
   }
   // ---------------------------------------------------------------- cars
 }

@@ -18,10 +18,10 @@ const Scenario = {
     if (d.ObjMinSatisfaction) o.push({ label: 'Satisfaction', target: d.ObjMinSatisfaction, get: () => Sim.satisfaction, fmt: v => Math.round(v) + '%' });
     if (d.Steps?.length) o.unshift({ label: 'Steps done', target: d.Steps.length, get: () => this.step });
     this.objectives = o;
-    UI.showTutorial();
-    UI.setScenario(d); UI.closeModals();
-    UI.banner(`${d.Icon} ${d.Label}`, d.Description, 2200); SoundFX.whoosh(true);
-    UI.feed(d.Icon, `Scenario: ${d.Label}`, 'info');
+    Bus.emit('showTutorial');
+    Bus.emit('setScenario', d); Bus.emit('closeModals');
+    Bus.emit('banner', `${d.Icon} ${d.Label}`, d.Description, 2200); Bus.emit('sfx', 'whoosh', true);
+    Bus.emit('feed', d.Icon, `Scenario: ${d.Label}`, 'info');
   },
   /** Vérifie l'objectif de l'étape de tutoriel en cours (appelé par l'UI toutes les 0,2 s, même en pause). */
   tutorialCheck() {
@@ -33,11 +33,11 @@ const Scenario = {
     else if (st.GoalType === 'combo') v = Combo.best;
     else if (st.GoalType === 'hire') v = Staff.count(st.GoalItem);
     else if (st.GoalType === 'staffed') v = [...Grid.items.values()].filter(i => i.type === st.GoalItem && Staff.isStaffed(i)).length;
-    UI.tutorialProgress(v, st.GoalCount);
+    Bus.emit('tutorialProgress', v, st.GoalCount);
     if (v >= st.GoalCount) {
-      this.step++; SoundFX.chime(2);
-      UI.feed('✅', `Step complete: ${st.Title}`, 'good');
-      UI.showTutorial();
+      this.step++; Bus.emit('sfx', 'chime', 2);
+      Bus.emit('feed', '✅', `Step complete: ${st.Title}`, 'good');
+      Bus.emit('showTutorial');
     }
   },
   allMet() { return this.objectives.every(o => o.get() >= o.target); },
@@ -50,15 +50,15 @@ const Scenario = {
     else if (this.def.DurationSec > 0 && this.elapsed >= this.def.DurationSec) this.end(false);
   },
   end(win) {
-    this.ended = true; Sim.halted = true; SoundFX.fanfare(win);
-    if (win && this.def.Name === 'tutorial' && !State.unlocked) { unlockModes(); UI.feed('🔓', 'All modes unlocked: Normal, Aliens, Zombies, Storm, Rush', 'gold'); }
+    this.ended = true; Sim.halted = true; Bus.emit('sfx', 'fanfare', win);
+    if (win && this.def.Name === 'tutorial' && !State.unlocked) { unlockModes(); Bus.emit('feed', '🔓', 'All modes unlocked: Normal, Aliens, Zombies, Storm, Rush', 'gold'); }
     const s = Sim.stats;
-    UI.openEnd(win, this.def, [
+    Bus.emit('openEnd', win, this.def, [
       ['✈️ Flights operated', s.flights], ['🧳 Boarded', s.boarded], ['😡 Missed', s.missed], ['👻 Lost', s.lost],
       ['⚡ On-time Express', s.expressOnTime], ['😊 Satisfaction', Math.round(Sim.satisfaction) + '%'], ['💰 Cash', fmt$(Eco.money)], ['📈 Net result', fmt$(Eco.net)],
     ]);
   },
-  continueFree() { this.ended = true; this.waves = []; Sim.halted = false; UI.closeModals(); UI.timer('∞', false); },
+  continueFree() { this.ended = true; this.waves = []; Sim.halted = false; Bus.emit('closeModals'); Bus.emit('timer', '∞', false); },
   get remaining() { return this.def.DurationSec > 0 ? Math.max(0, this.def.DurationSec - this.elapsed) : null; },
 };
 

@@ -33,7 +33,7 @@ const Events = {
       case 'Diverted': Sim.divertQueue.push(w.Count); break;
       case 'RushHour': {
         Sim.rushT = 22; const g = Sim.gates.find(g => !g.flight); if (g) Sim.createFlight(g, 'express');
-        UI.banner('⚡ RUSH HOUR', `A wave of cars is coming — open more desks!`, 2600); SoundFX.chime(2); break;
+        Bus.emit('banner', '⚡ RUSH HOUR', `A wave of cars is coming — open more desks!`, 2600); Bus.emit('sfx', 'chime', 2); break;
       }
     }
   },
@@ -45,12 +45,12 @@ const Events = {
       this.zombies.push({ mesh, rise: 0, life: 60, target: null, retarget: 0, pause: 0, t: rand(0, 6), dead: false, bubble: UI.bubbles.acquire('danger') });
       Build.juice(V3(mesh.position.x, 0.2, mesh.position.z), 0x86efac);
     }
-    SoundFX.groan(); UI.banner('🧟 ZOMBIE EVACUATION!', `${n} toy zombies crawl out of the car parks — click them!`, 2600);
-    UI.feed('🧟', `${n} zombies rise from the car parks`, 'bad');
+    Bus.emit('sfx', 'groan'); Bus.emit('banner', '🧟 ZOMBIE EVACUATION!', `${n} toy zombies crawl out of the car parks — click them!`, 2600);
+    Bus.emit('feed', '🧟', `${n} zombies rise from the car parks`, 'bad');
   },
   bonkZombie(z) {
     z.dead = true; scene.remove(z.mesh); UI.bubbles.release(z.bubble);
-    Build.juice(V3(z.mesh.position.x, 0.3, z.mesh.position.z), 0xbbf7d0); SoundFX.bonk();
+    Build.juice(V3(z.mesh.position.x, 0.3, z.mesh.position.z), 0xbbf7d0); Bus.emit('sfx', 'bonk');
     Eco.earn('bonuses', CONFIG.economy.zombieBonk, z.mesh.position, 'gold');
   },
   updateZombies(dt) {
@@ -87,8 +87,8 @@ const Events = {
     if (this.ufo) { this.ufo.quota += quota; return; }
     const mesh = makeUfo(); mesh.position.set(-70, 24, -40); scene.add(mesh);
     this.ufo = { mesh, state: 'enter', quota, hits: 0, target: null, t: 0, beamT: 0, wob: 0, gateT: 0, bubble: UI.bubbles.acquire('warn') };
-    SoundFX.ufo(); UI.banner('🛸 UFO ALERT!', 'It beams up cars & passengers — click it 3 times!', 2600);
-    UI.feed('🛸', 'Saucer spotted above the apron', 'bad');
+    Bus.emit('sfx', 'ufo'); Bus.emit('banner', '🛸 UFO ALERT!', 'It beams up cars & passengers — click it 3 times!', 2600);
+    Bus.emit('feed', '🛸', 'Saucer spotted above the apron', 'bad');
   },
   ufoTargetPos(t) {
     if (t.kind === 'gate') return V3(t.ref.x, 0.25, t.ref.standZ - 1.5);
@@ -114,11 +114,11 @@ const Events = {
   },
   hitUfo() {
     const u = this.ufo; if (!u || u.state === 'leave') return;
-    u.hits++; u.wob = 1; SoundFX.bonk(); Build.juice(u.mesh.position.clone(), 0xf9a8d4);
+    u.hits++; u.wob = 1; Bus.emit('sfx', 'bonk'); Build.juice(u.mesh.position.clone(), 0xf9a8d4);
     if (u.hits >= 3) {
       this.releaseUfoTarget(u); u.state = 'leave'; u.mesh.getObjectByName('beam').visible = false;
       Sim.stats.ufoRepelled++; Eco.earn('bonuses', CONFIG.economy.ufoRepelBonus, u.mesh.position, 'gold');
-      UI.banner('🛸 Saucer repelled!', `+${fmt$(CONFIG.economy.ufoRepelBonus)} bonus`, 1800); SoundFX.chime(2);
+      Bus.emit('banner', '🛸 Saucer repelled!', `+${fmt$(CONFIG.economy.ufoRepelBonus)} bonus`, 1800); Bus.emit('sfx', 'chime', 2);
     }
   },
   updateUfo(dt) {
@@ -140,9 +140,9 @@ const Events = {
         if (!t || (t.kind !== 'gate' && (t.ref.dead || t.ref.abducted || (t.kind === 'pax' && t.ref.inside))) || (t.kind === 'gate' && !t.ref.flight)) { u.state = 'choose'; break; }
         const tp = this.ufoTargetPos(t);
         if (fly(tp.x, 9.5 + Math.sin(u.t * 2) * 0.2, tp.z, 9)) {
-          if (t.kind === 'gate') { u.state = 'jam'; u.gateT = 9; t.ref.flight.blocked = true; UI.feed('🛸', `The saucer is blocking gate G${t.ref.idx + 1}!`, 'bad'); }
+          if (t.kind === 'gate') { u.state = 'jam'; u.gateT = 9; t.ref.flight.blocked = true; Bus.emit('feed', '🛸', `The saucer is blocking gate G${t.ref.idx + 1}!`, 'bad'); }
           else {
-            u.state = 'beam'; u.beamT = 0; u.y0 = tp.y; SoundFX.ufo();
+            u.state = 'beam'; u.beamT = 0; u.y0 = tp.y; Bus.emit('sfx', 'ufo');
             if (t.kind === 'car') t.ref.abducted = true;
             else { t.ref.prevState = t.ref.state; t.ref.state = 'abducted'; }
           }
@@ -155,8 +155,8 @@ const Events = {
         m.position.x = lerp(m.position.x, obj.position.x, dt * 3); m.position.z = lerp(m.position.z, obj.position.z, dt * 3);
         label = '🛸 beaming…';
         if (k >= 1) {
-          if (t.kind === 'car') { Sim.removeCar(t.ref); UI.feed('🛸', 'A car got beamed up!', 'bad'); }
-          else { Sim.stats.lost++; Sim.recordSat(0); Sim.removePassenger(t.ref); UI.feed('🛸', 'A passenger got abducted!', 'bad'); Combo.break('alien abduction'); }
+          if (t.kind === 'car') { Sim.removeCar(t.ref); Bus.emit('feed', '🛸', 'A car got beamed up!', 'bad'); }
+          else { Sim.stats.lost++; Sim.recordSat(0); Sim.removePassenger(t.ref); Bus.emit('feed', '🛸', 'A passenger got abducted!', 'bad'); Combo.break('alien abduction'); }
           u.target = null; u.quota--; u.state = 'cool'; u.cool = 1.4;
         }
         break;
@@ -212,7 +212,7 @@ const Events = {
     if (w > 0.6 && simRunning) {
       s.lightT -= dt;
       if (s.lightT <= 0) {
-        s.lightT = rand(3, 8); s.flash = 1; SoundFX.thunder(0.25);
+        s.lightT = rand(3, 8); s.flash = 1; Bus.emit('sfx', 'thunder', 0.25);
         const x0 = rand(-30, 30), z0 = rand(-25, 20), pts = []; let x = x0, z = z0;
         for (let y = 17; y >= 0; y -= 1.7) { pts.push(V3(x, y, z)); x += rand(-1, 1); z += rand(-1, 1); }
         if (s.bolt) scene.remove(s.bolt);

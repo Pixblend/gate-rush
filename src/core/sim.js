@@ -43,7 +43,7 @@ class SimulationEngine {
     this.clockMin += dt * CONFIG.time.gameMinPerSimSec;
     if (this.clockMin >= 24 * 60) { this.clockMin -= 24 * 60; this.day++; }
     const hour = Math.floor(this.clockMin / 60);
-    if (hour !== this.lastHour) { this.lastHour = hour; const up = Eco.onHour(); UI.float(V3(14.6, 9, -2.5), `-${fmt$(up)} upkeep`, 'loss'); UI.feed('🧾', `Hourly upkeep: -${fmt$(up)}`, 'bad'); }
+    if (hour !== this.lastHour) { this.lastHour = hour; const up = Eco.onHour(); Bus.emit('float', V3(14.6, 9, -2.5), `-${fmt$(up)} upkeep`, 'loss'); Bus.emit('feed', '🧾', `Hourly upkeep: -${fmt$(up)}`, 'bad'); }
     WORLD.radar.rotation.y += dt * 1.8;
     this.rushT = Math.max(0, this.rushT - dt); this.vipFeedT -= dt;
     this.updateScheduler(dt); this.updateSpawner(dt);
@@ -58,7 +58,7 @@ class SimulationEngine {
     this.auraT -= dt; if (this.auraT <= 0) { this.auraT = 0.5; this.applyAuras(0.5); }
     this.sweep();
     this.updateSatisfaction(); this.updateAlerts();
-    if (Eco.money <= CONFIG.economy.bankruptcyAt) { this.halted = true; SoundFX.fanfare(false); UI.openModal('modal-bankrupt'); }
+    if (Eco.money <= CONFIG.economy.bankruptcyAt) { this.halted = true; Bus.emit('sfx', 'fanfare', false); Bus.emit('openModal', 'modal-bankrupt'); }
   }
   sweep() {
     if (this.passengers.some(p => p.dead)) this.passengers = this.passengers.filter(p => !p.dead);
@@ -72,14 +72,14 @@ class SimulationEngine {
     const free = this.gates.filter(g => !g.flight);
     if (this.divertQueue.length && free.length) {
       const n = this.divertQueue.shift(); this.createFlight(pick(free), 'diverted', { pax: n });
-      UI.banner('⛈️ Diverted flight!', `${n} shaken passengers are landing — comfort them`, 2600); return;
+      Bus.emit('banner', '⛈️ Diverted flight!', `${n} shaken passengers are landing — comfort them`, 2600); return;
     }
     if (this.sc.StartEmpty && !Grid.byNeed('checkin').length) { this.nextFlightT = Math.min(this.nextFlightT, 0.5); return; }   // tutoriel : 1er avion dès le 1er check-in
     if (!this.sc.StartEmpty && Contracts.active()) { Contracts.update(dt, free); return; }   // trafic piloté par les contrats
     if (this.nextFlightT > 0) return;
     const active = this.flights.filter(f => f.state === 'inbound' || f.state === 'boarding').length;
     if (!free.length || active >= this.sc.MaxFlights) { this.nextFlightT = 1; return; }
-    if (this.sc.StartEmpty && this.stats.flights === 0 && active === 0) UI.banner('🛬 First flight inbound!', 'Passengers are on their way — watch them check in', 2400);
+    if (this.sc.StartEmpty && this.stats.flights === 0 && active === 0) Bus.emit('banner', '🛬 First flight inbound!', 'Passengers are on their way — watch them check in', 2400);
     this.createFlight(pick(free), Math.random() < this.sc.ExpressRatio ? 'express' : 'normal');
     this.nextFlightT = this.sc.FlightIntervalSec * rand(0.8, 1.2);
   }
@@ -120,7 +120,7 @@ class SimulationEngine {
     this.issues = issues; this.alerts = issues.length;
     for (const i of issues) {
       if (!i.text) continue;
-      if ((this.alertCooldown[i.key] ?? -99) < this.time - 20) { this.alertCooldown[i.key] = this.time; UI.feed(i.icon, i.text, 'bad'); }
+      if ((this.alertCooldown[i.key] ?? -99) < this.time - 20) { this.alertCooldown[i.key] = this.time; Bus.emit('feed', i.icon, i.text, 'bad'); }
     }
   }
 }

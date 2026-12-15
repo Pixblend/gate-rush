@@ -643,4 +643,7 @@ const UI = {
     this.openModal('modal-end');
   },
 };
+// La présentation s'abonne aux annonces du gameplay (voir core/bus.js).
+['feed', 'banner', 'float', 'combo', 'shake', 'refreshStaff', 'refreshLocks', 'openModal', 'showTutorial', 'tutorialProgress', 'timer', 'setScenario', 'openEnd', 'closeModals']
+  .forEach(type => Bus.on(type, (...args) => UI[type](...args)));
 

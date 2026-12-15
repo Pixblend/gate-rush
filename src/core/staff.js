@@ -12,12 +12,12 @@ const Staff = {
   eff(s) { return clamp(s.skill * (0.6 + 0.4 * s.morale / 100), 0.3, 1); },
   /** Multiplicateur de durée de travail : agent efficace → plus rapide (1,12 → 0,7) */
   speed(s) { return s ? 1.3 - 0.6 * this.eff(s) : 1; },
-  raise(s) { const H = CONFIG.hr; if (s.wageMult >= H.raiseMax) { SoundFX.error(); UI.feed('🚫', `${s.name} is already at the top of the pay scale`, 'bad'); return; }
-    s.wageMult = Math.min(H.raiseMax, s.wageMult + H.raiseStep); s.morale = Math.min(100, s.morale + H.raiseMorale); SoundFX.cash(); UI.feed('💶', `${s.name} got a raise: ${fmt$(this.wage(s))}/h`, 'good'); },
-  train(s) { const H = CONFIG.hr; if (s.skill >= 1) { SoundFX.error(); UI.feed('🎓', `${s.name} is already fully trained`, 'info'); return; }
-    if (!Eco.canAfford(H.trainCost)) { SoundFX.error(); UI.feed('❌', 'Not enough money!', 'bad'); return; }
-    Eco.money -= H.trainCost; s.skill = Math.min(1, s.skill + H.trainGain); s.morale = Math.min(100, s.morale + 5); s.trained++; SoundFX.chime(1); UI.feed('🎓', `${s.name} completed a training (-${fmt$(H.trainCost)})`, 'good'); },
-  dismiss(s) { this.dispose(s); this.list.splice(this.list.indexOf(s), 1); SoundFX.pop(300); UI.feed('👋', `${s.name} (${s.def.Label}) let go`, 'neutral'); this.reassign(); UI.refreshStaff(); },
+  raise(s) { const H = CONFIG.hr; if (s.wageMult >= H.raiseMax) { Bus.emit('sfx', 'error'); Bus.emit('feed', '🚫', `${s.name} is already at the top of the pay scale`, 'bad'); return; }
+    s.wageMult = Math.min(H.raiseMax, s.wageMult + H.raiseStep); s.morale = Math.min(100, s.morale + H.raiseMorale); Bus.emit('sfx', 'cash'); Bus.emit('feed', '💶', `${s.name} got a raise: ${fmt$(this.wage(s))}/h`, 'good'); },
+  train(s) { const H = CONFIG.hr; if (s.skill >= 1) { Bus.emit('sfx', 'error'); Bus.emit('feed', '🎓', `${s.name} is already fully trained`, 'info'); return; }
+    if (!Eco.canAfford(H.trainCost)) { Bus.emit('sfx', 'error'); Bus.emit('feed', '❌', 'Not enough money!', 'bad'); return; }
+    Eco.money -= H.trainCost; s.skill = Math.min(1, s.skill + H.trainGain); s.morale = Math.min(100, s.morale + 5); s.trained++; Bus.emit('sfx', 'chime', 1); Bus.emit('feed', '🎓', `${s.name} completed a training (-${fmt$(H.trainCost)})`, 'good'); },
+  dismiss(s) { this.dispose(s); this.list.splice(this.list.indexOf(s), 1); Bus.emit('sfx', 'pop', 300); Bus.emit('feed', '👋', `${s.name} (${s.def.Label}) let go`, 'neutral'); this.reassign(); Bus.emit('refreshStaff'); },
   /** Moral : charge de travail, repos, salaire ; démission si trop bas */
   hrTick(s, dt) {
     const H = CONFIG.hr; let d;
@@ -27,9 +27,9 @@ const Staff = {
     else d = H.moraleRest;
     d += (s.wageMult - 1) * H.moralePayBonus;
     s.morale = clamp(s.morale + d * dt, 0, 100);
-    if (s.morale < H.quitAt && !s.quitWarned) { s.quitWarned = true; UI.feed('😤', `${s.name} (${s.def.Label}) is about to quit — give a raise or some rest!`, 'bad'); }
+    if (s.morale < H.quitAt && !s.quitWarned) { s.quitWarned = true; Bus.emit('feed', '😤', `${s.name} (${s.def.Label}) is about to quit — give a raise or some rest!`, 'bad'); }
     if (s.morale >= H.quitAt + 10) s.quitWarned = false;
-    if (s.morale <= 2) { UI.banner(`😤 ${s.name} quit!`, `${s.def.Label}: overworked and underpaid`, 2600); this.dispose(s); this.list.splice(this.list.indexOf(s), 1); this.reassign(); UI.refreshStaff(); return false; }
+    if (s.morale <= 2) { Bus.emit('banner', `😤 ${s.name} quit!`, `${s.def.Label}: overworked and underpaid`, 2600); this.dispose(s); this.list.splice(this.list.indexOf(s), 1); this.reassign(); Bus.emit('refreshStaff'); return false; }
     return true;
   },
   isStaffed(it) { return this.staffed.has(it.id); },
@@ -41,7 +41,7 @@ const Staff = {
     const start = { staff_checkin: sc.StaffCheckin | 0, staff_boarding: sc.StaffBoarding | 0, staff_security: sc.StaffSecurity | 0, staff_info: sc.StaffInfo | 0, staff_janitor: sc.StaffJanitor | 0,
       staff_parking: sc.StaffParking | 0, staff_controller: sc.StaffController ?? 1, staff_mechanic: sc.StaffMechanic | 0, staff_marshal: sc.StaffMarshal | 0, staff_baggage: sc.StaffBaggage | 0, staff_fuel: sc.StaffFuel | 0 };
     for (const [t, n] of Object.entries(start)) for (let i = 0; i < n; i++) this.spawn(t);
-    this.reassign(true); UI.refreshStaff();
+    this.reassign(true); Bus.emit('refreshStaff');
   },
   spawn(type) {
     const ground = Ground.TYPES.has(type);
@@ -65,35 +65,35 @@ const Staff = {
     const type = it.def.StaffType; if (!type) return; it.noStaff = false;
     if (this.assignedTo(it)) return;
     let s = this.list.find(x => x.type === type && !x.post) || this.hire(type, true); if (!s) return;
-    s.post = this.itemPost(it); this.goPost(s, false); SoundFX.pop(700);
-    UI.feed(CATALOG[type].Icon, `${CATALOG[type].Label} assigned to ${it.def.FullName}`, 'good'); UI.refreshStaff();
+    s.post = this.itemPost(it); this.goPost(s, false); Bus.emit('sfx', 'pop', 700);
+    Bus.emit('feed', CATALOG[type].Icon, `${CATALOG[type].Label} assigned to ${it.def.FullName}`, 'good'); Bus.emit('refreshStaff');
   },
   /** Inspect → « Release » : l'agent retourne en salle de repos, le poste reste fermé jusqu'à réaffectation. */
   release(it) {
     it.noStaff = true; const s = this.assignedTo(it); if (!s) return;
-    s.post = null; this.goCloset(s); SoundFX.pop(380);
-    UI.feed(s.def.Icon, `${s.def.Label} sent back to the staff room`, 'neutral');
+    s.post = null; this.goCloset(s); Bus.emit('sfx', 'pop', 380);
+    Bus.emit('feed', s.def.Icon, `${s.def.Label} sent back to the staff room`, 'neutral');
   },
   hasManager() { return this.list.some(s => s.type === 'staff_manager'); },
   dispose(s) { if (s.type === 'staff_controller') Tower.leave(s); scene.remove(s.mesh); UI.bubbles.release(s.bubble); if (s.task) s.task.ref.claimed = null; if (s.job) Ground.release(s); if (s.agent) Traffic.unregister(s.agent); },
   hire(type, noAssign = false) {
     const def = CATALOG[type];
     const max = type === 'staff_manager' ? 1 : type === 'staff_controller' ? WORLD.towerSeats.length : CONFIG.staff.maxPerType;
-    if (this.count(type) >= max) { SoundFX.error(); UI.feed('🚫', `Max ${max} × ${def.Label}`, 'bad'); return null; }
-    if (!Eco.canAfford(def.Cost)) { SoundFX.error(); UI.feed('❌', 'Not enough money!', 'bad'); return null; }
+    if (this.count(type) >= max) { Bus.emit('sfx', 'error'); Bus.emit('feed', '🚫', `Max ${max} × ${def.Label}`, 'bad'); return null; }
+    if (!Eco.canAfford(def.Cost)) { Bus.emit('sfx', 'error'); Bus.emit('feed', '❌', 'Not enough money!', 'bad'); return null; }
     Eco.money -= def.Cost; const s = this.spawn(type);
-    Undo.push(`${def.FullName} hired`, () => { if (!this.list.includes(s)) return false; this.dispose(s); this.list.splice(this.list.indexOf(s), 1); Eco.money += def.Cost; this.reassign(); UI.refreshStaff(); });
-    SoundFX.pop(620); UI.float(s.mesh.position, '-' + fmt$(def.Cost), 'loss');
-    UI.feed(def.Icon, `${def.FullName} hired (-${fmt$(def.Cost)} · ${fmt$(def.UpkeepPerHour)}/h)`, 'neutral');
-    if (!noAssign) this.reassign(); UI.refreshStaff(); return s;
+    Undo.push(`${def.FullName} hired`, () => { if (!this.list.includes(s)) return false; this.dispose(s); this.list.splice(this.list.indexOf(s), 1); Eco.money += def.Cost; this.reassign(); Bus.emit('refreshStaff'); });
+    Bus.emit('sfx', 'pop', 620); Bus.emit('float', s.mesh.position, '-' + fmt$(def.Cost), 'loss');
+    Bus.emit('feed', def.Icon, `${def.FullName} hired (-${fmt$(def.Cost)} · ${fmt$(def.UpkeepPerHour)}/h)`, 'neutral');
+    if (!noAssign) this.reassign(); Bus.emit('refreshStaff'); return s;
   },
   fire(type) {
     const mine = this.list.filter(s => s.type === type); if (!mine.length) return;
     const s = mine.find(x => !x.post) || mine[mine.length - 1];
     this.dispose(s); this.list.splice(this.list.indexOf(s), 1);
-    SoundFX.pop(300); UI.feed('👋', `${s.def.FullName} let go`, 'neutral');
-    Undo.push(`${s.def.FullName} let go`, () => { const n = this.spawn(type); Object.assign(n, { name: s.name, skill: s.skill, morale: s.morale, wageMult: s.wageMult, hiredAt: s.hiredAt, hiredDay: s.hiredDay, tasks: s.tasks, trained: s.trained }); this.reassign(); UI.refreshStaff(); });
-    this.reassign(); UI.refreshStaff();
+    Bus.emit('sfx', 'pop', 300); Bus.emit('feed', '👋', `${s.def.FullName} let go`, 'neutral');
+    Undo.push(`${s.def.FullName} let go`, () => { const n = this.spawn(type); Object.assign(n, { name: s.name, skill: s.skill, morale: s.morale, wageMult: s.wageMult, hiredAt: s.hiredAt, hiredDay: s.hiredDay, tasks: s.tasks, trained: s.trained }); this.reassign(); Bus.emit('refreshStaff'); });
+    this.reassign(); Bus.emit('refreshStaff');
   },
   // ---------- postes
   posts(type) {
@@ -159,8 +159,8 @@ const Staff = {
   },
   finishTask(s) {
     const t = s.task; s.task = null; s.tasks++; s.skill = Math.min(1, s.skill + CONFIG.hr.xpPerTask);
-    if (t.kind === 'toilets') { t.ref.clean = 100; t.ref.claimed = null; UI.float(s.mesh.position, '✨ Clean!', 'info'); }
-    else { Sim.removeLitter(t.ref); UI.float(s.mesh.position, '🧹', 'info'); }
+    if (t.kind === 'toilets') { t.ref.clean = 100; t.ref.claimed = null; Bus.emit('float', s.mesh.position, '✨ Clean!', 'info'); }
+    else { Sim.removeLitter(t.ref); Bus.emit('float', s.mesh.position, '🧹', 'info'); }
     if (!this.findTask(s)) this.goCloset(s);
   },
   // ---------- boucle

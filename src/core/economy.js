@@ -6,12 +6,12 @@ class EconomyManager {
   earn(cat, amount, pos, kind = 'gain') {
     amount = Math.round(amount); if (amount <= 0) return 0;
     this.money += amount; this.ledger[cat] += amount; this.hourIncome += amount;
-    if (pos) UI.float(pos, '+' + fmt$(amount), kind); return amount;
+    if (pos) Bus.emit('float', pos, '+' + fmt$(amount), kind); return amount;
   }
   spend(cat, amount, pos, label = '') {
     amount = Math.round(amount); if (amount <= 0) return 0;
     this.money -= amount; this.ledger[cat] += amount; if (cat !== 'upkeep' && cat !== 'wages') this.hourIncome -= amount;
-    if (pos) UI.float(pos, '-' + fmt$(amount) + (label ? ' ' + label : ''), 'loss'); return amount;
+    if (pos) Bus.emit('float', pos, '-' + fmt$(amount) + (label ? ' ' + label : ''), 'loss'); return amount;
   }
   canAfford(n) { return this.money >= n; }
   buildingUpkeep() { let u = CONFIG.economy.baseUpkeepPerHour; for (const it of Grid.items.values()) u += it.def.UpkeepPerHour; return u; }
@@ -29,17 +29,17 @@ const Eco = new EconomyManager();
 const Combo = {
   count: 0, tier: 0, best: 0,
   get mult() { return CONFIG.combo.tiers[this.tier].mult; },
-  reset() { this.count = 0; this.tier = 0; this.best = 0; UI.combo(false); },
+  reset() { this.count = 0; this.tier = 0; this.best = 0; Bus.emit('combo', false); },
   hit() {
     this.count++; this.best = Math.max(this.best, this.count);
     const tiers = CONFIG.combo.tiers; let t = 0; tiers.forEach((tt, i) => { if (this.count >= tt.at) t = i; });
     const up = t > this.tier; this.tier = t;
-    if (up) { SoundFX.chime(t); UI.feed('🔥', `Combo ×${this.mult}! Revenue boosted`, 'gold'); UI.banner(`🔥 COMBO ×${this.mult}`, `${this.count} happy passengers in a row`, 1400); }
-    UI.combo(up);
+    if (up) { Bus.emit('sfx', 'chime', t); Bus.emit('feed', '🔥', `Combo ×${this.mult}! Revenue boosted`, 'gold'); Bus.emit('banner', `🔥 COMBO ×${this.mult}`, `${this.count} happy passengers in a row`, 1400); }
+    Bus.emit('combo', up);
   },
   break(reason) {
-    if (this.count >= 3) { UI.feed('💔', `Combo broken (${reason})`, 'bad'); UI.shake('ui-combo'); }
-    this.count = 0; this.tier = 0; UI.combo(false);
+    if (this.count >= 3) { Bus.emit('feed', '💔', `Combo broken (${reason})`, 'bad'); Bus.emit('shake', 'ui-combo'); }
+    this.count = 0; this.tier = 0; Bus.emit('combo', false);
   },
 };
 

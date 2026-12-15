@@ -27,8 +27,8 @@ const SaveGame = {
     if (!!State.night !== !!d.night) toggleNight();
     camFollow = camTween = null;
     if (d.cam) { camera.position.fromArray(d.cam.p); controls.target.fromArray(d.cam.t); }
-    Sim.onGridChanged(); Undo.reset(); UI.refreshLocks(); UI.refreshStaff(); setSpeed(1);
-    UI.feed('💾', `Game restored: ${d.label}, day ${d.sim.day}`, 'gold');
+    Sim.onGridChanged(); Undo.reset(); Bus.emit('refreshLocks'); Bus.emit('refreshStaff'); setSpeed(1);
+    Bus.emit('feed', '💾', `Game restored: ${d.label}, day ${d.sim.day}`, 'gold');
   },
   autosave() { if (!Menu.started || !Scenario.def) return; try { localStorage.setItem(this.KEY, JSON.stringify(this.serialize())); } catch (e) { /* stockage indisponible */ } },
   stored() { try { const t = localStorage.getItem(this.KEY); return t ? JSON.parse(t) : null; } catch (e) { return null; } },
@@ -37,18 +37,18 @@ const SaveGame = {
     const d = this.serialize(), name = `GateRush_${d.scenario}_day${d.sim.day}.json`, blob = new Blob([JSON.stringify(d, null, 1)], { type: 'application/json' });
     // Dans la visionneuse Claude : capacité « downloads » ; en local : lien de téléchargement classique
     const dl = window.claude?.use ? await window.claude.use('downloads').catch(() => null) : null;
-    if (dl) { try { await dl.save({ filename: name, data: blob }); UI.feed('💾', `Save file exported: ${name}`, 'good'); }
-      catch (e) { UI.feed('💾', e?.code === 'declined' ? 'Export cancelled' : `Export unavailable here (${e?.code || 'error'}) — the game is still saved in this browser`, 'neutral'); } return; }
+    if (dl) { try { await dl.save({ filename: name, data: blob }); Bus.emit('feed', '💾', `Save file exported: ${name}`, 'good'); }
+      catch (e) { Bus.emit('feed', '💾', e?.code === 'declined' ? 'Export cancelled' : `Export unavailable here (${e?.code || 'error'}) — the game is still saved in this browser`, 'neutral'); } return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000); UI.feed('💾', `Save file exported: ${name}`, 'good');
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000); Bus.emit('feed', '💾', `Save file exported: ${name}`, 'good');
   },
   importFile() {
     const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
-    inp.onchange = async () => { const f = inp.files?.[0]; if (!f) return; try { this.restore(JSON.parse(await f.text())); Prefs.close?.(); this.autosave(); } catch (e) { SoundFX.error(); alertBox('Could not load this save file: ' + e.message); } };
+    inp.onchange = async () => { const f = inp.files?.[0]; if (!f) return; try { this.restore(JSON.parse(await f.text())); Prefs.close?.(); this.autosave(); } catch (e) { Bus.emit('sfx', 'error'); alertBox('Could not load this save file: ' + e.message); } };
     inp.click();
   },
 };
-function alertBox(msg) { UI.feed('⚠️', msg, 'bad'); }
+function alertBox(msg) { Bus.emit('feed', '⚠️', msg, 'bad'); }
 addEventListener('pagehide', () => SaveGame.autosave());
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') SaveGame.autosave(); });
 

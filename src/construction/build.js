@@ -7,9 +7,9 @@ const Undo = {
   push(label, undo) { if (this.busy) return; this.stack.push({ label, undo }); if (this.stack.length > this.MAX) this.stack.shift(); UI.refreshUndo?.(); },
   live(it) { while (it && it.movedTo) it = it.movedTo; return it && it.alive !== false && Grid.items.get(it.id) === it ? it : null; },
   run() {
-    const a = this.stack.pop(); if (!a) { SoundFX.error(); UI.feed('↶', 'Nothing to undo', 'neutral'); return; }
+    const a = this.stack.pop(); if (!a) { Bus.emit('sfx', 'error'); Bus.emit('feed', '↶', 'Nothing to undo', 'neutral'); return; }
     this.busy = true; let ok = false; try { ok = a.undo() !== false; } finally { this.busy = false; }
-    SoundFX.pop(ok ? 380 : 200); UI.feed('↶', ok ? `Undone: ${a.label}` : `Can't undo: ${a.label}`, ok ? 'info' : 'bad'); UI.refreshUndo?.();
+    Bus.emit('sfx', 'pop', ok ? 380 : 200); Bus.emit('feed', '↶', ok ? `Undone: ${a.label}` : `Can't undo: ${a.label}`, ok ? 'info' : 'bad'); UI.refreshUndo?.();
   },
   reset() { this.stack = []; UI.refreshUndo?.(); },
 };
@@ -39,12 +39,12 @@ const Build = {
   ghostType() { return this.tool === 'move' ? (this.moving?.type ?? null) : this.isBuildTool() ? this.tool : null; },
   setTool(t) {
     if (this.moving && t !== 'move') this.cancelMove();
-    this.tool = t; SoundFX.pop(520); UI.setTool(t);
+    this.tool = t; Bus.emit('sfx', 'pop', 520); UI.setTool(t);
     if (this.isBuildTool() || t === 'bulldoze' || t === 'move') setCutaway(true);
     WORLD.gridHelper.visible = this.isBuildTool() || t === 'move';
     this.refreshGhost(); this.setHoverItem(null);
   },
-  rotate() { this.rot = (this.rot + 1) % 4; SoundFX.pop(640); this.refreshGhost(); },
+  rotate() { this.rot = (this.rot + 1) % 4; Bus.emit('sfx', 'pop', 640); this.refreshGhost(); },
   getGhost(type) {
     if (!this.ghostCache[type]) {
       const g = makeFurniture(type);
@@ -76,9 +76,9 @@ const Build = {
   placeFree(type, gx, gz, rot) { const it = Grid.place(type, gx, gz, rot); if (it) this.spawnMesh(it, false); return it; },
   tryPlace() {
     const type = this.tool, def = CATALOG[type], { x, z } = this.hover;
-    if (!Eco.canAfford(def.Cost)) { SoundFX.error(); UI.feed('❌', 'Not enough money!', 'bad'); return; }
+    if (!Eco.canAfford(def.Cost)) { Bus.emit('sfx', 'error'); Bus.emit('feed', '❌', 'Not enough money!', 'bad'); return; }
     const rot = this.fitRot(type, x, z);
-    const r = this.checkAt(type, x, z, rot); if (!r.ok) { SoundFX.error(); UI.feed('🚫', r.reason, 'bad'); return; }
+    const r = this.checkAt(type, x, z, rot); if (!r.ok) { Bus.emit('sfx', 'error'); Bus.emit('feed', '🚫', r.reason, 'bad'); return; }
     this.buildNow(type, x, z, rot);
     UI.helperReason(`✅ placed — click again for another, right-click to stop`, true);   // l'outil reste actif
   },
@@ -87,24 +87,24 @@ const Build = {
     const def = CATALOG[type], it = Grid.place(type, x, z, rot); if (!it) return null;
     Eco.money -= def.Cost; // investissement (hors bilan d'exploitation)
     this.spawnMesh(it, true);
-    const pos = itemCenter(it); SoundFX.pop(460); this.juice(pos, 0xffffff); UI.float(pos, '-' + fmt$(def.Cost), 'loss');
-    if (!quiet) UI.feed('✨', `${def.FullName} built (-${fmt$(def.Cost)})`, 'neutral');
+    const pos = itemCenter(it); Bus.emit('sfx', 'pop', 460); this.juice(pos, 0xffffff); Bus.emit('float', pos, '-' + fmt$(def.Cost), 'loss');
+    if (!quiet) Bus.emit('feed', '✨', `${def.FullName} built (-${fmt$(def.Cost)})`, 'neutral');
     Undo.push(`${def.FullName} built`, () => { const cur = Undo.live(it); if (!cur) return false;
       if (UI.inspItem === cur) UI.closeInspect(); Grid.remove(cur.id); const mm = this.meshes.get(cur.id); this.furnitureRoot.remove(mm); this.meshes.delete(cur.id);
-      Eco.money += def.Cost; UI.float(itemCenter(cur), '+' + fmt$(def.Cost), 'gain'); Sim.onItemRemoved(cur); Sim.onGridChanged(); });
+      Eco.money += def.Cost; Bus.emit('float', itemCenter(cur), '+' + fmt$(def.Cost), 'gain'); Sim.onItemRemoved(cur); Sim.onGridChanged(); });
     Sim.onGridChanged(); this.refreshGhost(); return it;
   },
   tryRemove() {
     const it = Grid.itemAt(this.hover.x, this.hover.z); if (!it) return;
-    if (it.fixed) { SoundFX.error(); UI.feed('🚫', `${it.def.FullName} is part of the building`, 'bad'); return; }
+    if (it.fixed) { Bus.emit('sfx', 'error'); Bus.emit('feed', '🚫', `${it.def.FullName} is part of the building`, 'bad'); return; }
     if (UI.inspItem === it) UI.closeInspect();
     Grid.remove(it.id); const m = this.meshes.get(it.id); this.furnitureRoot.remove(m); this.meshes.delete(it.id); this.hoverItem = null;
     const refund = Math.floor(it.def.Cost * CONFIG.economy.refundRatio), pos = itemCenter(it);
-    Eco.money += refund; SoundFX.pop(260); this.juice(pos, 0xfca5a5); UI.float(pos, '+' + fmt$(refund), 'gain');
-    UI.feed('🚜', `${it.def.FullName} sold (+${fmt$(refund)})`, 'neutral');
+    Eco.money += refund; Bus.emit('sfx', 'pop', 260); this.juice(pos, 0xfca5a5); Bus.emit('float', pos, '+' + fmt$(refund), 'gain');
+    Bus.emit('feed', '🚜', `${it.def.FullName} sold (+${fmt$(refund)})`, 'neutral');
     Undo.push(`${it.def.FullName} sold`, () => { if (!Grid.check(it.type, it.gx, it.gz, it.rot).ok) return false;
       const n = Grid.place(it.type, it.gx, it.gz, it.rot); if (!n) return false; Object.assign(n, { served: it.served, revenue: it.revenue }); it.movedTo = n;
-      this.spawnMesh(n, true); Eco.money -= refund; UI.float(pos, '-' + fmt$(refund), 'loss'); Sim.onGridChanged(); });
+      this.spawnMesh(n, true); Eco.money -= refund; Bus.emit('float', pos, '-' + fmt$(refund), 'loss'); Sim.onGridChanged(); });
     Sim.onItemRemoved(it); Sim.onGridChanged();
   },
   paint(item, hex) { const m = item && this.meshes.get(item.id); if (m) m.traverse(o => { if (o.isMesh && o.material.emissive) o.material.emissive.setHex(hex); }); },
@@ -117,24 +117,24 @@ const Build = {
   // ---------- déplacement (outil Move) : ramasser puis reposer gratuitement
   pickUp(it) {
     if (!it) return;
-    if (it.fixed) { SoundFX.error(); UI.feed('🚫', `${it.def.FullName} is part of the building`, 'bad'); return; }
+    if (it.fixed) { Bus.emit('sfx', 'error'); Bus.emit('feed', '🚫', `${it.def.FullName} is part of the building`, 'bad'); return; }
     if (UI.inspItem === it) UI.closeInspect();
     this.setHoverItem(null); if (this.selected === it) this.select(null);
     Grid.remove(it.id); const m = this.meshes.get(it.id); if (m) m.visible = false;
-    Sim.onItemRemoved(it); this.moving = it; this.rot = it.rot; SoundFX.pop(560);
+    Sim.onItemRemoved(it); this.moving = it; this.rot = it.rot; Bus.emit('sfx', 'pop', 560);
     UI.setTool('move'); this.refreshGhost(); Sim.onGridChanged();
   },
   dropMoving(x, z, restore = false) {
     const old = this.moving; if (!old) return false;
     const gx = restore ? old.gx : x, gz = restore ? old.gz : z, rot = restore ? old.rot : this.fitRot(old.type, x, z);
-    if (!restore) { const r = Grid.check(old.type, gx, gz, rot); if (!r.ok) { SoundFX.error(); UI.feed('🚫', r.reason, 'bad'); return false; } }
+    if (!restore) { const r = Grid.check(old.type, gx, gz, rot); if (!r.ok) { Bus.emit('sfx', 'error'); Bus.emit('feed', '🚫', r.reason, 'bad'); return false; } }
     const it = Grid.place(old.type, gx, gz, rot);
     const m = this.meshes.get(old.id); this.meshes.delete(old.id); this.moving = null;
-    if (!it) { if (m) this.furnitureRoot.remove(m); Eco.money += old.def.Cost; UI.feed('↩️', `${old.def.FullName} refunded`, 'neutral'); Sim.onGridChanged(); return false; }
+    if (!it) { if (m) this.furnitureRoot.remove(m); Eco.money += old.def.Cost; Bus.emit('feed', '↩️', `${old.def.FullName} refunded`, 'neutral'); Sim.onGridChanged(); return false; }
     Object.assign(it, { served: old.served, revenue: old.revenue, noStaff: old.noStaff }); old.movedTo = it;
     if (!restore) Undo.push(`${it.def.FullName} moved`, () => { const cur = Undo.live(it); if (!cur) return false; return !!relocateItem(cur, old.gx, old.gz, old.rot); });
     if (m) { m.visible = true; m.position.copy(itemCenter(it)); m.rotation.y = it.rot * Math.PI / 2; this.meshes.set(it.id, m); }
-    if (!restore) { this.juice(itemCenter(it), 0xbfdbfe); SoundFX.pop(460); UI.feed('✋', `${it.def.FullName} moved`, 'neutral'); }
+    if (!restore) { this.juice(itemCenter(it), 0xbfdbfe); Bus.emit('sfx', 'pop', 460); Bus.emit('feed', '✋', `${it.def.FullName} moved`, 'neutral'); }
     Sim.onGridChanged(); UI.setTool(this.tool); this.refreshGhost(); return true;
   },
   cancelMove() { if (this.moving) this.dropMoving(0, 0, true); },

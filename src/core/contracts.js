@@ -20,18 +20,18 @@ const Contracts = {
   randomContract() { const w = this.list.filter(c => c.planes > 0); if (!w.length) return null; let r = Math.random() * w.reduce((a, c) => a + c.planes, 0); for (const c of w) { r -= c.planes; if (r <= 0) return c; } return w[0]; },
   sign(n) {
     const c = this.get(n), C = CONFIG.contracts;
-    if (!Sim.sc || Sim.sc.StartEmpty) { SoundFX.error(); UI.feed('🔒', 'Contracts open after the tutorial', 'info'); return; }
-    if (c.planes >= C.maxPlanes) { SoundFX.error(); UI.feed('🚫', `${c.a.Label}: max ${C.maxPlanes} planes`, 'bad'); return; }
-    if (!this.reqMet(c.a)) { SoundFX.error(); UI.feed('🔒', `${c.a.Label} ${this.reqLabel(c.a)}`, 'bad'); return; }
-    if (c.rel < C.leaveAt + 5) { SoundFX.error(); UI.feed('😠', `${c.a.Label} doesn't trust you enough right now`, 'bad'); return; }
+    if (!Sim.sc || Sim.sc.StartEmpty) { Bus.emit('sfx', 'error'); Bus.emit('feed', '🔒', 'Contracts open after the tutorial', 'info'); return; }
+    if (c.planes >= C.maxPlanes) { Bus.emit('sfx', 'error'); Bus.emit('feed', '🚫', `${c.a.Label}: max ${C.maxPlanes} planes`, 'bad'); return; }
+    if (!this.reqMet(c.a)) { Bus.emit('sfx', 'error'); Bus.emit('feed', '🔒', `${c.a.Label} ${this.reqLabel(c.a)}`, 'bad'); return; }
+    if (c.rel < C.leaveAt + 5) { Bus.emit('sfx', 'error'); Bus.emit('feed', '😠', `${c.a.Label} doesn't trust you enough right now`, 'bad'); return; }
     c.planes++; if (c.planes === 1) c.acc = 0.6;
     const bonus = c.a.SignBonus * (Staff.hasManager() ? CONFIG.manager.bonusMult : 1);
-    Eco.earn('bonuses', bonus); SoundFX.cash(); UI.feed('✍️', `${c.a.Label}: +1 plane (${c.planes}) · signing bonus +${fmt$(bonus)}`, 'gold');
+    Eco.earn('bonuses', bonus); Bus.emit('sfx', 'cash'); Bus.emit('feed', '✍️', `${c.a.Label}: +1 plane (${c.planes}) · signing bonus +${fmt$(bonus)}`, 'gold');
   },
   drop(n) {
     const c = this.get(n); if (!c.planes) return;
-    c.planes--; Eco.spend('penalties', c.a.BreakFee); SoundFX.pop(300);
-    UI.feed('✂️', `${c.a.Label}: −1 plane (${c.planes}) · break fee -${fmt$(c.a.BreakFee)}`, 'neutral');
+    c.planes--; Eco.spend('penalties', c.a.BreakFee); Bus.emit('sfx', 'pop', 300);
+    Bus.emit('feed', '✂️', `${c.a.Label}: −1 plane (${c.planes}) · break fee -${fmt$(c.a.BreakFee)}`, 'neutral');
     if (!c.planes) this.pending = this.pending.filter(r => r.c !== c);
   },
   // ---------- planification : chaque avion génère un vol toutes les RotationSec ; attente si aucune porte libre
@@ -45,17 +45,17 @@ const Contracts = {
     }
     for (const r of [...this.pending]) {
       const hold = Sim.time - r.t;
-      if (hold > C.holdWarnSec) { r.c.rel = Math.max(0, r.c.rel + C.relHoldPerSec * (Staff.hasManager() ? CONFIG.manager.holdMult : 1) * dt); if (!r.warned) { r.warned = true; UI.feed('🛩️', `${r.c.a.Label} flight holding — no free gate`, 'bad'); } }
+      if (hold > C.holdWarnSec) { r.c.rel = Math.max(0, r.c.rel + C.relHoldPerSec * (Staff.hasManager() ? CONFIG.manager.holdMult : 1) * dt); if (!r.warned) { r.warned = true; Bus.emit('feed', '🛩️', `${r.c.a.Label} flight holding — no free gate`, 'bad'); } }
       if (hold > C.holdCancelSec) {
         this.pending.splice(this.pending.indexOf(r), 1); r.c.cancelled++; this.relation(r.c, C.relCancel);
         Sim.flightLog.push({ day: Sim.day, code: `${r.c.a.Code}-${Sim.flightCounter++}`, icon: r.c.a.Icon, airline: r.c.a.Label, dest: pick(r.c.a.Dests), gate: '—', arr: null, sched: Sim.clockMin, cancelled: true });
-        Eco.spend('penalties', C.cancelPenalty); UI.feed('❌', `${r.c.a.Label} flight cancelled — too long in the holding pattern (-${fmt$(C.cancelPenalty)})`, 'bad');
+        Eco.spend('penalties', C.cancelPenalty); Bus.emit('feed', '❌', `${r.c.a.Label} flight cancelled — too long in the holding pattern (-${fmt$(C.cancelPenalty)})`, 'bad');
       }
     }
   },
   relation(c, d) {
     const C = CONFIG.contracts; if (d > 0 && Staff.hasManager()) d *= CONFIG.manager.relGainMult; c.rel = clamp(c.rel + d, 0, 100);
-    if (c.rel < C.leaveAt && c.planes > 0) { c.planes--; c.rel = C.leaveAt + 15; SoundFX.error(); UI.banner(`😠 ${c.a.Label} pulls a plane`, 'Too many delays and cancellations', 2600); UI.feed('😠', `${c.a.Label} withdrew a plane (${c.planes} left)`, 'bad'); }
+    if (c.rel < C.leaveAt && c.planes > 0) { c.planes--; c.rel = C.leaveAt + 15; Bus.emit('sfx', 'error'); Bus.emit('banner', `😠 ${c.a.Label} pulls a plane`, 'Too many delays and cancellations', 2600); Bus.emit('feed', '😠', `${c.a.Label} withdrew a plane (${c.planes} left)`, 'bad'); }
   },
   onDepart(f, late) { const c = f.airline; if (!c) return; c.flights++;  if (late) { c.late++; this.relation(c, CONFIG.contracts.relLate); } else this.relation(c, CONFIG.contracts.relOnTime + (f.boarded >= f.paxTarget ? CONFIG.contracts.relFull : 0)); },
   // ---------- capacité : demande contractée vs ce que l'aéroport peut absorber (par heure de jeu)
