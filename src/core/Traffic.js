@@ -1,5 +1,3 @@
-// Gate Rush — SimulationCore/Traffic (pur JS, aucune dépendance Three.js)
-// Synchronisé avec template.html (Alpha 0.12.1). Usage : import { Traffic } from './core/Traffic.js'
 // =============================================================================
 // 8b. TRAFFIC CORE — graphe de navigation, réservations, anti-deadlock
 //     Logique PURE (aucune dépendance Three.js) : nœuds {id,x,z}, arêtes orientées, ressources.
@@ -127,8 +125,3 @@ const Traffic = (() => {
   return T;
 })();
 
-// =============================================================================
-// 9. SIMULATION ENGINE — horloge, vols, avions, voitures, passagers (Sims-like)
-// =============================================================================
-
-export { Traffic };
