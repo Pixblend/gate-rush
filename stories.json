@@ -852,6 +852,18 @@
     ]
   },
   {
+    "Name": "Thought_crisis_Airside",
+    "Kind": "Thought",
+    "Tag": "crisis_Airside",
+    "Icon": "🛬",
+    "Lines": [
+      "Why is everyone on the tarmac running?",
+      "Is my suitcase on that pile? It's on that pile.",
+      "The plane outside just did something planes shouldn't do.",
+      "I can see my flight from here. It's not moving."
+    ]
+  },
+  {
     "Name": "Review_topic_queue",
     "Kind": "Review",
     "Tag": "topic_queue",

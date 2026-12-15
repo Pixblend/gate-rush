@@ -2127,5 +2127,1119 @@
         }
       }
     ]
+  },
+  {
+    "Name": "air_bag_avalanche",
+    "Category": "Airside",
+    "Icon": "🧳",
+    "Title": "Baggage avalanche on belt 2",
+    "Text": "The bag belt jammed and 140 suitcases have formed a small mountain. Someone's teddy bear is on top, waving.",
+    "Weight": 1.0,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "All handlers on the pile",
+        "Hint": "Needs 2 baggage handlers · morale dips",
+        "Cost": 0,
+        "Requires": "staff:staff_baggage:2",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The handlers dig through the pile like heroes. Every bag makes its flight.",
+          "Headline": "HANDLERS CONQUER SUITCASE MOUNTAIN",
+          "Good": true,
+          "Effects": {
+            "Morale": -8,
+            "MoraleStaff": "staff_baggage",
+            "Rep": 3
+          }
+        },
+        "Fail": {
+          "Text": "The handlers dig through the pile like heroes. Every bag makes its flight.",
+          "Headline": "HANDLERS CONQUER SUITCASE MOUNTAIN",
+          "Good": true,
+          "Effects": {
+            "Morale": -8,
+            "MoraleStaff": "staff_baggage",
+            "Rep": 3
+          }
+        }
+      },
+      {
+        "Label": "Call a belt technician",
+        "Hint": "$400 · 70% chance it's quick",
+        "Cost": 400,
+        "Requires": "",
+        "Chance": 0.7,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "One kick in the right place and the belt hums again.",
+          "Headline": "ONE KICK FIXES BAG BELT",
+          "Good": true,
+          "Effects": {
+            "Rep": 1
+          }
+        },
+        "Fail": {
+          "Text": "The technician brings the wrong spanner. Flights wait for their bags.",
+          "Headline": "BAG BELT STAYS JAMMED; FLIGHTS WAIT",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 25,
+            "Rel": -4
+          }
+        }
+      },
+      {
+        "Label": "Send the flights without the bags",
+        "Hint": "Free · passengers will be furious on arrival",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The planes leave on time. The bags take a holiday of their own.",
+          "Headline": "PLANES LEAVE, SUITCASES STAY",
+          "Good": false,
+          "Effects": {
+            "Money": -600,
+            "Rel": -6,
+            "Rep": -5
+          }
+        },
+        "Fail": {
+          "Text": "The planes leave on time. The bags take a holiday of their own.",
+          "Headline": "PLANES LEAVE, SUITCASES STAY",
+          "Good": false,
+          "Effects": {
+            "Money": -600,
+            "Rel": -6,
+            "Rep": -5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "air_lost_bag_vip",
+    "Category": "Airside",
+    "Icon": "💼",
+    "Title": "A VIP's suitcase went to the wrong continent",
+    "Text": "{name}'s suitcase, containing 'the only copy' of something very important, is now on its way to {dest}. {name} is breathing loudly.",
+    "Weight": 1.0,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Charter it back",
+        "Hint": "$900 · VIP delighted",
+        "Cost": 900,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "A tiny plane brings the suitcase back within the hour. {name} tips the pilot.",
+          "Headline": "PRIVATE FLIGHT FOR ONE SUITCASE",
+          "Good": true,
+          "Effects": {
+            "Rep": 4,
+            "Rel": 3,
+            "RelAirline": "azure"
+          }
+        },
+        "Fail": {
+          "Text": "A tiny plane brings the suitcase back within the hour. {name} tips the pilot.",
+          "Headline": "PRIVATE FLIGHT FOR ONE SUITCASE",
+          "Good": true,
+          "Effects": {
+            "Rep": 4,
+            "Rel": 3,
+            "RelAirline": "azure"
+          }
+        }
+      },
+      {
+        "Label": "Offer a lounge pass and a voucher",
+        "Hint": "$200 · 50% chance they calm down",
+        "Cost": 200,
+        "Requires": "",
+        "Chance": 0.5,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Champagne and cushions do the trick. {name} forgets about the suitcase entirely.",
+          "Headline": "CHAMPAGNE CALMS SUITCASE FURY",
+          "Good": true,
+          "Effects": {
+            "Rep": 1
+          }
+        },
+        "Fail": {
+          "Text": "{name} posts a 12-part rant online. It goes viral.",
+          "Headline": "VIP'S SUITCASE RANT GOES VIRAL",
+          "Good": false,
+          "Effects": {
+            "Rep": -6,
+            "Sat": -4
+          }
+        }
+      },
+      {
+        "Label": "Blame the other airport",
+        "Hint": "Free · 40% chance it works",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.4,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Everyone agrees it was definitely the other airport. Probably.",
+          "Headline": "IT WAS THE OTHER AIRPORT, SAYS GATE RUSH",
+          "Good": true,
+          "Effects": {}
+        },
+        "Fail": {
+          "Text": "The other airport has CCTV. It was definitely us.",
+          "Headline": "CCTV PROVES GATE RUSH LOST VIP BAG",
+          "Good": false,
+          "Effects": {
+            "Rep": -7,
+            "Rel": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "air_bird_strike",
+    "Category": "Airside",
+    "Icon": "🐦",
+    "Title": "Seagulls on the runway",
+    "Text": "A flock of seagulls has decided the departure runway is the best beach on the island. They are not moving. One is eating a chip.",
+    "Weight": 1.0,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Bring out the falconer",
+        "Hint": "$350 · works 80% of the time",
+        "Cost": 350,
+        "Requires": "",
+        "Chance": 0.8,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "One hawk, zero seagulls. The falconer takes a bow.",
+          "Headline": "HAWK CLEARS RUNWAY IN SECONDS",
+          "Good": true,
+          "Effects": {
+            "Rep": 2
+          }
+        },
+        "Fail": {
+          "Text": "The hawk joins the seagulls. They're friends now.",
+          "Headline": "HAWK BEFRIENDS SEAGULLS; RUNWAY STILL BLOCKED",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 25
+          }
+        }
+      },
+      {
+        "Label": "Marshallers wave them off",
+        "Hint": "Needs a marshaller · 60% chance",
+        "Cost": 0,
+        "Requires": "staff:staff_marshal:1",
+        "Chance": 0.6,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Lots of arm-waving. The seagulls leave, mostly out of embarrassment.",
+          "Headline": "MARSHALLERS OUT-FLAP SEAGULLS",
+          "Good": true,
+          "Effects": {
+            "Morale": 10,
+            "MoraleStaff": "staff_marshal"
+          }
+        },
+        "Fail": {
+          "Text": "The seagulls think it's a dance. More seagulls arrive.",
+          "Headline": "SEAGULL DANCE PARTY ON RUNWAY",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 30
+          }
+        }
+      },
+      {
+        "Label": "Wait for them to leave",
+        "Hint": "Free · no new flights for a while",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The seagulls finish the chip and fly off. Eventually.",
+          "Headline": "SEAGULLS LEAVE AFTER LONG LUNCH",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 35,
+            "Rel": -2
+          }
+        },
+        "Fail": {
+          "Text": "The seagulls finish the chip and fly off. Eventually.",
+          "Headline": "SEAGULLS LEAVE AFTER LONG LUNCH",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 35,
+            "Rel": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "air_fuel_spill",
+    "Category": "Airside",
+    "Icon": "⛽",
+    "Title": "Fuel spill at gate G{gate}",
+    "Text": "The fuel hose popped off and there's a big, shiny, very flammable puddle under the plane at gate G{gate}.",
+    "Weight": 1.0,
+    "When": "flights:1",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 0,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Foam and absorbent, by the book",
+        "Hint": "Safe · the gate is busy for a while",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The puddle disappears under a mountain of foam. Safety inspectors nod approvingly.",
+          "Headline": "FUEL SPILL CLEANED BY THE BOOK",
+          "Good": true,
+          "Effects": {
+            "Money": -300,
+            "GroundStopSec": 15,
+            "Rep": 3
+          }
+        },
+        "Fail": {
+          "Text": "The puddle disappears under a mountain of foam. Safety inspectors nod approvingly.",
+          "Headline": "FUEL SPILL CLEANED BY THE BOOK",
+          "Good": true,
+          "Effects": {
+            "Money": -300,
+            "GroundStopSec": 15,
+            "Rep": 3
+          }
+        }
+      },
+      {
+        "Label": "Fuel operators fix it on the spot",
+        "Hint": "Needs a fuel operator · 70% chance",
+        "Cost": 0,
+        "Requires": "staff:staff_fuel:1",
+        "Chance": 0.7,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Quick hands, new seal, puddle mopped. The plane leaves on time.",
+          "Headline": "FUEL CREW'S QUICK FIX SAVES SCHEDULE",
+          "Good": true,
+          "Effects": {
+            "Morale": 10,
+            "MoraleStaff": "staff_fuel",
+            "Rep": 2
+          }
+        },
+        "Fail": {
+          "Text": "The new seal pops too. Now there are two puddles.",
+          "Headline": "SECOND FUEL SPILL AT GATE G{gate}",
+          "Good": false,
+          "Effects": {
+            "Money": -1200,
+            "GroundStopSec": 25,
+            "FollowUp": "fire_engine",
+            "FollowUpInSec": 40,
+            "FollowUpChance": 0.35
+          }
+        }
+      },
+      {
+        "Label": "Throw sand on it and carry on",
+        "Hint": "Free · 50% chance nobody notices",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.5,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Sand everywhere, flights on time. Nobody asks questions.",
+          "Headline": "",
+          "Good": true,
+          "Effects": {}
+        },
+        "Fail": {
+          "Text": "An inspector notices. An inspector always notices.",
+          "Headline": "AIRPORT FINED FOR 'SAND ON FUEL' FIX",
+          "Good": false,
+          "Effects": {
+            "Money": -2000,
+            "Rep": -5,
+            "FollowUp": "fire_engine",
+            "FollowUpInSec": 30,
+            "FollowUpChance": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "air_tug_crash",
+    "Category": "Airside",
+    "Icon": "🚜",
+    "Title": "Baggage tug meets aircraft",
+    "Text": "A baggage tug has gently kissed the wing of a plane at gate G{gate}. The driver says the wing 'came out of nowhere'.",
+    "Weight": 1.0,
+    "When": "flights:1",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Full inspection by a mechanic",
+        "Hint": "Needs a mechanic · flight delayed, safe",
+        "Cost": 0,
+        "Requires": "staff:staff_mechanic:1",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Just a scratch. The mechanic adds a sticker and the plane leaves.",
+          "Headline": "WING SCRATCH: MECHANIC ADDS STICKER",
+          "Good": true,
+          "Effects": {
+            "Rel": -1,
+            "Rep": 3
+          }
+        },
+        "Fail": {
+          "Text": "Just a scratch. The mechanic adds a sticker and the plane leaves.",
+          "Headline": "WING SCRATCH: MECHANIC ADDS STICKER",
+          "Good": true,
+          "Effects": {
+            "Rel": -1,
+            "Rep": 3
+          }
+        }
+      },
+      {
+        "Label": "Pay the airline for the repair",
+        "Hint": "$1,500 · relations saved",
+        "Cost": 1500,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The airline is paid, the wing is polished, everyone shakes hands.",
+          "Headline": "AIRPORT PAYS FOR WING REPAIR",
+          "Good": true,
+          "Effects": {
+            "Rel": 3
+          }
+        },
+        "Fail": {
+          "Text": "The airline is paid, the wing is polished, everyone shakes hands.",
+          "Headline": "AIRPORT PAYS FOR WING REPAIR",
+          "Good": true,
+          "Effects": {
+            "Rel": 3
+          }
+        }
+      },
+      {
+        "Label": "Send the driver to 'retraining'",
+        "Hint": "Free · 45% chance the airline lets it go",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.45,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The driver retakes the test and passes with flying colours. Airline satisfied.",
+          "Headline": "TUG DRIVER BACK TO SCHOOL",
+          "Good": true,
+          "Effects": {
+            "Morale": -5,
+            "MoraleStaff": "staff_baggage"
+          }
+        },
+        "Fail": {
+          "Text": "The airline is not satisfied. The airline sends a lawyer.",
+          "Headline": "AIRLINE SUES OVER WING KISS",
+          "Good": false,
+          "Effects": {
+            "Money": -2500,
+            "Rel": -8
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "air_mechanic_missing",
+    "Category": "Airside",
+    "Icon": "🔧",
+    "Title": "The mechanic has vanished",
+    "Text": "The plane at gate G{gate} needs its check, but the mechanic is nowhere to be found. Their toolbox is here. Their sandwich is half-eaten.",
+    "Weight": 1.0,
+    "When": "staff:staff_mechanic:1",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 0,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Search the hangars",
+        "Hint": "70% chance you find them fast",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.7,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Found asleep in a cargo hold, hugging a tyre. Back to work, slightly embarrassed.",
+          "Headline": "MECHANIC FOUND NAPPING IN CARGO HOLD",
+          "Good": true,
+          "Effects": {
+            "Morale": -5,
+            "MoraleStaff": "staff_mechanic"
+          }
+        },
+        "Fail": {
+          "Text": "Still missing. The plane waits. And waits.",
+          "Headline": "PLANE WAITS FOR MISSING MECHANIC",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 25,
+            "Rel": -4
+          }
+        }
+      },
+      {
+        "Label": "Hire an outside contractor",
+        "Hint": "$700 · fast and reliable",
+        "Cost": 700,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "A contractor arrives with a very shiny van and does the check in record time.",
+          "Headline": "CONTRACTOR TO THE RESCUE",
+          "Good": true,
+          "Effects": {
+            "Rep": 1
+          }
+        },
+        "Fail": {
+          "Text": "A contractor arrives with a very shiny van and does the check in record time.",
+          "Headline": "CONTRACTOR TO THE RESCUE",
+          "Good": true,
+          "Effects": {
+            "Rep": 1
+          }
+        }
+      },
+      {
+        "Label": "Let it fly without the check",
+        "Hint": "Free · risky, and inspectors hate it",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The plane leaves. Nothing happens. This time.",
+          "Headline": "",
+          "Good": false,
+          "Effects": {
+            "Money": 200,
+            "FollowUp": "air_engine_fault",
+            "FollowUpInSec": 50,
+            "FollowUpChance": 0.6
+          }
+        },
+        "Fail": {
+          "Text": "The plane leaves. Nothing happens. This time.",
+          "Headline": "",
+          "Good": false,
+          "Effects": {
+            "Money": 200,
+            "FollowUp": "air_engine_fault",
+            "FollowUpInSec": 50,
+            "FollowUpChance": 0.6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "air_engine_fault",
+    "Category": "Airside",
+    "Icon": "⚙️",
+    "Title": "Engine trouble after take-off",
+    "Text": "A plane that left Gate Rush is coming back with one engine coughing. The pilot sounds calm. The passengers do not.",
+    "Weight": 1.0,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 0,
+    "ModeWeights": {},
+    "FollowUpOnly": true,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Clear the runway, emergency landing",
+        "Hint": "Ground stop · fire crew ready",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "A textbook landing. The fire crew applauds instead of spraying.",
+          "Headline": "SAFE EMERGENCY LANDING AT GATE RUSH",
+          "Good": true,
+          "Effects": {
+            "GroundStopSec": 30,
+            "Rep": 4,
+            "Money": -400
+          }
+        },
+        "Fail": {
+          "Text": "A textbook landing. The fire crew applauds instead of spraying.",
+          "Headline": "SAFE EMERGENCY LANDING AT GATE RUSH",
+          "Good": true,
+          "Effects": {
+            "GroundStopSec": 30,
+            "Rep": 4,
+            "Money": -400
+          }
+        }
+      },
+      {
+        "Label": "Two controllers guide it in",
+        "Hint": "Needs 2 controllers · faster",
+        "Cost": 0,
+        "Requires": "staff:staff_controller:2",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The controllers talk it down like a nervous cat. Smooth landing, minimal fuss.",
+          "Headline": "CONTROLLERS TALK DOWN CRIPPLED JET",
+          "Good": true,
+          "Effects": {
+            "GroundStopSec": 12,
+            "Rep": 6,
+            "Morale": 15,
+            "MoraleStaff": "staff_controller"
+          }
+        },
+        "Fail": {
+          "Text": "The controllers talk it down like a nervous cat. Smooth landing, minimal fuss.",
+          "Headline": "CONTROLLERS TALK DOWN CRIPPLED JET",
+          "Good": true,
+          "Effects": {
+            "GroundStopSec": 12,
+            "Rep": 6,
+            "Morale": 15,
+            "MoraleStaff": "staff_controller"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "air_atc_radio",
+    "Category": "Airside",
+    "Icon": "📻",
+    "Title": "The control tower radio dies",
+    "Text": "The tower's radio has gone silent. The controllers are now communicating with pilots by waving very large arms.",
+    "Weight": 1.0,
+    "When": "staff:staff_controller:1",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Emergency backup radio",
+        "Hint": "$500 · 75% chance it works",
+        "Cost": 500,
+        "Requires": "",
+        "Chance": 0.75,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The backup crackles to life. A controller kisses it.",
+          "Headline": "BACKUP RADIO SAVES THE SKIES",
+          "Good": true,
+          "Effects": {
+            "GroundStopSec": 8
+          }
+        },
+        "Fail": {
+          "Text": "The backup radio only picks up a jazz station. Nice, but no.",
+          "Headline": "TOWER RADIO PLAYS ONLY JAZZ",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 40,
+            "Rel": -3
+          }
+        }
+      },
+      {
+        "Label": "Light signals, old school",
+        "Hint": "Needs 2 controllers · slow but safe",
+        "Cost": 0,
+        "Requires": "staff:staff_controller:2",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Coloured lamps, just like the 1950s. Pilots love the nostalgia.",
+          "Headline": "TOWER GOES RETRO WITH LIGHT SIGNALS",
+          "Good": true,
+          "Effects": {
+            "GroundStopSec": 18,
+            "Rep": 3
+          }
+        },
+        "Fail": {
+          "Text": "Coloured lamps, just like the 1950s. Pilots love the nostalgia.",
+          "Headline": "TOWER GOES RETRO WITH LIGHT SIGNALS",
+          "Good": true,
+          "Effects": {
+            "GroundStopSec": 18,
+            "Rep": 3
+          }
+        }
+      },
+      {
+        "Label": "Close the airspace",
+        "Hint": "No new flights for a while",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Everything stops until the radio is fixed. Airlines are not amused.",
+          "Headline": "AIRSPACE CLOSED AS TOWER GOES SILENT",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 45,
+            "Rel": -5
+          }
+        },
+        "Fail": {
+          "Text": "Everything stops until the radio is fixed. Airlines are not amused.",
+          "Headline": "AIRSPACE CLOSED AS TOWER GOES SILENT",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 45,
+            "Rel": -5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "air_wrong_gate",
+    "Category": "Airside",
+    "Icon": "🔀",
+    "Title": "Plane parked at the wrong gate",
+    "Text": "A pilot has parked at gate G{gate}. It's the wrong gate. Two hundred passengers are now walking in two directions at once.",
+    "Weight": 1.0,
+    "When": "flights:1",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Announcement + info desk",
+        "Hint": "Needs an info desk · smooth",
+        "Cost": 0,
+        "Requires": "item:infodesk",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Clear signs, cheerful announcements, and the info desk hands out mints. Crisis over.",
+          "Headline": "INFO DESK UNTANGLES GATE MIX-UP",
+          "Good": true,
+          "Effects": {
+            "Sat": 4
+          }
+        },
+        "Fail": {
+          "Text": "Clear signs, cheerful announcements, and the info desk hands out mints. Crisis over.",
+          "Headline": "INFO DESK UNTANGLES GATE MIX-UP",
+          "Good": true,
+          "Effects": {
+            "Sat": 4
+          }
+        }
+      },
+      {
+        "Label": "Tow the plane to the right gate",
+        "Hint": "Needs a marshaller · 65% chance",
+        "Cost": 0,
+        "Requires": "staff:staff_marshal:1",
+        "Chance": 0.65,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The plane is towed across in record time. The pilot pretends it was planned.",
+          "Headline": "PLANE TOWED TO CORRECT GATE",
+          "Good": true,
+          "Effects": {
+            "Rel": 1
+          }
+        },
+        "Fail": {
+          "Text": "The tow gets stuck behind a catering truck. Everyone waits.",
+          "Headline": "TOW STUCK BEHIND SANDWICH TRUCK",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 20,
+            "Sat": -6
+          }
+        }
+      },
+      {
+        "Label": "Let passengers figure it out",
+        "Hint": "Free · chaos",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Passengers sprint across the terminal like a marathon with luggage. Some make it.",
+          "Headline": "GATE MIX-UP SPARKS TERMINAL MARATHON",
+          "Good": false,
+          "Effects": {
+            "Sat": -10,
+            "Panic": 6,
+            "BreakCombo": true
+          }
+        },
+        "Fail": {
+          "Text": "Passengers sprint across the terminal like a marathon with luggage. Some make it.",
+          "Headline": "GATE MIX-UP SPARKS TERMINAL MARATHON",
+          "Good": false,
+          "Effects": {
+            "Sat": -10,
+            "Panic": 6,
+            "BreakCombo": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "air_stowaway",
+    "Category": "Airside",
+    "Icon": "🐱",
+    "Title": "A cat is loose in the cargo hold",
+    "Text": "A cat has escaped its carrier and is now somewhere inside the plane at gate G{gate}. It is not answering to its name, which is Admiral.",
+    "Weight": 0.8,
+    "When": "flights:1",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Handlers search the hold",
+        "Hint": "Needs a baggage handler · 60% chance",
+        "Cost": 0,
+        "Requires": "staff:staff_baggage:1",
+        "Chance": 0.6,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Admiral is found asleep on a suitcase of cashmere. Back in the carrier, purring.",
+          "Headline": "ADMIRAL THE CAT FOUND ON CASHMERE",
+          "Good": true,
+          "Effects": {
+            "Sat": 5,
+            "Rep": 3
+          }
+        },
+        "Fail": {
+          "Text": "Admiral is found… on the next flight to {dest}. Admiral is having a great day.",
+          "Headline": "CAT FLIES TO {dest} WITHOUT TICKET",
+          "Good": false,
+          "Effects": {
+            "Rep": -3,
+            "Rel": -2
+          }
+        }
+      },
+      {
+        "Label": "Open a tin of tuna",
+        "Hint": "$20 · 75% chance",
+        "Cost": 20,
+        "Requires": "",
+        "Chance": 0.75,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The smell of tuna brings Admiral out in four seconds flat.",
+          "Headline": "TUNA TIN SOLVES CAT CRISIS",
+          "Good": true,
+          "Effects": {
+            "Sat": 3
+          }
+        },
+        "Fail": {
+          "Text": "Six other cats appear. None of them is Admiral.",
+          "Headline": "TUNA LURES SIX WRONG CATS",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 15,
+            "Sat": -3
+          }
+        }
+      },
+      {
+        "Label": "Depart anyway",
+        "Hint": "Free · the owner will not be happy",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The plane leaves. Admiral gets a holiday. The owner gets a lawyer.",
+          "Headline": "AIRPORT FLIES CAT AWAY, OWNER FURIOUS",
+          "Good": false,
+          "Effects": {
+            "Money": -800,
+            "Rep": -4
+          }
+        },
+        "Fail": {
+          "Text": "The plane leaves. Admiral gets a holiday. The owner gets a lawyer.",
+          "Headline": "AIRPORT FLIES CAT AWAY, OWNER FURIOUS",
+          "Good": false,
+          "Effects": {
+            "Money": -800,
+            "Rep": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "air_overweight",
+    "Category": "Airside",
+    "Icon": "⚖️",
+    "Title": "The plane is too heavy",
+    "Text": "The load sheet for gate G{gate} is 300 kg over. Someone has packed 40 jars of jam. Several someones.",
+    "Weight": 1.0,
+    "When": "flights:1",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 0,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Offload some cargo",
+        "Hint": "Needs a baggage handler · delay",
+        "Cost": 0,
+        "Requires": "staff:staff_baggage:1",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The jam stays behind. The plane takes off light and happy.",
+          "Headline": "JAM OFFLOADED; FLIGHT LEAVES LIGHT",
+          "Good": true,
+          "Effects": {
+            "Rel": -1,
+            "Rep": 2
+          }
+        },
+        "Fail": {
+          "Text": "The jam stays behind. The plane takes off light and happy.",
+          "Headline": "JAM OFFLOADED; FLIGHT LEAVES LIGHT",
+          "Good": true,
+          "Effects": {
+            "Rel": -1,
+            "Rep": 2
+          }
+        }
+      },
+      {
+        "Label": "Ask for volunteers to take a later flight",
+        "Hint": "$600 in vouchers · 70% chance",
+        "Cost": 600,
+        "Requires": "",
+        "Chance": 0.7,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Three passengers happily take vouchers and a free croissant. Weight sorted.",
+          "Headline": "VOLUNTEERS SAVE OVERWEIGHT FLIGHT",
+          "Good": true,
+          "Effects": {
+            "Sat": 3
+          }
+        },
+        "Fail": {
+          "Text": "Nobody volunteers. Not even for croissants.",
+          "Headline": "NO TAKERS: FLIGHT STUCK ON STAND",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 20,
+            "Rel": -3
+          }
+        }
+      },
+      {
+        "Label": "Ignore the load sheet",
+        "Hint": "Free · 35% chance nobody checks",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.35,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The plane lumbers off the runway. It's fine. It's fine.",
+          "Headline": "",
+          "Good": true,
+          "Effects": {
+            "Money": 100
+          }
+        },
+        "Fail": {
+          "Text": "The captain refuses to fly. The airline files a report. Inspectors are coming.",
+          "Headline": "CAPTAIN REFUSES OVERWEIGHT TAKE-OFF",
+          "Good": false,
+          "Effects": {
+            "Money": -1500,
+            "Rel": -8,
+            "Rep": -4,
+            "FollowUp": "vip_inspector",
+            "FollowUpInSec": 60,
+            "FollowUpChance": 0.5
+          }
+        }
+      }
+    ]
   }
 ]

@@ -6,6 +6,7 @@
 //     Une réaction peut coûter de l'argent, demander du personnel, réussir ou rater (SimRNG), et
 //     déclencher une suite (FollowUp) : l'enveloppe à l'inspecteur revient en scandale, etc.
 //     Série de crises bien gérées = prime « sang-froid ». Effets : voir apply() et docs/STORIES.md.
+//     Catégories : Strike, VIP, Weather, Scandal, Fire, Cartel, Airside (tarmac, avions, bagages, tour).
 //     Annonces : 'crisis:open', 'crisis:resolved', 'feed', 'banner', 'sfx'. UE5 : UCrisisDirector.
 // =============================================================================
 CONFIG.crises = {
@@ -24,7 +25,7 @@ const Crises = {
     const n = Story.name(); this.ceo = `${n.first} ${n.last}`;
   },
   /** Nom commun de la crise, pour les avis des passagers (« during the strike… »). */
-  noun(cat) { return { Strike: 'strike', VIP: 'celebrity circus', Weather: 'weather drama', Scandal: 'scandal', Fire: 'fire scare', Cartel: 'police operation' }[cat] ?? 'drama'; },
+  noun(cat) { return { Strike: 'strike', VIP: 'celebrity circus', Weather: 'weather drama', Scandal: 'scandal', Fire: 'fire scare', Cartel: 'police operation', Airside: 'tarmac chaos' }[cat] ?? 'drama'; },
   get enabled() { const d = Scenario.def; return !!d && !d.StartEmpty && !CONFIG.crises.disabledModes.includes(d.Name) && !Scenario.ended; },
   // ---------------------------------------------------------------- effets en cours (lus par la simulation)
   /** Multiplicateur du temps de service d'un poste (grève, lane fermée…). */

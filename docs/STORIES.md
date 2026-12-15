@@ -52,7 +52,7 @@ Une ligne par crise. Le directeur en tire une toutes les 80 à 150 s (réglages 
 
 | Champ | Rôle |
 |---|---|
-| `Category` | `Strike`, `VIP`, `Weather`, `Scandal`, `Fire`, `Cartel` (sert aux pensées et aux avis) |
+| `Category` | `Strike`, `VIP`, `Weather`, `Scandal`, `Fire`, `Cartel`, `Airside` (tarmac, avions, bagages, tour) (sert aux pensées et aux avis) |
 | `Title`, `Text` | Ce que lit le joueur |
 | `Weight`, `ModeWeights` | Fréquence, et fréquence par mode (`{"storm": 3}`) |
 | `When` | Conditions : `staff:staff_security:1`, `item:viplounge`, `need:hunger`, `flights:1`, séparées par des virgules |
