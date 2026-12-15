@@ -258,7 +258,8 @@ python3 build.py    # packs the airport, engine and tables into index.html
 
 | File | Purpose |
 |---|---|
-| `template.html` | gameplay, UI, world placement and source insertion points |
+| `template.html` | HTML, CSS and the ordered list of `src/` files |
+| `src/` | game code, one folder per domain: `core`, `construction`, `modes`, `save`, `anim`, `fx`, `audio`, `render`, `ui` |
 | `index.html` | generated build, the file you publish |
 | `catalog.json` | items, rooms and staff (rows in Unreal DataTable format, keyed by `Name`) |
 | `scenarios.json` | game modes, tutorial, starting staff and contracts |

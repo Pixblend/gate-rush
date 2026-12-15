@@ -2,6 +2,7 @@
 import base64
 import hashlib
 import json
+import re
 from pathlib import Path
 
 base = Path(__file__).parent
@@ -16,6 +17,14 @@ def inject(page, key, value):
     return page.replace(marker, value)
 
 page = read("template.html")
+# Game code lives in src/ (one file per domain). Each /*@include src/x.js*/ line in
+# template.html is replaced by that file, in the order listed in the template.
+INCLUDE = re.compile(r"^/\*@include (src/[\w/.-]+\.js)\*/$", re.M)
+def expand(match):
+    code = read(match.group(1))
+    assert "</script" not in code.lower(), match.group(1)
+    return code[:-1] if code.endswith("\n") else code
+page = INCLUDE.sub(expand, page)
 for name in ("catalog", "scenarios"):
     page = inject(page, name.upper(), json.dumps(json.loads(read(name+".json")), ensure_ascii=False))
 manifest = json.loads(read("assets/manifest.json"))

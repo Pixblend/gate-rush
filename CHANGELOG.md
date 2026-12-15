@@ -2,6 +2,14 @@
 
 All notable changes to the Gate Rush browser alpha (Three.js).
 
+## Unreleased
+
+- Split the game code into one file per domain under `src/` (core, construction, modes, save, animation, VFX, audio, render, UI). `build.py` assembles them; the first split built a byte-identical `index.html`.
+- Added an event bus: gameplay no longer calls the UI or the sound directly.
+- Seeded the simulation's randomness: the same seed and time steps replay the same game. Save format v1 is unchanged.
+- `src/core/Traffic.js` is now the single source of the traffic core.
+- Passengers, cars, litter and staff keep their state in a `body` (position and heading). Meshes, bubbles and animation are views created from bus events (`src/render/views.js`); the simulation runs without them.
+
 ## Alpha 0.12.1 — 2026-12-14
 
 - Reworked the playable terminal, control tower, lift and boarding bridges. Kept the original four-gate model in the collection and all five simulation gates.

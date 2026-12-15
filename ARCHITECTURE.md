@@ -1,5 +1,48 @@
 # Gate Rush — Architecture & plan de refactoring (Alpha 0.12.1)
 
+## 0. Organisation du code par domaine (depuis la branche de séparation du cœur)
+
+Le code du jeu n'est plus dans `template.html` : chaque domaine a son fichier dans `src/`. `template.html` garde le HTML, le CSS et une ligne `/*@include src/….js*/` par fichier, dans l'ordre de chargement. `build.py` remplace ces lignes par les fichiers. Le premier découpage a produit un `index.html` identique à l'octet près.
+
+| Domaine | Fichiers | État (portabilité UE5 / serveur) |
+|---|---|---|
+| Données | `catalog.json`, `scenarios.json`, `src/core/data.js` | Pur. DataTables UE5 telles quelles. |
+| Bus d'événements | `src/core/bus.js` | Pur. Le gameplay annonce (`feed`, `banner`, `float`, `sfx`…), la présentation écoute. |
+| Règles, hasard | `src/core/config.js` | Pur. `SimRNG` (graine) pour le gameplay, `rand`/`pick` pour le cosmétique. |
+| Bâtiments (grille) | `src/core/grid.js` | Pur (une ligne colore les tuiles des portes au chargement). |
+| Économie | `src/core/economy.js` | Pur, passe par le bus. Volet séparable. |
+| Trafic sol et air | `src/core/Traffic.js` | Pur, source unique, importable dans Node. |
+| Boucle de simulation | `src/core/sim.js` | Horloge, planificateur, alertes. Passe par le bus. |
+| Vols et avions | `src/core/flights.js` | Logique + création du mesh avion. État avion déjà hors mesh (`pl.s`). |
+| Passagers, voitures, déchets | `src/core/passengers.js` | Logique pure : chaque agent a un corps `body` (position + orientation). Aucun mesh. |
+| Personnel | `src/core/staff.js`, `src/core/ground.js` | Logique sur `body`, sans mesh. Tour de contrôle dans `ground.js` (l'ascenseur bouge encore son mesh). |
+| Contrats | `src/core/contracts.js` | Pur, passe par le bus. |
+| Construction (commandes joueur) | `src/construction/build.js` | Contrôleur : fantôme, pose, vente, déplacement, annulation. |
+| Vues des agents | `src/render/views.js` | Crée le mesh et la bulle sur `agent:spawn`, recopie `body` → mesh à chaque image, lance l'animation. |
+| Animation | `src/anim/passengers.js`, `src/anim/staff.js` | Lit l'état, ne change aucune règle. UE5 : AnimBlueprint. |
+| VFX | `src/fx/build-fx.js` | Poussière, onde de choc, pose élastique. Orage et pluie encore dans `modes/events.js`. |
+| Modes, tutoriel | `src/modes/scenario.js`, `src/modes/events.js` | Objectifs pilotés par `scenarios.json`. Les événements (OVNI, zombies, orage) mélangent règles et visuels. |
+| Son et musique | `src/audio/sfx.js`, `src/audio/music.js` | Synthèse Web Audio ; écoute l'événement `sfx`. |
+| Sauvegarde | `src/save/save.js` | Format v1 inchangé. Le chargement passe encore par `Build` et `Staff`. |
+| Rendu, lumière, matériaux | `src/render/renderer.js`, `light.js`, `world.js`, `entities.js`, `airport.js`, `collection.js`, `perf.js`, `batch.js`, `overlay.js` | Spécifique à Three.js, à refaire dans tout autre moteur. |
+| UI et UX | `src/ui/ui.js`, `ops-center.js`, `menu.js`, `prefs.js`, `input.js` | DOM. S'abonne au bus. |
+| Démarrage, boucle | `src/main.js` | Initialisation, boucle d'image, `window.GateRush`. |
+
+Les méthodes de `SimulationEngine` sont réparties par domaine : chaque fichier déclare une classe (`SimFlights`, `SimPassengers`, `SimPassengerAnim`) copiée sur `SimulationEngine` par `mixin()`. `Staff.draw` et les effets de `Build` sont ajoutés par `Object.assign`.
+
+**Déterminisme.** Avec la même graine (`GateRush.SimRNG.fixed`) et les mêmes pas de temps, deux parties sont identiques, positions des passagers comprises (`tests/smoke.py` le vérifie). La graine n'est pas sauvegardée : le format v1 ne change pas.
+
+**Contenus des joueurs (cible).** Les joueurs pourront importer leurs propres bâtiments et objets 3D, mais pas changer les règles. C'est déjà la forme du code : les règles (`src/core`) ne connaissent que des types (`catalog.json`) et des corps ; l'apparence est choisie par les vues (`render/views.js`, `construction/build.js`). Prochaine étape côté données : une colonne du catalogue qui pointe vers un modèle externe (glTF), avec repli sur le modèle d'origine.
+
+### Reste à faire, dans l'ordre (une étape = un build jouable)
+
+1. **État des agents hors mesh** : ✅ passagers, voitures, déchets et personnel (`body` + `render/views.js`, vérifié sans vues par `tests/smoke.py`). Reste : création du mesh des avions (`flights.js`), zombies et soucoupe (`events.js`), ascenseur de la tour, bulles des postes (`staff.js`).
+2. **Horloge à pas fixe** (10 à 20 Hz) avec interpolation à l'affichage. Elle dépend de l'étape 1, sinon le mouvement saccade.
+3. **`Layout.json`** : les points métier (dépôts, pistes, voie de service, places de parking) quittent `WORLD`.
+4. **Cœur exécutable dans Node** : `src/core` sans `THREE` ni `scene`, pour des tests sans navigateur et un serveur de jeu en ligne.
+5. **Sauvegarde v2** avec la graine et l'état complet, migration v1 → v2 et fixture.
+6. **Événements** : séparer les règles (OVNI, zombies, orage) de leurs visuels (`fx/`).
+
 ## 1. État actuel
 
 Le script `build.py` assemble le moteur local, les tables, les modules de rendu et les modèles compressés dans `index.html`. Le jeu peut démarrer hors ligne. Le cœur du trafic reste indépendant de Three.js.
@@ -56,12 +99,12 @@ Les règles :
 
 ## 3. Migration (sans casser le jeu, une étape = un build jouable)
 
-1. **EventBus + Commands.** Remplacer les appels `UI.*` et `SoundFX.*` dans la simu par `bus.emit`. Coût faible, gain immédiat.
+1. **EventBus + Commands.** ✅ EventBus fait (`src/core/bus.js`) ; la couche Commands reste à faire.
 2. **État des agents hors mesh.** Passagers et staff passent sur `agent.s = {x,z,yaw}` comme les avions. `Sync.js` copie l'état vers les meshes.
 3. **Positions monde.** Les points métier (dépôts, pistes, LANE) quittent `WORLD` et vont dans une DataTable `Layout.json`, lue à la fois par le core et par le render.
 4. **Clock à pas fixe** et contrôle de vitesse (x0 / x1 / x2 / x4).
 5. **Save/Load JSON.** `core.serialize()` produit `{version, grid, staff, contracts, eco, flights, rng}`. Il est trivial une fois l'étape 2 faite.
-6. **Découpage en fichiers ES modules**, `build.py` devenant un bundler simple (concat + inline).
+6. **Découpage en fichiers** ✅ fait : un fichier par domaine, assemblés par `build.py` (voir §0).
 
 ## 4. Implémenté en Alpha 0.8
 
