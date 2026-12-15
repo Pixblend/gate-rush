@@ -61,7 +61,7 @@ const StoryUI = {
       if (sig !== this._sig) {
         this._sig = sig; const d = a.def, def = d.Choices[Crises.defaultChoice(a)];
         c.className = 'oc-card open live';
-        c.innerHTML = `<div class="cr-hd"><span class="cr-ic">${d.Icon}</span><div class="cr-ti"><div class="cr-cat">${this.esc(d.Category)} · crisis</div><div class="cr-tt">${this.esc(a.title)}</div></div><div class="cr-tm" id="cr-tm"></div></div>
+        c.innerHTML = `<div class="cr-hd"><span class="cr-ic">${d.Icon}</span><div class="cr-ti"><div class="cr-cat">${this.esc(d.Category)} · crisis · <span class="cr-lv" title="Rush level rises with passengers boarded: crises come faster">⚡ Rush ${a.level ?? 1}</span></div><div class="cr-tt">${this.esc(a.title)}</div></div><div class="cr-tm" id="cr-tm"></div></div>
           <div class="cr-bar"><i id="cr-bar"></i></div><p class="cr-tx">${this.esc(a.text)}</p>
           <div class="cr-ch">${d.Choices.map((ch, i) => { const ok = Crises.allowed(ch), p = Crises.chance(ch);
             return `<button class="cr-b${ok.ok ? '' : ' locked'}" data-cr="${i}" ${ok.ok ? '' : 'aria-disabled="true"'}><b>${this.esc(ch.Label)}</b><span>${this.esc(ch.Hint)}</span>

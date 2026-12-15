@@ -4102,5 +4102,1695 @@
         }
       }
     ]
+  },
+  {
+    "Name": "movie_terminal_man",
+    "Category": "Movie",
+    "Icon": "🧳",
+    "Title": "A traveller now lives in your terminal",
+    "Text": "{name} landed just as their country stopped existing (on paper). Their passport is no good anywhere, so they've moved into gate G{gate} with a suitcase, a toothbrush and a lot of optimism.",
+    "Weight": 0.7,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 150,
+    "CooldownSec": 9999,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Give them a job",
+        "Hint": "They help out · costs a small wage",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "{name} turns out to be brilliant at everything: fixing chairs, building a fountain, matchmaking the staff. Passengers love them.",
+          "Headline": "STRANDED TRAVELLER BECOMES TERMINAL'S BEST EMPLOYEE",
+          "Good": true,
+          "Effects": {
+            "Sat": 8,
+            "Rep": 6,
+            "Money": -300,
+            "Morale": 15
+          }
+        },
+        "Fail": {
+          "Text": "{name} turns out to be brilliant at everything: fixing chairs, building a fountain, matchmaking the staff. Passengers love them.",
+          "Headline": "STRANDED TRAVELLER BECOMES TERMINAL'S BEST EMPLOYEE",
+          "Good": true,
+          "Effects": {
+            "Sat": 8,
+            "Rep": 6,
+            "Money": -300,
+            "Morale": 15
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Find them a bench and a sandwich",
+        "Hint": "Needs a café or restaurant · cheap, kind",
+        "Cost": 0,
+        "Requires": "need:hunger",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "{name} eats sandwiches, learns English from magazines and waves at everybody. The Gazette adores them.",
+          "Headline": "THE MAN WHO LIVES AT GATE G{gate}",
+          "Good": true,
+          "Effects": {
+            "Sat": 4,
+            "Rep": 4
+          }
+        },
+        "Fail": {
+          "Text": "{name} eats sandwiches, learns English from magazines and waves at everybody. The Gazette adores them.",
+          "Headline": "THE MAN WHO LIVES AT GATE G{gate}",
+          "Good": true,
+          "Effects": {
+            "Sat": 4,
+            "Rep": 4
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Ask security to move them along",
+        "Hint": "Free · passengers won't like it",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Security moves {name} along. {name} moves back. This happens eleven times. Passengers take sides.",
+          "Headline": "SECURITY VS. STRANDED TRAVELLER: ROUND 11",
+          "Good": false,
+          "Effects": {
+            "SlowNeed": "security",
+            "SlowMult": 1.6,
+            "SlowSec": 30,
+            "Sat": -5,
+            "Rep": -3
+          }
+        },
+        "Fail": {
+          "Text": "Security moves {name} along. {name} moves back. This happens eleven times. Passengers take sides.",
+          "Headline": "SECURITY VS. STRANDED TRAVELLER: ROUND 11",
+          "Good": false,
+          "Effects": {
+            "SlowNeed": "security",
+            "SlowMult": 1.6,
+            "SlowSec": 30,
+            "Sat": -5,
+            "Rep": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "movie_fake_pilot",
+    "Category": "Movie",
+    "Icon": "🎩",
+    "Title": "Is that captain a real captain?",
+    "Text": "A very charming captain with perfect hair has been signing autographs at gate G{gate}. Nobody can find his name on any roster. He is about to fly flight {dest}. Or, more likely, to fly away with the duty-free takings.",
+    "Weight": 0.7,
+    "When": "flights:1",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 150,
+    "CooldownSec": 9999,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Check his papers at the gate",
+        "Hint": "Needs a boarding agent · 70% chance",
+        "Cost": 0,
+        "Requires": "staff:staff_boarding:1",
+        "Chance": 0.7,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The papers say 'Captain' in crayon. He is escorted out, still smiling, still signing autographs.",
+          "Headline": "CHARMING FAKE PILOT UNMASKED AT GATE",
+          "Good": true,
+          "Effects": {
+            "Rep": 8,
+            "Money": 1000
+          }
+        },
+        "Fail": {
+          "Text": "His papers are flawless (he made them himself). He vanishes with the gate's float and a stewardess's heart.",
+          "Headline": "FAKE PILOT ESCAPES WITH CASH AND HEARTS",
+          "Good": false,
+          "Effects": {
+            "Money": -1800,
+            "Rep": -4
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Ask him a flying question",
+        "Hint": "45% chance · the manager helps",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.45,
+        "ChanceBonusStaff": "staff_manager",
+        "ChanceBonus": 0.25,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "'Which way does the plane go?' He points at the tail. Gotcha.",
+          "Headline": "FAKE PILOT FAILS 'WHICH WAY IS FORWARD' QUIZ",
+          "Good": true,
+          "Effects": {
+            "Rep": 6
+          }
+        },
+        "Fail": {
+          "Text": "He answers with such charm that everyone forgets the question. He boards. The real crew has to pull him off the plane.",
+          "Headline": "FAKE PILOT TALKS HIS WAY ONTO FLIGHT",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 20,
+            "Rep": -4,
+            "Rel": -5
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Let it go, he seems nice",
+        "Hint": "Risky…",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "He is very nice. He also leaves with the duty-free cash box. He sends a postcard.",
+          "Headline": "'THANKS FOR EVERYTHING' — POSTCARD FROM FAKE PILOT",
+          "Good": false,
+          "Effects": {
+            "Money": -2500,
+            "CloseNeed": "shopping",
+            "CloseSec": 30,
+            "Rep": -5
+          }
+        },
+        "Fail": {
+          "Text": "He is very nice. He also leaves with the duty-free cash box. He sends a postcard.",
+          "Headline": "'THANKS FOR EVERYTHING' — POSTCARD FROM FAKE PILOT",
+          "Good": false,
+          "Effects": {
+            "Money": -2500,
+            "CloseNeed": "shopping",
+            "CloseSec": 30,
+            "Rep": -5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "movie_river_landing",
+    "Category": "Movie",
+    "Icon": "🦢",
+    "Title": "Geese in both engines",
+    "Text": "Flight {dest} has just taken off and flown straight through a flock of geese. Both engines are now very quiet. The captain is calm. Everyone else is not.",
+    "Weight": 0.6,
+    "When": "flights:1",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 180,
+    "CooldownSec": 9999,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Clear the runway for an emergency return",
+        "Hint": "Ground stop · 55% chance · controllers help",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.55,
+        "ChanceBonusStaff": "staff_controller",
+        "ChanceBonus": 0.15,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The plane glides back like a paper airplane and lands perfectly. The geese are fine too, if a bit shaken.",
+          "Headline": "PLANE GLIDES HOME AFTER GOOSE ATTACK",
+          "Good": true,
+          "Effects": {
+            "Rep": 10,
+            "GroundStopSec": 25
+          }
+        },
+        "Fail": {
+          "Text": "Not enough height. The captain puts it down on the lagoon instead. Everyone stands on the wings, waving.",
+          "Headline": "JET LANDS ON LAGOON; ALL 150 STAND ON WINGS",
+          "Good": false,
+          "Effects": {
+            "Money": -3000,
+            "Rel": -6,
+            "Panic": -1,
+            "GroundStopSec": 30
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Send every boat on the island",
+        "Hint": "$1,200 · rescue is guaranteed, praised",
+        "Cost": 1200,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Ferries, fishing boats and one pedalo race out. Everyone is home in 20 minutes, a little damp.",
+          "Headline": "ISLAND FLOTILLA SAVES FLIGHT IN 20 MINUTES",
+          "Good": true,
+          "Effects": {
+            "Rep": 12,
+            "Sat": 5
+          }
+        },
+        "Fail": {
+          "Text": "Ferries, fishing boats and one pedalo race out. Everyone is home in 20 minutes, a little damp.",
+          "Headline": "ISLAND FLOTILLA SAVES FLIGHT IN 20 MINUTES",
+          "Good": true,
+          "Effects": {
+            "Rep": 12,
+            "Sat": 5
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Let the pilots handle it",
+        "Hint": "It's their job · 50% chance",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.5,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The captain lands on the lagoon so gently nobody spills their coffee. She refuses to be called a hero.",
+          "Headline": "'JUST DOING MY JOB' SAYS LAGOON CAPTAIN",
+          "Good": true,
+          "Effects": {
+            "Rep": 6,
+            "GroundStopSec": 20
+          }
+        },
+        "Fail": {
+          "Text": "It works, but the airport's response is judged 'slow'. Very slow.",
+          "Headline": "INQUIRY: AIRPORT 'SLOW' DURING LAGOON LANDING",
+          "Good": false,
+          "Effects": {
+            "Rep": -8,
+            "Rel": -8,
+            "GroundStopSec": 20
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "movie_premonition",
+    "Category": "Movie",
+    "Icon": "🔮",
+    "Title": "A passenger had a vision",
+    "Text": "{name} screams at gate G{gate} that they 'saw' flight {dest} explode. Everyone around them is now looking at the plane. Some are looking at the exit.",
+    "Weight": 0.7,
+    "When": "flights:1",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 120,
+    "CooldownSec": 9999,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Let the mechanic check every bolt",
+        "Hint": "Needs a mechanic · delays the flight",
+        "Cost": 0,
+        "Requires": "staff:staff_mechanic:1",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Every bolt is fine. Mostly. One was loose. Nobody is sleeping tonight, but everyone is flying.",
+          "Headline": "VISION SPARKS FULL CHECK; ONE LOOSE BOLT FOUND",
+          "Good": true,
+          "Effects": {
+            "Sat": 4,
+            "Rep": 4,
+            "GroundStopSec": 20
+          }
+        },
+        "Fail": {
+          "Text": "Every bolt is fine. Mostly. One was loose. Nobody is sleeping tonight, but everyone is flying.",
+          "Headline": "VISION SPARKS FULL CHECK; ONE LOOSE BOLT FOUND",
+          "Good": true,
+          "Effects": {
+            "Sat": 4,
+            "Rep": 4,
+            "GroundStopSec": 20
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Calm them down with a free coffee",
+        "Hint": "45% chance · cheap",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.45,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "{name} sips the coffee and decides it was 'probably just the cheese'. Boarding resumes.",
+          "Headline": "PREMONITION CANCELLED BY COFFEE",
+          "Good": true,
+          "Effects": {
+            "Money": -50
+          }
+        },
+        "Fail": {
+          "Text": "{name} refuses to board, and convinces six others. They stand in the hall predicting things. Loudly.",
+          "Headline": "SEVEN PASSENGERS REFUSE TO BOARD, CITE 'VIBES'",
+          "Good": false,
+          "Effects": {
+            "Panic": 8,
+            "Sat": -5,
+            "Rel": -3
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Ignore it",
+        "Hint": "Free · panic may spread",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Nothing explodes. But a lot of passengers spent the flight gripping their armrests and writing bad reviews.",
+          "Headline": "NERVOUS FLIGHT AFTER 'PROPHECY' AT GATE",
+          "Good": false,
+          "Effects": {
+            "Panic": 6,
+            "Sat": -6
+          }
+        },
+        "Fail": {
+          "Text": "Nothing explodes. But a lot of passengers spent the flight gripping their armrests and writing bad reviews.",
+          "Headline": "NERVOUS FLIGHT AFTER 'PROPHECY' AT GATE",
+          "Good": false,
+          "Effects": {
+            "Panic": 6,
+            "Sat": -6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "movie_con_plane",
+    "Category": "Movie",
+    "Icon": "⛓️",
+    "Title": "The prison plane has been hijacked",
+    "Text": "A marshals' plane full of famously dangerous convicts has been taken over by the inmates. They're landing here, demanding fuel and 'the good snacks'. Their leader is a polite man called Cyrus the Very Bad.",
+    "Weight": 0.5,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 240,
+    "CooldownSec": 9999,
+    "DecideSec": 30,
+    "DefaultChoice": 1,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Fake the refuel, trap them on the ground",
+        "Hint": "Needs a fuel operator · 60% chance",
+        "Cost": 0,
+        "Requires": "staff:staff_fuel:1",
+        "Chance": 0.6,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The fuel truck pumps water. The plane goes nowhere. The convicts are arrested while still asking for the good snacks.",
+          "Headline": "WATER IN THE TANK: CONVICT PLANE GROUNDED",
+          "Good": true,
+          "Effects": {
+            "Rep": 12,
+            "Money": 3000,
+            "Morale": 15,
+            "MoraleStaff": "staff_fuel"
+          }
+        },
+        "Fail": {
+          "Text": "Cyrus smells the water. They take off on fumes and land in a field. The field is not happy.",
+          "Headline": "CONVICT PLANE ESCAPES ON FUMES",
+          "Good": false,
+          "Effects": {
+            "Money": -2500,
+            "Rep": -6,
+            "GroundStopSec": 30
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Give them what they want",
+        "Hint": "Costs cash · safe, humiliating",
+        "Cost": 1500,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "They refuel, take the good snacks, and leave. The gazette is merciless.",
+          "Headline": "AIRPORT HANDS CONVICTS FUEL AND THE GOOD SNACKS",
+          "Good": false,
+          "Effects": {
+            "Rep": -8,
+            "GroundStopSec": 20
+          }
+        },
+        "Fail": {
+          "Text": "They refuel, take the good snacks, and leave. The gazette is merciless.",
+          "Headline": "AIRPORT HANDS CONVICTS FUEL AND THE GOOD SNACKS",
+          "Good": false,
+          "Effects": {
+            "Rep": -8,
+            "GroundStopSec": 20
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Send in a lone hero (a mechanic with a vest)",
+        "Hint": "35% chance · huge if it works",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.35,
+        "ChanceBonusStaff": "staff_mechanic",
+        "ChanceBonus": 0.15,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "A mechanic with an impressive vest and a soft voice talks every convict into surrendering. Then he hugs his daughter.",
+          "Headline": "MECHANIC IN A VEST STOPS CONVICT PLANE",
+          "Good": true,
+          "Effects": {
+            "Rep": 15,
+            "Money": 5000
+          }
+        },
+        "Fail": {
+          "Text": "The vest was impressive. The plan wasn't. The plane crashes into a casino sign on its way out.",
+          "Headline": "CONVICT PLANE HITS CASINO SIGN ON TAKE-OFF",
+          "Good": false,
+          "Effects": {
+            "Money": -4000,
+            "Panic": -1,
+            "Rep": -6,
+            "BreakCombo": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "movie_president",
+    "Category": "Movie",
+    "Icon": "🇺🇳",
+    "Title": "The President is landing, unannounced",
+    "Text": "Air Force… no, 'Air Forceful One' is diverting here with the President of a large country aboard. Their security wants the whole airport locked down in five minutes.",
+    "Weight": 0.6,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 200,
+    "CooldownSec": 9999,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Full lockdown, red carpet",
+        "Hint": "Ground stop · big bonus if smooth (70%)",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.7,
+        "ChanceBonusStaff": "staff_security",
+        "ChanceBonus": 0.05,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The lockdown is perfect. The President shakes hands, buys a croissant and says your airport is 'the best, believe me'.",
+          "Headline": "PRESIDENT: 'BEST AIRPORT, BELIEVE ME'",
+          "Good": true,
+          "Effects": {
+            "GroundStopSec": 30,
+            "Rep": 12,
+            "Money": 4000
+          }
+        },
+        "Fail": {
+          "Text": "The lockdown traps 400 passengers in the hall for an hour. The President waves at them through glass.",
+          "Headline": "PRESIDENT'S VISIT LOCKS 400 PASSENGERS IN",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 40,
+            "Sat": -10,
+            "Panic": -1
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "VIP lounge only, keep flights going",
+        "Hint": "Needs a VIP lounge · smooth",
+        "Cost": 0,
+        "Requires": "item:viplounge",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The President naps in the VIP lounge while life goes on. Their aides leave a big tip.",
+          "Headline": "PRESIDENT NAPS IN VIP LOUNGE; FLIGHTS ROLL ON",
+          "Good": true,
+          "Effects": {
+            "Rep": 8,
+            "Money": 2500,
+            "VipFlight": true
+          }
+        },
+        "Fail": {
+          "Text": "The President naps in the VIP lounge while life goes on. Their aides leave a big tip.",
+          "Headline": "PRESIDENT NAPS IN VIP LOUNGE; FLIGHTS ROLL ON",
+          "Good": true,
+          "Effects": {
+            "Rep": 8,
+            "Money": 2500,
+            "VipFlight": true
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Politely refuse",
+        "Hint": "Free · nobody refuses a President",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The plane lands anyway. Their security takes over the airport for an hour and eats the café's entire stock.",
+          "Headline": "PRESIDENT'S MEN EAT ENTIRE CAFÉ",
+          "Good": false,
+          "Effects": {
+            "CloseNeed": "hunger",
+            "CloseSec": 45,
+            "Rep": -6,
+            "Rel": -4
+          }
+        },
+        "Fail": {
+          "Text": "The plane lands anyway. Their security takes over the airport for an hour and eats the café's entire stock.",
+          "Headline": "PRESIDENT'S MEN EAT ENTIRE CAFÉ",
+          "Good": false,
+          "Effects": {
+            "CloseNeed": "hunger",
+            "CloseSec": 45,
+            "Rep": -6,
+            "Rel": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "movie_vanished_kid",
+    "Category": "Movie",
+    "Icon": "👧",
+    "Title": "\"My daughter was on this plane!\"",
+    "Text": "A mother at gate G{gate} swears her daughter boarded flight {dest} with her. The crew swears there was never a daughter. The seat map agrees with the crew. The mother does not.",
+    "Weight": 0.6,
+    "When": "flights:1",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 180,
+    "CooldownSec": 9999,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Search the plane from nose to tail",
+        "Hint": "Delays the flight · 65% chance",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.65,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The girl is found asleep in the avionics bay, hugging a teddy. The crew turns very red.",
+          "Headline": "MISSING GIRL FOUND IN PLANE'S BELLY",
+          "Good": true,
+          "Effects": {
+            "Rep": 10,
+            "Sat": 6,
+            "GroundStopSec": 20
+          }
+        },
+        "Fail": {
+          "Text": "Hours of searching. Nothing. Then a call: the girl stayed with grandma. The mother forgot. Everyone missed their connection.",
+          "Headline": "GIRL WAS AT GRANDMA'S ALL ALONG",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 35,
+            "Rel": -6,
+            "Sat": -6
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Check the camera footage",
+        "Hint": "Needs a security officer · 50% chance",
+        "Cost": 0,
+        "Requires": "staff:staff_security:1",
+        "Chance": 0.5,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The footage shows the girl being walked off by a steward with a suspicious moustache. Arrested at the car park.",
+          "Headline": "CAMERAS CATCH STEWARD WITH SUSPICIOUS MOUSTACHE",
+          "Good": true,
+          "Effects": {
+            "Rep": 12,
+            "Money": 2000
+          }
+        },
+        "Fail": {
+          "Text": "The cameras were pointed at the duty-free perfumes. Nobody knows anything.",
+          "Headline": "SECURITY CAMERAS 'MOSTLY FILMED PERFUME'",
+          "Good": false,
+          "Effects": {
+            "Rep": -5,
+            "Sat": -4
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Tell her she's confused",
+        "Hint": "Free · terrible look",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "She is not confused. She sues. The Gazette runs her side of the story. Three pages.",
+          "Headline": "MOTHER SUES AIRPORT: 'THEY CALLED ME CONFUSED'",
+          "Good": false,
+          "Effects": {
+            "Money": -3000,
+            "Rep": -10,
+            "BreakCombo": true
+          }
+        },
+        "Fail": {
+          "Text": "She is not confused. She sues. The Gazette runs her side of the story. Three pages.",
+          "Headline": "MOTHER SUES AIRPORT: 'THEY CALLED ME CONFUSED'",
+          "Good": false,
+          "Effects": {
+            "Money": -3000,
+            "Rep": -10,
+            "BreakCombo": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "movie_text_threat",
+    "Category": "Movie",
+    "Icon": "📱",
+    "Title": "Anonymous texts: \"someone dies every 20 minutes\"",
+    "Text": "The air marshal on flight {dest} is getting threatening texts from someone on board. The plane is still at gate G{gate}. The marshal is getting more and more grumpy.",
+    "Weight": 0.6,
+    "When": "flights:1",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 150,
+    "CooldownSec": 9999,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Keep the plane at the gate and screen everyone",
+        "Hint": "Slows security · 70% chance",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.7,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The texter is a passenger who wanted a free upgrade. He gets one: to a police car.",
+          "Headline": "TEXT PRANKSTER UPGRADED TO POLICE CAR",
+          "Good": true,
+          "Effects": {
+            "Rep": 8,
+            "SlowNeed": "security",
+            "SlowMult": 1.7,
+            "SlowSec": 30,
+            "GroundStopSec": 15
+          }
+        },
+        "Fail": {
+          "Text": "Everybody is screened twice. No texter found. Turns out it was the marshal's ex.",
+          "Headline": "AIRPORT PARALYSED OVER MARSHAL'S EX",
+          "Good": false,
+          "Effects": {
+            "SlowNeed": "security",
+            "SlowMult": 2.2,
+            "SlowSec": 40,
+            "Rel": -5,
+            "GroundStopSec": 25
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Switch off the cabin wifi",
+        "Hint": "$200 · 50% chance",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.5,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "No wifi, no texts. Also, sudden peace on board. Passengers rate it 5 stars.",
+          "Headline": "WIFI CUT ENDS THREATS; PASSENGERS LOVE THE SILENCE",
+          "Good": true,
+          "Effects": {
+            "Money": -200,
+            "Sat": 4
+          }
+        },
+        "Fail": {
+          "Text": "The texter switches to carrier pigeon. Somehow that's scarier.",
+          "Headline": "THREATS CONTINUE BY PIGEON",
+          "Good": false,
+          "Effects": {
+            "Money": -200,
+            "Panic": 6,
+            "Rep": -4
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Let it fly",
+        "Hint": "Free · risky",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The flight is a long, tense one. Nothing happens except bad reviews from 180 people who didn't sleep.",
+          "Headline": "180 SLEEPLESS PASSENGERS AFTER TEXT THREATS",
+          "Good": false,
+          "Effects": {
+            "Sat": -6,
+            "Rel": -6,
+            "Rep": -4
+          }
+        },
+        "Fail": {
+          "Text": "The flight is a long, tense one. Nothing happens except bad reviews from 180 people who didn't sleep.",
+          "Headline": "180 SLEEPLESS PASSENGERS AFTER TEXT THREATS",
+          "Good": false,
+          "Effects": {
+            "Sat": -6,
+            "Rel": -6,
+            "Rep": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "movie_arrivals_hugs",
+    "Category": "Movie",
+    "Icon": "💞",
+    "Title": "Arrivals hall turns into a hug fest",
+    "Text": "Something lovely is happening: a dozen families are waiting for loved ones at arrivals, a little boy is running through security to say goodbye to a girl, and a drummer has started playing. It's very sweet. It's also blocking everything.",
+    "Weight": 0.8,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 90,
+    "CooldownSec": 900,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Let the love flow",
+        "Hint": "Slows check-in · good mood everywhere",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Everyone hugs everyone. Strangers cry. Check-in is slow, but nobody minds. Satisfaction through the roof.",
+          "Headline": "LOVE ACTUALLY EVERYWHERE AT ARRIVALS",
+          "Good": true,
+          "Effects": {
+            "Sat": 12,
+            "Rep": 6,
+            "SlowNeed": "checkin",
+            "SlowMult": 1.5,
+            "SlowSec": 30
+          }
+        },
+        "Fail": {
+          "Text": "Everyone hugs everyone. Strangers cry. Check-in is slow, but nobody minds. Satisfaction through the roof.",
+          "Headline": "LOVE ACTUALLY EVERYWHERE AT ARRIVALS",
+          "Good": true,
+          "Effects": {
+            "Sat": 12,
+            "Rep": 6,
+            "SlowNeed": "checkin",
+            "SlowMult": 1.5,
+            "SlowSec": 30
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Hire the drummer for the day",
+        "Hint": "$300 · happy bonus",
+        "Cost": 300,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The drummer plays all afternoon. Shop sales go up. The boy gets his goodbye kiss.",
+          "Headline": "DRUMMER BOOSTS DUTY-FREE SALES BY 30%",
+          "Good": true,
+          "Effects": {
+            "Money": 500,
+            "Sat": 8
+          }
+        },
+        "Fail": {
+          "Text": "The drummer plays all afternoon. Shop sales go up. The boy gets his goodbye kiss.",
+          "Headline": "DRUMMER BOOSTS DUTY-FREE SALES BY 30%",
+          "Good": true,
+          "Effects": {
+            "Money": 500,
+            "Sat": 8
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Keep the hall moving",
+        "Hint": "Free · feels a bit cold",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Security moves people along. The boy is stopped at the scanner, crying. The Gazette has a photo.",
+          "Headline": "SECURITY STOPS BOY'S GOODBYE: 'HEARTLESS'",
+          "Good": false,
+          "Effects": {
+            "Sat": -4,
+            "Rep": -5
+          }
+        },
+        "Fail": {
+          "Text": "Security moves people along. The boy is stopped at the scanner, crying. The Gazette has a photo.",
+          "Headline": "SECURITY STOPS BOY'S GOODBYE: 'HEARTLESS'",
+          "Good": false,
+          "Effects": {
+            "Sat": -4,
+            "Rep": -5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "movie_airshow",
+    "Category": "Movie",
+    "Icon": "🛩️",
+    "Title": "Air show showoffs buzz the tower",
+    "Text": "Two hotshot pilots from the island air show, call signs 'Ego' and 'Sunglasses', are doing low passes over the tower. The coffee is spilling and the controllers are not amused.",
+    "Weight": 0.7,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 120,
+    "CooldownSec": 1200,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Order them to land",
+        "Hint": "Controllers help · 60% chance",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.6,
+        "ChanceBonusStaff": "staff_controller",
+        "ChanceBonus": 0.1,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "'Ego, Sunglasses, land now.' They land, salute and get grounded. The controllers frame the moment.",
+          "Headline": "SHOWOFF PILOTS GROUNDED BY TOWER",
+          "Good": true,
+          "Effects": {
+            "Rep": 6,
+            "Morale": 15,
+            "MoraleStaff": "staff_controller"
+          }
+        },
+        "Fail": {
+          "Text": "They do one more pass. Upside down. Your best controller quits on the spot.",
+          "Headline": "UPSIDE-DOWN FLYBY SHAKES TOWER",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 25,
+            "Morale": -20,
+            "MoraleStaff": "staff_controller",
+            "Rep": -3
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Sell tickets on the terrace",
+        "Hint": "Earns cash · 50% chance it goes wrong",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.5,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Passengers pay $10 to watch. Shop sales boom. Everyone gets a souvenir photo.",
+          "Headline": "TERRACE AIR SHOW EARNS AIRPORT A FORTUNE",
+          "Good": true,
+          "Effects": {
+            "Money": 2500,
+            "Sat": 6
+          }
+        },
+        "Fail": {
+          "Text": "One pass is too low. A volleyball net and a hot-dog stand are gone. Panic on the terrace.",
+          "Headline": "LOW PASS FLATTENS HOT-DOG STAND",
+          "Good": false,
+          "Effects": {
+            "Money": -1500,
+            "Panic": 10,
+            "Rep": -4
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Close the airspace",
+        "Hint": "Ground stop · safe",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Nobody flies, nobody dies, nobody has fun.",
+          "Headline": "AIRSPACE CLOSED FOR SHOWOFFS",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 30,
+            "Rel": -3
+          }
+        },
+        "Fail": {
+          "Text": "Nobody flies, nobody dies, nobody has fun.",
+          "Headline": "AIRSPACE CLOSED FOR SHOWOFFS",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 30,
+            "Rel": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "movie_lost_flight",
+    "Category": "Movie",
+    "Icon": "🌀",
+    "Title": "A plane from 1944 just landed",
+    "Text": "A silver propeller plane drops out of a shimmering hole in the sky and lands on runway 1. The crew wear leather jackets and ask who won the war. Their flight plan says 'Lost Flight 19'. Today's date makes them very confused.",
+    "Weight": 0.5,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 200,
+    "CooldownSec": 9999,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Welcome them like heroes",
+        "Hint": "$600 · VIP treatment · big press",
+        "Cost": 600,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The crew get the VIP lounge, a hot meal and a very long explanation about smartphones. The whole island turns up to cheer.",
+          "Headline": "WARTIME CREW LANDS 82 YEARS LATE; ISLAND CHEERS",
+          "Good": true,
+          "Effects": {
+            "Rep": 12,
+            "Sat": 8,
+            "GroundStopSec": 20
+          }
+        },
+        "Fail": {
+          "Text": "The crew get the VIP lounge, a hot meal and a very long explanation about smartphones. The whole island turns up to cheer.",
+          "Headline": "WARTIME CREW LANDS 82 YEARS LATE; ISLAND CHEERS",
+          "Good": true,
+          "Effects": {
+            "Rep": 12,
+            "Sat": 8,
+            "GroundStopSec": 20
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Send a mechanic to look at the hole",
+        "Hint": "Needs a mechanic · 40% chance · weird",
+        "Cost": 0,
+        "Requires": "staff:staff_mechanic:1",
+        "Chance": 0.4,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The mechanic tightens 'something' on the time rift with a 10mm wrench. It closes. The old plane, crew and all, fly home to 1944, waving.",
+          "Headline": "MECHANIC FIXES TIME RIFT WITH 10MM WRENCH",
+          "Good": true,
+          "Effects": {
+            "Rep": 10,
+            "Money": 3000,
+            "Morale": 20,
+            "MoraleStaff": "staff_mechanic"
+          }
+        },
+        "Fail": {
+          "Text": "The rift gets bigger. A dinosaur briefly looks through it, then a polar bear, then a confused 1980s tour bus.",
+          "Headline": "TIME RIFT SPITS OUT POLAR BEAR AND 80S TOUR BUS",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 40,
+            "Panic": -1,
+            "Rep": -4,
+            "FollowUp": "movie_lost_flight_2",
+            "FollowUpInSec": 30,
+            "FollowUpChance": 1.0
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Close runway 1 and wait",
+        "Hint": "Ground stop · the rift may stay",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The rift hums quietly all afternoon. Nothing else comes through. Probably.",
+          "Headline": "RUNWAY 1 CLOSED: 'IT'S HUMMING'",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 35,
+            "Rel": -4,
+            "FollowUp": "movie_lost_flight_2",
+            "FollowUpInSec": 40,
+            "FollowUpChance": 0.5
+          }
+        },
+        "Fail": {
+          "Text": "The rift hums quietly all afternoon. Nothing else comes through. Probably.",
+          "Headline": "RUNWAY 1 CLOSED: 'IT'S HUMMING'",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 35,
+            "Rel": -4,
+            "FollowUp": "movie_lost_flight_2",
+            "FollowUpInSec": 40,
+            "FollowUpChance": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "movie_lost_flight_2",
+    "Category": "Movie",
+    "Icon": "🌀",
+    "Title": "Something else came through the rift",
+    "Text": "The time rift over runway 1 is flickering again. This time it's a modern jet that took off from here… tomorrow. The passengers want to know why their luggage arrived yesterday.",
+    "Weight": 1.0,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 0,
+    "ModeWeights": {},
+    "FollowUpOnly": true,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Land it and say nothing",
+        "Hint": "60% chance · controllers help",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.6,
+        "ChanceBonusStaff": "staff_controller",
+        "ChanceBonus": 0.15,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The jet lands. Everybody signs a form promising not to talk about it. The rift closes with a small 'pop'.",
+          "Headline": "TIME RIFT CLOSES WITH A 'POP'",
+          "Good": true,
+          "Effects": {
+            "Rep": 6,
+            "GroundStopSec": 15
+          }
+        },
+        "Fail": {
+          "Text": "The passengers immediately post about it. Physicists, tourists and a man in a tinfoil hat arrive by ferry.",
+          "Headline": "PHYSICISTS AND TINFOIL HATS INVADE AIRPORT",
+          "Good": false,
+          "Effects": {
+            "Panic": 12,
+            "Sat": -6,
+            "Rep": -4
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Sell 'time travel' tickets",
+        "Hint": "Earns cash · 40% chance",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.4,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "$300 a ticket to stand near the rift. It's the best day the duty-free has ever had.",
+          "Headline": "AIRPORT SELLS TIME-TRAVEL SELFIES",
+          "Good": true,
+          "Effects": {
+            "Money": 4000,
+            "Sat": 4
+          }
+        },
+        "Fail": {
+          "Text": "A tourist steps into the rift and comes back with a mullet. Lawsuit.",
+          "Headline": "TOURIST RETURNS FROM RIFT WITH MULLET; SUES",
+          "Good": false,
+          "Effects": {
+            "Money": -2500,
+            "Rep": -6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "viral_unattended_bag",
+    "Category": "Viral",
+    "Icon": "🎒",
+    "Title": "Unattended bag in the hall",
+    "Text": "A lonely backpack has been sitting next to the {item} for 20 minutes. It's covered in stickers. One of them says 'TICK TOCK'. Somebody has already posted a photo.",
+    "Weight": 1.1,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 500,
+    "DecideSec": 25,
+    "DefaultChoice": 0,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Evacuate the whole terminal",
+        "Hint": "Safe · huge disruption",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Everyone out. The bomb squad opens the bag: one sandwich, two socks, and a 'Tick Tock' band T-shirt. Everyone files back in.",
+          "Headline": "TERMINAL EVACUATED FOR SANDWICH AND TWO SOCKS",
+          "Good": false,
+          "Effects": {
+            "Panic": -1,
+            "GroundStopSec": 25,
+            "Sat": -8,
+            "Rep": -2
+          }
+        },
+        "Fail": {
+          "Text": "Everyone out. The bomb squad opens the bag: one sandwich, two socks, and a 'Tick Tock' band T-shirt. Everyone files back in.",
+          "Headline": "TERMINAL EVACUATED FOR SANDWICH AND TWO SOCKS",
+          "Good": false,
+          "Effects": {
+            "Panic": -1,
+            "GroundStopSec": 25,
+            "Sat": -8,
+            "Rep": -2
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Security checks it on the spot",
+        "Hint": "Needs a security officer · 75% chance",
+        "Cost": 0,
+        "Requires": "staff:staff_security:1",
+        "Chance": 0.75,
+        "ChanceBonusStaff": "staff_security",
+        "ChanceBonus": 0.05,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The officer x-rays it: sandwich, socks, T-shirt. The owner turns up, having 'just popped to the loo for 20 minutes'.",
+          "Headline": "BAG SCARE: OWNER 'WAS IN THE LOO'",
+          "Good": true,
+          "Effects": {
+            "Rep": 4
+          }
+        },
+        "Fail": {
+          "Text": "The officer drops the bag. A phone alarm inside goes off. Half the terminal sprints outside.",
+          "Headline": "PHONE ALARM IN BAG CAUSES STAMPEDE",
+          "Good": false,
+          "Effects": {
+            "Panic": -1,
+            "Sat": -6,
+            "Rep": -3
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Announce it: 'Whose bag is this?'",
+        "Hint": "40% chance · free",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.4,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "A backpacker waves from the café. 'Oh, that's mine!' Crisis over in 10 seconds.",
+          "Headline": "BACKPACKER CLAIMS BAG FROM CAFÉ",
+          "Good": true,
+          "Effects": {
+            "Sat": 2
+          }
+        },
+        "Fail": {
+          "Text": "Nobody answers. Then everyone starts staring at their neighbours' bags. Chaos.",
+          "Headline": "BAG ANNOUNCEMENT SPARKS SUITCASE PARANOIA",
+          "Good": false,
+          "Effects": {
+            "Panic": 10,
+            "Sat": -5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "viral_influencer",
+    "Category": "Viral",
+    "Icon": "🤳",
+    "Title": "An influencer is filming on the tarmac",
+    "Text": "@{name}_Vibes, 4 million followers, has sneaked onto the apron at gate G{gate} to dance in front of a jet engine for a video. A plane is about to push back. They are doing the same 8 moves over and over.",
+    "Weight": 1.0,
+    "When": "flights:1",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 90,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Send a marshaller to escort them off",
+        "Hint": "Needs a marshaller · 70% chance",
+        "Cost": 0,
+        "Requires": "staff:staff_marshal:1",
+        "Chance": 0.7,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The marshaller teaches them the official wand moves. The video gets 20 million views. The marshaller is now famous.",
+          "Headline": "MARSHALLER'S WAND DANCE GOES VIRAL",
+          "Good": true,
+          "Effects": {
+            "Rep": 10,
+            "Morale": 20,
+            "MoraleStaff": "staff_marshal"
+          }
+        },
+        "Fail": {
+          "Text": "They run. They dance. They film the chase. Pushbacks stop for a while.",
+          "Headline": "INFLUENCER'S TARMAC CHASE: 9 MILLION VIEWS",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 25,
+            "Rep": -3
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Make a deal: post the airport, get a free coffee",
+        "Hint": "$100 · 60% chance · free advertising",
+        "Cost": 100,
+        "Requires": "",
+        "Chance": 0.6,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "They post: 'best airport ever, the croissants!!!' Bookings jump. Airlines are thrilled.",
+          "Headline": "INFLUENCER LOVES AIRPORT; BOOKINGS JUMP",
+          "Good": true,
+          "Effects": {
+            "Rep": 8,
+            "Money": 1500
+          }
+        },
+        "Fail": {
+          "Text": "They post anyway, but about 'how easy it was to get on the tarmac'. Not great.",
+          "Headline": "'I JUST WALKED IN' — INFLUENCER EXPOSES AIRPORT",
+          "Good": false,
+          "Effects": {
+            "Rep": -8,
+            "Rel": -5
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Stop everything, call the police",
+        "Hint": "Ground stop · safe",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Arrested live. 6 million watch. The comments are… mixed.",
+          "Headline": "INFLUENCER ARRESTED LIVE ON TARMAC",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 30,
+            "Rep": -2
+          }
+        },
+        "Fail": {
+          "Text": "Arrested live. 6 million watch. The comments are… mixed.",
+          "Headline": "INFLUENCER ARRESTED LIVE ON TARMAC",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 30,
+            "Rep": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "viral_king_lookalike",
+    "Category": "Viral",
+    "Icon": "🕺",
+    "Title": "The King has been spotted in the VIP lounge",
+    "Text": "A man with huge sideburns, a white rhinestone jumpsuit and a deep 'thank you very much' is sipping a milkshake in the VIP lounge. Is it HIM? It can't be him. Photographers and fans are flooding the terminal anyway.",
+    "Weight": 1.0,
+    "When": "item:viplounge",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 120,
+    "CooldownSec": 900,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Let him sing one song, then whisk him to the gate",
+        "Hint": "Needs a VIP host · crowd is thrilled",
+        "Cost": 0,
+        "Requires": "staff:staff_vip:1",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "One song. The hall goes wild. He leaves the building, and his flight leaves on time.",
+          "Headline": "'THE KING' SINGS ONE SONG, LEAVES THE BUILDING",
+          "Good": true,
+          "Effects": {
+            "Sat": 10,
+            "Rep": 8,
+            "Money": 1000
+          }
+        },
+        "Fail": {
+          "Text": "One song. The hall goes wild. He leaves the building, and his flight leaves on time.",
+          "Headline": "'THE KING' SINGS ONE SONG, LEAVES THE BUILDING",
+          "Good": true,
+          "Effects": {
+            "Sat": 10,
+            "Rep": 8,
+            "Money": 1000
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Ask him nicely if he's really HIM",
+        "Hint": "50% chance · it's complicated",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.5,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "He winks and says he's 'just a guy from Memphis, Tennessee, ma'am'. Fans are satisfied. Merchandise sells out.",
+          "Headline": "MYSTERY KING WINKS, SELLS OUT MERCH",
+          "Good": true,
+          "Effects": {
+            "Money": 2000,
+            "Sat": 5
+          }
+        },
+        "Fail": {
+          "Text": "He says yes. Then a second one turns up. Then a third. The hall fills with Kings and cameras.",
+          "Headline": "THREE KINGS IN ONE TERMINAL",
+          "Good": false,
+          "Effects": {
+            "SlowNeed": "security",
+            "SlowMult": 2.0,
+            "SlowSec": 40,
+            "Panic": 8,
+            "Sat": -4
+          }
+        }
+      },
+      {
+        "Minigame": "",
+        "MinigameSec": 0,
+        "Label": "Block the photographers",
+        "Hint": "Slows security · crowd gets grumpy",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The photographers are stopped. They photograph each other instead. The crowd boos.",
+          "Headline": "PAPARAZZI BLOCKED, CROWD BOOS AIRPORT",
+          "Good": false,
+          "Effects": {
+            "SlowNeed": "security",
+            "SlowMult": 1.7,
+            "SlowSec": 35,
+            "Sat": -5,
+            "Rep": -3
+          }
+        },
+        "Fail": {
+          "Text": "The photographers are stopped. They photograph each other instead. The crowd boos.",
+          "Headline": "PAPARAZZI BLOCKED, CROWD BOOS AIRPORT",
+          "Good": false,
+          "Effects": {
+            "SlowNeed": "security",
+            "SlowMult": 1.7,
+            "SlowSec": 35,
+            "Sat": -5,
+            "Rep": -3
+          }
+        }
+      }
+    ]
   }
 ]

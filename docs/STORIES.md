@@ -48,11 +48,11 @@ Moments de pensée reconnus : `arrive`, `queue`, `queue_long`, `missing_checkin`
 
 ## `crises.json` : les crises
 
-Une ligne par crise. Le directeur en tire une toutes les 80 à 150 s (réglages dans `CONFIG.crises`, `src/story/crises.js`).
+Une ligne par crise. Le directeur en tire une en continu : c'est le cœur du « Gate Rush ». La pause entre deux crises compte à partir de la décision précédente et raccourcit avec le **niveau de rush** (1 à 5), qui monte avec les passagers embarqués (0, 60, 150, 300, 600). Au niveau 1 : 20 à 35 s de répit ; au niveau 5 : 3 à 10 s, et 20 % de temps en moins pour décider. Les modes à événements (aliens, zombies, tempête, rush) vont un peu moins vite (`modePace`). Tout se règle dans `CONFIG.crises.rush` (`src/story/crises.js`). La carte de crise affiche « ⚡ Rush N ».
 
 | Champ | Rôle |
 |---|---|
-| `Category` | `Strike`, `VIP`, `Weather`, `Scandal`, `Fire`, `Cartel`, `Airside` (tarmac, avions, bagages, tour), `Movie` (clins d'œil à des films, avec des titres et des noms inventés) (sert aux pensées et aux avis) |
+| `Category` | `Strike`, `VIP`, `Weather`, `Scandal`, `Fire`, `Cartel`, `Airside` (tarmac, avions, bagages, tour), `Movie` (clins d'œil à des films, avec des titres et des noms inventés), `Viral` (délires internet : sac oublié, influenceur, sosie du King) (sert aux pensées et aux avis) |
 | `Title`, `Text` | Ce que lit le joueur |
 | `Weight`, `ModeWeights` | Fréquence, et fréquence par mode (`{"storm": 3}`) |
 | `When` | Conditions : `staff:staff_security:1`, `item:viplounge`, `need:hunger`, `flights:1`, `boarded:5000` (après N passagers embarqués), séparées par des virgules |

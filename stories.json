@@ -864,6 +864,19 @@
     ]
   },
   {
+    "Name": "Thought_crisis_Viral",
+    "Kind": "Thought",
+    "Tag": "crisis_Viral",
+    "Icon": "📸",
+    "Lines": [
+      "Hold on, I need to film this.",
+      "This is going to get SO many views.",
+      "My phone is at 3% and this is the best thing that ever happened.",
+      "Is this a prank? Where's the camera?",
+      "I'm in the background of a viral video. Mum will be so proud."
+    ]
+  },
+  {
     "Name": "Thought_crisis_Movie",
     "Kind": "Thought",
     "Tag": "crisis_Movie",

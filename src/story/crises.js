@@ -12,8 +12,18 @@
 //     Annonces : 'crisis:open', 'crisis:resolved', 'feed', 'banner', 'sfx'. UE5 : UCrisisDirector.
 // =============================================================================
 CONFIG.crises = {
-  firstAfterSec: 70,                 // première crise après 70 s de jeu
-  gapMinSec: 80, gapMaxSec: 150,     // puis une toutes les 80 à 150 s
+  firstAfterSec: 40,                 // première crise après 40 s de jeu
+  // « Gate Rush » : la pression ne retombe jamais. Le niveau monte avec les passagers embarqués ;
+  // la pause entre deux crises compte à partir de la décision précédente.
+  rush: [
+    { boarded: 0,   gapMin: 20, gapMax: 35, decide: 1.0 },
+    { boarded: 60,  gapMin: 15, gapMax: 28, decide: 1.0 },
+    { boarded: 150, gapMin: 10, gapMax: 20, decide: 0.9 },
+    { boarded: 300, gapMin: 6,  gapMax: 14, decide: 0.85 },
+    { boarded: 600, gapMin: 3,  gapMax: 10, decide: 0.8 },
+  ],
+  modePace: { standard: 1, aliens: 1.4, zombies: 1.4, storm: 1.3, rush: 1.2 },  // > 1 = plus calme (le mode a déjà ses événements)
+  retrySec: 8,                       // aucune crise possible : on réessaie vite
   disabledModes: ['tutorial'],       // pas de crise pendant le tutoriel
   streakBonus: 150,                  // prime par crise réussie d'affilée, à partir de la 2e
   minChance: 0.05, maxChance: 0.95,
@@ -27,7 +37,7 @@ const Crises = {
     const n = Story.name(); this.ceo = `${n.first} ${n.last}`;
   },
   /** Nom commun de la crise, pour les avis des passagers (« during the strike… »). */
-  noun(cat) { return { Strike: 'strike', VIP: 'celebrity circus', Weather: 'weather drama', Scandal: 'scandal', Fire: 'fire scare', Cartel: 'police operation', Airside: 'tarmac chaos', Movie: 'movie-style drama' }[cat] ?? 'drama'; },
+  noun(cat) { return { Strike: 'strike', VIP: 'celebrity circus', Weather: 'weather drama', Scandal: 'scandal', Fire: 'fire scare', Cartel: 'police operation', Airside: 'tarmac chaos', Movie: 'movie-style drama', Viral: 'viral circus' }[cat] ?? 'drama'; },
   get enabled() { const d = Scenario.def; return !!d && !d.StartEmpty && !CONFIG.crises.disabledModes.includes(d.Name) && !Scenario.ended; },
   // ---------------------------------------------------------------- effets en cours (lus par la simulation)
   /** Multiplicateur du temps de service d'un poste (grève, lane fermée…). */
@@ -47,11 +57,15 @@ const Crises = {
     const due = this.queue.findIndex(q => this.elapsed >= q.at);
     if (due >= 0) { const q = this.queue.splice(due, 1)[0]; this.open(this.byName[q.name], q.vars); return; }
     if (this.elapsed < this.nextAt) return;
-    const cands = this.rows.filter(r => this.eligible(r)); this.nextAt = this.elapsed + srand(CONFIG.crises.gapMinSec, CONFIG.crises.gapMaxSec);
-    if (!cands.length) return;
+    const cands = this.rows.filter(r => this.eligible(r));
+    if (!cands.length) { this.nextAt = this.elapsed + CONFIG.crises.retrySec; return; }
     let tot = 0; const w = cands.map(r => (tot += this.weight(r)));
     const x = SimRNG.next() * tot; this.open(cands[w.findIndex(v => v >= x)]);
   },
+  /** Niveau de rush (1 à 5) selon les passagers embarqués. */
+  get level() { const b = Sim.stats?.boarded ?? 0, t = CONFIG.crises.rush; let i = 0; while (i + 1 < t.length && b >= t[i + 1].boarded) i++; return i + 1; },
+  gap() { const t = CONFIG.crises.rush[this.level - 1], d = Scenario.def, m = CONFIG.crises.modePace[d?.Name] ?? CONFIG.crises.modePace[d?.EventType] ?? 1;
+    return srand(t.gapMin, t.gapMax) * m; },
   weight(r) { const mw = r.ModeWeights || {}, d = Scenario.def; return r.Weight * (mw[d.Name] ?? mw[d.EventType] ?? 1); },
   isNight() { const h = Sim.clockMin / 60; return h >= 20 || h < 6; },
   eligible(r) {
@@ -80,7 +94,7 @@ const Crises = {
   },
   open(def, vars) {
     if (!def) return;
-    const a = this.active = { id: ++this.id, def, vars: vars || this.makeVars(), left: def.DecideSec, total: def.DecideSec, t: Sim.clockMin, day: Sim.day };
+    const a = this.active = { id: ++this.id, def, vars: vars || this.makeVars(), left: def.DecideSec * CONFIG.crises.rush[this.level - 1].decide, total: def.DecideSec * CONFIG.crises.rush[this.level - 1].decide, level: this.level, t: Sim.clockMin, day: Sim.day };
     a.title = Story.fill(def.Title, a.vars); a.text = Story.fill(def.Text, a.vars);
     this.last[def.Name] = this.elapsed;
     if (def.OnOpen && Object.keys(def.OnOpen).length) this.apply(def.OnOpen);
@@ -138,6 +152,7 @@ const Crises = {
   },
   finish(a, idx, win, auto, p) {
     const def = a.def, ch = def.Choices[idx], out = win ? ch.Success : ch.Fail;
+    this.nextAt = Math.max(this.nextAt, this.elapsed + this.gap());   // prochaine crise : compte à partir d'ici
     this.apply(out.Effects || {}, a.vars);
     let bonus = 0;
     if (out.Good) { this.handled++; this.streak++; this.bestStreak = Math.max(this.bestStreak, this.streak); if (this.streak >= 2) bonus = Eco.earn('bonuses', CONFIG.crises.streakBonus * (this.streak - 1)); }
@@ -149,7 +164,6 @@ const Crises = {
     Bus.emit('feed', out.Good ? '✅' : '💥', `${def.Icon} ${entry.text}`, out.Good ? 'good' : 'bad', { crisis: true });
     if (bonus) Bus.emit('banner', `🧊 Cool head ×${this.streak}`, `${this.streak} crises handled in a row: +${fmt$(bonus)}`, 2200);
     Bus.emit('crisis:resolved', entry);
-    this.nextAt = Math.max(this.nextAt, this.elapsed + CONFIG.crises.gapMinSec * 0.6);
     return entry;
   },
   // ---------------------------------------------------------------- effets (une seule liste, lisible dans crises.json)
