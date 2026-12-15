@@ -52,10 +52,10 @@ Une ligne par crise. Le directeur en tire une toutes les 80 à 150 s (réglages 
 
 | Champ | Rôle |
 |---|---|
-| `Category` | `Strike`, `VIP`, `Weather`, `Scandal`, `Fire`, `Cartel`, `Airside` (tarmac, avions, bagages, tour) (sert aux pensées et aux avis) |
+| `Category` | `Strike`, `VIP`, `Weather`, `Scandal`, `Fire`, `Cartel`, `Airside` (tarmac, avions, bagages, tour), `Movie` (clins d'œil à des films, avec des titres et des noms inventés) (sert aux pensées et aux avis) |
 | `Title`, `Text` | Ce que lit le joueur |
 | `Weight`, `ModeWeights` | Fréquence, et fréquence par mode (`{"storm": 3}`) |
-| `When` | Conditions : `staff:staff_security:1`, `item:viplounge`, `need:hunger`, `flights:1`, séparées par des virgules |
+| `When` | Conditions : `staff:staff_security:1`, `item:viplounge`, `need:hunger`, `flights:1`, `boarded:5000` (après N passagers embarqués), séparées par des virgules |
 | `TimeOfDay` | `any`, `day` ou `night` |
 | `MinElapsedSec`, `CooldownSec` | Pas avant N secondes de jeu ; pas deux fois en moins de N secondes |
 | `DecideSec`, `DefaultChoice` | Temps pour choisir ; réaction appliquée si le joueur ne choisit pas |
@@ -63,7 +63,7 @@ Une ligne par crise. Le directeur en tire une toutes les 80 à 150 s (réglages 
 | `OnOpen` | Effets immédiats à l'ouverture (le séisme fait paniquer) |
 | `Choices` | 2 ou 3 réactions (ci-dessous) |
 
-Chaque réaction : `Label`, `Hint` (ce que le joueur voit), `Cost`, `Requires` (mêmes conditions que `When`), `Chance` (0 à 1), `ChanceBonusStaff` + `ChanceBonus` (bonus par employé de ce type), `ChanceFromSat` (la chance vaut la satisfaction), puis `Success` et `Fail`, chacun avec `Text`, `Headline` (gros titre de la gazette), `Good` et `Effects`.
+Chaque réaction : `Label`, `Hint` (ce que le joueur voit), `Minigame` (`find_kid` : le joueur doit retrouver l'enfant au ballon rouge 🎈 dans la foule et cliquer dessus en `MinigameSec` secondes ; trouvé = `Success`, sinon `Fail`), `Cost`, `Requires` (mêmes conditions que `When`), `Chance` (0 à 1), `ChanceBonusStaff` + `ChanceBonus` (bonus par employé de ce type), `ChanceFromSat` (la chance vaut la satisfaction), puis `Success` et `Fail`, chacun avec `Text`, `Headline` (gros titre de la gazette), `Good` et `Effects`.
 
 **Effets** (tous facultatifs) :
 

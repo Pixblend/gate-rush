@@ -6,7 +6,9 @@
 //     Une réaction peut coûter de l'argent, demander du personnel, réussir ou rater (SimRNG), et
 //     déclencher une suite (FollowUp) : l'enveloppe à l'inspecteur revient en scandale, etc.
 //     Série de crises bien gérées = prime « sang-froid ». Effets : voir apply() et docs/STORIES.md.
-//     Catégories : Strike, VIP, Weather, Scandal, Fire, Cartel, Airside (tarmac, avions, bagages, tour).
+//     Catégories : Strike, VIP, Weather, Scandal, Fire, Cartel, Airside (tarmac, avions, bagages, tour),
+//     Movie (clins d'œil à des films, noms inventés). Un choix peut lancer un mini-jeu (Minigame « find_kid » :
+//     retrouver l'enfant perdu dans la foule et cliquer dessus avant la fin du chrono).
 //     Annonces : 'crisis:open', 'crisis:resolved', 'feed', 'banner', 'sfx'. UE5 : UCrisisDirector.
 // =============================================================================
 CONFIG.crises = {
@@ -20,12 +22,12 @@ CONFIG.crises = {
 const Crises = {
   rows: CRISIS_ROWS, byName: Object.fromEntries(CRISIS_ROWS.map(r => [r.Name, r])),
   reset() {
-    Object.assign(this, { active: null, nextAt: CONFIG.crises.firstAfterSec, queue: [], last: {}, log: [], streak: 0, bestStreak: 0, handled: 0, failed: 0, id: 0, hold: false, elapsed: 0,
+    Object.assign(this, { active: null, hunt: null, nextAt: CONFIG.crises.firstAfterSec, queue: [], last: {}, log: [], streak: 0, bestStreak: 0, handled: 0, failed: 0, id: 0, hold: false, elapsed: 0,
       mods: { slow: {}, closed: {}, groundStopUntil: 0 } });
     const n = Story.name(); this.ceo = `${n.first} ${n.last}`;
   },
   /** Nom commun de la crise, pour les avis des passagers (« during the strike… »). */
-  noun(cat) { return { Strike: 'strike', VIP: 'celebrity circus', Weather: 'weather drama', Scandal: 'scandal', Fire: 'fire scare', Cartel: 'police operation', Airside: 'tarmac chaos' }[cat] ?? 'drama'; },
+  noun(cat) { return { Strike: 'strike', VIP: 'celebrity circus', Weather: 'weather drama', Scandal: 'scandal', Fire: 'fire scare', Cartel: 'police operation', Airside: 'tarmac chaos', Movie: 'movie-style drama' }[cat] ?? 'drama'; },
   get enabled() { const d = Scenario.def; return !!d && !d.StartEmpty && !CONFIG.crises.disabledModes.includes(d.Name) && !Scenario.ended; },
   // ---------------------------------------------------------------- effets en cours (lus par la simulation)
   /** Multiplicateur du temps de service d'un poste (grève, lane fermée…). */
@@ -38,6 +40,8 @@ const Crises = {
   update(dt) {
     if (!this.mods || !this.enabled || this.hold) return;
     this.elapsed += dt;
+    if (this.hunt) { this.hunt.left -= dt; const k = Sim.passengers.find(p => p.id === this.hunt.pid);
+      if (!k || k.dead || ['leaving', 'boarding'].includes(k.state) || this.hunt.left <= 0) this.endHunt(false); return; }
     const a = this.active;
     if (a) { a.left -= dt; if (a.left <= 0) this.resolve(this.defaultChoice(a), true); return; }
     const due = this.queue.findIndex(q => this.elapsed >= q.at);
@@ -63,6 +67,7 @@ const Crises = {
       if (kind === 'staff' && Staff.count(a) < n) return { ok: false, why: `needs ${n > 1 ? n + '× ' : 'a '}${CATALOG[a]?.Label ?? a}` };
       if (kind === 'item' && ![...Grid.items.values()].some(i => i.type === a)) return { ok: false, why: `needs a ${CATALOG[a]?.Label ?? a}` };
       if (kind === 'need' && !Grid.byNeed(a).length) return { ok: false, why: `needs a ${a} service` };
+      if (kind === 'boarded' && (Sim.stats?.boarded ?? 0) < (+a || 0)) return { ok: false, why: `after ${a} passengers` };
       if (kind === 'flights' && Sim.flights.filter(f => f.state === 'boarding').length < (+a || 1)) return { ok: false, why: 'needs a plane at a gate' };
     }
     return { ok: true, why: '' };
@@ -112,7 +117,27 @@ const Crises = {
   resolve(idx, auto) {
     const a = this.active, def = a.def, ch = def.Choices[idx]; this.active = null;
     if (ch.Cost > 0) Eco.spend('penalties', ch.Cost);
-    const p = this.chance(ch), win = p >= 1 || SimRNG.next() < p, out = win ? ch.Success : ch.Fail;
+    if (ch.Minigame === 'find_kid' && !auto && this.startHunt(a, idx)) return null;
+    const p = this.chance(ch), win = p >= 1 || SimRNG.next() < p;
+    return this.finish(a, idx, win, auto, p);
+  },
+  // ---------------------------------------------------------------- mini-jeu « retrouver l'enfant » (façon livre-jeu)
+  startHunt(a, idx) {
+    const pool = Sim.passengers.filter(p => p.inside && !p.dead && !['leaving', 'boarding', 'abducted'].includes(p.state));
+    if (!pool.length) return false;
+    const kid = spick(pool); kid.lostKid = true;
+    this.hunt = { a, idx, pid: kid.id, left: a.def.Choices[idx].MinigameSec || 30, total: a.def.Choices[idx].MinigameSec || 30 };
+    Bus.emit('crisis:hunt', this.hunt); Bus.emit('feed', '🎈', 'Find the lost kid: open the roof and look for the red balloon!', 'info', { crisis: true });
+    return true;
+  },
+  /** Commande du joueur : il a cliqué sur ce passager. Vrai si c'était l'enfant perdu. */
+  spot(p) { if (!this.hunt || p.id !== this.hunt.pid) return false; this.endHunt(true); return true; },
+  endHunt(found) {
+    const h = this.hunt; this.hunt = null; const k = Sim.passengers.find(p => p.id === h.pid); if (k) k.lostKid = false;
+    this.finish(h.a, h.idx, found, false, 0.5);
+  },
+  finish(a, idx, win, auto, p) {
+    const def = a.def, ch = def.Choices[idx], out = win ? ch.Success : ch.Fail;
     this.apply(out.Effects || {}, a.vars);
     let bonus = 0;
     if (out.Good) { this.handled++; this.streak++; this.bestStreak = Math.max(this.bestStreak, this.streak); if (this.streak >= 2) bonus = Eco.earn('bonuses', CONFIG.crises.streakBonus * (this.streak - 1)); }

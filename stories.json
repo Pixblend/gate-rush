@@ -864,6 +864,18 @@
     ]
   },
   {
+    "Name": "Thought_crisis_Movie",
+    "Kind": "Thought",
+    "Tag": "crisis_Movie",
+    "Icon": "🎬",
+    "Lines": [
+      "This is exactly like a film I saw once. It did not end well for the extras.",
+      "Am I an extra? I feel like an extra.",
+      "Somebody call the hero. There's always a hero.",
+      "I've seen this movie. Stay away from the vents."
+    ]
+  },
+  {
     "Name": "Review_topic_queue",
     "Kind": "Review",
     "Tag": "topic_queue",

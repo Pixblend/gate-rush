@@ -45,8 +45,17 @@ const StoryUI = {
   },
   // ---------------------------------------------------------------- carte de crise
   renderCard() {
-    const a = Crises.active, r = this.result, c = this.card; if (!c) return;
-    const show = !State.menu && (a || r); c.classList.toggle('open', !!show); if (!show) { this._sig = null; return; }
+    const a = Crises.active, r = this.result, c = this.card, h = Crises.hunt; if (!c) return;
+    const show = !State.menu && (a || r || h); c.classList.toggle('open', !!show); if (!show) { this._sig = null; return; }
+    if (h) {   // mini-jeu : retrouver l'enfant perdu
+      if (this._sig !== 'h' + h.pid) { this._sig = 'h' + h.pid; c.className = 'oc-card open live';
+        c.innerHTML = `<div class="cr-hd"><span class="cr-ic">🎈</span><div class="cr-ti"><div class="cr-cat">Movie · mini-game</div><div class="cr-tt">Where's the kid?</div></div><div class="cr-tm" id="cr-tm"></div></div>
+          <div class="cr-bar"><i id="cr-bar"></i></div><p class="cr-tx">Somewhere in the terminal, a kid with a <b>red balloon 🎈</b> is having the time of their life. Open the roof (<b>T</b>), find the balloon and <b>click the kid</b> before the timer runs out.</p>`; }
+      const tm = document.getElementById('cr-tm'), bar = document.getElementById('cr-bar');
+      if (tm) { tm.textContent = Math.ceil(h.left) + 's'; tm.classList.toggle('hot', h.left < 8); }
+      if (bar) bar.style.width = clamp(h.left / h.total * 100, 0, 100) + '%';
+      return;
+    }
     if (a) {
       const sig = 'a' + a.id + '|' + a.def.Choices.map(ch => Crises.allowed(ch).ok).join(',');
       if (sig !== this._sig) {
@@ -77,6 +86,7 @@ const StoryUI = {
   },
   // ---------------------------------------------------------------- fiche passager
   inspectPax(p) {
+    if (Crises.spot(p)) { SoundFX.chime(3); return; }   // mini-jeu : c'était l'enfant perdu !
     State.towerOpen = State.bagDropOpen = false;
     UI.inspItem = { pax: p, alive: true }; Build.select(null); UI.openMenu(null); UI._inspSig = null;
     UI.$('insp').classList.add('open'); this.renderPax(); SoundFX.pop(720);
