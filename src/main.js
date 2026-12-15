@@ -37,7 +37,6 @@ function frame(now) {
   const running = State.speed > 0 && !Sim.halted;
   const sdt = running ? dt * State.speed : 0;
   if (running) { Sim.update(sdt); Events.update(sdt); Scenario.update(sdt); WORLD.update(sdt); }
-  else Sim.planes.forEach(pl => Sim.updatePlane(pl, 0));
   Views.update(sdt);   // corps des agents → meshes, animations et bulles
   Events.updateView(dt, running); Environment.update(dt);   // pluie, éclairs, puis lumière jour / orage / nuit
   // Preserve visibility when the overview camera backs away from the island.

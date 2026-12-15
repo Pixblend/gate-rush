@@ -14,7 +14,7 @@ const Tower = {
   granted() { const n = this.onDuty(); Sim.atcNext = Sim.time + this.GAP[Math.min(3, n)]; const on = Staff.list.filter(s => s.type === 'staff_controller' && s.state === 'at_post'); if (on.length) spick(on).tasks++; },
   arrive(s) { s.seat = WORLD.towerSeats.find(t => !t.who) || null; if (s.seat) s.seat.who = s; s.state = 'walk_in'; s.path = [this.door(), this.liftPos()]; s.pathIdx = 0; },
   leave(s) { if (s.seat) s.seat.who = null; const L = WORLD.lift; if (L.rider === s) { L.rider = null; L.target = L.bottom; } L.queue = L.queue.filter(x => x !== s); },
-  tick(dt) { const L = WORLD.lift, dy = L.target - L.y; L.y += Math.sign(dy) * Math.min(Math.abs(dy), dt * 2.6); L.g.position.y = L.y; },   // ascenseur (temps de simulation)
+  tick(dt) { const L = WORLD.lift, dy = L.target - L.y; L.y += Math.sign(dy) * Math.min(Math.abs(dy), dt * 2.6); },   // ascenseur (temps de simulation) ; la cabine suit dans render/views.js
   update(s, dt) {
     const m = s.body, L = WORLD.lift, sp = CONFIG.staff.walkSpeed;
     switch (s.state) {

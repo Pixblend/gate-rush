@@ -12,7 +12,7 @@ class SimulationEngine {
     this.seed = SimRNG.seed(SimRNG.fixed ?? Math.random() * 2 ** 32);   // nouvelle partie = nouvelle graine (non sauvegardée en v1)
     this.passengers.forEach(p => this.disposePassenger(p)); this.passengers = [];
     this.cars.forEach(c => Bus.emit('agent:despawn', 'car', c)); this.cars = [];
-    this.planes.forEach(pl => { scene.remove(pl.mesh); UI.bubbles.release(pl.bubble); }); this.planes = []; this.flights = [];
+    this.planes.forEach(pl => Bus.emit('agent:despawn', 'plane', pl)); this.planes = []; this.flights = [];
     this.atcNext = 0; Traffic.reset(); Traffic.build(this.gates, { ...WORLD.ground, RW_ARR: WORLD.RW_ARR, RW_DEP: WORLD.RW_DEP, pushbackZ: CONFIG.gates.pushbackZ }); this.trafficT = 0;
     this.gates.forEach(g => g.flight = null);
     for (const it of Grid.items.values()) { const m = Build.meshes.get(it.id); if (m) Build.furnitureRoot.remove(m); }

@@ -31,7 +31,7 @@ class SimFlights {
         if (!f.delay && this.sc.DelayPenaltyScale > 0) Bus.emit('feed', '⚠️', `Flight ${f.code} is delayed!`, 'bad');
         f.delay += dt;
         f.penaltyAcc += CONFIG.economy.delayPenaltyPerGameMin * CONFIG.time.gameMinPerSimSec * dt * this.sc.DelayPenaltyScale;
-        if (f.penaltyAcc >= 25) { Eco.spend('penalties', f.penaltyAcc, f.plane.mesh.position, 'delay'); f.penaltyAcc = 0; }
+        if (f.penaltyAcc >= 25) { Eco.spend('penalties', f.penaltyAcc, this.planePos(f.plane), 'delay'); f.penaltyAcc = 0; }
       }
       if (f.blocked) continue;
       if (f.plane.phase === 'parked') this.groundService(f, dt);
@@ -80,10 +80,10 @@ class SimFlights {
       if (p.state === 'abducted') { f.pax.delete(p); p.flight = null; return; }
       this.sendLeaving(p, '😡'); p.sat = Math.min(p.sat, 15); this.recordSat(p.sat);
     });
-    if (missed.length) { Eco.spend('penalties', missed.length * CONFIG.economy.missedPaxPenalty, f.plane.mesh.position, 'missed'); Combo.break(`${missed.length} missed passenger(s)`); }
+    if (missed.length) { Eco.spend('penalties', missed.length * CONFIG.economy.missedPaxPenalty, this.planePos(f.plane), 'missed'); Combo.break(`${missed.length} missed passenger(s)`); }
     const lostBags = Math.ceil(f.bags - f.bagsLoaded - 0.001);
     if (lostBags > 0) { this.stats.bagsLost = (this.stats.bagsLost || 0) + lostBags; Eco.spend('penalties', lostBags * 30); Bus.emit('feed', '🧳', `${f.code} left ${lostBags} bag(s) behind (-${fmt$(lostBags * 30)})`, 'bad'); }
-    const pos = f.plane.mesh.position;
+    const pos = this.planePos(f.plane);
     const fee = Eco.earn('flights', f.airline ? f.airline.a.Fee * (Staff.hasManager() ? CONFIG.manager.feeMult : 1) : CONFIG.economy.landingFee);
     if (f.airline) f.airline.revenue = (f.airline.revenue || 0) + fee;
     const late = this.time > f.deadline + CONFIG.contracts.lateGraceSec;   // tolérance de quelques secondes
@@ -100,15 +100,14 @@ class SimFlights {
   // ---------------------------------------------------------------- planes
   spawnPlane(f, atGate) {
     const livery = f.type === 'diverted' ? 0x64748b : f.airline ? f.airline.a.Color : spick([0x38bdf8, 0xf43f5e, 0xfacc15, 0xa855f7, 0x10b981, 0xf97316]);
-    const mesh = makeAirplane(livery, f.type === 'express'); scene.add(mesh);
     const i = f.gate.idx, agent = Traffic.register('plane', f.code, f.type === 'diverted' ? 30 : 20);
-    // état cinématique pur (x,y,z,yaw…) → le mesh n'est qu'une projection (syncPlane)
-    const pl = { mesh, flight: f, phase: atGate ? 'parked' : 'holding', t: 0, speed: 0, agent, s: { x: -78, y: 12, z: WORLD.RW_ARR, yaw: 0, rz: 0, rx: 0 },
-      bubble: UI.bubbles.acquire('plane'), dead: false, hold: srand(0, 6) };
+    // état cinématique pur (x,y,z,yaw…) → le mesh n'est qu'une vue (render/views.js)
+    const pl = { livery, flight: f, phase: atGate ? 'parked' : 'holding', t: 0, speed: 0, agent, s: { x: -78, y: 12, z: WORLD.RW_ARR, yaw: 0, rz: 0, rx: 0 },
+      dead: false, hold: srand(0, 6) };
     if (atGate) { Object.assign(pl.s, { x: f.gate.x, y: 0.25, z: f.gate.standZ, yaw: -Math.PI / 2 }); Traffic.acquire(agent, [`STAND${i}`]); Traffic.agents.get(agent).parked = true; }
-    this.syncPlane(pl); this.planes.push(pl); return pl;
+    this.planes.push(pl); Bus.emit('agent:spawn', 'plane', pl); return pl;
   }
-  syncPlane(pl) { const m = pl.mesh, s = pl.s; m.position.set(s.x, s.y, s.z); m.rotation.set(s.rx, s.yaw, s.rz); }
+  planePos(pl) { return V3(pl.s.x, pl.s.y, pl.s.z); }
   /** Pas cinématique vers (tx,tz) sur l'état pur ; true à l'arrivée */
   stepTo(st, tx, tz, speed, dt, reverse = false, turn = 5) {
     const dx = tx - st.x, dz = tz - st.z, d = Math.hypot(dx, dz), step = speed * dt;
@@ -116,11 +115,11 @@ class SimFlights {
     if (d <= step) { st.x = tx; st.z = tz; return true; }
     st.x += dx / d * step; st.z += dz / d * step; return false;
   }
-  moveVehicle(mesh, tx, tz, speed, dt, reverse = false, turn = 5) {
-    const dx = tx - mesh.position.x, dz = tz - mesh.position.z, d = Math.hypot(dx, dz), step = speed * dt;
-    if (d > 0.01) mesh.rotation.y = lerpAngle(mesh.rotation.y, yawVeh(dx, dz) + (reverse ? Math.PI : 0), Math.min(1, dt * turn));
-    if (d <= step) { mesh.position.x = tx; mesh.position.z = tz; return true; }
-    mesh.position.x += dx / d * step; mesh.position.z += dz / d * step; return false;
+  moveVehicle(body, tx, tz, speed, dt, reverse = false, turn = 5) {   // même pas, sur le corps d'un véhicule (voitures)
+    const dx = tx - body.position.x, dz = tz - body.position.z, d = Math.hypot(dx, dz), step = speed * dt;
+    if (d > 0.01) body.rotation.y = lerpAngle(body.rotation.y, yawVeh(dx, dz) + (reverse ? Math.PI : 0), Math.min(1, dt * turn));
+    if (d <= step) { body.position.x = tx; body.position.z = tz; return true; }
+    body.position.x += dx / d * step; body.position.z += dz / d * step; return false;
   }
   /**
    * Avions : chaque segment du graphe airside exige des ressources réservées en tout-ou-rien.
@@ -186,30 +185,14 @@ class SimFlights {
         if (st.x > g.x + 14) { st.y += pl.speed * 0.22 * dt; st.rz = Math.min(0.22, st.rz + dt * 0.25); st.rx = Math.sin(pl.t * 8) * 0.1 * storm; }
         Traffic.zones(-44, st.x - 7).forEach(r => Traffic.release(A, r));
         if (st.x > 34) { Traffic.release(A, 'RWY_DEP'); Traffic.zones(-44, 40).forEach(r => Traffic.release(A, r)); }
-        if (st.x > 85) { pl.dead = true; f.state = 'gone'; scene.remove(pl.mesh); UI.bubbles.release(pl.bubble); Traffic.unregister(A); }
+        if (st.x > 85) { pl.dead = true; f.state = 'gone'; Bus.emit('agent:despawn', 'plane', pl); Traffic.unregister(A); }
         break;
       case 'go_around':   // résolution anti-deadlock : remise des gaz puis retour en circuit d'attente
         st.x += 14 * dt; st.y = Math.min(12, st.y + 4 * dt); st.rz = 0.1;
         if (st.y >= 12) { pl.phase = 'holding'; st.rz = 0; }
         break;
     }
-    if (!pl.dead) { this.syncPlane(pl); Traffic.report(A, st.x, st.z, ['approach', 'rollout', 'taxi_in', 'pushback', 'taxi_out', 'lineup', 'takeoff', 'go_around', 'holding'].includes(pl.phase) && !(pl.phase === 'rollout' && st.x >= g.x)); }
-    const m = pl.mesh;
-    // Bulle avion
-    if (!pl.dead) {
-      let html = '', cls = 'plane';
-      const icon = f.type === 'express' ? '⚡' : f.type === 'diverted' ? '⛈️' : '✈️';
-      if (pl.phase === 'holding') html = `🔄 ${f.code} holding — runway busy`;
-      else if (pl.phase === 'rollout' && pl.s.x >= g.x) { html = `✋ ${f.code} waiting to cross`; cls += ' warn'; }
-      else if (pl.phase === 'approach' || pl.phase === 'rollout' || pl.phase === 'taxi_in') html = `🛬 ${f.code} → G${g.idx + 1}`;
-      else if (pl.phase === 'pushback_wait') html = `⏸ ${f.code} awaiting pushback clearance`;
-      else if (pl.phase === 'parked') {
-        if (f.blocked) { html = `🛸 Gate blocked!`; cls += ' warn'; }
-        else if (f.state === 'boarding' && this.time > f.deadline) { html = `⚠️ Delayed +${Math.ceil(this.time - f.deadline)}s · ${f.boarded}/${f.paxTarget}`; cls += ' warn'; }
-        else if (f.state === 'boarding') { const w = this.groundWaiting(f); html = `${icon} ${f.code} · 🧑 ${f.boarded}/${f.paxTarget} · ⏱ ${Math.max(0, Math.ceil(f.deadline - this.time))}s${w ? ` · ⏳ ${w}` : ''}`; if (f.type === 'express') cls += ' express'; }
-      } else if (pl.phase === 'pushback' || pl.phase === 'taxi_out') html = `🛫 ${f.code}`;
-      UI.bubbles.place(pl.bubble, m.position, 6.6, html, !!html && (cls.includes('warn') || pl.phase !== 'parked' || camera.position.distanceTo(m.position) < 19), cls);
-    }
+    if (!pl.dead) { Traffic.report(A, st.x, st.z, ['approach', 'rollout', 'taxi_in', 'pushback', 'taxi_out', 'lineup', 'takeoff', 'go_around', 'holding'].includes(pl.phase) && !(pl.phase === 'rollout' && st.x >= g.x)); }
   }
   unloadDiverted(f) {
     f.deadline = this.time + CONFIG.flights.divertedWindowSec;
