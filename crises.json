@@ -1,0 +1,2131 @@
+[
+  {
+    "Name": "strike_checkin",
+    "Category": "Strike",
+    "Icon": "✊",
+    "Title": "Check-in staff walk out",
+    "Text": "The check-in team has downed boarding passes. They want a 15% raise and a chair that doesn't squeak.",
+    "Weight": 1.2,
+    "When": "staff:staff_checkin:1",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Give them the raise",
+        "Hint": "+15% check-in wages · morale way up",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The team cheers, sits back down and squeaks happily on the old chairs.",
+          "Headline": "CHECK-IN STAFF WIN PAY RISE, RETURN TO DESKS",
+          "Good": true,
+          "Effects": {
+            "Wage": 0.15,
+            "WageStaff": "staff_checkin",
+            "Morale": 30,
+            "MoraleStaff": "staff_checkin"
+          }
+        },
+        "Fail": {
+          "Text": "The team cheers, sits back down and squeaks happily on the old chairs.",
+          "Headline": "CHECK-IN STAFF WIN PAY RISE, RETURN TO DESKS",
+          "Good": true,
+          "Effects": {
+            "Wage": 0.15,
+            "WageStaff": "staff_checkin",
+            "Morale": 30,
+            "MoraleStaff": "staff_checkin"
+          }
+        }
+      },
+      {
+        "Label": "Negotiate",
+        "Hint": "55% chance · a manager helps a lot",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.55,
+        "ChanceBonusStaff": "staff_manager",
+        "ChanceBonus": 0.3,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "A deal is struck over coffee: new chairs, same pay. Everyone pretends this was the plan.",
+          "Headline": "CHAIRS FOR PEACE: CHECK-IN DEAL AGREED",
+          "Good": true,
+          "Effects": {
+            "Money": -300,
+            "Morale": 15,
+            "MoraleStaff": "staff_checkin"
+          }
+        },
+        "Fail": {
+          "Text": "Talks collapse when someone mentions 'the budget'. The desks crawl along for a while.",
+          "Headline": "TALKS FAIL: CHECK-IN GOES SLOW",
+          "Good": false,
+          "Effects": {
+            "SlowNeed": "checkin",
+            "SlowMult": 3.0,
+            "SlowSec": 50,
+            "Morale": -15,
+            "MoraleStaff": "staff_checkin"
+          }
+        }
+      },
+      {
+        "Label": "Ride it out",
+        "Hint": "Check-in at a crawl for a while",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The desks open at the pace of a sleepy snail. Passengers learn patience. And some new words.",
+          "Headline": "CHECK-IN STRIKE DRAGS ON",
+          "Good": false,
+          "Effects": {
+            "SlowNeed": "checkin",
+            "SlowMult": 3.5,
+            "SlowSec": 60,
+            "Morale": -20,
+            "MoraleStaff": "staff_checkin",
+            "Rep": -4
+          }
+        },
+        "Fail": {
+          "Text": "The desks open at the pace of a sleepy snail. Passengers learn patience. And some new words.",
+          "Headline": "CHECK-IN STRIKE DRAGS ON",
+          "Good": false,
+          "Effects": {
+            "SlowNeed": "checkin",
+            "SlowMult": 3.5,
+            "SlowSec": 60,
+            "Morale": -20,
+            "MoraleStaff": "staff_checkin",
+            "Rep": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "strike_security",
+    "Category": "Strike",
+    "Icon": "🤒",
+    "Title": "Security catches the 'blue flu'",
+    "Text": "Half the security team has called in sick on the same morning. Coincidentally, it's the morning of the big football match.",
+    "Weight": 1.0,
+    "When": "staff:staff_security:1",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Pay overtime to whoever's left",
+        "Hint": "Costs cash · lanes keep moving",
+        "Cost": 600,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Overtime works wonders. The healthy officers are suddenly very healthy indeed.",
+          "Headline": "OVERTIME KEEPS SECURITY RUNNING",
+          "Good": true,
+          "Effects": {
+            "Morale": 10,
+            "MoraleStaff": "staff_security"
+          }
+        },
+        "Fail": {
+          "Text": "Overtime works wonders. The healthy officers are suddenly very healthy indeed.",
+          "Headline": "OVERTIME KEEPS SECURITY RUNNING",
+          "Good": true,
+          "Effects": {
+            "Morale": 10,
+            "MoraleStaff": "staff_security"
+          }
+        }
+      },
+      {
+        "Label": "Close a lane and hope",
+        "Hint": "Security slows down for a while",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The queue for security now has its own postcode. The match was a draw.",
+          "Headline": "SECURITY QUEUES SNAKE THROUGH TERMINAL",
+          "Good": false,
+          "Effects": {
+            "SlowNeed": "security",
+            "SlowMult": 2.5,
+            "SlowSec": 55,
+            "Rep": -3
+          }
+        },
+        "Fail": {
+          "Text": "The queue for security now has its own postcode. The match was a draw.",
+          "Headline": "SECURITY QUEUES SNAKE THROUGH TERMINAL",
+          "Good": false,
+          "Effects": {
+            "SlowNeed": "security",
+            "SlowMult": 2.5,
+            "SlowSec": 55,
+            "Rep": -3
+          }
+        }
+      },
+      {
+        "Label": "Send a get-well-soon card",
+        "Hint": "Cheap · 35% chance they come back",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.35,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The card has a kitten on it. Everyone is back within the hour, slightly embarrassed.",
+          "Headline": "KITTEN CARD CURES SECURITY STAFF",
+          "Good": true,
+          "Effects": {
+            "Money": -20,
+            "Morale": 20,
+            "MoraleStaff": "staff_security"
+          }
+        },
+        "Fail": {
+          "Text": "The card is read aloud at the match. It gets a laugh. Nobody comes back.",
+          "Headline": "CARD FAILS: SECURITY STILL SHORT",
+          "Good": false,
+          "Effects": {
+            "SlowNeed": "security",
+            "SlowMult": 2.8,
+            "SlowSec": 60,
+            "Rep": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "strike_atc",
+    "Category": "Strike",
+    "Icon": "🎧",
+    "Title": "Controllers start a 'work-to-rule'",
+    "Text": "The air traffic controllers are following every rule exactly. There are a LOT of rules.",
+    "Weight": 1.0,
+    "When": "staff:staff_controller:1",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Bring them pastries",
+        "Hint": "$200 · 70% chance it works",
+        "Cost": 200,
+        "Requires": "",
+        "Chance": 0.7,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The way to a controller's heart is through a pain au chocolat. Normal service resumes.",
+          "Headline": "PASTRY DIPLOMACY CLEARS THE SKIES",
+          "Good": true,
+          "Effects": {
+            "Morale": 20,
+            "MoraleStaff": "staff_controller"
+          }
+        },
+        "Fail": {
+          "Text": "They eat the pastries. They keep the rules. No new flights for a while.",
+          "Headline": "CONTROLLERS EAT PASTRIES, KEEP RULES",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 35,
+            "Rel": -3
+          }
+        }
+      },
+      {
+        "Label": "Promise a new coffee machine",
+        "Hint": "+5% wages for controllers",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "A coffee machine with nine settings is ordered. The skies reopen with a joyful beep.",
+          "Headline": "COFFEE MACHINE ENDS CONTROLLER DISPUTE",
+          "Good": true,
+          "Effects": {
+            "Wage": 0.05,
+            "WageStaff": "staff_controller",
+            "Morale": 15,
+            "MoraleStaff": "staff_controller"
+          }
+        },
+        "Fail": {
+          "Text": "A coffee machine with nine settings is ordered. The skies reopen with a joyful beep.",
+          "Headline": "COFFEE MACHINE ENDS CONTROLLER DISPUTE",
+          "Good": true,
+          "Effects": {
+            "Wage": 0.05,
+            "WageStaff": "staff_controller",
+            "Morale": 15,
+            "MoraleStaff": "staff_controller"
+          }
+        }
+      },
+      {
+        "Label": "Let them follow the rules",
+        "Hint": "No new flights for a while",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Every clearance takes forever. Airlines grumble loudly on the radio.",
+          "Headline": "RULES ARE RULES: SKIES GO QUIET",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 45,
+            "Rel": -4
+          }
+        },
+        "Fail": {
+          "Text": "Every clearance takes forever. Airlines grumble loudly on the radio.",
+          "Headline": "RULES ARE RULES: SKIES GO QUIET",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 45,
+            "Rel": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "vip_popstar",
+    "Category": "VIP",
+    "Icon": "🎤",
+    "Title": "Pop star Jet Lagga is flying out!",
+    "Text": "Global pop sensation Jet Lagga is departing from Gate Rush today. Four hundred fans are already singing in the car park.",
+    "Weight": 1.0,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 45,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 1,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Roll out the red carpet",
+        "Hint": "$500 · the press will love it",
+        "Cost": 500,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Jet Lagga waves, signs a croissant and boards. The fans go home happy and slightly hoarse.",
+          "Headline": "JET LAGGA SIGNS CROISSANT, FANS WEEP",
+          "Good": true,
+          "Effects": {
+            "Rep": 6,
+            "Sat": 8,
+            "VipFlight": 1
+          }
+        },
+        "Fail": {
+          "Text": "Jet Lagga waves, signs a croissant and boards. The fans go home happy and slightly hoarse.",
+          "Headline": "JET LAGGA SIGNS CROISSANT, FANS WEEP",
+          "Good": true,
+          "Effects": {
+            "Rep": 6,
+            "Sat": 8,
+            "VipFlight": 1
+          }
+        }
+      },
+      {
+        "Label": "Sneak her out via the service road",
+        "Hint": "60% chance nobody notices",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.6,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Disguised as a baggage tug, the star slips away unseen. A true artist.",
+          "Headline": "STAR ESCAPES IN BAGGAGE TUG DISGUISE",
+          "Good": true,
+          "Effects": {
+            "Sat": 3
+          }
+        },
+        "Fail": {
+          "Text": "A fan spots the sequined baggage tug. Stampede! Mostly singing, some shoving.",
+          "Headline": "FAN STAMPEDE AS STAR SPOTTED",
+          "Good": false,
+          "Effects": {
+            "Panic": 8,
+            "Sat": -10,
+            "Rep": -4
+          }
+        }
+      },
+      {
+        "Label": "Sell selfie tickets",
+        "Hint": "+$900 · fans and press may sour",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Selfies at $10 each. The queue reaches the sea. The money is very real.",
+          "Headline": "AIRPORT CASHES IN ON SELFIE QUEUE",
+          "Good": false,
+          "Effects": {
+            "Money": 900,
+            "Sat": -6,
+            "Rep": -3,
+            "SlowNeed": "security",
+            "SlowMult": 1.6,
+            "SlowSec": 30
+          }
+        },
+        "Fail": {
+          "Text": "Selfies at $10 each. The queue reaches the sea. The money is very real.",
+          "Headline": "AIRPORT CASHES IN ON SELFIE QUEUE",
+          "Good": false,
+          "Effects": {
+            "Money": 900,
+            "Sat": -6,
+            "Rep": -3,
+            "SlowNeed": "security",
+            "SlowMult": 1.6,
+            "SlowSec": 30
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "vip_royal",
+    "Category": "VIP",
+    "Icon": "👑",
+    "Title": "A minor royal wants the whole lounge",
+    "Text": "The Duke of Somewhere-Small has arrived and would like the VIP lounge emptied, aired and re-cushioned. Now, please.",
+    "Weight": 0.9,
+    "When": "item:viplounge",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 1,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Clear the lounge for him",
+        "Hint": "Premium airlines like it · other VIPs don't",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The Duke is delighted and tells everyone at the palace. Azure Wings sends a thank-you basket.",
+          "Headline": "DUKE DELIGHTED BY ROYAL TREATMENT",
+          "Good": true,
+          "Effects": {
+            "Rel": 6,
+            "RelAirline": "azure",
+            "Sat": -6,
+            "Money": 400
+          }
+        },
+        "Fail": {
+          "Text": "The Duke is delighted and tells everyone at the palace. Azure Wings sends a thank-you basket.",
+          "Headline": "DUKE DELIGHTED BY ROYAL TREATMENT",
+          "Good": true,
+          "Effects": {
+            "Rel": 6,
+            "RelAirline": "azure",
+            "Sat": -6,
+            "Money": 400
+          }
+        }
+      },
+      {
+        "Label": "Politely refuse",
+        "Hint": "50% chance he takes it well",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.5,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The Duke respects the firmness. He asks if you've ever considered politics.",
+          "Headline": "AIRPORT SAYS NO TO DUKE; DUKE IMPRESSED",
+          "Good": true,
+          "Effects": {
+            "Rep": 4
+          }
+        },
+        "Fail": {
+          "Text": "Diplomatic incident! The Duke writes a very long letter to everyone.",
+          "Headline": "DIPLOMATIC STORM OVER LOUNGE SNUB",
+          "Good": false,
+          "Effects": {
+            "Rel": -8,
+            "Rep": -5
+          }
+        }
+      },
+      {
+        "Label": "Offer the janitor's closet, with a plant",
+        "Hint": "Bold. 30% chance he finds it 'rustic'",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.3,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "'How charmingly rustic!' The Duke sits among the mops for an hour and calls it the best lounge in Europe.",
+          "Headline": "DUKE CALLS MOP CLOSET 'MOST RUSTIC LOUNGE IN EUROPE'",
+          "Good": true,
+          "Effects": {
+            "Rep": 8,
+            "Money": 800
+          }
+        },
+        "Fail": {
+          "Text": "The Duke is not amused. Neither is the mop.",
+          "Headline": "DUKE FURIOUS OVER MOP CLOSET 'INSULT'",
+          "Good": false,
+          "Effects": {
+            "Rel": -10,
+            "Rep": -6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "vip_inspector",
+    "Category": "VIP",
+    "Icon": "🕵️",
+    "Title": "An undercover inspector is in the terminal",
+    "Text": "Word is that the Aviation Quality Board has sent an inspector in disguise. Everyone is suspiciously polite to a man in a fake moustache.",
+    "Weight": 1.0,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 0,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Act natural",
+        "Hint": "Chance = your satisfaction",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": true,
+        "Success": {
+          "Text": "The inspector ticks every box and leaves a gold star sticker on the info desk.",
+          "Headline": "SURPRISE INSPECTION: GATE RUSH GETS GOLD STAR",
+          "Good": true,
+          "Effects": {
+            "Money": 1200,
+            "Rep": 6
+          }
+        },
+        "Fail": {
+          "Text": "The inspector frowns at a queue and writes 'hmm' in red ink. A fine follows.",
+          "Headline": "INSPECTOR FINDS FAULT, FINES AIRPORT",
+          "Good": false,
+          "Effects": {
+            "Money": -900,
+            "Rep": -4
+          }
+        }
+      },
+      {
+        "Label": "Free croissants for everyone",
+        "Hint": "$400 · boosts the mood first",
+        "Cost": 400,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Hard to frown with a croissant in your mouth. The report is glowing and slightly buttery.",
+          "Headline": "BUTTERY REPORT FOR ISLAND AIRPORT",
+          "Good": true,
+          "Effects": {
+            "Sat": 12,
+            "Money": 600,
+            "Rep": 4
+          }
+        },
+        "Fail": {
+          "Text": "Hard to frown with a croissant in your mouth. The report is glowing and slightly buttery.",
+          "Headline": "BUTTERY REPORT FOR ISLAND AIRPORT",
+          "Good": true,
+          "Effects": {
+            "Sat": 12,
+            "Money": 600,
+            "Rep": 4
+          }
+        }
+      },
+      {
+        "Label": "Slip him an envelope",
+        "Hint": "Quick pass… but secrets have a way of coming out",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The inspector pockets the envelope and the report says 'excellent'. Nobody saw anything. Probably.",
+          "Headline": "",
+          "Good": true,
+          "Effects": {
+            "Money": -500,
+            "FollowUp": "scandal_bribe",
+            "FollowUpInSec": 90,
+            "FollowUpChance": 0.7
+          }
+        },
+        "Fail": {
+          "Text": "The inspector pockets the envelope and the report says 'excellent'. Nobody saw anything. Probably.",
+          "Headline": "",
+          "Good": true,
+          "Effects": {
+            "Money": -500,
+            "FollowUp": "scandal_bribe",
+            "FollowUpInSec": 90,
+            "FollowUpChance": 0.7
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "wx_tornado",
+    "Category": "Weather",
+    "Icon": "🌪️",
+    "Title": "Tornado on the radar!",
+    "Text": "A small but very determined tornado is spinning towards the island. The windsock has given up.",
+    "Weight": 0.9,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 1,
+    "ModeWeights": {
+      "storm": 3
+    },
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Shelter everyone in the hall",
+        "Hint": "Safe · no flights for a while, costs a bit",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Everyone huddles in the terminal with free tea. The tornado passes, looking for something else to do.",
+          "Headline": "TORNADO PASSES; TEA SAVES THE DAY",
+          "Good": true,
+          "Effects": {
+            "GroundStopSec": 35,
+            "Money": -300,
+            "Sat": 4,
+            "Rep": 4
+          }
+        },
+        "Fail": {
+          "Text": "Everyone huddles in the terminal with free tea. The tornado passes, looking for something else to do.",
+          "Headline": "TORNADO PASSES; TEA SAVES THE DAY",
+          "Good": true,
+          "Effects": {
+            "GroundStopSec": 35,
+            "Money": -300,
+            "Sat": 4,
+            "Rep": 4
+          }
+        }
+      },
+      {
+        "Label": "Keep the flights going",
+        "Hint": "Risky · 45% chance it works",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.45,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The pilots thread the needle between gusts. Applause on every plane.",
+          "Headline": "PILOTS DANCE PAST TORNADO",
+          "Good": true,
+          "Effects": {
+            "Money": 800,
+            "Rep": 3
+          }
+        },
+        "Fail": {
+          "Text": "A gust flips a baggage cart into the car park. Repairs and panic follow.",
+          "Headline": "TORNADO CHAOS: CARTS FLY, NERVES FRAY",
+          "Good": false,
+          "Effects": {
+            "Money": -2500,
+            "Panic": -1,
+            "GroundStopSec": 30,
+            "Rep": -6,
+            "BreakCombo": true
+          }
+        }
+      },
+      {
+        "Label": "Tie down the planes with ground crew",
+        "Hint": "Needs 2 baggage handlers · morale dips",
+        "Cost": 0,
+        "Requires": "staff:staff_baggage:2",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The ground crew lashes everything down with heroic knots. Not a single bolt is lost.",
+          "Headline": "GROUND CREW'S KNOTS BEAT TORNADO",
+          "Good": true,
+          "Effects": {
+            "GroundStopSec": 15,
+            "Morale": -10,
+            "Rep": 5
+          }
+        },
+        "Fail": {
+          "Text": "The ground crew lashes everything down with heroic knots. Not a single bolt is lost.",
+          "Headline": "GROUND CREW'S KNOTS BEAT TORNADO",
+          "Good": true,
+          "Effects": {
+            "GroundStopSec": 15,
+            "Morale": -10,
+            "Rep": 5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "wx_earthquake",
+    "Category": "Weather",
+    "Icon": "🫨",
+    "Title": "Earthquake! (A small one.)",
+    "Text": "The terminal has just done a little shimmy. Cups rattle, a pot plant falls over and the whole airport says 'oh!'.",
+    "Weight": 0.8,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 0,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {
+      "Panic": 6
+    },
+    "Choices": [
+      {
+        "Label": "Evacuate and inspect",
+        "Hint": "Safe · no flights and a slow terminal for a while",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Engineers tap every wall and declare it 'very solid, actually'. Everyone shuffles back in.",
+          "Headline": "QUAKE: TERMINAL 'VERY SOLID, ACTUALLY'",
+          "Good": true,
+          "Effects": {
+            "GroundStopSec": 30,
+            "SlowNeed": "security",
+            "SlowMult": 2.0,
+            "SlowSec": 30,
+            "Rep": 4,
+            "Sat": -4
+          }
+        },
+        "Fail": {
+          "Text": "Engineers tap every wall and declare it 'very solid, actually'. Everyone shuffles back in.",
+          "Headline": "QUAKE: TERMINAL 'VERY SOLID, ACTUALLY'",
+          "Good": true,
+          "Effects": {
+            "GroundStopSec": 30,
+            "SlowNeed": "security",
+            "SlowMult": 2.0,
+            "SlowSec": 30,
+            "Rep": 4,
+            "Sat": -4
+          }
+        }
+      },
+      {
+        "Label": "Have the mechanics check it",
+        "Hint": "Needs a mechanic · quick and calm",
+        "Cost": 0,
+        "Requires": "staff:staff_mechanic:1",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The mechanic hits a pillar with a spanner and nods. That's apparently all it takes.",
+          "Headline": "SPANNER TEST: TERMINAL PASSES",
+          "Good": true,
+          "Effects": {
+            "GroundStopSec": 10,
+            "Rep": 3
+          }
+        },
+        "Fail": {
+          "Text": "The mechanic hits a pillar with a spanner and nods. That's apparently all it takes.",
+          "Headline": "SPANNER TEST: TERMINAL PASSES",
+          "Good": true,
+          "Effects": {
+            "GroundStopSec": 10,
+            "Rep": 3
+          }
+        }
+      },
+      {
+        "Label": "Keep calm, free coffee for all",
+        "Hint": "$300 · 70% chance people stay calm",
+        "Cost": 300,
+        "Requires": "",
+        "Chance": 0.7,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Calm voices and hot coffee. The quake becomes 'that funny wobble' in everyone's holiday story.",
+          "Headline": "COFFEE CALMS QUAKE JITTERS",
+          "Good": true,
+          "Effects": {
+            "Sat": 6,
+            "Rep": 2
+          }
+        },
+        "Fail": {
+          "Text": "An aftershock rattles the coffee cups. People run. Some still holding coffee.",
+          "Headline": "AFTERSHOCK SENDS CROWD RUNNING",
+          "Good": false,
+          "Effects": {
+            "Panic": -1,
+            "Sat": -10,
+            "Rep": -5,
+            "BreakCombo": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "wx_fog",
+    "Category": "Weather",
+    "Icon": "🌫️",
+    "Title": "Pea-soup fog rolls in",
+    "Text": "The fog is so thick that the control tower can't see the runway. The runway can't see the control tower either.",
+    "Weight": 0.8,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 0,
+    "ModeWeights": {
+      "storm": 2
+    },
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Hold all departures",
+        "Hint": "No new flights for a while",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Everyone waits. The fog lifts, revealing a very patient airport.",
+          "Headline": "FOG LIFTS ON PATIENT AIRPORT",
+          "Good": true,
+          "Effects": {
+            "GroundStopSec": 40,
+            "Rel": -2
+          }
+        },
+        "Fail": {
+          "Text": "Everyone waits. The fog lifts, revealing a very patient airport.",
+          "Headline": "FOG LIFTS ON PATIENT AIRPORT",
+          "Good": true,
+          "Effects": {
+            "GroundStopSec": 40,
+            "Rel": -2
+          }
+        }
+      },
+      {
+        "Label": "Rent a fog-dispersal fan",
+        "Hint": "$700 · works 65% of the time",
+        "Cost": 700,
+        "Requires": "",
+        "Chance": 0.65,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "A giant fan the size of a house blows the fog to the next island. They are not thrilled.",
+          "Headline": "GIANT FAN BLOWS FOG AWAY",
+          "Good": true,
+          "Effects": {
+            "Rep": 3
+          }
+        },
+        "Fail": {
+          "Text": "The fan only makes the fog swirl dramatically. Very cinematic. No flights.",
+          "Headline": "FAN FLOPS, FOG STAYS",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 40
+          }
+        }
+      },
+      {
+        "Label": "Let skilled pilots decide",
+        "Hint": "Two controllers make it safe",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.35,
+        "ChanceBonusStaff": "staff_controller",
+        "ChanceBonus": 0.3,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "With two controllers on the radio, the planes feel their way through the soup. Smooth as anything.",
+          "Headline": "CONTROLLERS GUIDE PLANES THROUGH FOG",
+          "Good": true,
+          "Effects": {
+            "Rep": 4
+          }
+        },
+        "Fail": {
+          "Text": "Planes circle for ages. Airlines grumble. One pilot reports seeing 'a ghost'. It was a seagull.",
+          "Headline": "PLANES CIRCLE IN FOG FOR HOURS",
+          "Good": false,
+          "Effects": {
+            "GroundStopSec": 25,
+            "Rel": -5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "wx_heatwave",
+    "Category": "Weather",
+    "Icon": "🥵",
+    "Title": "Heatwave: the air-con gives up",
+    "Text": "It's 38°C outside and the air conditioning has made a noise like a sad cow and stopped. The chocolate in duty-free is getting ideas.",
+    "Weight": 0.8,
+    "When": "",
+    "TimeOfDay": "day",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {
+      "storm": 0
+    },
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Free ice lollies",
+        "Hint": "$350 · everyone cools down",
+        "Cost": 350,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Ice lollies for all! The terminal turns into a very sticky, very happy place.",
+          "Headline": "ICE LOLLIES SAVE SWELTERING TERMINAL",
+          "Good": true,
+          "Effects": {
+            "Sat": 10,
+            "Rep": 3
+          }
+        },
+        "Fail": {
+          "Text": "Ice lollies for all! The terminal turns into a very sticky, very happy place.",
+          "Headline": "ICE LOLLIES SAVE SWELTERING TERMINAL",
+          "Good": true,
+          "Effects": {
+            "Sat": 10,
+            "Rep": 3
+          }
+        }
+      },
+      {
+        "Label": "Emergency repair",
+        "Hint": "$800 · 75% chance it's fixed fast",
+        "Cost": 800,
+        "Requires": "",
+        "Chance": 0.75,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The repair crew whacks the unit in exactly the right place. Cool air returns.",
+          "Headline": "AIR-CON FIXED WITH ONE GOOD WHACK",
+          "Good": true,
+          "Effects": {
+            "Sat": 4
+          }
+        },
+        "Fail": {
+          "Text": "The unit coughs, sputters and dies again. Everyone melts a little.",
+          "Headline": "REPAIR FAILS; TERMINAL MELTS",
+          "Good": false,
+          "Effects": {
+            "Sat": -12,
+            "Rep": -3
+          }
+        }
+      },
+      {
+        "Label": "Open all the doors",
+        "Hint": "Free · everyone gets hot and cross",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "A warm breeze, a few pigeons and a lot of sweaty, grumpy passengers.",
+          "Headline": "SWEATY PASSENGERS FUME IN HOT TERMINAL",
+          "Good": false,
+          "Effects": {
+            "Sat": -14,
+            "Rep": -3
+          }
+        },
+        "Fail": {
+          "Text": "A warm breeze, a few pigeons and a lot of sweaty, grumpy passengers.",
+          "Headline": "SWEATY PASSENGERS FUME IN HOT TERMINAL",
+          "Good": false,
+          "Effects": {
+            "Sat": -14,
+            "Rep": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "scandal_ceo",
+    "Category": "Scandal",
+    "Icon": "💋",
+    "Title": "The CEO and the secretary",
+    "Text": "Tabloid photographers have caught {ceo}, the airport's CEO, sharing a VERY long goodbye with the secretary at gate G{gate}. Both are married. Not to each other.",
+    "Weight": 1.0,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 90,
+    "CooldownSec": 9999,
+    "DecideSec": 25,
+    "DefaultChoice": 0,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Deny everything",
+        "Hint": "40% chance it blows over",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.4,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "'It was a farewell hug between colleagues.' Somehow, the press buys it.",
+          "Headline": "CEO: 'IT WAS JUST A HUG'",
+          "Good": true,
+          "Effects": {
+            "Rep": -1
+          }
+        },
+        "Fail": {
+          "Text": "More photos come out. Then a video. Then a song about it.",
+          "Headline": "CEO DENIAL CRUMBLES AS VIDEO EMERGES",
+          "Good": false,
+          "Effects": {
+            "Rep": -10,
+            "Rel": -6,
+            "Sat": -6,
+            "FollowUp": "scandal_tellall",
+            "FollowUpInSec": 100,
+            "FollowUpChance": 0.6
+          }
+        }
+      },
+      {
+        "Label": "Fire the CEO",
+        "Hint": "Golden parachute costs $2,000",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "{ceo} leaves with a box of personal items and a parachute made of money. The board looks very serious.",
+          "Headline": "CEO OUT AFTER GATE G{gate} SCANDAL",
+          "Good": true,
+          "Effects": {
+            "Money": -2000,
+            "Rep": 6,
+            "Rel": 4
+          }
+        },
+        "Fail": {
+          "Text": "{ceo} leaves with a box of personal items and a parachute made of money. The board looks very serious.",
+          "Headline": "CEO OUT AFTER GATE G{gate} SCANDAL",
+          "Good": true,
+          "Effects": {
+            "Money": -2000,
+            "Rep": 6,
+            "Rel": 4
+          }
+        }
+      },
+      {
+        "Label": "Spin it: 'Love is in the air'",
+        "Hint": "65% chance the ad campaign works",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.65,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The romantic ad campaign goes viral. Couples flock to the airport. Shop sales soar.",
+          "Headline": "'LOVE IS IN THE AIR' CAMPAIGN TAKES OFF",
+          "Good": true,
+          "Effects": {
+            "Money": 1500,
+            "Rep": 3,
+            "Sat": 6
+          }
+        },
+        "Fail": {
+          "Text": "The campaign is called 'tone-deaf' by everyone, including the secretary.",
+          "Headline": "AIRPORT AD CAMPAIGN SLAMMED AS 'TONE-DEAF'",
+          "Good": false,
+          "Effects": {
+            "Rep": -8,
+            "Money": -600,
+            "FollowUp": "scandal_tellall",
+            "FollowUpInSec": 100,
+            "FollowUpChance": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "scandal_tellall",
+    "Category": "Scandal",
+    "Icon": "📚",
+    "Title": "The secretary writes a tell-all book",
+    "Text": "'Departures: My Years at Gate Rush' is top of the bestseller list. Chapter 7 is entirely about the CEO's socks.",
+    "Weight": 1.0,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": true,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Buy all the copies",
+        "Hint": "$1,500 · 50% chance it disappears",
+        "Cost": 1500,
+        "Requires": "",
+        "Chance": 0.5,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Every copy is bought and quietly turned into a lovely bench. The story fades.",
+          "Headline": "AIRPORT BUYS ENTIRE PRINT RUN, BUILDS BENCH",
+          "Good": true,
+          "Effects": {
+            "Rep": 2
+          }
+        },
+        "Fail": {
+          "Text": "A reprint arrives the next day. With a new chapter about buying the first print.",
+          "Headline": "TELL-ALL REPRINTED WITH BONUS CHAPTER",
+          "Good": false,
+          "Effects": {
+            "Rep": -6
+          }
+        }
+      },
+      {
+        "Label": "Stock it in duty-free",
+        "Hint": "Cash in · reputation takes a hit",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "It sells like croissants. The money is good. The jokes are endless.",
+          "Headline": "SCANDAL BOOK TOPS DUTY-FREE CHARTS",
+          "Good": false,
+          "Effects": {
+            "Money": 1800,
+            "Rep": -5
+          }
+        },
+        "Fail": {
+          "Text": "It sells like croissants. The money is good. The jokes are endless.",
+          "Headline": "SCANDAL BOOK TOPS DUTY-FREE CHARTS",
+          "Good": false,
+          "Effects": {
+            "Money": 1800,
+            "Rep": -5
+          }
+        }
+      },
+      {
+        "Label": "Say nothing",
+        "Hint": "It'll pass. Eventually.",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The airport says nothing. The internet says everything.",
+          "Headline": "AIRPORT STAYS SILENT ON TELL-ALL",
+          "Good": false,
+          "Effects": {
+            "Rep": -4
+          }
+        },
+        "Fail": {
+          "Text": "The airport says nothing. The internet says everything.",
+          "Headline": "AIRPORT STAYS SILENT ON TELL-ALL",
+          "Good": false,
+          "Effects": {
+            "Rep": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "scandal_bribe",
+    "Category": "Scandal",
+    "Icon": "💰",
+    "Title": "The inspector's envelope is on the news",
+    "Text": "Remember that envelope? A reporter does. There's a photo, and the envelope was very clearly labelled 'BRIBE'.",
+    "Weight": 1.0,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 0,
+    "ModeWeights": {},
+    "FollowUpOnly": true,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Pay the fine",
+        "Hint": "$2,500 · clean slate",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The fine is paid with a very big sigh. The labelling department gets new guidance.",
+          "Headline": "AIRPORT FINED IN 'BRIBE' ENVELOPE AFFAIR",
+          "Good": false,
+          "Effects": {
+            "Money": -2500,
+            "Rep": -2
+          }
+        },
+        "Fail": {
+          "Text": "The fine is paid with a very big sigh. The labelling department gets new guidance.",
+          "Headline": "AIRPORT FINED IN 'BRIBE' ENVELOPE AFFAIR",
+          "Good": false,
+          "Effects": {
+            "Money": -2500,
+            "Rep": -2
+          }
+        }
+      },
+      {
+        "Label": "Blame the intern",
+        "Hint": "55% chance it sticks",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.55,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The intern takes it well and gets a book deal. Everyone moves on.",
+          "Headline": "INTERN TAKES BLAME, GETS BOOK DEAL",
+          "Good": true,
+          "Effects": {
+            "Rep": -1
+          }
+        },
+        "Fail": {
+          "Text": "The intern has a receipt. It's signed by you. Oh dear.",
+          "Headline": "INTERN'S RECEIPT SINKS AIRPORT DENIAL",
+          "Good": false,
+          "Effects": {
+            "Money": -3500,
+            "Rep": -10,
+            "Rel": -6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "scandal_croissant",
+    "Category": "Scandal",
+    "Icon": "🥐",
+    "Title": "A bolt in the croissant",
+    "Text": "A passenger has found a small bolt inside a croissant. They are holding it up for the cameras like a trophy.",
+    "Weight": 0.8,
+    "When": "need:hunger",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Refund and a lifetime of croissants",
+        "Hint": "$250 · the press likes generosity",
+        "Cost": 250,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The passenger is thrilled. Lifetime croissants! They post about it to 2 million followers.",
+          "Headline": "BOLT VICTIM GETS LIFETIME CROISSANTS",
+          "Good": true,
+          "Effects": {
+            "Rep": 4,
+            "Sat": 4
+          }
+        },
+        "Fail": {
+          "Text": "The passenger is thrilled. Lifetime croissants! They post about it to 2 million followers.",
+          "Headline": "BOLT VICTIM GETS LIFETIME CROISSANTS",
+          "Good": true,
+          "Effects": {
+            "Rep": 4,
+            "Sat": 4
+          }
+        }
+      },
+      {
+        "Label": "Blame the supplier",
+        "Hint": "60% chance it works",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.6,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The supplier admits a 'spanner incident'. The airport is off the hook.",
+          "Headline": "SUPPLIER ADMITS 'SPANNER INCIDENT'",
+          "Good": true,
+          "Effects": {
+            "Rep": 1
+          }
+        },
+        "Fail": {
+          "Text": "The supplier sends photos of the airport's own kitchen. Awkward.",
+          "Headline": "SUPPLIER HITS BACK WITH KITCHEN PHOTOS",
+          "Good": false,
+          "Effects": {
+            "Rep": -6,
+            "CloseNeed": "hunger",
+            "CloseSec": 30
+          }
+        }
+      },
+      {
+        "Label": "Close the cafés for a check",
+        "Hint": "Food closed for a while · safe",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Every croissant is X-rayed. No more bolts. Some very confused bakers.",
+          "Headline": "CAFÉS X-RAY EVERY CROISSANT",
+          "Good": true,
+          "Effects": {
+            "CloseNeed": "hunger",
+            "CloseSec": 45,
+            "Rep": 3
+          }
+        },
+        "Fail": {
+          "Text": "Every croissant is X-rayed. No more bolts. Some very confused bakers.",
+          "Headline": "CAFÉS X-RAY EVERY CROISSANT",
+          "Good": true,
+          "Effects": {
+            "CloseNeed": "hunger",
+            "CloseSec": 45,
+            "Rep": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "fire_kitchen",
+    "Category": "Fire",
+    "Icon": "🔥",
+    "Title": "Fire in the kitchen!",
+    "Text": "A chip pan has gone up in the {item} kitchen. Smoke is pouring out and the smoke alarm is singing its only song.",
+    "Weight": 1.0,
+    "When": "need:hunger",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Call the fire brigade",
+        "Hint": "Fast and safe · food closed for a bit",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The island fire crew arrives in 90 seconds flat, sirens singing. Fire out, everyone applauds.",
+          "Headline": "FIRE CREW SAVES KITCHEN IN 90 SECONDS",
+          "Good": true,
+          "Effects": {
+            "CloseNeed": "hunger",
+            "CloseSec": 30,
+            "Money": -200,
+            "Rep": 4
+          }
+        },
+        "Fail": {
+          "Text": "The island fire crew arrives in 90 seconds flat, sirens singing. Fire out, everyone applauds.",
+          "Headline": "FIRE CREW SAVES KITCHEN IN 90 SECONDS",
+          "Good": true,
+          "Effects": {
+            "CloseNeed": "hunger",
+            "CloseSec": 30,
+            "Money": -200,
+            "Rep": 4
+          }
+        }
+      },
+      {
+        "Label": "Janitor with an extinguisher",
+        "Hint": "Needs a janitor · 60% chance",
+        "Cost": 0,
+        "Requires": "staff:staff_janitor:1",
+        "Chance": 0.6,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The janitor charges in like a hero. Foam everywhere, fire out. Someone buys them a cake.",
+          "Headline": "JANITOR HERO PUTS OUT KITCHEN FIRE",
+          "Good": true,
+          "Effects": {
+            "Morale": 20,
+            "MoraleStaff": "staff_janitor",
+            "Rep": 6
+          }
+        },
+        "Fail": {
+          "Text": "The extinguisher was a coffee urn. Bigger fire. Everyone out!",
+          "Headline": "JANITOR'S 'EXTINGUISHER' WAS COFFEE URN",
+          "Good": false,
+          "Effects": {
+            "CloseNeed": "hunger",
+            "CloseSec": 60,
+            "Panic": -1,
+            "Money": -1500,
+            "Rep": -5,
+            "BreakCombo": true
+          }
+        }
+      },
+      {
+        "Label": "Evacuate the terminal",
+        "Hint": "Safe · everyone panics a bit",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Everyone files out calmly-ish. The fire burns out on its own. Very dramatic, very safe.",
+          "Headline": "TERMINAL EVACUATED AS KITCHEN BURNS",
+          "Good": false,
+          "Effects": {
+            "CloseNeed": "hunger",
+            "CloseSec": 50,
+            "Panic": -1,
+            "Sat": -8,
+            "GroundStopSec": 15
+          }
+        },
+        "Fail": {
+          "Text": "Everyone files out calmly-ish. The fire burns out on its own. Very dramatic, very safe.",
+          "Headline": "TERMINAL EVACUATED AS KITCHEN BURNS",
+          "Good": false,
+          "Effects": {
+            "CloseNeed": "hunger",
+            "CloseSec": 50,
+            "Panic": -1,
+            "Sat": -8,
+            "GroundStopSec": 15
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "fire_engine",
+    "Category": "Fire",
+    "Icon": "🧯",
+    "Title": "Smoke from an engine at gate G{gate}",
+    "Text": "An aircraft at gate G{gate} has a smoking engine. It's probably fine. 'Probably' is doing a lot of work.",
+    "Weight": 0.8,
+    "When": "flights:1",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 2,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Foam the engine",
+        "Hint": "Fire brigade · flight delayed, nobody hurt",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "Foam cannons cover the engine like a giant cappuccino. All safe.",
+          "Headline": "FOAM CANNONS SMOTHER ENGINE SMOKE",
+          "Good": true,
+          "Effects": {
+            "Money": -300,
+            "Rel": -2,
+            "Rep": 4,
+            "GroundStopSec": 15
+          }
+        },
+        "Fail": {
+          "Text": "Foam cannons cover the engine like a giant cappuccino. All safe.",
+          "Headline": "FOAM CANNONS SMOTHER ENGINE SMOKE",
+          "Good": true,
+          "Effects": {
+            "Money": -300,
+            "Rel": -2,
+            "Rep": 4,
+            "GroundStopSec": 15
+          }
+        }
+      },
+      {
+        "Label": "Have a mechanic look",
+        "Hint": "Needs a mechanic · 75% chance it's a small fix",
+        "Cost": 0,
+        "Requires": "staff:staff_mechanic:1",
+        "Chance": 0.75,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "A loose sock in the engine. The mechanic removes it, bows, and walks away.",
+          "Headline": "MECHANIC FINDS SOCK IN ENGINE",
+          "Good": true,
+          "Effects": {
+            "Rep": 4,
+            "Morale": 10,
+            "MoraleStaff": "staff_mechanic"
+          }
+        },
+        "Fail": {
+          "Text": "It is not a small fix. Bigger smoke, bigger bill.",
+          "Headline": "ENGINE FIRE AT GATE G{gate}",
+          "Good": false,
+          "Effects": {
+            "Money": -2000,
+            "Panic": 6,
+            "Rel": -6,
+            "Rep": -4
+          }
+        }
+      },
+      {
+        "Label": "Wait and see",
+        "Hint": "Free · 40% chance it stops by itself",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.4,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The smoke stops. Everyone exhales. The pilot says it 'does that sometimes'.",
+          "Headline": "SMOKING ENGINE 'DOES THAT SOMETIMES'",
+          "Good": true,
+          "Effects": {}
+        },
+        "Fail": {
+          "Text": "It did not stop by itself. It was, in fact, a fire.",
+          "Headline": "AIRPORT WAITED AS ENGINE BURNED",
+          "Good": false,
+          "Effects": {
+            "Money": -3000,
+            "Panic": -1,
+            "Rep": -8,
+            "Rel": -8,
+            "BreakCombo": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "cartel_mule",
+    "Category": "Cartel",
+    "Icon": "🐕",
+    "Title": "Sniffer dog goes wild at security",
+    "Text": "Biscuit the sniffer dog is barking at a man with a suspiciously heavy teddy bear. The man is sweating. The teddy bear is not.",
+    "Weight": 1.0,
+    "When": "staff:staff_security:1",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 0,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Full search",
+        "Hint": "Security slows · 70% chance you catch him",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.7,
+        "ChanceBonusStaff": "staff_security",
+        "ChanceBonus": 0.05,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The teddy is full of something that is NOT stuffing. Police take over. Biscuit gets a medal.",
+          "Headline": "SNIFFER DOG BISCUIT FOILS SMUGGLER",
+          "Good": true,
+          "Effects": {
+            "Money": 1500,
+            "Rep": 7,
+            "SlowNeed": "security",
+            "SlowMult": 2.0,
+            "SlowSec": 25
+          }
+        },
+        "Fail": {
+          "Text": "The bear turns out to be full of… bear. A very awkward apology follows.",
+          "Headline": "TEDDY BEAR SEARCH ENDS IN EMBARRASSMENT",
+          "Good": false,
+          "Effects": {
+            "Money": -400,
+            "Rep": -3,
+            "SlowNeed": "security",
+            "SlowMult": 2.0,
+            "SlowSec": 25
+          }
+        }
+      },
+      {
+        "Label": "Call the police",
+        "Hint": "Two security officers make it safer",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 0.5,
+        "ChanceBonusStaff": "staff_security",
+        "ChanceBonus": 0.15,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The police arrive quietly and the man is led away. Professional and calm.",
+          "Headline": "POLICE NAB SMUGGLER AT GATE RUSH",
+          "Good": true,
+          "Effects": {
+            "Money": 800,
+            "Rep": 5
+          }
+        },
+        "Fail": {
+          "Text": "The man runs! He's caught at the car park, but the chase scares everyone.",
+          "Headline": "SMUGGLER CHASE THROUGH TERMINAL",
+          "Good": false,
+          "Effects": {
+            "Panic": 10,
+            "Rep": 1,
+            "Money": 400
+          }
+        }
+      },
+      {
+        "Label": "Wave him through",
+        "Hint": "An envelope appears. Easy money… for now",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The man winks. An envelope with $2,000 appears on the desk. Biscuit looks disappointed.",
+          "Headline": "",
+          "Good": false,
+          "Effects": {
+            "Money": 2000,
+            "Morale": -10,
+            "MoraleStaff": "staff_security",
+            "FollowUp": "cartel_offer",
+            "FollowUpInSec": 80,
+            "FollowUpChance": 0.8
+          }
+        },
+        "Fail": {
+          "Text": "The man winks. An envelope with $2,000 appears on the desk. Biscuit looks disappointed.",
+          "Headline": "",
+          "Good": false,
+          "Effects": {
+            "Money": 2000,
+            "Morale": -10,
+            "MoraleStaff": "staff_security",
+            "FollowUp": "cartel_offer",
+            "FollowUpInSec": 80,
+            "FollowUpChance": 0.8
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "cartel_offer",
+    "Category": "Cartel",
+    "Icon": "🕶️",
+    "Title": "The cartel wants gate G{gate} at night",
+    "Text": "Two men in identical sunglasses (it's dark) want to 'rent' gate G{gate} for 'deliveries'. They're offering a LOT of money.",
+    "Weight": 1.0,
+    "When": "",
+    "TimeOfDay": "night",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 0,
+    "ModeWeights": {},
+    "FollowUpOnly": true,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Refuse",
+        "Hint": "Safe for now… they may not take it well",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "They leave politely. Too politely. Nothing happens. For now.",
+          "Headline": "AIRPORT TURNS DOWN 'MYSTERY RENTERS'",
+          "Good": true,
+          "Effects": {
+            "Rep": 3,
+            "FollowUp": "fire_engine",
+            "FollowUpInSec": 60,
+            "FollowUpChance": 0.3
+          }
+        },
+        "Fail": {
+          "Text": "They leave politely. Too politely. Nothing happens. For now.",
+          "Headline": "AIRPORT TURNS DOWN 'MYSTERY RENTERS'",
+          "Good": true,
+          "Effects": {
+            "Rep": 3,
+            "FollowUp": "fire_engine",
+            "FollowUpInSec": 60,
+            "FollowUpChance": 0.3
+          }
+        }
+      },
+      {
+        "Label": "Accept the deal",
+        "Hint": "+$5,000 · a police raid becomes likely",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "A suitcase of cash arrives. The gate gets very busy at 3 a.m.",
+          "Headline": "",
+          "Good": false,
+          "Effects": {
+            "Money": 5000,
+            "FollowUp": "cartel_raid",
+            "FollowUpInSec": 90,
+            "FollowUpChance": 0.85
+          }
+        },
+        "Fail": {
+          "Text": "A suitcase of cash arrives. The gate gets very busy at 3 a.m.",
+          "Headline": "",
+          "Good": false,
+          "Effects": {
+            "Money": 5000,
+            "FollowUp": "cartel_raid",
+            "FollowUpInSec": 90,
+            "FollowUpChance": 0.85
+          }
+        }
+      },
+      {
+        "Label": "Set up a sting with the police",
+        "Hint": "Needs 2 security officers · 60% chance",
+        "Cost": 0,
+        "Requires": "staff:staff_security:2",
+        "Chance": 0.6,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The police swoop at 3 a.m. Six arrests, one helicopter and a lot of very surprised sunglasses.",
+          "Headline": "STING AT GATE RUSH: CARTEL BUSTED",
+          "Good": true,
+          "Effects": {
+            "Money": 3000,
+            "Rep": 12,
+            "Morale": 15,
+            "MoraleStaff": "staff_security"
+          }
+        },
+        "Fail": {
+          "Text": "The cartel spots the police van (it says POLICE on it). They flee. Nobody is happy.",
+          "Headline": "BOTCHED STING LETS CARTEL ESCAPE",
+          "Good": false,
+          "Effects": {
+            "Rep": -4,
+            "Panic": 6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "cartel_raid",
+    "Category": "Cartel",
+    "Icon": "🚨",
+    "Title": "Police raid at gate G{gate}!",
+    "Text": "Sirens! Twenty officers are searching gate G{gate}. Someone has been 'renting it out'. Everyone is looking at you.",
+    "Weight": 1.0,
+    "When": "",
+    "TimeOfDay": "any",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 0,
+    "ModeWeights": {},
+    "FollowUpOnly": true,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Cooperate fully",
+        "Hint": "Big fine · reputation survives",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "You hand over everything, including the suitcase. The fine is huge. The press is kind.",
+          "Headline": "AIRPORT COOPERATES IN CARTEL RAID",
+          "Good": false,
+          "Effects": {
+            "Money": -6000,
+            "Rep": -4,
+            "GroundStopSec": 20
+          }
+        },
+        "Fail": {
+          "Text": "You hand over everything, including the suitcase. The fine is huge. The press is kind.",
+          "Headline": "AIRPORT COOPERATES IN CARTEL RAID",
+          "Good": false,
+          "Effects": {
+            "Money": -6000,
+            "Rep": -4,
+            "GroundStopSec": 20
+          }
+        }
+      },
+      {
+        "Label": "Hire a very expensive lawyer",
+        "Hint": "$2,500 · 50% chance",
+        "Cost": 2500,
+        "Requires": "",
+        "Chance": 0.5,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The lawyer finds a loophole the size of a jumbo jet. Case closed.",
+          "Headline": "LAWYER FINDS JUMBO-SIZED LOOPHOLE",
+          "Good": true,
+          "Effects": {
+            "Rep": -3,
+            "GroundStopSec": 15
+          }
+        },
+        "Fail": {
+          "Text": "The judge does not like the lawyer's hat. Or the lawyer. Fine doubled.",
+          "Headline": "JUDGE DOUBLES CARTEL FINE",
+          "Good": false,
+          "Effects": {
+            "Money": -8000,
+            "Rep": -10,
+            "Rel": -10,
+            "GroundStopSec": 30,
+            "BreakCombo": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "Name": "cartel_tunnel",
+    "Category": "Cartel",
+    "Icon": "🕳️",
+    "Title": "A tunnel under the car park",
+    "Text": "A parking attendant has found a neat little tunnel under bay 14. It leads to the beach. It has fairy lights.",
+    "Weight": 0.7,
+    "When": "",
+    "TimeOfDay": "night",
+    "MinElapsedSec": 60,
+    "CooldownSec": 600,
+    "DecideSec": 25,
+    "DefaultChoice": 0,
+    "ModeWeights": {},
+    "FollowUpOnly": false,
+    "OnOpen": {},
+    "Choices": [
+      {
+        "Label": "Fill it with concrete",
+        "Hint": "$600 · problem solved",
+        "Cost": 600,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "The tunnel is filled. The fairy lights are kept for the staff party.",
+          "Headline": "SMUGGLERS' TUNNEL FILLED IN",
+          "Good": true,
+          "Effects": {
+            "Rep": 3
+          }
+        },
+        "Fail": {
+          "Text": "The tunnel is filled. The fairy lights are kept for the staff party.",
+          "Headline": "SMUGGLERS' TUNNEL FILLED IN",
+          "Good": true,
+          "Effects": {
+            "Rep": 3
+          }
+        }
+      },
+      {
+        "Label": "Stake it out with the police",
+        "Hint": "Needs a parking attendant · 55% chance",
+        "Cost": 0,
+        "Requires": "staff:staff_parking:1",
+        "Chance": 0.55,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "At midnight, three smugglers crawl out right into the police. Fairy lights and all.",
+          "Headline": "TUNNEL STAKE-OUT CATCHES SMUGGLERS",
+          "Good": true,
+          "Effects": {
+            "Money": 2500,
+            "Rep": 8
+          }
+        },
+        "Fail": {
+          "Text": "Nobody comes. The officers eat all the snacks. The bill is yours.",
+          "Headline": "STAKE-OUT CATCHES NOTHING BUT SNACKS",
+          "Good": false,
+          "Effects": {
+            "Money": -500
+          }
+        }
+      },
+      {
+        "Label": "Charge tourists for tunnel tours",
+        "Hint": "+$1,000 · questionable",
+        "Cost": 0,
+        "Requires": "",
+        "Chance": 1.0,
+        "ChanceBonusStaff": "",
+        "ChanceBonus": 0.0,
+        "ChanceFromSat": false,
+        "Success": {
+          "Text": "'The Smugglers' Tunnel Experience' is a hit. The smugglers are furious.",
+          "Headline": "TUNNEL TOURS A HIT; SMUGGLERS FUMING",
+          "Good": false,
+          "Effects": {
+            "Money": 1000,
+            "Rep": -2
+          }
+        },
+        "Fail": {
+          "Text": "'The Smugglers' Tunnel Experience' is a hit. The smugglers are furious.",
+          "Headline": "TUNNEL TOURS A HIT; SMUGGLERS FUMING",
+          "Good": false,
+          "Effects": {
+            "Money": 1000,
+            "Rep": -2
+          }
+        }
+      }
+    ]
+  }
+]

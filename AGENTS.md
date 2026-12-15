@@ -9,7 +9,7 @@
 3. **Stay a single self-contained page.** The game must keep working as a Claude Artifact and as a static file. No mandatory external assets (3D, audio, fonts); optional web fonts need a fallback.
 4. **Never break saves.** The save format is **v1** (`SaveGame`, localStorage key `gateRush.save.v1`). Any change needs a versioned migration and a fixture.
 5. **No Unreal migration work** unless explicitly requested.
-6. **Data first.** Gameplay numbers live in `catalog.json` / `scenarios.json` (Unreal DataTable style, rows keyed by `Name`) or in `CONFIG`. Do not hard-code them in systems.
+6. **Data first.** Gameplay numbers live in `catalog.json` / `scenarios.json` / `personas.json` / `crises.json` (Unreal DataTable style, rows keyed by `Name`) or in `CONFIG`. Do not hard-code them in systems.
 7. **Simulation and rendering stay separate.** Gameplay never calls `UI.*` or `SoundFX.*`: it emits `Bus` events that the UI and audio subscribe to. Gameplay randomness uses `srand`/`srandi`/`spick` (seeded `SimRNG`); `rand`/`pick` are for cosmetics only. Sim code (`Sim`, `Traffic`, `Staff`, `Eco`, `Contracts`, `Scenario`) must not depend on Three.js objects beyond positions. `src/core/Traffic.js` has no Three.js dependency. Agents keep their state in `agent.body`; gameplay never reads or writes `agent.mesh` (views own it, see `src/render/views.js`).
 8. **Performance is a feature.** The game must run on a 2012 MacBook (Intel HD 4000) on the **Low** tier. See the budget below.
 
@@ -21,6 +21,8 @@
 | `src/core/` | Gameplay: data, bus, config and seeded RNG, grid, economy, traffic, sim loop, flights, passengers, staff, ground crew, contracts |
 | `src/construction/`, `src/modes/`, `src/save/` | Player build commands; scenarios, tutorial and events; save v1 |
 | `src/anim/`, `src/fx/`, `src/audio/` | Animation, visual effects, sound and music (presentation only) |
+| `src/story/`, `src/ui/story-ui.js` | Passenger personalities, live crises with choices, the Gazette (see `docs/STORIES.md`) |
+| `personas.json`, `stories.json`, `crises.json` | Hand-written content: traits, phrase lists (thoughts, reviews, headlines), crises and their choices. No LLM at runtime |
 | `src/ui/`, `src/main.js` | DOM interface, menus, input; boot and frame loop |
 | `index.html` | Build output. Publish this, plus any JSON files that changed |
 | `build.py` | Builds the offline page from the template and local assets |
@@ -35,7 +37,7 @@
 
 ## Main modules (see the domain table in `ARCHITECTURE.md` §0)
 
-`CONFIG` · `GEO` / `mat()` / `smat()` (geometry and material helpers) · `makeFigure`, `makePassenger`, `makeStaff`, `makeAirplane`, `makeCar` (procedural models) · `wrapEntity` / `bakeColors` · `Bus` (gameplay → UI/audio events) · `SimRNG` (seeded gameplay randomness) · `WORLD` (island, runways, terminal, scenery) · `Grid` · `Traffic` · `Tower` · `Ground` · `Sim` · `Staff` · `Eco` · `Contracts` · `Scenario` · `Events` (storm, UFO, zombies) · `UI` · `OC` (Ops Center layout) · `PERF` (Low/Mid/High) · `Prefs` · `SaveGame` · `Undo` · `Menu`.
+`CONFIG` · `GEO` / `mat()` / `smat()` (geometry and material helpers) · `makeFigure`, `makePassenger`, `makeStaff`, `makeAirplane`, `makeCar` (procedural models) · `wrapEntity` / `bakeColors` · `Bus` (gameplay → UI/audio events) · `SimRNG` (seeded gameplay randomness) · `WORLD` (island, runways, terminal, scenery) · `Grid` · `Traffic` · `Tower` · `Ground` · `Sim` · `Staff` · `Eco` · `Contracts` · `Scenario` · `Events` (storm, UFO, zombies) · `Story` / `Personas` / `Crises` / `Gazette` / `StoryUI` (hand-written stories) · `UI` · `OC` (Ops Center layout) · `PERF` (Low/Mid/High) · `Prefs` · `SaveGame` · `Undo` · `Menu`.
 
 Everything important is exposed on `window.GateRush` for debugging and tests. Keep that export up to date when you add a system.
 

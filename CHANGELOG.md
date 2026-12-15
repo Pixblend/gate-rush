@@ -8,6 +8,10 @@ All notable changes to the Gate Rush browser alpha (Three.js).
 - Added an event bus: gameplay no longer calls the UI or the sound directly.
 - Seeded the simulation's randomness: the same seed and time steps replay the same game. Save format v1 is unchanged.
 - `src/core/Traffic.js` is now the single source of the traffic core.
+- Passengers have a personality: a profile (business, tourist, family…), two traits (grumpy, foodie, nervous flyer…), a short backstory, thoughts shown as bubbles and a diary, and a written review with 1–5 stars when they board or storm off. Click a passenger to open their card and follow them. Traits change patience in queues, spending and needs.
+- Live crises: strikes, VIPs, tornado, earthquake, fog, heatwave, scandals (the CEO and the secretary), fires and cartel smuggling. Each crisis offers 2–3 reactions with a cost, a chance of success, staff requirements and sometimes a follow-up crisis. A countdown applies a default reaction. Handling crises in a row pays a "cool head" bonus. No crises in the tutorial.
+- The Gate Rush Gazette: a newspaper printed every three game hours from what happened (crises, records, missed flights, money, reviews), with letters from passengers, weather and classifieds.
+- All story text is hand-written in `personas.json`, `stories.json` and `crises.json` and combined with phrase templates and seeded randomness. No LLM runs during play. Save format v1 is unchanged (stories are not saved yet).
 - Passengers, cars, litter and staff keep their state in a `body` (position and heading). Meshes, bubbles and animation are views created from bus events (`src/render/views.js`); the simulation runs without them.
 
 ## Alpha 0.12.1 — 2026-12-14

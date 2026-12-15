@@ -22,6 +22,7 @@ Le code du jeu n'est plus dans `template.html` : chaque domaine a son fichier da
 | Animation | `src/anim/passengers.js`, `src/anim/staff.js` | Lit l'état, ne change aucune règle. UE5 : AnimBlueprint. |
 | VFX | `src/fx/build-fx.js` | Poussière, onde de choc, pose élastique. Orage et pluie encore dans `modes/events.js`. |
 | Modes, tutoriel | `src/modes/scenario.js`, `src/modes/events.js` | Objectifs pilotés par `scenarios.json`. Les événements (OVNI, zombies, orage) mélangent règles et visuels. |
+| Histoires (personnalités, crises, gazette) | `personas.json`, `stories.json`, `crises.json`, `src/story/*.js`, `src/ui/story-ui.js` | Pur : texte écrit à la main, combiné par des modèles de phrases et un hasard à graine. Aucun LLM. Voir `docs/STORIES.md`. |
 | Son et musique | `src/audio/sfx.js`, `src/audio/music.js` | Synthèse Web Audio ; écoute l'événement `sfx`. |
 | Sauvegarde | `src/save/save.js` | Format v1 inchangé. Le chargement passe encore par `Build` et `Staff`. |
 | Rendu, lumière, matériaux | `src/render/renderer.js`, `light.js`, `world.js`, `entities.js`, `airport.js`, `collection.js`, `perf.js`, `batch.js`, `overlay.js` | Spécifique à Three.js, à refaire dans tout autre moteur. |

@@ -51,6 +51,9 @@ renderer.domElement.addEventListener('pointerup', e => {
   raycaster.setFromCamera(pointer, camera);
   if (Events.handleClick(raycaster)) return;
   if (Build.tool === 'select') {
+    const paxM = Sim.passengers.filter(p => p.mesh && !p.dead && (State.cutaway || !p.inside)).map(p => p.mesh);   // passagers : fiche personnalité
+    const hitP = paxM.length && raycaster.intersectObjects(paxM, true)[0];
+    if (hitP) { let o = hitP.object; while (o && !o.userData.pax) o = o.parent; if (o) { StoryUI.inspectPax(o.userData.pax); camFocus(o.position, 11, o); return; } }
     const vis = Staff.list.filter(s => s.type === 'staff_manager' ? State.officeOpen : Ground.TYPES.has(s.type) || s.type === 'staff_controller' ? true : State.cutaway).map(s => s.mesh);
     const hitS = vis.length && raycaster.intersectObjects(vis, true)[0];
     if (hitS) { let o = hitS.object; while (o && !o.userData.staff) o = o.parent; if (o) { UI.inspectStaff(o.userData.staff); camFocus(o.position, 15, o); return; } }

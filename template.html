@@ -723,6 +723,55 @@
   @media (max-width: 1580px) { .oc-tab { padding:8px 10px; font-size:14px; gap:6px; } #oc-logo .t1 { font-size:24px; } #oc-logo .t2 { font-size:11px; } #oc-time #ui-clock { font-size:24px; } }
   @media (max-width: 1380px) { .oc-tab { padding:7px 9px; font-size:13.5px; } #oc-logo > div:last-child { display:none; } #oc-logo { padding-right:2px; } #oc-dock .cat, #oc-dock .cat:nth-child(n) { width:70px !important; height:64px !important; } #oc-right { width:288px; } #oc-left { width:250px; } }
   @media (max-width: 1220px) { .oc-tab { font-size:0; gap:0; padding:8px 10px; } .oc-tab .i { font-size:17px; } #oc-logo > div:last-child { display:none; } #oc-dock .cat .nm { font-size:12px !important; } }
+
+  /* ===== 15. Histoires : carte de crise, effets en cours, fiche passager, gazette ===== */
+  #crisis { position:absolute; left:292px; top:170px; transform:translateY(-14px) scale(.97); width:min(450px,40vw); padding:12px 14px 12px; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:12; }
+  #crisis.open { opacity:1; transform:none; pointer-events:auto; }
+  #oc-news { display:grid; gap:3px; width:100%; padding:10px 14px; text-align:left; cursor:pointer; font-family:var(--num); }
+  #oc-news .nh { font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#fcd34d; } #oc-news .nt { font-family:Georgia,'Times New Roman',serif; font-size:14px; font-weight:700; color:#fff; line-height:1.2; }
+  #oc-news:hover { border-color:rgba(253,230,138,.8); }
+  #crisis.live { border-color:rgba(251,146,60,.75); box-shadow:0 0 0 2px rgba(251,146,60,.25), 0 18px 40px -14px rgba(2,6,23,.8); }
+  #crisis.good { border-color:rgba(74,222,128,.7); } #crisis.bad { border-color:rgba(248,113,113,.75); }
+  .cr-hd { display:flex; align-items:center; gap:10px; } .cr-ic { font-size:30px; line-height:1; } .cr-ti { flex:1; min-width:0; }
+  .cr-cat { font-family:var(--num); font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#fdba74; }
+  #crisis.good .cr-cat { color:#86efac; } #crisis.bad .cr-cat { color:#fca5a5; }
+  .cr-tt { font-family:var(--num); font-size:21px; font-weight:700; color:#fff; line-height:1.1; }
+  .cr-tm { font-family:var(--num); font-size:22px; font-weight:700; color:#fff; min-width:42px; text-align:right; } .cr-tm.hot { color:#f87171; animation:crpulse .6s infinite alternate; }
+  @keyframes crpulse { to { transform:scale(1.15); } }
+  .cr-bar { height:4px; border-radius:99px; background:rgba(255,255,255,.12); margin:8px 0 6px; overflow:hidden; } .cr-bar i { display:block; height:100%; background:linear-gradient(90deg,#f97316,#facc15); transition:width .2s linear; }
+  .cr-tx { margin:4px 0 10px; font-size:13.5px; line-height:1.45; color:#e6eefb; font-weight:600; } .cr-tx b { color:#fff; }
+  .cr-ch { display:grid; gap:6px; } .cr-ch.one { grid-template-columns:auto 1fr; }
+  .cr-b { display:grid; grid-template-columns:1fr auto; grid-template-areas:'l m' 'h m'; gap:1px 10px; align-items:center; text-align:left; padding:8px 10px; border-radius:10px; border:1px solid rgba(203,226,255,.28); background:rgba(255,255,255,.07); color:#e6eefb; cursor:pointer; font-family:inherit; }
+  .cr-b:hover { background:rgba(96,165,250,.22); border-color:rgba(147,197,253,.7); } .cr-b b { grid-area:l; font-size:14px; color:#fff; } .cr-b span { grid-area:h; font-size:11.5px; color:#b9c8dd; font-weight:600; }
+  .cr-b em { grid-area:m; font-style:normal; display:flex; flex-direction:column; align-items:flex-end; gap:3px; } .cr-b em i { font-style:normal; font-family:var(--num); font-weight:700; font-size:13px; padding:1px 7px; border-radius:6px; white-space:nowrap; }
+  .ch.sure { color:#86efac; } .ch.hi { background:rgba(74,222,128,.18); color:#bbf7d0; } .ch.md { background:rgba(251,191,36,.18); color:#fde68a; } .ch.lo { background:rgba(248,113,113,.2); color:#fecaca; } .co { color:#fde68a; } .lk { color:#fca5a5; font-size:11.5px !important; }
+  .cr-b.locked { opacity:.5; cursor:not-allowed; } .cr-b.ok { grid-template-areas:'l'; justify-items:center; background:#2563eb; border-color:#60a5fa; min-width:70px; }
+  .cr-ft { margin-top:8px; font-size:11.5px; color:#9fb0c8; font-weight:700; } .cr-streak { margin:-2px 0 8px; font-family:var(--num); font-size:15px; font-weight:700; color:#7dd3fc; }
+  #crisis-fx { position:absolute; left:292px; top:170px; display:flex; gap:6px; pointer-events:none; z-index:11; }
+  #crisis.open ~ #crisis-fx { display:none; }
+  .cfx { background:rgba(15,23,42,.78); border:1px solid rgba(251,146,60,.55); color:#fde68a; border-radius:99px; padding:4px 10px; font-size:12px; font-weight:800; white-space:nowrap; } .cfx b { color:#fff; margin-left:4px; }
+  .gz-dot { display:none; min-width:16px; height:16px; padding:0 4px; border-radius:99px; background:#ef4444; color:#fff; font-size:10.5px; line-height:16px; text-align:center; margin-left:2px; } .gz-dot.on { display:inline-block; }
+  .px-tr { display:flex; flex-wrap:wrap; gap:4px; margin:2px 0 6px; } .px-chip { background:rgba(99,102,241,.18); border:1px solid rgba(165,180,252,.45); border-radius:99px; padding:2px 8px; font-size:11px; cursor:help; }
+  .px-story { margin:0 0 8px; font-size:11.5px; line-height:1.45; font-style:italic; opacity:.92; }
+  .px-now, .px-rev { margin:8px 0 6px; padding:7px 9px; border-radius:10px; background:rgba(255,255,255,.1); font-size:12px; line-height:1.4; } .px-rev .st { color:#fbbf24; letter-spacing:1px; }
+  .px-dia { display:grid; gap:3px; font-size:11px; opacity:.85; } .px-dia .tm { font-family:var(--num); opacity:.7; margin-right:6px; }
+  #gazette { position:fixed; inset:0; z-index:60; background:rgba(15,23,42,.55); display:none; align-items:center; justify-content:center; backdrop-filter:blur(3px); }
+  #gazette.open { display:flex; } body.in-menu #gazette, body.in-menu #crisis, body.in-menu #crisis-fx { display:none !important; }
+  .gz-paper { width:min(900px,94vw); max-height:88vh; overflow:auto; background:#f6f0e1; color:#1c1917; border-radius:4px; padding:14px 26px 22px; box-shadow:0 30px 60px -20px rgba(0,0,0,.7); font-family:Georgia,'Times New Roman',serif; transform:rotate(-.4deg);
+    background-image:radial-gradient(rgba(120,90,40,.07) 1px, transparent 1px); background-size:4px 4px; }
+  .gz-top { display:flex; align-items:center; gap:10px; font-size:12px; color:#57534e; border-bottom:1px solid #a8a29e; padding-bottom:6px; } .gz-top span { flex:1; text-align:center; letter-spacing:.06em; text-transform:uppercase; }
+  .gz-nav, .gz-x { background:none; border:1px solid #a8a29e; border-radius:4px; padding:2px 8px; font-family:inherit; font-size:12px; cursor:pointer; color:#292524; } .gz-nav:disabled { opacity:.35; cursor:default; }
+  .gz-mast { margin:8px 0 2px; text-align:center; font-family:'Old English Text MT','UnifrakturMaguntia',Georgia,serif; font-size:clamp(30px,5vw,50px); font-weight:700; letter-spacing:.01em; }
+  .gz-sub { display:flex; justify-content:space-between; border-top:3px double #1c1917; border-bottom:3px double #1c1917; padding:3px 0; font-size:12px; font-style:italic; }
+  .gz-body { display:grid; grid-template-columns:1.6fr 1fr; gap:22px; margin-top:12px; }
+  .gz-lead h2 { font-size:clamp(22px,3vw,32px); line-height:1.05; margin:0 0 8px; text-transform:uppercase; letter-spacing:-.01em; }
+  .gz-lead p { font-size:14.5px; line-height:1.5; margin:0 0 12px; text-align:justify; } .gz-lead p:first-of-type::first-letter { float:left; font-size:44px; line-height:.9; padding:3px 6px 0 0; font-weight:700; }
+  .gz-lead h4 { font-size:16px; margin:14px 0 4px; text-transform:uppercase; border-top:1px solid #a8a29e; padding-top:8px; } .gz-lead h3, .gz-side h3 { font-size:13px; letter-spacing:.12em; text-transform:uppercase; border-bottom:1px solid #1c1917; margin:12px 0 6px; padding-bottom:2px; }
+  .gz-side { border-left:1px solid #a8a29e; padding-left:18px; font-size:13px; } .gz-box p { margin:0 0 6px; line-height:1.4; } .gz-box.ads p { font-size:12px; font-style:italic; border-bottom:1px dotted #a8a29e; padding-bottom:4px; }
+  .gz-num { display:grid; grid-template-columns:1fr auto; gap:2px 8px; } .gz-num b { text-align:right; } .gz-num .up { color:#15803d; } .gz-num .dn { color:#b91c1c; }
+  .gz-rv { margin:0 0 8px; font-size:13px; line-height:1.4; } .gz-rv[data-gz] { cursor:pointer; } .gz-rv[data-gz]:hover { background:rgba(120,90,40,.1); } .gz-rv .st { color:#b45309; letter-spacing:1px; font-size:12px; } .gz-rv i { color:#57534e; font-size:12px; }
+  .gz-cr { margin:0; padding-left:0; list-style:none; } .gz-cr li { margin-bottom:4px; line-height:1.35; } .gz-small, .gz-empty { font-size:12px; color:#57534e; font-style:italic; }
+  @media (max-width:760px) { .gz-body { grid-template-columns:1fr; } .gz-side { border-left:none; padding-left:0; } }
 </style>
 </head>
 <body>
@@ -937,7 +986,7 @@
 </div>
 
 <!-- =====================================================================
-     DONNÉES EMBARQUÉES (copies de catalog.json / scenarios.json)
+     DONNÉES EMBARQUÉES (copies de catalog.json, scenarios.json, personas.json, stories.json, crises.json)
      Le jeu essaie d'abord de charger les .json externes (si servi en http),
      sinon il utilise ces copies → fonctionne aussi en double-clic (file://).
      ===================================================================== -->
@@ -946,6 +995,15 @@
 </script>
 <script type="application/json" id="scenarios-data">
 /*__SCENARIOS__*/
+</script>
+<script type="application/json" id="personas-data">
+/*__PERSONAS__*/
+</script>
+<script type="application/json" id="stories-data">
+/*__STORIES__*/
+</script>
+<script type="application/json" id="crises-data">
+/*__CRISES__*/
 </script>
 
 <script type="module">
@@ -1004,6 +1062,10 @@ const { OrbitControls, EffectComposer, RenderPass, ShaderPass, OutputPass, Unrea
 /*@include src/core/contracts.js*/
 /*@include src/modes/events.js*/
 /*@include src/modes/scenario.js*/
+/*@include src/story/text.js*/
+/*@include src/story/personas.js*/
+/*@include src/story/crises.js*/
+/*@include src/story/gazette.js*/
 /*@include src/ui/ui.js*/
 /*@include src/ui/input.js*/
 /*@include src/render/overlay.js*/
@@ -1013,6 +1075,7 @@ const { OrbitControls, EffectComposer, RenderPass, ShaderPass, OutputPass, Unrea
 /*@include src/ui/menu.js*/
 /*@include src/render/batch.js*/
 /*@include src/ui/ops-center.js*/
+/*@include src/ui/story-ui.js*/
 /*@include src/main.js*/
 </script>
 </body>

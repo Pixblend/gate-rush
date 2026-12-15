@@ -208,6 +208,14 @@ The Business Manager gives +15 % flight fees and +25 % signing bonuses.
 
 ---
 
+### 4.8 Stories: personalities, crises and the Gazette
+
+All story text is hand-written in `personas.json`, `stories.json` and `crises.json`, then combined with phrase templates and seeded randomness. No LLM runs during play. Details: [STORIES.md](STORIES.md).
+
+- **Personalities.** Each passenger gets a profile (business, tourist, family, senior, backpacker, casual, VIP), two traits (grumpy, foodie, nervous flyer, shopaholic…), a name, a hometown, a job and a one-line backstory. Traits change patience in queues, spending and needs. Passengers think out loud at key moments (bubble + diary) and write a 1–5 star review when they board or storm off. Click a passenger to read their card and follow them.
+- **Live crises.** Every 80–150 s outside the tutorial: strikes, VIPs, tornado, earthquake, fog, heatwave, scandals (the CEO and the secretary), fires, cartel smuggling. The player picks one of 2–3 reactions before a countdown ends. Reactions show their cost and chance, some need specific staff, and some trigger a follow-up crisis later. Consecutive good outcomes pay a growing "cool head" bonus.
+- **The Gazette.** A newspaper printed every three game hours from what actually happened: lead story, briefs, letters from passengers, numbers, weather, classifieds.
+
 ## 5. Modes and progression
 
 | Mode | Start cash | Length | Objectives | Starting contracts |

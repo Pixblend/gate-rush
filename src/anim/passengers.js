@@ -32,6 +32,9 @@ class SimPassengerAnim {
       case 'abducted': html = '😵'; show = true; break;
     }
     if (p.panic) { html = '😱'; show = true; }
+    const pb = p.persona?.bubble;   // pensée récente (personnalité) : petite bulle façon Sims
+    if (pb && Sim.time < pb.until && !p.panic && p.state !== 'leaving') { html = '💭' + pb.icon; }
+    if (UI.inspItem?.pax === p && p.persona) { html = `⭐ ${p.persona.first} ${pb && Sim.time < pb.until ? pb.icon : ''}`; show = true; }
     if (p.vip && html) html = '👑' + html;
     UI.bubbles.place(p.bubble, m.position, 1.95, html, show && !!html, p.vip ? 'vip' : p.panic ? 'warn' : '');
   }

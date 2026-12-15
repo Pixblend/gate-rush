@@ -10,7 +10,7 @@ try { OC.init(); } catch (e) { console.error('OC layout', e); }
 const GAME_VERSION='0.12.1';
 scene.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { if (m.isMeshStandardMaterial && m.metalness < 0.3 && !m.transparent && m.envMapIntensity === 1) m.envMapIntensity = 0.5; }); });
 /*__COLLECTION_JS__*/
-window.GateRush = { version: GAME_VERSION, Bus, SimRNG, Views, AirportAssets, CollectionView, SaveGame, Undo, Traffic, TrafficOverlay, Prefs, Menu, Contracts, Music, SoundFX, CONFIG, CATALOG, SCENARIOS, Grid, Sim, Eco, Combo, Events, Scenario, Staff, Build, UI, WORLD, State, toggleNight, swapModel, scene, camera, controls, OC, PERF, renderer, composer };
+window.GateRush = { version: GAME_VERSION, Bus, SimRNG, Story, Personas, Crises, Gazette, StoryUI, Views, AirportAssets, CollectionView, SaveGame, Undo, Traffic, TrafficOverlay, Prefs, Menu, Contracts, Music, SoundFX, CONFIG, CATALOG, SCENARIOS, Grid, Sim, Eco, Combo, Events, Scenario, Staff, Build, UI, WORLD, State, toggleNight, swapModel, scene, camera, controls, OC, PERF, renderer, composer };
 
 let last = performance.now(), hudT = 0, fpsN = 0, fpsT = 0;
 function frame(now) {
@@ -35,7 +35,7 @@ function frame(now) {
   fpsN++; fpsT += dt; if (fpsT >= 0.5) { if (Prefs.data.fps) UI.$('fps').textContent = Math.round(fpsN / fpsT) + ' fps'; fpsN = 0; fpsT = 0; }
   const running = State.speed > 0 && !Sim.halted;
   const sdt = running ? dt * State.speed : 0;
-  if (running) { Sim.update(sdt); Events.update(sdt); Scenario.update(sdt); WORLD.update(sdt); }
+  if (running) { Sim.update(sdt); Events.update(sdt); Scenario.update(sdt); Story.update(sdt); WORLD.update(sdt); }
   else Sim.planes.forEach(pl => Sim.updatePlane(pl, 0));
   Views.update(sdt);   // corps des agents → meshes, animations et bulles
   Events.updateStorm(dt, running);
@@ -47,7 +47,7 @@ function frame(now) {
   WORLD.awning.visible = WORLD.roof.visible;
   State.officeRoof = lerp(State.officeRoof, State.officeOpen ? 1 : 0, Math.min(1, dt * 8));
   WORLD.officeTop.position.y = State.officeRoof * 6; WORLD.officeTop.visible = State.officeRoof < 0.96;
-  hudT -= dt; if (hudT <= 0) { hudT = 0.2; UI.refresh(); Scenario.tutorialCheck(); OC.update(); }
+  hudT -= dt; if (hudT <= 0) { hudT = 0.2; UI.refresh(); Scenario.tutorialCheck(); OC.update(); StoryUI.refresh(); }
   tiltPass.uniforms.uMax.value = 7 * clamp((camera.position.distanceTo(controls.target) - 10) / 31, 0.32, 1);
   if (!bloomPass.enabled && !State.tilt) renderer.render(scene, camera); else composer.render();
   PERF.sample(now);

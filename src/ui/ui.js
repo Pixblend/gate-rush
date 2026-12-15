@@ -379,6 +379,7 @@ const UI = {
     if (it.towerB) { this.renderTowerBuilding(); return; }
     if (it.bagDrop) { this.renderBagDrop(); return; }
     if (it.staff) { this.renderStaff(); return; }
+    if (it.pax) { StoryUI.renderPax(); return; }   // fiche passager (personnalité, pensées, avis)
     if (!it.alive) { this.closeInspect(); return; }
     const d = it.def, st = d.StaffType ? CATALOG[d.StaffType] : null, ag = st ? Staff.assignedTo(it) : null;
     const sig = `${it.id}|${!!ag}|${!!it.noStaff}|${Staff.list.some(s => s.type === d.StaffType && !s.post)}`;
@@ -500,6 +501,7 @@ const UI = {
   },
   inspectAction(act) {
     const it = this.inspItem; if (!it) return;
+    if (it.pax) { StoryUI.paxAction(act); return; }
     if (it.towerB || it.bagDrop) { if (act === 'close') this.closeInspect(); else if (act === 'flightboard') this.toggleTower(true); else if (act === 'goto_wh') { this.closeInspect(); State.warehouseOpen = true; this.inspectWarehouse(); camFocus(V3(-40, 1.2, -9), 20); } return; }
     if (it.warehouse) { if (act === 'close') { this.closeInspect(); State.warehouseOpen = false; } else if (act === 'hire_bag') Staff.hire('staff_baggage'); this._inspSig = null; if (this.inspItem) this.renderInspect(); return; }
     if (it.staff) {
@@ -549,6 +551,8 @@ const UI = {
   /** Clic sur une ligne du Terminal info : retrouve l'objet évoqué et y amène la caméra */
   feedGo(text, target) {
     SoundFX.pop(600); this.closeInspect();
+    if (target?.gazette) { StoryUI.openGazette(target.gazette); return; }
+    if (target?.crisis) { if (!Crises.active) StoryUI.openGazette(); return; }   // la carte de crise est déjà à l'écran
     if (target?.prefs) { Prefs.open(); document.querySelector('.ptab[data-pt="perf"]')?.click(); return; }
     if (target?.isVector3) { camFocus(target, 20); return; }
     const t = text.toLowerCase();
