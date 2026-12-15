@@ -55,6 +55,17 @@ with sync_playwright() as pw:
         for k in ['items','eco','scenario','sim','staff']:
             assert old[k]==loaded[k],k
         print(f'Alpha {version}.0 save imported', flush=True)
+    v2=json.loads(Path(__file__).with_name('save-v2.json').read_text())
+    loaded=page.evaluate("d=>{GateRush.SaveGame.restore(d);const s=GateRush.SaveGame.serialize();return [s,GateRush.Sim.seed,GateRush.SimRNG.s]}",v2)
+    for k in ['items','eco','scenario','sim','staff']:
+        assert v2[k]==loaded[0][k],k
+    assert loaded[0]['v']==2 and loaded[1]==v2['seed'] and loaded[2]==v2['rng'], 'v2 seed and rng'
+    old=json.loads(Path(__file__).with_name('alpha-0.11-save.json').read_text())
+    migrated=page.evaluate("""d=>{ localStorage.removeItem('gateRush.save.v2'); localStorage.setItem('gateRush.save.v1', JSON.stringify(d));
+      const sv=GateRush.SaveGame.stored(); GateRush.SaveGame.restore(sv); GateRush.SaveGame.autosave();
+      return [sv.v, JSON.parse(localStorage.getItem('gateRush.save.v2')).v, !!localStorage.getItem('gateRush.save.v1')]; }""", old)
+    assert migrated==[1,2,True], migrated
+    print('Save v2 fixture restored; v1 save migrated to v2 (v1 kept)', flush=True)
     for tier in ['low','high']:
         for mode in ['standard','tutorial']:
             print(tier, mode, page.evaluate("""([tier,mode])=>{
@@ -75,7 +86,7 @@ with sync_playwright() as pw:
               }
               const d=SaveGame.serialize();SaveGame.restore(JSON.parse(JSON.stringify(d)));
               const restored=SaveGame.serialize();
-              check(d.v===1&&restored.items.length===d.items.length&&restored.staff.length===d.staff.length&&restored.eco.money===d.eco.money,'restore');
+              check(d.v===SaveGame.VERSION&&restored.items.length===d.items.length&&restored.staff.length===d.staff.length&&restored.eco.money===d.eco.money,'restore');
               const r=renderer.render,c=composer.render;
               try {
                 renderer.render=composer.render=()=>{};
