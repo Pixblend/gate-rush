@@ -7,7 +7,7 @@ const Contracts = {
   active() { return this.list.some(c => c.planes > 0); },
   get(n) { return this.list.find(c => c.a.Name === n); },
   reset(sc) {
-    this.list = CONFIG.airlines.map(a => ({ a, planes: 0, rel: CONFIG.contracts.startRel, acc: rand(0.2, 0.9), flights: 0, late: 0, cancelled: 0 }));
+    this.list = CONFIG.airlines.map(a => ({ a, planes: 0, rel: CONFIG.contracts.startRel, acc: srand(0.2, 0.9), flights: 0, late: 0, cancelled: 0 }));
     this.pending = [];
     (sc.Contracts || '').split(',').filter(Boolean).forEach(t => { const [n, k] = t.split(':'); const c = this.get(n.trim()); if (c) c.planes = +k || 1; });
   },
@@ -17,7 +17,7 @@ const Contracts = {
     const [type, n] = a.Requires.split(':'); return [...Grid.items.values()].filter(i => i.type === type).length >= (+n || 1);
   },
   reqLabel(a) { if (!a.Requires) return ''; const [type, n] = a.Requires.split(':'); return `needs ${+n > 1 ? n + '× ' : 'a '}${CATALOG[type]?.Label ?? type}`; },
-  randomContract() { const w = this.list.filter(c => c.planes > 0); if (!w.length) return null; let r = Math.random() * w.reduce((a, c) => a + c.planes, 0); for (const c of w) { r -= c.planes; if (r <= 0) return c; } return w[0]; },
+  randomContract() { const w = this.list.filter(c => c.planes > 0); if (!w.length) return null; let r = SimRNG.next() * w.reduce((a, c) => a + c.planes, 0); for (const c of w) { r -= c.planes; if (r <= 0) return c; } return w[0]; },
   sign(n) {
     const c = this.get(n), C = CONFIG.contracts;
     if (!Sim.sc || Sim.sc.StartEmpty) { Bus.emit('sfx', 'error'); Bus.emit('feed', '🔒', 'Contracts open after the tutorial', 'info'); return; }
@@ -40,7 +40,7 @@ const Contracts = {
     for (const c of this.list) { if (!c.planes) continue; c.acc += c.planes * dt / c.a.RotationSec; while (c.acc >= 1) { c.acc -= 1; this.pending.push({ c, t: Sim.time, warned: false }); } }
     let active = Sim.flights.filter(f => f.state === 'inbound' || f.state === 'boarding').length;
     while (this.pending.length && free.length && active < Sim.sc.MaxFlights) {
-      const r = this.pending.shift(), g = free.splice(Math.floor(Math.random() * free.length), 1)[0];
+      const r = this.pending.shift(), g = free.splice(Math.floor(SimRNG.next() * free.length), 1)[0];
       Sim.createFlight(g, r.c.a.Express ? 'express' : 'normal', { airline: r.c }); active++;
     }
     for (const r of [...this.pending]) {
@@ -48,7 +48,7 @@ const Contracts = {
       if (hold > C.holdWarnSec) { r.c.rel = Math.max(0, r.c.rel + C.relHoldPerSec * (Staff.hasManager() ? CONFIG.manager.holdMult : 1) * dt); if (!r.warned) { r.warned = true; Bus.emit('feed', '🛩️', `${r.c.a.Label} flight holding — no free gate`, 'bad'); } }
       if (hold > C.holdCancelSec) {
         this.pending.splice(this.pending.indexOf(r), 1); r.c.cancelled++; this.relation(r.c, C.relCancel);
-        Sim.flightLog.push({ day: Sim.day, code: `${r.c.a.Code}-${Sim.flightCounter++}`, icon: r.c.a.Icon, airline: r.c.a.Label, dest: pick(r.c.a.Dests), gate: '—', arr: null, sched: Sim.clockMin, cancelled: true });
+        Sim.flightLog.push({ day: Sim.day, code: `${r.c.a.Code}-${Sim.flightCounter++}`, icon: r.c.a.Icon, airline: r.c.a.Label, dest: spick(r.c.a.Dests), gate: '—', arr: null, sched: Sim.clockMin, cancelled: true });
         Eco.spend('penalties', C.cancelPenalty); Bus.emit('feed', '❌', `${r.c.a.Label} flight cancelled — too long in the holding pattern (-${fmt$(C.cancelPenalty)})`, 'bad');
       }
     }

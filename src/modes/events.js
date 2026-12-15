@@ -40,9 +40,9 @@ const Events = {
   // ---------- zombies
   spawnZombies(n) {
     for (let i = 0; i < n; i++) {
-      const s = pick(WORLD.parkingSlots), mesh = makeZombie();
-      mesh.position.set(s.pos.x + rand(-0.5, 0.5), -1.3, s.pos.z + 1.2); scene.add(mesh);
-      this.zombies.push({ mesh, rise: 0, life: 60, target: null, retarget: 0, pause: 0, t: rand(0, 6), dead: false, bubble: UI.bubbles.acquire('danger') });
+      const s = spick(WORLD.parkingSlots), mesh = makeZombie();
+      mesh.position.set(s.pos.x + srand(-0.5, 0.5), -1.3, s.pos.z + 1.2); scene.add(mesh);
+      this.zombies.push({ mesh, rise: 0, life: 60, target: null, retarget: 0, pause: 0, t: srand(0, 6), dead: false, bubble: UI.bubbles.acquire('danger') });
       Build.juice(V3(mesh.position.x, 0.2, mesh.position.z), 0x86efac);
     }
     Bus.emit('sfx', 'groan'); Bus.emit('banner', '🧟 ZOMBIE EVACUATION!', `${n} toy zombies crawl out of the car parks — click them!`, 2600);
@@ -98,11 +98,11 @@ const Events = {
     const cars = Sim.cars.filter(c => !c.dead && !c.abducted);
     const pax = Sim.passengers.filter(p => !p.dead && !p.inside && (p.state === 'outside' || p.state === 'leaving'));
     const gates = Sim.gates.filter(g => g.flight && g.flight.state === 'boarding' && !g.flight.blocked);
-    const r = Math.random();
-    if (r < 0.3 && gates.length) return { kind: 'gate', ref: pick(gates) };
-    if (r < 0.62 && pax.length) return { kind: 'pax', ref: pick(pax) };
-    if (cars.length) return { kind: 'car', ref: pick(cars) };
-    if (gates.length) return { kind: 'gate', ref: pick(gates) };
+    const r = SimRNG.next();
+    if (r < 0.3 && gates.length) return { kind: 'gate', ref: spick(gates) };
+    if (r < 0.62 && pax.length) return { kind: 'pax', ref: spick(pax) };
+    if (cars.length) return { kind: 'car', ref: spick(cars) };
+    if (gates.length) return { kind: 'gate', ref: spick(gates) };
     return null;
   },
   releaseUfoTarget(u) {

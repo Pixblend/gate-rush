@@ -7,9 +7,9 @@ class SimFlights {
     const c = opts.airline ?? (type !== 'diverted' && !this.sc.StartEmpty ? Contracts.randomContract() : null), A = c?.a;
     const prefix = A ? A.Code : { express: 'EX', diverted: 'DV', normal: 'GR' }[type];
     const win = (type === 'express' ? CONFIG.flights.expressWindowSec : CONFIG.flights.normalWindowSec) * this.sc.WindowScale;
-    const paxTarget = opts.pax ?? Math.max(2, Math.round((A ? randi(A.PaxMin, A.PaxMax) : randi(this.sc.PaxMin, this.sc.PaxMax)) * (this.sc.PaxScale ?? 1)));
+    const paxTarget = opts.pax ?? Math.max(2, Math.round((A ? srandi(A.PaxMin, A.PaxMax) : srandi(this.sc.PaxMin, this.sc.PaxMax)) * (this.sc.PaxScale ?? 1)));
     const f = { code: `${prefix}-${this.flightCounter++}`, type, gate, paxTarget, toSpawn: type === 'diverted' ? 0 : paxTarget, reserved: 0, boarded: 0, airline: c,
-      vipChance: A?.VipChance, playChance: A?.PlayChance, bags: 0, bagsLoaded: 0, bagsTransit: 0, fueled: !!opts.atGate, fuelClaimed: null, inspected: !!opts.atGate, mechClaimed: null, techHold: 0, techRolled: false, parkedT: 0, marshal: null, dest: type === 'diverted' ? 'Diverted (storm)' : A ? pick(A.Dests) : pick(['Barcelona', 'Rome', 'Vienna', 'Oslo', 'Prague', 'Athens']),
+      vipChance: A?.VipChance, playChance: A?.PlayChance, bags: 0, bagsLoaded: 0, bagsTransit: 0, fueled: !!opts.atGate, fuelClaimed: null, inspected: !!opts.atGate, mechClaimed: null, techHold: 0, techRolled: false, parkedT: 0, marshal: null, dest: type === 'diverted' ? 'Diverted (storm)' : A ? spick(A.Dests) : spick(['Barcelona', 'Rome', 'Vienna', 'Oslo', 'Prague', 'Athens']),
       pax: new Set(), createdAt: this.time, deadline: type === 'diverted' ? Infinity : this.time + win, state: 'inbound', blocked: false, delay: 0, penaltyAcc: 0 };
     gate.flight = f; this.flights.push(f);
     f.plane = this.spawnPlane(f, !!opts.atGate);
@@ -37,7 +37,7 @@ class SimFlights {
       if (f.plane.phase === 'parked') this.groundService(f, dt);
       if (allIn && f.plane.phase === 'parked' && !f.techRolled) {   // sans inspection mécanicien : risque de panne technique
         f.techRolled = true;
-        if (!f.inspected && Math.random() < 0.15) { f.techHold = this.time + 10; Bus.emit('feed', '🔧', `${f.code}: technical issue! Waiting for a mechanic`, 'bad'); }
+        if (!f.inspected && SimRNG.next() < 0.15) { f.techHold = this.time + 10; Bus.emit('feed', '🔧', `${f.code}: technical issue! Waiting for a mechanic`, 'bad'); }
       }
       if (allIn && f.plane.phase === 'parked' && this.groundReady(f)) this.depart(f, false);
       else if (f.delay > this.sc.MaxDelaySec) this.depart(f, true);
@@ -99,12 +99,12 @@ class SimFlights {
   }
   // ---------------------------------------------------------------- planes
   spawnPlane(f, atGate) {
-    const livery = f.type === 'diverted' ? 0x64748b : f.airline ? f.airline.a.Color : pick([0x38bdf8, 0xf43f5e, 0xfacc15, 0xa855f7, 0x10b981, 0xf97316]);
+    const livery = f.type === 'diverted' ? 0x64748b : f.airline ? f.airline.a.Color : spick([0x38bdf8, 0xf43f5e, 0xfacc15, 0xa855f7, 0x10b981, 0xf97316]);
     const mesh = makeAirplane(livery, f.type === 'express'); scene.add(mesh);
     const i = f.gate.idx, agent = Traffic.register('plane', f.code, f.type === 'diverted' ? 30 : 20);
     // état cinématique pur (x,y,z,yaw…) → le mesh n'est qu'une projection (syncPlane)
     const pl = { mesh, flight: f, phase: atGate ? 'parked' : 'holding', t: 0, speed: 0, agent, s: { x: -78, y: 12, z: WORLD.RW_ARR, yaw: 0, rz: 0, rx: 0 },
-      bubble: UI.bubbles.acquire('plane'), dead: false, hold: rand(0, 6) };
+      bubble: UI.bubbles.acquire('plane'), dead: false, hold: srand(0, 6) };
     if (atGate) { Object.assign(pl.s, { x: f.gate.x, y: 0.25, z: f.gate.standZ, yaw: -Math.PI / 2 }); Traffic.acquire(agent, [`STAND${i}`]); Traffic.agents.get(agent).parked = true; }
     this.syncPlane(pl); this.planes.push(pl); return pl;
   }
@@ -215,8 +215,8 @@ class SimFlights {
     f.deadline = this.time + CONFIG.flights.divertedWindowSec;
     const door = Grid.cellCenter(f.gate.cell.x, 0);
     for (let i = 0; i < f.paxTarget; i++) {
-      const p = this.spawnPassenger(f, V3(door.x + rand(-0.5, 0.5), CONFIG.floorY, door.z + rand(0, 0.4)), [], { sat: rand(35, 48), inside: true, vipChance: 0 });
-      p.flowStep = CONFIG.pax.flow.length; p.needs.hunger = rand(0.7, 1); p.needs.rest = rand(0.7, 1); p.needs.shopping = rand(0, 0.3); p.stressed = true;
+      const p = this.spawnPassenger(f, V3(door.x + srand(-0.5, 0.5), CONFIG.floorY, door.z + srand(0, 0.4)), [], { sat: srand(35, 48), inside: true, vipChance: 0 });
+      p.flowStep = CONFIG.pax.flow.length; p.needs.hunger = srand(0.7, 1); p.needs.rest = srand(0.7, 1); p.needs.shopping = srand(0, 0.3); p.stressed = true;
       this.decide(p);
     }
     Bus.emit('feed', '⛈️', `${f.code}: ${f.paxTarget} shaken passengers disembark`, 'info');

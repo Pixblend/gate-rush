@@ -48,6 +48,17 @@ const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const rand = (a, b) => a + Math.random() * (b - a);
 const randi = (a, b) => Math.floor(rand(a, b + 1));
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+// Hasard de la SIMULATION : flux à graine (mulberry32), séparé du hasard cosmétique ci-dessus
+// (rand/randi/pick : couleurs, nuages, pluie…). Le gameplay n'utilise que srand/srandi/spick,
+// donc une même graine et les mêmes pas de temps donnent la même partie (tests, replays, réseau).
+const SimRNG = {
+  s: 1, fixed: null,   // fixed : graine imposée (tests) ; sinon une graine neuve par partie
+  seed(n) { this.s = (n >>> 0) || 1; this.initial = this.s; return this.s; },
+  next() { let t = (this.s = (this.s + 0x6D2B79F5) >>> 0); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; },
+};
+const srand = (a, b) => a + SimRNG.next() * (b - a);
+const srandi = (a, b) => Math.floor(srand(a, b + 1));
+const spick = arr => arr[Math.floor(SimRNG.next() * arr.length)];
 const clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp;
 const fmt$ = n => (n < 0 ? '-' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-US');
 const elasticOut = p => p <= 0 ? 0 : p >= 1 ? 1 : Math.pow(2, -10 * p) * Math.sin((p * 10 - 0.75) * (2 * Math.PI / 3)) + 1;

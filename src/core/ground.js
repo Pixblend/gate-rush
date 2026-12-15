@@ -8,10 +8,10 @@ const Tower = {
   GAP: [8, 3, 1.2, 0.4],   // secondes entre clairances pour 0/1/2/3 contrôleurs en poste
   door() { return V3(20.6 - 3.5, 0.25, -3.0); },
   liftPos() { return V3(20.6 - 1.38, 0.25, -3.0); },
-  spawnPos() { return V3(20.6 - 6, 0.25, -3.0 + rand(-0.6, 0.6)); },
+  spawnPos() { return V3(20.6 - 6, 0.25, -3.0 + srand(-0.6, 0.6)); },
   onDuty() { return Staff.list.filter(s => s.type === 'staff_controller' && s.state === 'at_post').length; },
   ready() { return Sim.time >= (Sim.atcNext || 0); },
-  granted() { const n = this.onDuty(); Sim.atcNext = Sim.time + this.GAP[Math.min(3, n)]; const on = Staff.list.filter(s => s.type === 'staff_controller' && s.state === 'at_post'); if (on.length) pick(on).tasks++; },
+  granted() { const n = this.onDuty(); Sim.atcNext = Sim.time + this.GAP[Math.min(3, n)]; const on = Staff.list.filter(s => s.type === 'staff_controller' && s.state === 'at_post'); if (on.length) spick(on).tasks++; },
   arrive(s) { s.seat = WORLD.towerSeats.find(t => !t.who) || null; if (s.seat) s.seat.who = s; s.state = 'walk_in'; s.path = [this.door(), this.liftPos()]; s.pathIdx = 0; },
   leave(s) { if (s.seat) s.seat.who = null; const L = WORLD.lift; if (L.rider === s) { L.rider = null; L.target = L.bottom; } L.queue = L.queue.filter(x => x !== s); },
   tick(dt) { const L = WORLD.lift, dy = L.target - L.y; L.y += Math.sign(dy) * Math.min(Math.abs(dy), dt * 2.6); L.g.position.y = L.y; },   // ascenseur (temps de simulation)

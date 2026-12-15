@@ -9,6 +9,7 @@ class SimulationEngine {
   // ---------------------------------------------------------------- reset
   reset(sc) {
     this.sc = sc;
+    this.seed = SimRNG.seed(SimRNG.fixed ?? Math.random() * 2 ** 32);   // nouvelle partie = nouvelle graine (non sauvegardée en v1)
     this.passengers.forEach(p => this.disposePassenger(p)); this.passengers = [];
     this.cars.forEach(c => scene.remove(c.mesh)); this.cars = [];
     this.planes.forEach(pl => { scene.remove(pl.mesh); UI.bubbles.release(pl.bubble); }); this.planes = []; this.flights = [];
@@ -29,12 +30,12 @@ class SimulationEngine {
     if (!sc.StartEmpty) [['checkin', 3, 5], ['checkin', 11, 5], ['security', 7, 3], ['cafe', 12, 1], ['dutyfree', 1, 1], ['bench', 4, 2], ['bench', 10, 3], ['plant', 0, 7], ['plant', 14, 8], ['plant', 6, 6], ['trash', 14, 3], ['trash', 5, 6]]
       .forEach(([t, x, z]) => { if (!Build.placeFree(t, x, z, 0)) console.warn('starter item not placed', t, x, z); });
     // Parkings déjà bien remplis
-    WORLD.parkingSlots.forEach(s => { if (Math.random() < 0.85) this.spawnParkedCar(s); });
+    WORLD.parkingSlots.forEach(s => { if (SimRNG.next() < 0.85) this.spawnParkedCar(s); });
     // Avions déjà en embarquement + un en approche
     if (!sc.StartEmpty) { [0, 1, 3].forEach(g => this.createFlight(this.gates[g], 'normal', { atGate: true })); this.createFlight(this.gates[2], 'normal'); }
     Staff.reset(sc);
     WORLD.bridges.forEach((b, i) => { b.ext = this.gates[i].flight?.plane.phase === 'parked' ? 1 : 0; WORLD.layoutBridge(b); });
-    this.flights.forEach(f => { const k = Math.min(3, f.toSpawn); f.toSpawn -= k; for (let i = 0; i < k; i++) this.spawnPassenger(f, V3(rand(-6, 6), CONFIG.groundY, rand(10.1, 10.5)), null); });
+    this.flights.forEach(f => { const k = Math.min(3, f.toSpawn); f.toSpawn -= k; for (let i = 0; i < k; i++) this.spawnPassenger(f, V3(srand(-6, 6), CONFIG.groundY, srand(10.1, 10.5)), null); });
   }
   // ---------------------------------------------------------------- update
   update(dt) {
@@ -71,7 +72,7 @@ class SimulationEngine {
     this.nextFlightT -= dt;
     const free = this.gates.filter(g => !g.flight);
     if (this.divertQueue.length && free.length) {
-      const n = this.divertQueue.shift(); this.createFlight(pick(free), 'diverted', { pax: n });
+      const n = this.divertQueue.shift(); this.createFlight(spick(free), 'diverted', { pax: n });
       Bus.emit('banner', '⛈️ Diverted flight!', `${n} shaken passengers are landing — comfort them`, 2600); return;
     }
     if (this.sc.StartEmpty && !Grid.byNeed('checkin').length) { this.nextFlightT = Math.min(this.nextFlightT, 0.5); return; }   // tutoriel : 1er avion dès le 1er check-in
@@ -80,8 +81,8 @@ class SimulationEngine {
     const active = this.flights.filter(f => f.state === 'inbound' || f.state === 'boarding').length;
     if (!free.length || active >= this.sc.MaxFlights) { this.nextFlightT = 1; return; }
     if (this.sc.StartEmpty && this.stats.flights === 0 && active === 0) Bus.emit('banner', '🛬 First flight inbound!', 'Passengers are on their way — watch them check in', 2400);
-    this.createFlight(pick(free), Math.random() < this.sc.ExpressRatio ? 'express' : 'normal');
-    this.nextFlightT = this.sc.FlightIntervalSec * rand(0.8, 1.2);
+    this.createFlight(spick(free), SimRNG.next() < this.sc.ExpressRatio ? 'express' : 'normal');
+    this.nextFlightT = this.sc.FlightIntervalSec * srand(0.8, 1.2);
   }
   updateSatisfaction() {
     const live = this.passengers.filter(p => !p.dead && p.state !== 'leaving' && p.state !== 'outside');

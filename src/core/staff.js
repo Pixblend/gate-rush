@@ -46,12 +46,12 @@ const Staff = {
   spawn(type) {
     const ground = Ground.TYPES.has(type);
     const ctrl = type === 'staff_controller';
-    const def = CATALOG[type], mesh = ground ? makeGroundUnit(type) : makeStaff(type), sp = type === 'staff_manager' ? WORLD.managerSpot : ctrl ? Tower.spawnPos() : ground ? Ground.base(type, this.count(type)) : pick(this.homeSpots(type));
+    const def = CATALOG[type], mesh = ground ? makeGroundUnit(type) : makeStaff(type), sp = type === 'staff_manager' ? WORLD.managerSpot : ctrl ? Tower.spawnPos() : ground ? Ground.base(type, this.count(type)) : spick(this.homeSpots(type));
     if (ctrl) { const hs = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.03, 6, 14, Math.PI), smat(0x111827, 0.4)); hs.position.y = HEAD_Y + 0.02; mesh.children[0].add(hs); }   // casque radio
-    if (type === 'staff_manager' || ground || ctrl) mesh.position.copy(sp); else mesh.position.set(sp.x + rand(-0.2, 0.2), CONFIG.floorY, sp.z + rand(-0.2, 0.2)); scene.add(mesh);
+    if (type === 'staff_manager' || ground || ctrl) mesh.position.copy(sp); else mesh.position.set(sp.x + srand(-0.2, 0.2), CONFIG.floorY, sp.z + srand(-0.2, 0.2)); scene.add(mesh);
     const used = new Set(this.list.map(x => x.name)), free = CONFIG.hr.names.filter(n => !used.has(n));
-    const s = { type, def, mesh, post: null, state: 'idle', path: [], pathIdx: 0, moving: false, yawT: rand(0, 6), walkPhase: rand(0, 6), task: null, timer: 0, thinkT: rand(0, 0.6), inside: true, bubble: UI.bubbles.acquire(''),
-      name: free.length ? pick(free) : pick(CONFIG.hr.names) + ' ' + (this.list.length + 1), skill: rand(0.55, 0.85), morale: rand(70, 85), wageMult: 1, hiredAt: Sim.time ?? 0, hiredDay: Sim.day ?? 1, tasks: 0, trained: 0, quitWarned: false };
+    const s = { type, def, mesh, post: null, state: 'idle', path: [], pathIdx: 0, moving: false, yawT: srand(0, 6), walkPhase: srand(0, 6), task: null, timer: 0, thinkT: srand(0, 0.6), inside: true, bubble: UI.bubbles.acquire(''),
+      name: free.length ? spick(free) : spick(CONFIG.hr.names) + ' ' + (this.list.length + 1), skill: srand(0.55, 0.85), morale: srand(70, 85), wageMult: 1, hiredAt: Sim.time ?? 0, hiredDay: Sim.day ?? 1, tasks: 0, trained: 0, quitWarned: false };
     mesh.traverse(o => o.userData.staff = s);
     if (ctrl) Tower.arrive(s);
     if (Ground.TYPES.has(type) && type !== 'staff_parking') s.agent = Traffic.register(Ground.isVehicle(type) ? 'vehicle' : 'walker', `${def.Label} ${s.name}`, Ground.isVehicle(type) ? 10 : 5);
@@ -139,7 +139,7 @@ const Staff = {
   goCloset(s) {
     const home = this.homeType(s.type), cl = [...Grid.items.values()].find(i => i.type === home);
     if (!cl) { s.state = 'idle'; return; }
-    this.route(s, cl.access, [roomDoor(cl), pick(this.homeSpots(s.type)).clone()]); s.state = 'to_closet';
+    this.route(s, cl.access, [roomDoor(cl), spick(this.homeSpots(s.type)).clone()]); s.state = 'to_closet';
   },
   // ---------- entretien
   findTask(s) {

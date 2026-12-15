@@ -95,6 +95,16 @@ with sync_playwright() as pw:
               if(mode==='standard')check(Sim.stats.boarded>0,'boarding');
               return [Sim.time,Sim.stats.boarded,Sim.stats.flights,Eco.money];
             }""",[tier,mode]),flush=True)
+    same = page.evaluate("""()=>{
+      const G=GateRush, r=G.renderer.render, c=G.composer.render;
+      G.renderer.render=G.composer.render=()=>{};
+      const run=()=>{G.SimRNG.fixed=7; G.Menu.start('standard'); let now=window.testTime||performance.now();
+        for(let i=0;i<3000;i++) tick(now+=50); window.testTime=now;
+        return JSON.stringify([G.Sim.stats, Math.round(G.Eco.money), G.Sim.passengers.map(p=>[p.state, p.mesh.position.x.toFixed(3), p.mesh.position.z.toFixed(3)])]);};
+      try { return run()===run(); } finally { G.SimRNG.fixed=null; G.renderer.render=r; G.composer.render=c; }
+    }""")
+    assert same, 'same seed and steps must give the same game'
+    print('Seeded simulation is reproducible',flush=True)
     assert not errors,errors
     print('Offline browser regression passed',flush=True)
     browser.close()
