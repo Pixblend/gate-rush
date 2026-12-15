@@ -14,10 +14,11 @@ Le code du jeu n'est plus dans `template.html` : chaque domaine a son fichier da
 | Trafic sol et air | `src/core/Traffic.js` | Pur, source unique, importable dans Node. |
 | Boucle de simulation | `src/core/sim.js` | Horloge, planificateur, alertes. Passe par le bus. |
 | Vols et avions | `src/core/flights.js` | Logique + création du mesh avion. État avion déjà hors mesh (`pl.s`). |
-| Passagers et voitures | `src/core/passengers.js` | Logique, mais position stockée dans `mesh.position`. |
-| Personnel | `src/core/staff.js`, `src/core/ground.js` | Logique, position dans le mesh. Tour de contrôle dans `ground.js`. |
+| Passagers, voitures, déchets | `src/core/passengers.js` | Logique pure : chaque agent a un corps `body` (position + orientation). Aucun mesh. |
+| Personnel | `src/core/staff.js`, `src/core/ground.js` | Logique sur `body`, sans mesh. Tour de contrôle dans `ground.js` (l'ascenseur bouge encore son mesh). |
 | Contrats | `src/core/contracts.js` | Pur, passe par le bus. |
 | Construction (commandes joueur) | `src/construction/build.js` | Contrôleur : fantôme, pose, vente, déplacement, annulation. |
+| Vues des agents | `src/render/views.js` | Crée le mesh et la bulle sur `agent:spawn`, recopie `body` → mesh à chaque image, lance l'animation. |
 | Animation | `src/anim/passengers.js`, `src/anim/staff.js` | Lit l'état, ne change aucune règle. UE5 : AnimBlueprint. |
 | VFX | `src/fx/build-fx.js` | Poussière, onde de choc, pose élastique. Orage et pluie encore dans `modes/events.js`. |
 | Modes, tutoriel | `src/modes/scenario.js`, `src/modes/events.js` | Objectifs pilotés par `scenarios.json`. Les événements (OVNI, zombies, orage) mélangent règles et visuels. |
@@ -31,9 +32,11 @@ Les méthodes de `SimulationEngine` sont réparties par domaine : chaque fichier
 
 **Déterminisme.** Avec la même graine (`GateRush.SimRNG.fixed`) et les mêmes pas de temps, deux parties sont identiques, positions des passagers comprises (`tests/smoke.py` le vérifie). La graine n'est pas sauvegardée : le format v1 ne change pas.
 
+**Contenus des joueurs (cible).** Les joueurs pourront importer leurs propres bâtiments et objets 3D, mais pas changer les règles. C'est déjà la forme du code : les règles (`src/core`) ne connaissent que des types (`catalog.json`) et des corps ; l'apparence est choisie par les vues (`render/views.js`, `construction/build.js`). Prochaine étape côté données : une colonne du catalogue qui pointe vers un modèle externe (glTF), avec repli sur le modèle d'origine.
+
 ### Reste à faire, dans l'ordre (une étape = un build jouable)
 
-1. **État des agents hors mesh** : passagers, personnel et voitures passent sur `agent.s = {x,z,yaw}` comme les avions ; un `render/sync.js` copie l'état vers les meshes et gère les bulles.
+1. **État des agents hors mesh** : ✅ passagers, voitures, déchets et personnel (`body` + `render/views.js`, vérifié sans vues par `tests/smoke.py`). Reste : création du mesh des avions (`flights.js`), zombies et soucoupe (`events.js`), ascenseur de la tour, bulles des postes (`staff.js`).
 2. **Horloge à pas fixe** (10 à 20 Hz) avec interpolation à l'affichage. Elle dépend de l'étape 1, sinon le mouvement saccade.
 3. **`Layout.json`** : les points métier (dépôts, pistes, voie de service, places de parking) quittent `WORLD`.
 4. **Cœur exécutable dans Node** : `src/core` sans `THREE` ni `scene`, pour des tests sans navigateur et un serveur de jeu en ligne.

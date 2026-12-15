@@ -4941,6 +4941,9 @@ const lerpAngle = (a, b, t) => { const d = ((((b - a + Math.PI) % (2 * Math.PI))
 const yawChar = (dx, dz) => Math.atan2(dx, dz);   // personnages : face avant = +Z
 const yawVeh = (dx, dz) => Math.atan2(-dz, dx);   // véhicules : nez = +X
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+// Corps d'un agent (passager, voiture, personnel, déchet) : position + orientation, état de JEU.
+// Le mesh n'est qu'une vue qui recopie le corps (render/views.js). UE5 : FTransform de l'acteur.
+class Body { constructor(pos) { this.position = pos ? pos.clone() : new THREE.Vector3(); this.rotation = { x: 0, y: 0, z: 0 }; } }
 
 // =============================================================================
 // 2. SOUNDFX — Web Audio synthétisé
@@ -7394,14 +7397,14 @@ class SimulationEngine {
     this.sc = sc;
     this.seed = SimRNG.seed(SimRNG.fixed ?? Math.random() * 2 ** 32);   // nouvelle partie = nouvelle graine (non sauvegardée en v1)
     this.passengers.forEach(p => this.disposePassenger(p)); this.passengers = [];
-    this.cars.forEach(c => scene.remove(c.mesh)); this.cars = [];
+    this.cars.forEach(c => Bus.emit('agent:despawn', 'car', c)); this.cars = [];
     this.planes.forEach(pl => { scene.remove(pl.mesh); UI.bubbles.release(pl.bubble); }); this.planes = []; this.flights = [];
     this.atcNext = 0; Traffic.reset(); Traffic.build(this.gates, { ...WORLD.ground, RW_ARR: WORLD.RW_ARR, RW_DEP: WORLD.RW_DEP, pushbackZ: CONFIG.gates.pushbackZ }); this.trafficT = 0;
     this.gates.forEach(g => g.flight = null);
     for (const it of Grid.items.values()) { const m = Build.meshes.get(it.id); if (m) Build.furnitureRoot.remove(m); }
     for (const it of Grid.items.values()) UI.bubbles.release(it.sbubble);
     Undo.reset(); Build.meshes.clear(); Grid.clear(); placeRooms(); Build.hoverItem = null; Build.anims = [];
-    (this.litter || []).forEach(l => scene.remove(l.mesh)); this.litter = [];
+    (this.litter || []).forEach(l => Bus.emit('agent:despawn', 'litter', l)); this.litter = [];
     this.gates.forEach(g => g.nextBoardT = 0);
     WORLD.parkingSlots.forEach(s => s.car = null);
     Object.assign(this, { time: 0, clockMin: CONFIG.time.startMinutes, day: 1, nextFlightT: 2.5, carT: 0.5, rushT: 0, divertQueue: [], flightLog: [], flightCounter: 382,
@@ -7478,7 +7481,7 @@ class SimulationEngine {
     for (const p of this.passengers) if (p.inside && ['to_service', 'to_gate', 'wait_service'].includes(p.state)) { if (p.state === 'to_gate') this.goGate(p); else this.decide(p); } }
   onItemRemoved(it) {
     UI.bubbles.release(it.sbubble); it.sbubble = null;
-    for (const p of this.passengers) if (p.targetItem === it) { p.targetItem = null; p.slot = -1; p.mesh.position.y = CONFIG.floorY; this.decide(p); }
+    for (const p of this.passengers) if (p.targetItem === it) { p.targetItem = null; p.slot = -1; p.body.position.y = CONFIG.floorY; this.decide(p); }
     it.queue = []; it.slots.fill(null);
   }
   updateAlerts() {
@@ -7753,19 +7756,17 @@ mixin(SimulationEngine, SimFlights);
 // =============================================================================
 class SimPassengers {
   spawnParkedCar(slot) {
-    const mesh = makeCar(); mesh.position.copy(slot.pos); scene.add(mesh);
-    const c = { mesh, slot, flight: null, k: 0, path: [], idx: 0, state: 'parked', timer: srand(10, 90), dead: false, abducted: false, dropped: true };
-    slot.car = c; this.cars.push(c); return c;
+    const c = { body: new Body(slot.pos), slot, flight: null, k: 0, path: [], idx: 0, state: 'parked', timer: srand(10, 90), dead: false, abducted: false, dropped: true };
+    slot.car = c; this.cars.push(c); Bus.emit('agent:spawn', 'car', c); return c;
   }
   spawnCar(flight, k) {
     const free = WORLD.parkingSlots.filter(s => !s.car);
     const park = free.length && (!flight || SimRNG.next() < (flight.type === 'express' ? 0.15 : 0.62)); // Express : dépose-minute
     if (!park && !flight) return;
-    const mesh = makeCar(); mesh.position.set(-36, 0.22, 15); scene.add(mesh);
-    const c = { mesh, flight, k, slot: null, state: 'driving', timer: 0, dead: false, abducted: false, dropped: false, idx: 0, speed: srand(7.5, 9.5) };
+    const c = { body: new Body(V3(-36, 0.22, 15)), flight, k, slot: null, state: 'driving', timer: 0, dead: false, abducted: false, dropped: false, idx: 0, speed: srand(7.5, 9.5) };
     if (park) { c.slot = spick(free); c.slot.car = c; c.mode = 'park'; c.path = [V3(17.5, 0, 15), V3(17.5, 0, c.slot.pos.z), V3(c.slot.pos.x, 0, c.slot.pos.z)]; }
     else { c.mode = 'dropoff'; c.stopX = srand(-5, 5); c.path = [V3(-15.5, 0, 15), V3(-14.2, 0, 11.4), V3(c.stopX, 0, 11.4)]; }
-    this.cars.push(c);
+    this.cars.push(c); Bus.emit('agent:spawn', 'car', c);
   }
   updateSpawner(dt) {
     this.carT -= dt; if (this.carT > 0) return;
@@ -7792,13 +7793,13 @@ class SimPassengers {
     }
   }
   removeCar(c) {
-    if (c.dead) return; c.dead = true; scene.remove(c.mesh);
+    if (c.dead) return; c.dead = true; Bus.emit('agent:despawn', 'car', c);
     if (c.slot && c.slot.car === c) c.slot.car = null;
     if (c.flight && !c.dropped) { c.flight.reserved -= c.k; c.flight.paxTarget -= c.k; c.dropped = true; }
   }
   updateCar(c, dt) {
     if (c.dead || c.abducted) return;
-    const m = c.mesh;
+    const m = c.body;
     const follow = () => { const t = c.path[c.idx]; if (!t) return true; if (this.moveVehicle(m, t.x, t.z, c.speed, dt, false, 8)) c.idx++; return c.idx >= c.path.length; };
     if (c.state === 'driving') {
       if (follow()) {
@@ -7820,35 +7821,34 @@ class SimPassengers {
   // ---------------------------------------------------------------- passengers
   spawnPassenger(f, start, outdoorPath, opts = {}) {
     const vip = SimRNG.next() < (opts.vipChance ?? f.vipChance ?? this.sc.VipChance);
-    const mesh = makePassenger(vip); mesh.position.copy(start); scene.add(mesh);
-    const p = { id: ++this.paxId, mesh, flight: f, vip, sat: opts.sat ?? CONFIG.pax.baseSat + srand(-6, 6),
+    const p = { id: ++this.paxId, body: new Body(start), flight: f, vip, sat: opts.sat ?? CONFIG.pax.baseSat + srand(-6, 6),
       needs: { vip: vip ? 1 : 0, play: SimRNG.next() < (f.playChance ?? 0.18) ? srand(0.5, 1) : 0, hunger: srand(0.1, 0.9), shopping: Math.min(1, srand(0, 1) * (vip ? 1.4 : 1)), rest: srand(0, 0.6), toilet: SimRNG.next() < 0.55 ? srand(0.3, 0.95) : 0, info: SimRNG.next() < 0.22 ? srand(0.5, 1) : 0 },
       state: 'outside', path: outdoorPath, pathIdx: 0, inside: !!opts.inside, flowStep: 0, waitNeed: null, bridge: null, targetItem: null, slot: -1, timer: 0, waitT: 0, retryT: 0,
       panic: false, panicT: 0, comforted: false, stressed: false, jitter: { x: srand(-0.28, 0.28), z: srand(-0.28, 0.28) }, walkPhase: srand(0, 6), yawT: 0,
-      moving: false, gemTier: -1, bubble: UI.bubbles.acquire(vip ? 'vip' : ''), dead: false };
+      moving: false, gemTier: -1, dead: false };
     if (!outdoorPath) {
       const ex = spick([-0.775, 0.775]); p.path = [V3(ex, 0, 10.35)];
     }
     if (p.path.length === 0 && p.inside) p.state = 'idle';
     else if (p.path) p.path.push(Grid.cellCenter(p.path.length && p.path[p.path.length - 1].x > 0 ? 8 : 7, 8));
-    f.pax.add(p); this.passengers.push(p);
+    f.pax.add(p); this.passengers.push(p); Bus.emit('agent:spawn', 'passenger', p);
     if (vip) { Bus.emit('sfx', 'vip'); if (this.vipFeedT <= 0) { Bus.emit('feed', '👑', `VIP passenger for ${f.code} — spends ×${CONFIG.economy.vipSpendMult}`, 'gold'); this.vipFeedT = 8; } }
     return p;
   }
-  disposePassenger(p) { scene.remove(p.mesh); p.mesh.getObjectByName('gem')?.material.dispose(); UI.bubbles.release(p.bubble); }
+  disposePassenger(p) { Bus.emit('agent:despawn', 'passenger', p); }
   removePassenger(p) { if (p.dead) return; this.detach(p); if (p.flight) p.flight.pax.delete(p); p.dead = true; this.disposePassenger(p); }
   /** Pièce fixe dans laquelle se trouve l'entité (toilettes…) ou null. */
   roomAt(pos) { const c = Grid.clampCell(Grid.worldToCell(pos)), it = Grid.itemAt(c.x, c.z); return it && it.fixed ? it : null; }
-  cellOf(p) { const r = this.roomAt(p.mesh.position); return r ? { ...r.access } : Grid.clampCell(Grid.worldToCell(p.mesh.position)); }
+  cellOf(p) { const r = this.roomAt(p.body.position); return r ? { ...r.access } : Grid.clampCell(Grid.worldToCell(p.body.position)); }
   setPath(p, cells, endPoint = null) {
-    const room = p.inside ? this.roomAt(p.mesh.position) : null;
+    const room = p.inside ? this.roomAt(p.body.position) : null;
     p.path = cells.map(c => { const v = Grid.cellCenter(c.x, c.z); v.x += p.jitter.x; v.z += p.jitter.z; return v; });
     if (room) p.path.unshift(roomDoor(room), accessPos(room));
     if (endPoint) p.path.push(endPoint); p.pathIdx = 0;
   }
   followPath(p, speed, dt) {
     if (!p.path || p.pathIdx >= p.path.length) { p.moving = false; return true; }
-    let move = speed * dt; const pos = p.mesh.position; p.moving = true;
+    let move = speed * dt; const pos = p.body.position; p.moving = true;
     while (move > 0 && p.pathIdx < p.path.length) {
       const t = p.path[p.pathIdx], dx = t.x - pos.x, dz = t.z - pos.z, d = Math.hypot(dx, dz);
       if (d > 0.001) p.yawT = yawChar(dx, dz);
@@ -7913,15 +7913,15 @@ class SimPassengers {
   }
   endService(p) {
     const it = p.targetItem, def = it.def;
-    it.slots[p.slot] = null; p.slot = -1; p.targetItem = null; p.mesh.position.y = CONFIG.floorY;
+    it.slots[p.slot] = null; p.slot = -1; p.targetItem = null; p.body.position.y = CONFIG.floorY;
     if (CONFIG.pax.flow[p.flowStep] === def.NeedType) p.flowStep++; else if (p.needs[def.NeedType] !== undefined) p.needs[def.NeedType] = 0;
     it.served = (it.served || 0) + 1;
-    if (def.Revenue > 0) it.revenue = (it.revenue || 0) + Eco.earn('shops', def.Revenue * (p.vip ? CONFIG.economy.vipSpendMult : 1) * Combo.mult, p.mesh.position, p.vip ? 'gold' : 'gain');
+    if (def.Revenue > 0) it.revenue = (it.revenue || 0) + Eco.earn('shops', def.Revenue * (p.vip ? CONFIG.economy.vipSpendMult : 1) * Combo.mult, p.body.position, p.vip ? 'gold' : 'gain');
     let gain = def.SatisfactionGain;
-    if (it.type === 'toilets') { if (it.clean < CONFIG.hygiene.dirtyAt) { gain = -8; Bus.emit('float', p.mesh.position, '🤢', 'loss'); } it.clean = Math.max(0, it.clean - CONFIG.hygiene.toiletWear); }
+    if (it.type === 'toilets') { if (it.clean < CONFIG.hygiene.dirtyAt) { gain = -8; Bus.emit('float', p.body.position, '🤢', 'loss'); } it.clean = Math.max(0, it.clean - CONFIG.hygiene.toiletWear); }
     p.sat = clamp(p.sat + gain * (p.stressed && gain > 0 ? 1.6 : 1), 0, 100);
     if ((def.NeedType === 'hunger' || def.NeedType === 'rest') && !p.comforted) { p.comforted = true; this.stats.comforted++; }
-    if (def.NeedType === 'hunger') this.spawnLitter(p.mesh.position);
+    if (def.NeedType === 'hunger') this.spawnLitter(p.body.position);
     if (def.NeedType === 'checkin' && p.flight && !p.bagged && SimRNG.next() < 0.8) { p.bagged = true; p.flight.bags++; }   // bagage déposé au comptoir
     this.pullQueue(it);
     if (it.fixed) { p.state = 'exit_room'; p.path = [roomDoor(it), accessPos(it)]; p.pathIdx = 0; }
@@ -7944,7 +7944,7 @@ class SimPassengers {
       const ex = spick(Grid.entrance.filter(c => c.z === 8)), path = Grid.findPath(this.cellOf(p), ex);
       this.setPath(p, path || []); const e = Grid.cellCenter(ex.x, 8);
       p.path.push(V3(e.x, 0, 10.4), V3(e.x + srand(-3, 3), 0, 13.5));
-    } else p.path = [V3(p.mesh.position.x + srand(-2, 2), 0, 13.5)];
+    } else p.path = [V3(p.body.position.x + srand(-2, 2), 0, 13.5)];
     p.pathIdx = 0;
   }
   panic(p) {
@@ -7979,7 +7979,7 @@ class SimPassengers {
   }
   recordSat(s) { this.satEMA = this.satEMA * 0.92 + clamp(s, 0, 100) * 0.08; }
   updatePassenger(p, dt) {
-    if (p.dead || p.state === 'abducted') { if (!p.dead) this.drawPassenger(p, dt); return; }
+    if (p.dead || p.state === 'abducted') return;
     if (p.panic) { p.panicT -= dt; if (p.panicT <= 0) p.panic = false; }
     const P = CONFIG.pax, drainMult = p.vip ? P.vipDrainMult : 1, f = p.flight;
     const speed = (p.panic || p.state === 'leaving' && p.leaveEmoji === '😱' ? P.panicSpeed : P.walkSpeed) * (p.vip ? 1.05 : 1);
@@ -7995,7 +7995,7 @@ class SimPassengers {
       case 'service':
         if (this.followPath(p, speed * 0.8, dt)) {
           const it = p.targetItem; p.yawT = yawChar(-itemFront(it).x, -itemFront(it).z);
-          if (it.type === 'bench') { p.yawT = yawChar(itemFront(it).x, itemFront(it).z); p.mesh.position.y = CONFIG.floorY + 0.14; }
+          if (it.type === 'bench') { p.yawT = yawChar(itemFront(it).x, itemFront(it).z); p.body.position.y = CONFIG.floorY + 0.14; }
           p.timer -= dt; if (p.timer <= 0) this.endService(p);
         }
         break;
@@ -8020,15 +8020,14 @@ class SimPassengers {
       case 'leaving': if (this.followPath(p, speed, dt)) this.removePassenger(p); break;
     }
     p.sat = clamp(p.sat, 0, 100);
-    if (!p.dead) this.drawPassenger(p, dt);
   }
   applyAuras(dt) {
     const plants = []; for (const it of Grid.items.values()) if (it.def.ComfortRadius > 0 && Staff.canServe(it)) plants.push({ c: itemCenter(it), r: it.def.ComfortRadius, g: it.def.ComfortPerSec });
     const H = CONFIG.hygiene;
     for (const p of this.passengers) {
       if (!p.inside || p.dead) continue;
-      for (const pl of plants) if (p.mesh.position.distanceTo(pl.c) < pl.r) p.sat = Math.min(100, p.sat + pl.g * dt);
-      let n = 0; for (const l of this.litter) if (p.mesh.position.distanceTo(l.pos) < H.litterRadius && ++n >= 2) break;
+      for (const pl of plants) if (p.body.position.distanceTo(pl.c) < pl.r) p.sat = Math.min(100, p.sat + pl.g * dt);
+      let n = 0; for (const l of this.litter) if (p.body.position.distanceTo(l.pos) < H.litterRadius && ++n >= 2) break;
       if (n) p.sat = Math.max(0, p.sat - H.litterDrain * n * dt);
     }
   }
@@ -8041,10 +8040,10 @@ class SimPassengers {
     for (let r = 0; r <= 2 && !cell; r++) { const opts = []; for (let x = c0.x - r; x <= c0.x + r; x++) for (let z = c0.z - r; z <= c0.z + r; z++) if (Grid.walkable(x, z) && !Grid.reserved[x][z] && !this.roomAt(Grid.cellCenter(x, z))) opts.push({ x, z }); if (opts.length) cell = spick(opts); }
     if (!cell) return;
     const v = Grid.cellCenter(cell.x, cell.z, CONFIG.floorY + 0.01); v.x += srand(-0.45, 0.45); v.z += srand(-0.45, 0.45);
-    const mesh = makeLitter(); mesh.position.copy(v); mesh.rotation.y = srand(0, 6); scene.add(mesh);
-    this.litter.push({ mesh, pos: v, cell, claimed: null, dead: false });
+    const l = { body: new Body(v), pos: v, cell, claimed: null, dead: false }; l.body.rotation.y = srand(0, 6);
+    this.litter.push(l); Bus.emit('agent:spawn', 'litter', l);
   }
-  removeLitter(l) { if (l.dead) return; l.dead = true; scene.remove(l.mesh); this.litter = this.litter.filter(x => x !== l); }
+  removeLitter(l) { if (l.dead) return; l.dead = true; Bus.emit('agent:despawn', 'litter', l); this.litter = this.litter.filter(x => x !== l); }
 }
 mixin(SimulationEngine, SimPassengers);
 // =============================================================================
@@ -8134,16 +8133,14 @@ const Staff = {
   spawn(type) {
     const ground = Ground.TYPES.has(type);
     const ctrl = type === 'staff_controller';
-    const def = CATALOG[type], mesh = ground ? makeGroundUnit(type) : makeStaff(type), sp = type === 'staff_manager' ? WORLD.managerSpot : ctrl ? Tower.spawnPos() : ground ? Ground.base(type, this.count(type)) : spick(this.homeSpots(type));
-    if (ctrl) { const hs = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.03, 6, 14, Math.PI), smat(0x111827, 0.4)); hs.position.y = HEAD_Y + 0.02; mesh.children[0].add(hs); }   // casque radio
-    if (type === 'staff_manager' || ground || ctrl) mesh.position.copy(sp); else mesh.position.set(sp.x + srand(-0.2, 0.2), CONFIG.floorY, sp.z + srand(-0.2, 0.2)); scene.add(mesh);
+    const def = CATALOG[type], sp = type === 'staff_manager' ? WORLD.managerSpot : ctrl ? Tower.spawnPos() : ground ? Ground.base(type, this.count(type)) : spick(this.homeSpots(type));
+    const body = new Body(type === 'staff_manager' || ground || ctrl ? sp : V3(sp.x + srand(-0.2, 0.2), CONFIG.floorY, sp.z + srand(-0.2, 0.2)));
     const used = new Set(this.list.map(x => x.name)), free = CONFIG.hr.names.filter(n => !used.has(n));
-    const s = { type, def, mesh, post: null, state: 'idle', path: [], pathIdx: 0, moving: false, yawT: srand(0, 6), walkPhase: srand(0, 6), task: null, timer: 0, thinkT: srand(0, 0.6), inside: true, bubble: UI.bubbles.acquire(''),
+    const s = { type, def, body, post: null, state: 'idle', path: [], pathIdx: 0, moving: false, yawT: srand(0, 6), walkPhase: srand(0, 6), task: null, timer: 0, thinkT: srand(0, 0.6), inside: true,
       name: free.length ? spick(free) : spick(CONFIG.hr.names) + ' ' + (this.list.length + 1), skill: srand(0.55, 0.85), morale: srand(70, 85), wageMult: 1, hiredAt: Sim.time ?? 0, hiredDay: Sim.day ?? 1, tasks: 0, trained: 0, quitWarned: false };
-    mesh.traverse(o => o.userData.staff = s);
     if (ctrl) Tower.arrive(s);
     if (Ground.TYPES.has(type) && type !== 'staff_parking') s.agent = Traffic.register(Ground.isVehicle(type) ? 'vehicle' : 'walker', `${def.Label} ${s.name}`, Ground.isVehicle(type) ? 10 : 5);
-    this.list.push(s); return s;
+    this.list.push(s); Bus.emit('agent:spawn', 'staff', s); return s;
   },
   homeType(type) { return type === 'staff_security' ? 'secroom' : 'closet'; },
   homeSpots(type) { return type === 'staff_security' ? WORLD.secSpots : WORLD.closetSpots; },
@@ -8163,7 +8160,7 @@ const Staff = {
     Bus.emit('feed', s.def.Icon, `${s.def.Label} sent back to the staff room`, 'neutral');
   },
   hasManager() { return this.list.some(s => s.type === 'staff_manager'); },
-  dispose(s) { if (s.type === 'staff_controller') Tower.leave(s); scene.remove(s.mesh); UI.bubbles.release(s.bubble); if (s.task) s.task.ref.claimed = null; if (s.job) Ground.release(s); if (s.agent) Traffic.unregister(s.agent); },
+  dispose(s) { if (s.type === 'staff_controller') Tower.leave(s); Bus.emit('agent:despawn', 'staff', s); if (s.task) s.task.ref.claimed = null; if (s.job) Ground.release(s); if (s.agent) Traffic.unregister(s.agent); },
   hire(type, noAssign = false) {
     const def = CATALOG[type];
     const max = type === 'staff_manager' ? 1 : type === 'staff_controller' ? WORLD.towerSeats.length : CONFIG.staff.maxPerType;
@@ -8171,7 +8168,7 @@ const Staff = {
     if (!Eco.canAfford(def.Cost)) { Bus.emit('sfx', 'error'); Bus.emit('feed', '❌', 'Not enough money!', 'bad'); return null; }
     Eco.money -= def.Cost; const s = this.spawn(type);
     Undo.push(`${def.FullName} hired`, () => { if (!this.list.includes(s)) return false; this.dispose(s); this.list.splice(this.list.indexOf(s), 1); Eco.money += def.Cost; this.reassign(); Bus.emit('refreshStaff'); });
-    Bus.emit('sfx', 'pop', 620); Bus.emit('float', s.mesh.position, '-' + fmt$(def.Cost), 'loss');
+    Bus.emit('sfx', 'pop', 620); Bus.emit('float', s.body.position, '-' + fmt$(def.Cost), 'loss');
     Bus.emit('feed', def.Icon, `${def.FullName} hired (-${fmt$(def.Cost)} · ${fmt$(def.UpkeepPerHour)}/h)`, 'neutral');
     if (!noAssign) this.reassign(); Bus.emit('refreshStaff'); return s;
   },
@@ -8213,7 +8210,7 @@ const Staff = {
     }
   },
   route(s, cell, tail = []) {
-    const pos = s.mesh.position, room = Sim.roomAt(pos), pre = [];
+    const pos = s.body.position, room = Sim.roomAt(pos), pre = [];
     let from = Grid.clampCell(Grid.worldToCell(pos));
     if (room) { pre.push(roomDoor(room), accessPos(room)); from = room.access; }
     const cells = cell ? (Grid.findPath(from, cell) || []) : [];
@@ -8221,7 +8218,7 @@ const Staff = {
   },
   goPost(s, instant) {
     const p = s.post;
-    if (instant) { s.mesh.position.copy(p.tail[p.tail.length - 1]); s.path = []; s.pathIdx = 0; s.state = 'at_post'; return; }
+    if (instant) { s.body.position.copy(p.tail[p.tail.length - 1]); s.path = []; s.pathIdx = 0; s.state = 'at_post'; return; }
     this.route(s, p.cell, p.tail); s.state = 'to_post';
   },
   goCloset(s) {
@@ -8235,7 +8232,7 @@ const Staff = {
     if (wc && wc.clean < 60 && !wc.claimed) task = { kind: 'toilets', ref: wc };
     else {
       let best = null, bd = Infinity;
-      for (const l of Sim.litter) { if (l.claimed || l.dead) continue; const d = l.pos.distanceTo(s.mesh.position); if (d < bd) { bd = d; best = l; } }
+      for (const l of Sim.litter) { if (l.claimed || l.dead) continue; const d = l.pos.distanceTo(s.body.position); if (d < bd) { bd = d; best = l; } }
       if (best) task = { kind: 'litter', ref: best };
       else if (wc && wc.clean < 92 && !wc.claimed) task = { kind: 'toilets', ref: wc };
     }
@@ -8247,8 +8244,8 @@ const Staff = {
   },
   finishTask(s) {
     const t = s.task; s.task = null; s.tasks++; s.skill = Math.min(1, s.skill + CONFIG.hr.xpPerTask);
-    if (t.kind === 'toilets') { t.ref.clean = 100; t.ref.claimed = null; Bus.emit('float', s.mesh.position, '✨ Clean!', 'info'); }
-    else { Sim.removeLitter(t.ref); Bus.emit('float', s.mesh.position, '🧹', 'info'); }
+    if (t.kind === 'toilets') { t.ref.clean = 100; t.ref.claimed = null; Bus.emit('float', s.body.position, '✨ Clean!', 'info'); }
+    else { Sim.removeLitter(t.ref); Bus.emit('float', s.body.position, '🧹', 'info'); }
     if (!this.findTask(s)) this.goCloset(s);
   },
   // ---------- boucle
@@ -8260,9 +8257,7 @@ const Staff = {
       if (Ground.TYPES.has(s.type)) { Ground.update(s, dt); continue; }
       if (s.type === 'staff_controller') { Tower.update(s, dt); continue; }
       if (s.type === 'staff_manager') {   // reste à son bureau de l'Business Office ; petite animation de travail
-        s.walkPhase += dt; s.mesh.position.set(WORLD.managerSpot.x, 0.3, WORLD.managerSpot.z); s.mesh.rotation.y = Math.sin(s.walkPhase * 0.7) * 0.5;
-        s.mesh.children[0].position.y = Math.abs(Math.sin(s.walkPhase * 3)) * 0.03;
-        const sel = UI.inspItem?.staff === s; UI.bubbles.place(s.bubble, s.mesh.position, 1.9, sel ? `⭐ ${s.name}` : '', sel, 'vip'); continue;
+        s.walkPhase += dt; s.body.position.set(WORLD.managerSpot.x, 0.3, WORLD.managerSpot.z); s.body.rotation.y = Math.sin(s.walkPhase * 0.7) * 0.5; continue;
       }
       switch (s.state) {
         case 'to_post': if (Sim.followPath(s, sp, dt)) s.state = 'at_post'; break;
@@ -8280,7 +8275,6 @@ const Staff = {
           break;
         case 'working': s.timer -= dt; if (s.timer <= 0) this.finishTask(s); break;
       }
-      this.draw(s, dt);
     }
     // Bulles d'état des postes (visibles en vue intérieure)
     for (const it of Grid.items.values()) {
@@ -8297,12 +8291,19 @@ const Staff = {
 };
 
 // =============================================================================
-// ANIMATION — personnel : marche, outils, bâtons de placeur. Lit l'état, ne change aucune règle.
+// ANIMATION — personnel : marche, outils, bâtons de placeur, sacs du tracteur, bulles.
+//     Lit l'état (s.body, s.state, s.job…), ne change aucune règle. Appelé par render/views.js
+//     après la copie du corps vers le mesh. UE5 : AnimBlueprint + widget de bulle.
 // =============================================================================
 Object.assign(Staff, {
   draw(s, dt) {
+    if (Ground.TYPES.has(s.type)) return this.drawGround(s, dt);
     const m = s.mesh, model = m.children[0];
-    m.rotation.y = lerpAngle(m.rotation.y, s.yawT, Math.min(1, dt * 10));
+    if (s.type === 'staff_controller' || s.type === 'staff_manager') {   // orientation et hauteur viennent du corps (tour, bureau)
+      if (s.type === 'staff_manager') model.position.y = Math.abs(Math.sin(s.walkPhase * 3)) * 0.03;
+      const sel = UI.inspItem?.staff === s; UI.bubbles.place(s.bubble, m.position, 1.9, sel ? `⭐ ${s.name}` : '', sel, 'vip'); return;
+    }
+    m.rotation.y = lerpAngle(m.rotation.y, s.yawT, Math.min(1, dt * 10));   // lissage propre à la vue
     const legL = model.getObjectByName('legL'), legR = model.getObjectByName('legR');
     if (s.moving && s.pathIdx < s.path.length) {
       s.walkPhase += dt * 12; m.position.y = CONFIG.floorY + Math.abs(Math.sin(s.walkPhase)) * 0.1;
@@ -8313,7 +8314,72 @@ Object.assign(Staff, {
     const sel = UI.inspItem?.staff === s, txt = sel ? `⭐ ${s.name}` : s.state === 'working' ? '🧽' : s.morale < CONFIG.hr.quitAt + 8 ? '😤' : '';
     UI.bubbles.place(s.bubble, m.position, 1.9, txt, (State.cutaway || sel) && !!txt, sel ? 'vip' : s.morale < CONFIG.hr.quitAt + 8 ? 'warn' : '');
   },
+  drawGround(s, dt) {
+    const m = s.mesh, vehicle = Ground.isVehicle(s.type);
+    if (s.type === 'staff_baggage') for (let k = 0; k < 6; k++) { const b = m.getObjectByName('bag' + k); if (b) b.visible = k < (s.bagsShown || 0); }
+    if (s.type === 'staff_marshal') {   // bâtons qui s'agitent pendant le guidage
+      const on = s.state === 'working' && s.job?.kind === 'marshal', k = on ? Math.sin(Sim.time * 7) * 0.6 : null;
+      const wl = m.getObjectByName('wandL'), wr = m.getObjectByName('wandR');
+      if (on) { if (wl) wl.rotation.z = -0.5 - k; if (wr) wr.rotation.z = 0.5 + k; }
+    }
+    if (!vehicle) {   // marche des personnages
+      const g = m.children[0], legL = g.getObjectByName('legL'), legR = g.getObjectByName('legR');
+      if (s.moving && (s.state === 'to_task' || s.state === 'to_closet')) { s.walkPhase += dt * 12; legL.rotation.x = Math.sin(s.walkPhase) * 0.55; legR.rotation.x = -Math.sin(s.walkPhase) * 0.55; m.position.y = 0.25 + Math.abs(Math.sin(s.walkPhase)) * 0.08; }
+      else { legL.rotation.x = legR.rotation.x = 0; m.position.y = 0.25; }
+    }
+    const sel = UI.inspItem?.staff === s;
+    UI.bubbles.place(s.bubble, m.position, vehicle ? 1.8 : 1.9, sel ? `⭐ ${s.name}` : s.morale < CONFIG.hr.quitAt + 8 ? '😤' : '', sel || s.morale < CONFIG.hr.quitAt + 8, sel ? 'vip' : 'warn');
+  },
 });
+// =============================================================================
+// VUES DES AGENTS — passagers, voitures, déchets, personnel
+//     Le gameplay crée des agents avec un corps (agent.body = position + orientation) et annonce
+//     'agent:spawn' / 'agent:despawn' sur le bus. Ce module crée le mesh et la bulle, recopie le
+//     corps vers le mesh à chaque image, puis lance l'animation. Sans ce module (serveur, tests
+//     Node), la simulation tourne sans aucun mesh. UE5 : un Actor par agent, ou Mass + ISM.
+// =============================================================================
+const Views = {
+  kinds: {
+    passenger: {
+      make: p => { p.bubble = UI.bubbles.acquire(p.vip ? 'vip' : ''); return makePassenger(p.vip); },
+      drop: p => { p.mesh.getObjectByName('gem')?.material.dispose(); UI.bubbles.release(p.bubble); },
+      list: () => Sim.passengers, rot: false,                       // l'orientation est lissée par l'animation
+      frozen: p => p.state === 'abducted',                          // la soucoupe anime le mesh elle-même
+      draw: (p, dt) => Sim.drawPassenger(p, dt),
+    },
+    car: { make: () => makeCar(), list: () => Sim.cars, rot: true, frozen: c => c.abducted },
+    litter: { make: () => makeLitter(), rot: true },                // immobile : placé une fois
+    staff: {
+      make: s => {
+        const m = Ground.TYPES.has(s.type) ? makeGroundUnit(s.type) : makeStaff(s.type);
+        if (s.type === 'staff_controller') { const hs = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.03, 6, 14, Math.PI), smat(0x111827, 0.4)); hs.position.y = HEAD_Y + 0.02; m.children[0].add(hs); }   // casque radio
+        m.traverse(o => o.userData.staff = s); s.bubble = UI.bubbles.acquire(''); return m;
+      },
+      drop: s => UI.bubbles.release(s.bubble),
+      list: () => Staff.list,
+      rot: s => Ground.TYPES.has(s.type) || s.type === 'staff_controller' || s.type === 'staff_manager',   // sinon lissée par l'animation
+      draw: (s, dt) => Staff.draw(s, dt),
+    },
+  },
+  spawn(kind, a) {
+    const m = this.kinds[kind].make(a);
+    m.position.copy(a.body.position); m.rotation.y = a.body.rotation.y; scene.add(m); a.mesh = m;
+  },
+  despawn(kind, a) { if (!a.mesh || !a.mesh.parent) return; scene.remove(a.mesh); this.kinds[kind].drop?.(a); },
+  /** Corps → mesh, puis animation. dt = temps de simulation de l'image (0 en pause). */
+  update(dt) {
+    for (const K of Object.values(this.kinds)) {
+      if (!K.list) continue;
+      for (const a of K.list()) {
+        if (a.dead || !a.mesh) continue;
+        if (!K.frozen?.(a)) { a.mesh.position.copy(a.body.position); if (typeof K.rot === 'function' ? K.rot(a) : K.rot) a.mesh.rotation.y = a.body.rotation.y; }
+        K.draw?.(a, dt);
+      }
+    }
+  },
+};
+Bus.on('agent:spawn', (kind, a) => Views.spawn(kind, a));
+Bus.on('agent:despawn', (kind, a) => Views.despawn(kind, a));
 // =============================================================================
 // 9b-bis. GROUND CREW — placeurs, bagagistes (tracteurs), avitailleurs, mécaniciens, gardien de parking
 //         Déplacements en ligne droite sur l'aire de trafic via une voie de service derrière les avions (LANE)
@@ -8332,7 +8398,7 @@ const Tower = {
   leave(s) { if (s.seat) s.seat.who = null; const L = WORLD.lift; if (L.rider === s) { L.rider = null; L.target = L.bottom; } L.queue = L.queue.filter(x => x !== s); },
   tick(dt) { const L = WORLD.lift, dy = L.target - L.y; L.y += Math.sign(dy) * Math.min(Math.abs(dy), dt * 2.6); L.g.position.y = L.y; },   // ascenseur (temps de simulation)
   update(s, dt) {
-    const m = s.mesh, L = WORLD.lift, sp = CONFIG.staff.walkSpeed;
+    const m = s.body, L = WORLD.lift, sp = CONFIG.staff.walkSpeed;
     switch (s.state) {
       case 'walk_in': if (Sim.followPath(s, sp, dt)) { s.state = 'wait_lift'; L.queue.includes(s) || L.queue.push(s); } break;
       case 'wait_lift':
@@ -8347,7 +8413,6 @@ const Tower = {
         if (s.seat) m.rotation.y = s.seat.r + Math.sin(s.walkPhase * 0.6) * 0.5; break; }
     }
     if (s.state === 'walk_in' || s.state === 'to_seat') { const t = s.path[s.pathIdx]; if (t) m.rotation.y = lerpAngle(m.rotation.y, yawChar(t.x - m.position.x, t.z - m.position.z), Math.min(1, dt * 10)); }
-    const sel = UI.inspItem?.staff === s; UI.bubbles.place(s.bubble, m.position, 1.9, sel ? `⭐ ${s.name}` : '', sel, 'vip');
   },
 };
 
@@ -8366,7 +8431,7 @@ const Ground = {
   HOME: { staff_baggage: 'B_bags', staff_fuel: 'B_fuel', staff_mechanic: 'B_mech', staff_marshal: 'B_ramp' },
   /** Itinéraire sur le graphe sol (Dijkstra) : nœud de départ le plus proche → nœud cible, puis position finale exacte */
   routeTo(s, targetNode, finalPos = null) {
-    const p = s.mesh.position, N = Traffic.nodes;
+    const p = s.body.position, N = Traffic.nodes;
     const start = s.atNode && N.has(s.atNode) ? s.atNode : Traffic.nearest(p.x, p.z).id;
     let ids = Traffic.path(start, targetNode);
     if (!ids) { ids = [targetNode]; }   // graphe incomplet : ligne droite (ne devrait pas arriver)
@@ -8391,7 +8456,7 @@ const Ground = {
     s.job = null; },
   /** Suivi du chemin avec réservation des croisements (XING) et des postes de service, + distance de sécurité entre véhicules */
   follow(s, dt) {
-    const A = s.agent, ag = Traffic.agents.get(A), m = s.mesh;
+    const A = s.agent, ag = Traffic.agents.get(A), m = s.body;
     if (ag) { ag.legitWait = false; ag.parked = false; }
     // libère les nœuds dépassés : croisements à 1,8 m ; postes de service une fois revenu sur la voie
     const onLane = Math.abs(m.position.z - WORLD.ground.LANE) < 1.3;
@@ -8427,9 +8492,9 @@ const Ground = {
   blockedAhead(s, x, z, t) {
     const dx = t.x - x, dz = t.z - z, d = Math.hypot(dx, dz) || 1, ux = dx / d, uz = dz / d;
     for (const o of Staff.list) {
-      if (o === s || !this.isVehicle(o.type) || !o.mesh || o.state === 'idle' || o.state === 'at_post') continue;   // garés au dépôt : places hors voie
-      if (o.moving && Math.sin(o.mesh.rotation.y) * ux + Math.cos(o.mesh.rotation.y) * uz < -0.3) continue;            // sens opposé : voie de droite séparée
-      const ox = o.mesh.position.x - x, oz = o.mesh.position.z - z, along = ox * ux + oz * uz, lat = Math.abs(-ox * uz + oz * ux);
+      if (o === s || !this.isVehicle(o.type) || o.state === 'idle' || o.state === 'at_post') continue;   // garés au dépôt : places hors voie
+      if (o.moving && Math.sin(o.body.rotation.y) * ux + Math.cos(o.body.rotation.y) * uz < -0.3) continue;            // sens opposé : voie de droite séparée
+      const ox = o.body.position.x - x, oz = o.body.position.z - z, along = ox * ux + oz * uz, lat = Math.abs(-ox * uz + oz * ux);
       if (along > 0.2 && along < 2.6 && lat < 0.7) return o;
     }
     return null;
@@ -8439,11 +8504,11 @@ const Ground = {
     const now = performance.now() / 1000; if (now - (s.yieldAt || 0) > 30) s.yields = 0; s.yieldAt = now;
     if (++s.yields >= 3) { s.yields = 0; s.ghostT = 2.5; const ag = Traffic.agents.get(s.agent); if (ag) { ag.prio = 99; setTimeout(() => { if (Traffic.agents.get(s.agent)) ag.prio = 10; }, 6000); } return; }
     for (const h of [...(s.heldNodes || [])]) Traffic.release(s.agent, Traffic.nodes.get(h)?.res); s.heldNodes?.clear();
-    const m = s.mesh; m.position.x -= Math.sin(m.rotation.y) * 1.0; m.position.z -= Math.cos(m.rotation.y) * 1.0;
+    const m = s.body; m.position.x -= Math.sin(m.rotation.y) * 1.0; m.position.z -= Math.cos(m.rotation.y) * 1.0;
     if (s.target) { const fp = s.path[s.path.length - 1]; Traffic.penalty = new Map([[s.pathNodes[s.pathIdx], 40]]); this.routeTo(s, s.target, s.pathNodes[s.pathNodes.length - 1] === null ? fp : null); Traffic.penalty = null; }
   },
   recover(s) {   // aucun progrès sans raison : on le « remorque » jusqu'au prochain point libre
-    const t = s.path?.[s.pathIdx]; if (t) { s.mesh.position.x = t.x; s.mesh.position.z = t.z; s.pathIdx++; }
+    const t = s.path?.[s.pathIdx]; if (t) { s.body.position.x = t.x; s.body.position.z = t.z; s.pathIdx++; }
     for (const h of [...(s.heldNodes || [])]) Traffic.release(s.agent, Traffic.nodes.get(h)?.res); s.heldNodes?.clear();
   },
   parked: f => f.state === 'boarding' && f.plane.phase === 'parked' && !f.blocked,
@@ -8454,7 +8519,7 @@ const Ground = {
       if (!cand) return false;
       const load = Math.min(6, Math.floor(cand.bags - cand.bagsLoaded - cand.bagsTransit)); if (load < 1) return false; cand.bagsTransit += load;
       s.job = { kind: 'bags', f: cand, load }; s.jobText = `Taking ${load} bag(s) to ${cand.code}`;
-      for (let k = 0; k < 6; k++) { const b = s.mesh.getObjectByName('bag' + k); if (b) b.visible = k < load; }
+      s.bagsShown = load;   // vue : sacs visibles sur le tracteur (anim/staff.js)
       this.routeTo(s, `S_bag${cand.gate.idx}`);
     } else if (T === 'staff_fuel') {
       const cand = F.filter(f => this.parked(f) && !f.fueled && !f.fuelClaimed).sort((a, b) => a.deadline - b.deadline)[0];
@@ -8475,7 +8540,7 @@ const Ground = {
     s.state = 'to_task'; return true;
   },
   update(s, dt) {
-    const m = s.mesh;
+    const m = s.body;
     if (s.type === 'staff_parking') {   // le gardien reste à sa cabine ; la barrière se lève de temps en temps
       s.state = 'at_post'; s.jobText = 'At the car park booth'; s.walkPhase += dt;
       m.position.copy(WORLD.ground.booth); m.rotation.y = Math.sin(s.walkPhase * 0.5) * 0.6 + Math.PI / 2;
@@ -8494,7 +8559,6 @@ const Ground = {
         const j = s.job, f = j.f;
         if (j.kind === 'marshal') {   // reste face au nez de l'avion jusqu'à l'arrêt, bâtons qui s'agitent
           m.rotation.y = lerpAngle(m.rotation.y, yawChar(-1, -1), Math.min(1, dt * 6));
-          const k = Math.sin(Sim.time * 7) * 0.6; const wl = m.getObjectByName('wandL'), wr = m.getObjectByName('wandR'); if (wl) wl.rotation.z = -0.5 - k; if (wr) wr.rotation.z = 0.5 + k;
           if (f.state !== 'inbound' && f.plane.phase === 'parked') { s.timer = Math.min(s.timer, 1.2); }
           if (f.state === 'gone' || f.state === 'departing') s.timer = 0;
           s.timer -= dt; if (s.timer <= 0) { f.marshal = null; s.job = null; s.tasks++; if (!this.findJob(s)) this.goHome(s); }
@@ -8504,7 +8568,7 @@ const Ground = {
         s.timer -= dt;
         if (j.kind === 'mech') m.rotation.y += dt * 2;
         if (s.timer <= 0) {
-          if (j.kind === 'bags') { Sim.stats.bagsLoaded = (Sim.stats.bagsLoaded || 0) + j.load; f.bagsLoaded += j.load; f.bagsTransit -= j.load; for (let k = 0; k < 6; k++) { const b = m.getObjectByName('bag' + k); if (b) b.visible = false; } Bus.emit('float', m.position, `🧳 +${j.load}`, 'info'); }
+          if (j.kind === 'bags') { Sim.stats.bagsLoaded = (Sim.stats.bagsLoaded || 0) + j.load; f.bagsLoaded += j.load; f.bagsTransit -= j.load; s.bagsShown = 0; Bus.emit('float', m.position, `🧳 +${j.load}`, 'info'); }
           else if (j.kind === 'fuel') { f.fueled = true; f.fuelClaimed = null; Bus.emit('float', m.position, '⛽ Full', 'info'); }
           else if (j.kind === 'mech') { f.inspected = true; f.mechClaimed = null; if (f.techHold > Sim.time) { f.techHold = 0; Bus.emit('feed', '🔧', `${f.code}: fixed by the mechanic`, 'good'); } Bus.emit('float', m.position, '🔧 OK', 'info'); }
           s.job = null; s.tasks++; s.skill = Math.min(1, s.skill + CONFIG.hr.xpPerTask);
@@ -8515,16 +8579,8 @@ const Ground = {
       case 'to_closet': if (this.follow(s, dt)) { s.state = 'idle'; m.rotation.y = lerpAngle(m.rotation.y, this.isVehicle(s.type) ? Math.PI : 0, 1); } else if (s.thinkT !== undefined) { s.thinkT -= dt; if (s.thinkT <= 0) { s.thinkT = 0.6; if (this.findJob(s)) break; } } break;
       default: s.state = 'idle';
     }
-    // marche des personnages
-    if (!this.isVehicle(s.type)) {
-      const g = m.children[0], legL = g.getObjectByName('legL'), legR = g.getObjectByName('legR');
-      if (s.moving && (s.state === 'to_task' || s.state === 'to_closet')) { s.walkPhase += dt * 12; legL.rotation.x = Math.sin(s.walkPhase) * 0.55; legR.rotation.x = -Math.sin(s.walkPhase) * 0.55; m.position.y = 0.25 + Math.abs(Math.sin(s.walkPhase)) * 0.08; }
-      else { legL.rotation.x = legR.rotation.x = 0; m.position.y = 0.25; }
-    }
     if (s.state !== 'to_task' && s.state !== 'to_closet') s.moving = false;
     if (s.agent) { Traffic.report(s.agent, m.position.x, m.position.z, s.moving); const ag = Traffic.agents.get(s.agent); if (ag && (s.state === 'idle' || s.state === 'working' || s.state === 'at_post')) { ag.parked = true; } }
-    const sel = UI.inspItem?.staff === s;
-    UI.bubbles.place(s.bubble, m.position, this.isVehicle(s.type) ? 1.8 : 1.9, sel ? `⭐ ${s.name}` : s.morale < CONFIG.hr.quitAt + 8 ? '😤' : '', sel || s.morale < CONFIG.hr.quitAt + 8, sel ? 'vip' : 'warn');
   },
 };
 
@@ -8675,10 +8731,10 @@ const Events = {
       z.retarget -= dt;
       if (z.retarget <= 0 || !z.target || z.target.dead || ['leaving', 'boarding', 'abducted'].includes(z.target.state)) {
         z.retarget = 1; let best = null, bd = 50;
-        for (const p of Sim.passengers) { if (p.dead || ['leaving', 'boarding', 'abducted'].includes(p.state)) continue; const d = p.mesh.position.distanceTo(m.position); if (d < bd) { bd = d; best = p; } }
+        for (const p of Sim.passengers) { if (p.dead || ['leaving', 'boarding', 'abducted'].includes(p.state)) continue; const d = p.body.position.distanceTo(m.position); if (d < bd) { bd = d; best = p; } }
         z.target = best;
       }
-      const tp = z.target ? z.target.mesh.position : V3(0, 0, 10.4);
+      const tp = z.target ? z.target.body.position : V3(0, 0, 10.4);
       const G = CONFIG.grid, inside = m.position.x > G.origin.x && m.position.x < G.origin.x + G.cols * G.cell && m.position.z < 9.6 && m.position.z > -4.5;
       if (z.pause > 0) z.pause -= dt;
       else {
@@ -8690,7 +8746,7 @@ const Events = {
       const model = m.children[0]; model.rotation.z = Math.sin(z.t * 3) * 0.12;
       model.getObjectByName('legL').rotation.x = Math.sin(z.t * 6) * 0.4; model.getObjectByName('legR').rotation.x = -Math.sin(z.t * 6) * 0.4;
       model.getObjectByName('armL').rotation.x = Math.PI / 2 + Math.sin(z.t * 4) * 0.15; model.getObjectByName('armR').rotation.x = Math.PI / 2 - Math.sin(z.t * 4) * 0.15;
-      for (const p of Sim.passengers) if (!p.dead && p.mesh.position.distanceTo(m.position) < CONFIG.pax.panicRadius) Sim.panic(p);
+      for (const p of Sim.passengers) if (!p.dead && p.body.position.distanceTo(m.position) < CONFIG.pax.panicRadius) Sim.panic(p);
       UI.bubbles.place(z.bubble, m.position, 1.8, z.pause > 0 ? '👻 BOO!' : '🧟', z.pause > 0 || State.cutaway, 'danger');
     }
     if (this.zombies.some(z => z.dead)) this.zombies = this.zombies.filter(z => !z.dead);
@@ -8705,7 +8761,7 @@ const Events = {
   },
   ufoTargetPos(t) {
     if (t.kind === 'gate') return V3(t.ref.x, 0.25, t.ref.standZ - 1.5);
-    return t.ref.mesh.position;
+    return t.ref.body.position;
   },
   chooseUfoTarget() {
     const cars = Sim.cars.filter(c => !c.dead && !c.abducted);
@@ -10289,7 +10345,7 @@ const CollectionView = (() => {
     draw(){if(aspect!==innerWidth/innerHeight)fit();if(dirty){paint();dirty=false;}}};
 })();
 
-window.GateRush = { version: GAME_VERSION, Bus, SimRNG, AirportAssets, CollectionView, SaveGame, Undo, Traffic, TrafficOverlay, Prefs, Menu, Contracts, Music, SoundFX, CONFIG, CATALOG, SCENARIOS, Grid, Sim, Eco, Combo, Events, Scenario, Staff, Build, UI, WORLD, State, toggleNight, swapModel, scene, camera, controls, OC, PERF, renderer, composer };
+window.GateRush = { version: GAME_VERSION, Bus, SimRNG, Views, AirportAssets, CollectionView, SaveGame, Undo, Traffic, TrafficOverlay, Prefs, Menu, Contracts, Music, SoundFX, CONFIG, CATALOG, SCENARIOS, Grid, Sim, Eco, Combo, Events, Scenario, Staff, Build, UI, WORLD, State, toggleNight, swapModel, scene, camera, controls, OC, PERF, renderer, composer };
 
 let last = performance.now(), hudT = 0, fpsN = 0, fpsT = 0;
 function frame(now) {
@@ -10315,7 +10371,8 @@ function frame(now) {
   const running = State.speed > 0 && !Sim.halted;
   const sdt = running ? dt * State.speed : 0;
   if (running) { Sim.update(sdt); Events.update(sdt); Scenario.update(sdt); WORLD.update(sdt); }
-  else { Sim.planes.forEach(pl => Sim.updatePlane(pl, 0)); Sim.passengers.forEach(p => Sim.drawPassenger(p, 0)); }
+  else Sim.planes.forEach(pl => Sim.updatePlane(pl, 0));
+  Views.update(sdt);   // corps des agents → meshes, animations et bulles
   Events.updateStorm(dt, running);
   // Preserve visibility when the overview camera backs away from the island.
   scene.fog.density *= Math.min(1, 38 / Math.max(1,camera.position.distanceTo(controls.target)));

@@ -10,7 +10,7 @@ try { OC.init(); } catch (e) { console.error('OC layout', e); }
 const GAME_VERSION='0.12.1';
 scene.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { if (m.isMeshStandardMaterial && m.metalness < 0.3 && !m.transparent && m.envMapIntensity === 1) m.envMapIntensity = 0.5; }); });
 /*__COLLECTION_JS__*/
-window.GateRush = { version: GAME_VERSION, Bus, SimRNG, AirportAssets, CollectionView, SaveGame, Undo, Traffic, TrafficOverlay, Prefs, Menu, Contracts, Music, SoundFX, CONFIG, CATALOG, SCENARIOS, Grid, Sim, Eco, Combo, Events, Scenario, Staff, Build, UI, WORLD, State, toggleNight, swapModel, scene, camera, controls, OC, PERF, renderer, composer };
+window.GateRush = { version: GAME_VERSION, Bus, SimRNG, Views, AirportAssets, CollectionView, SaveGame, Undo, Traffic, TrafficOverlay, Prefs, Menu, Contracts, Music, SoundFX, CONFIG, CATALOG, SCENARIOS, Grid, Sim, Eco, Combo, Events, Scenario, Staff, Build, UI, WORLD, State, toggleNight, swapModel, scene, camera, controls, OC, PERF, renderer, composer };
 
 let last = performance.now(), hudT = 0, fpsN = 0, fpsT = 0;
 function frame(now) {
@@ -36,7 +36,8 @@ function frame(now) {
   const running = State.speed > 0 && !Sim.halted;
   const sdt = running ? dt * State.speed : 0;
   if (running) { Sim.update(sdt); Events.update(sdt); Scenario.update(sdt); WORLD.update(sdt); }
-  else { Sim.planes.forEach(pl => Sim.updatePlane(pl, 0)); Sim.passengers.forEach(p => Sim.drawPassenger(p, 0)); }
+  else Sim.planes.forEach(pl => Sim.updatePlane(pl, 0));
+  Views.update(sdt);   // corps des agents → meshes, animations et bulles
   Events.updateStorm(dt, running);
   // Preserve visibility when the overview camera backs away from the island.
   scene.fog.density *= Math.min(1, 38 / Math.max(1,camera.position.distanceTo(controls.target)));

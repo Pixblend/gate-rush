@@ -11,14 +11,14 @@ class SimulationEngine {
     this.sc = sc;
     this.seed = SimRNG.seed(SimRNG.fixed ?? Math.random() * 2 ** 32);   // nouvelle partie = nouvelle graine (non sauvegardée en v1)
     this.passengers.forEach(p => this.disposePassenger(p)); this.passengers = [];
-    this.cars.forEach(c => scene.remove(c.mesh)); this.cars = [];
+    this.cars.forEach(c => Bus.emit('agent:despawn', 'car', c)); this.cars = [];
     this.planes.forEach(pl => { scene.remove(pl.mesh); UI.bubbles.release(pl.bubble); }); this.planes = []; this.flights = [];
     this.atcNext = 0; Traffic.reset(); Traffic.build(this.gates, { ...WORLD.ground, RW_ARR: WORLD.RW_ARR, RW_DEP: WORLD.RW_DEP, pushbackZ: CONFIG.gates.pushbackZ }); this.trafficT = 0;
     this.gates.forEach(g => g.flight = null);
     for (const it of Grid.items.values()) { const m = Build.meshes.get(it.id); if (m) Build.furnitureRoot.remove(m); }
     for (const it of Grid.items.values()) UI.bubbles.release(it.sbubble);
     Undo.reset(); Build.meshes.clear(); Grid.clear(); placeRooms(); Build.hoverItem = null; Build.anims = [];
-    (this.litter || []).forEach(l => scene.remove(l.mesh)); this.litter = [];
+    (this.litter || []).forEach(l => Bus.emit('agent:despawn', 'litter', l)); this.litter = [];
     this.gates.forEach(g => g.nextBoardT = 0);
     WORLD.parkingSlots.forEach(s => s.car = null);
     Object.assign(this, { time: 0, clockMin: CONFIG.time.startMinutes, day: 1, nextFlightT: 2.5, carT: 0.5, rushT: 0, divertQueue: [], flightLog: [], flightCounter: 382,
@@ -95,7 +95,7 @@ class SimulationEngine {
     for (const p of this.passengers) if (p.inside && ['to_service', 'to_gate', 'wait_service'].includes(p.state)) { if (p.state === 'to_gate') this.goGate(p); else this.decide(p); } }
   onItemRemoved(it) {
     UI.bubbles.release(it.sbubble); it.sbubble = null;
-    for (const p of this.passengers) if (p.targetItem === it) { p.targetItem = null; p.slot = -1; p.mesh.position.y = CONFIG.floorY; this.decide(p); }
+    for (const p of this.passengers) if (p.targetItem === it) { p.targetItem = null; p.slot = -1; p.body.position.y = CONFIG.floorY; this.decide(p); }
     it.queue = []; it.slots.fill(null);
   }
   updateAlerts() {

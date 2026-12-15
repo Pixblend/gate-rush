@@ -8,6 +8,7 @@ All notable changes to the Gate Rush browser alpha (Three.js).
 - Added an event bus: gameplay no longer calls the UI or the sound directly.
 - Seeded the simulation's randomness: the same seed and time steps replay the same game. Save format v1 is unchanged.
 - `src/core/Traffic.js` is now the single source of the traffic core.
+- Passengers, cars, litter and staff keep their state in a `body` (position and heading). Meshes, bubbles and animation are views created from bus events (`src/render/views.js`); the simulation runs without them.
 
 ## Alpha 0.12.1 — 2026-12-14
 

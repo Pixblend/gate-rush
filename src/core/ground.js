@@ -16,7 +16,7 @@ const Tower = {
   leave(s) { if (s.seat) s.seat.who = null; const L = WORLD.lift; if (L.rider === s) { L.rider = null; L.target = L.bottom; } L.queue = L.queue.filter(x => x !== s); },
   tick(dt) { const L = WORLD.lift, dy = L.target - L.y; L.y += Math.sign(dy) * Math.min(Math.abs(dy), dt * 2.6); L.g.position.y = L.y; },   // ascenseur (temps de simulation)
   update(s, dt) {
-    const m = s.mesh, L = WORLD.lift, sp = CONFIG.staff.walkSpeed;
+    const m = s.body, L = WORLD.lift, sp = CONFIG.staff.walkSpeed;
     switch (s.state) {
       case 'walk_in': if (Sim.followPath(s, sp, dt)) { s.state = 'wait_lift'; L.queue.includes(s) || L.queue.push(s); } break;
       case 'wait_lift':
@@ -31,7 +31,6 @@ const Tower = {
         if (s.seat) m.rotation.y = s.seat.r + Math.sin(s.walkPhase * 0.6) * 0.5; break; }
     }
     if (s.state === 'walk_in' || s.state === 'to_seat') { const t = s.path[s.pathIdx]; if (t) m.rotation.y = lerpAngle(m.rotation.y, yawChar(t.x - m.position.x, t.z - m.position.z), Math.min(1, dt * 10)); }
-    const sel = UI.inspItem?.staff === s; UI.bubbles.place(s.bubble, m.position, 1.9, sel ? `⭐ ${s.name}` : '', sel, 'vip');
   },
 };
 
@@ -50,7 +49,7 @@ const Ground = {
   HOME: { staff_baggage: 'B_bags', staff_fuel: 'B_fuel', staff_mechanic: 'B_mech', staff_marshal: 'B_ramp' },
   /** Itinéraire sur le graphe sol (Dijkstra) : nœud de départ le plus proche → nœud cible, puis position finale exacte */
   routeTo(s, targetNode, finalPos = null) {
-    const p = s.mesh.position, N = Traffic.nodes;
+    const p = s.body.position, N = Traffic.nodes;
     const start = s.atNode && N.has(s.atNode) ? s.atNode : Traffic.nearest(p.x, p.z).id;
     let ids = Traffic.path(start, targetNode);
     if (!ids) { ids = [targetNode]; }   // graphe incomplet : ligne droite (ne devrait pas arriver)
@@ -75,7 +74,7 @@ const Ground = {
     s.job = null; },
   /** Suivi du chemin avec réservation des croisements (XING) et des postes de service, + distance de sécurité entre véhicules */
   follow(s, dt) {
-    const A = s.agent, ag = Traffic.agents.get(A), m = s.mesh;
+    const A = s.agent, ag = Traffic.agents.get(A), m = s.body;
     if (ag) { ag.legitWait = false; ag.parked = false; }
     // libère les nœuds dépassés : croisements à 1,8 m ; postes de service une fois revenu sur la voie
     const onLane = Math.abs(m.position.z - WORLD.ground.LANE) < 1.3;
@@ -111,9 +110,9 @@ const Ground = {
   blockedAhead(s, x, z, t) {
     const dx = t.x - x, dz = t.z - z, d = Math.hypot(dx, dz) || 1, ux = dx / d, uz = dz / d;
     for (const o of Staff.list) {
-      if (o === s || !this.isVehicle(o.type) || !o.mesh || o.state === 'idle' || o.state === 'at_post') continue;   // garés au dépôt : places hors voie
-      if (o.moving && Math.sin(o.mesh.rotation.y) * ux + Math.cos(o.mesh.rotation.y) * uz < -0.3) continue;            // sens opposé : voie de droite séparée
-      const ox = o.mesh.position.x - x, oz = o.mesh.position.z - z, along = ox * ux + oz * uz, lat = Math.abs(-ox * uz + oz * ux);
+      if (o === s || !this.isVehicle(o.type) || o.state === 'idle' || o.state === 'at_post') continue;   // garés au dépôt : places hors voie
+      if (o.moving && Math.sin(o.body.rotation.y) * ux + Math.cos(o.body.rotation.y) * uz < -0.3) continue;            // sens opposé : voie de droite séparée
+      const ox = o.body.position.x - x, oz = o.body.position.z - z, along = ox * ux + oz * uz, lat = Math.abs(-ox * uz + oz * ux);
       if (along > 0.2 && along < 2.6 && lat < 0.7) return o;
     }
     return null;
@@ -123,11 +122,11 @@ const Ground = {
     const now = performance.now() / 1000; if (now - (s.yieldAt || 0) > 30) s.yields = 0; s.yieldAt = now;
     if (++s.yields >= 3) { s.yields = 0; s.ghostT = 2.5; const ag = Traffic.agents.get(s.agent); if (ag) { ag.prio = 99; setTimeout(() => { if (Traffic.agents.get(s.agent)) ag.prio = 10; }, 6000); } return; }
     for (const h of [...(s.heldNodes || [])]) Traffic.release(s.agent, Traffic.nodes.get(h)?.res); s.heldNodes?.clear();
-    const m = s.mesh; m.position.x -= Math.sin(m.rotation.y) * 1.0; m.position.z -= Math.cos(m.rotation.y) * 1.0;
+    const m = s.body; m.position.x -= Math.sin(m.rotation.y) * 1.0; m.position.z -= Math.cos(m.rotation.y) * 1.0;
     if (s.target) { const fp = s.path[s.path.length - 1]; Traffic.penalty = new Map([[s.pathNodes[s.pathIdx], 40]]); this.routeTo(s, s.target, s.pathNodes[s.pathNodes.length - 1] === null ? fp : null); Traffic.penalty = null; }
   },
   recover(s) {   // aucun progrès sans raison : on le « remorque » jusqu'au prochain point libre
-    const t = s.path?.[s.pathIdx]; if (t) { s.mesh.position.x = t.x; s.mesh.position.z = t.z; s.pathIdx++; }
+    const t = s.path?.[s.pathIdx]; if (t) { s.body.position.x = t.x; s.body.position.z = t.z; s.pathIdx++; }
     for (const h of [...(s.heldNodes || [])]) Traffic.release(s.agent, Traffic.nodes.get(h)?.res); s.heldNodes?.clear();
   },
   parked: f => f.state === 'boarding' && f.plane.phase === 'parked' && !f.blocked,
@@ -138,7 +137,7 @@ const Ground = {
       if (!cand) return false;
       const load = Math.min(6, Math.floor(cand.bags - cand.bagsLoaded - cand.bagsTransit)); if (load < 1) return false; cand.bagsTransit += load;
       s.job = { kind: 'bags', f: cand, load }; s.jobText = `Taking ${load} bag(s) to ${cand.code}`;
-      for (let k = 0; k < 6; k++) { const b = s.mesh.getObjectByName('bag' + k); if (b) b.visible = k < load; }
+      s.bagsShown = load;   // vue : sacs visibles sur le tracteur (anim/staff.js)
       this.routeTo(s, `S_bag${cand.gate.idx}`);
     } else if (T === 'staff_fuel') {
       const cand = F.filter(f => this.parked(f) && !f.fueled && !f.fuelClaimed).sort((a, b) => a.deadline - b.deadline)[0];
@@ -159,7 +158,7 @@ const Ground = {
     s.state = 'to_task'; return true;
   },
   update(s, dt) {
-    const m = s.mesh;
+    const m = s.body;
     if (s.type === 'staff_parking') {   // le gardien reste à sa cabine ; la barrière se lève de temps en temps
       s.state = 'at_post'; s.jobText = 'At the car park booth'; s.walkPhase += dt;
       m.position.copy(WORLD.ground.booth); m.rotation.y = Math.sin(s.walkPhase * 0.5) * 0.6 + Math.PI / 2;
@@ -178,7 +177,6 @@ const Ground = {
         const j = s.job, f = j.f;
         if (j.kind === 'marshal') {   // reste face au nez de l'avion jusqu'à l'arrêt, bâtons qui s'agitent
           m.rotation.y = lerpAngle(m.rotation.y, yawChar(-1, -1), Math.min(1, dt * 6));
-          const k = Math.sin(Sim.time * 7) * 0.6; const wl = m.getObjectByName('wandL'), wr = m.getObjectByName('wandR'); if (wl) wl.rotation.z = -0.5 - k; if (wr) wr.rotation.z = 0.5 + k;
           if (f.state !== 'inbound' && f.plane.phase === 'parked') { s.timer = Math.min(s.timer, 1.2); }
           if (f.state === 'gone' || f.state === 'departing') s.timer = 0;
           s.timer -= dt; if (s.timer <= 0) { f.marshal = null; s.job = null; s.tasks++; if (!this.findJob(s)) this.goHome(s); }
@@ -188,7 +186,7 @@ const Ground = {
         s.timer -= dt;
         if (j.kind === 'mech') m.rotation.y += dt * 2;
         if (s.timer <= 0) {
-          if (j.kind === 'bags') { Sim.stats.bagsLoaded = (Sim.stats.bagsLoaded || 0) + j.load; f.bagsLoaded += j.load; f.bagsTransit -= j.load; for (let k = 0; k < 6; k++) { const b = m.getObjectByName('bag' + k); if (b) b.visible = false; } Bus.emit('float', m.position, `🧳 +${j.load}`, 'info'); }
+          if (j.kind === 'bags') { Sim.stats.bagsLoaded = (Sim.stats.bagsLoaded || 0) + j.load; f.bagsLoaded += j.load; f.bagsTransit -= j.load; s.bagsShown = 0; Bus.emit('float', m.position, `🧳 +${j.load}`, 'info'); }
           else if (j.kind === 'fuel') { f.fueled = true; f.fuelClaimed = null; Bus.emit('float', m.position, '⛽ Full', 'info'); }
           else if (j.kind === 'mech') { f.inspected = true; f.mechClaimed = null; if (f.techHold > Sim.time) { f.techHold = 0; Bus.emit('feed', '🔧', `${f.code}: fixed by the mechanic`, 'good'); } Bus.emit('float', m.position, '🔧 OK', 'info'); }
           s.job = null; s.tasks++; s.skill = Math.min(1, s.skill + CONFIG.hr.xpPerTask);
@@ -199,16 +197,8 @@ const Ground = {
       case 'to_closet': if (this.follow(s, dt)) { s.state = 'idle'; m.rotation.y = lerpAngle(m.rotation.y, this.isVehicle(s.type) ? Math.PI : 0, 1); } else if (s.thinkT !== undefined) { s.thinkT -= dt; if (s.thinkT <= 0) { s.thinkT = 0.6; if (this.findJob(s)) break; } } break;
       default: s.state = 'idle';
     }
-    // marche des personnages
-    if (!this.isVehicle(s.type)) {
-      const g = m.children[0], legL = g.getObjectByName('legL'), legR = g.getObjectByName('legR');
-      if (s.moving && (s.state === 'to_task' || s.state === 'to_closet')) { s.walkPhase += dt * 12; legL.rotation.x = Math.sin(s.walkPhase) * 0.55; legR.rotation.x = -Math.sin(s.walkPhase) * 0.55; m.position.y = 0.25 + Math.abs(Math.sin(s.walkPhase)) * 0.08; }
-      else { legL.rotation.x = legR.rotation.x = 0; m.position.y = 0.25; }
-    }
     if (s.state !== 'to_task' && s.state !== 'to_closet') s.moving = false;
     if (s.agent) { Traffic.report(s.agent, m.position.x, m.position.z, s.moving); const ag = Traffic.agents.get(s.agent); if (ag && (s.state === 'idle' || s.state === 'working' || s.state === 'at_post')) { ag.parked = true; } }
-    const sel = UI.inspItem?.staff === s;
-    UI.bubbles.place(s.bubble, m.position, this.isVehicle(s.type) ? 1.8 : 1.9, sel ? `⭐ ${s.name}` : s.morale < CONFIG.hr.quitAt + 8 ? '😤' : '', sel || s.morale < CONFIG.hr.quitAt + 8, sel ? 'vip' : 'warn');
   },
 };
 

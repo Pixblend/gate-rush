@@ -105,6 +105,20 @@ with sync_playwright() as pw:
     }""")
     assert same, 'same seed and steps must give the same game'
     print('Seeded simulation is reproducible',flush=True)
+    meshless = page.evaluate("""()=>{
+      const G=GateRush; G.renderer.render=G.composer.render=()=>{};
+      G.Menu.start('standard'); let now=window.testTime||performance.now();
+      for(let i=0;i<600;i++) tick(now+=50);
+      const same=a=>a.mesh.position.x===a.body.position.x&&a.mesh.position.z===a.body.position.z;
+      if(!G.Sim.passengers.filter(p=>!p.dead&&p.state!=='abducted').every(same)||!G.Staff.list.every(same)) return 'views out of sync';
+      // Sans vues (serveur, tests Node) : passagers, voitures et personnel tournent sans mesh
+      G.Bus.handlers.delete('agent:spawn'); G.Bus.handlers.delete('agent:despawn'); G.Views.update=()=>{};
+      G.Staff.hire('staff_janitor'); G.Staff.hire('staff_baggage');
+      const b0=G.Sim.stats.boarded; for(let i=0;i<3000;i++) tick(now+=50); window.testTime=now;
+      return G.Sim.stats.boarded>b0&&G.Sim.passengers.some(p=>!p.mesh)&&G.Staff.list.some(s=>!s.mesh) ? 'ok' : 'stalled without views';
+    }""")
+    assert meshless=='ok', meshless
+    print('Agents run without meshes; views stay in sync',flush=True)
     assert not errors,errors
     print('Offline browser regression passed',flush=True)
     browser.close()

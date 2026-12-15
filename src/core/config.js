@@ -67,4 +67,7 @@ const lerpAngle = (a, b, t) => { const d = ((((b - a + Math.PI) % (2 * Math.PI))
 const yawChar = (dx, dz) => Math.atan2(dx, dz);   // personnages : face avant = +Z
 const yawVeh = (dx, dz) => Math.atan2(-dz, dx);   // véhicules : nez = +X
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+// Corps d'un agent (passager, voiture, personnel, déchet) : position + orientation, état de JEU.
+// Le mesh n'est qu'une vue qui recopie le corps (render/views.js). UE5 : FTransform de l'acteur.
+class Body { constructor(pos) { this.position = pos ? pos.clone() : new THREE.Vector3(); this.rotation = { x: 0, y: 0, z: 0 }; } }
 

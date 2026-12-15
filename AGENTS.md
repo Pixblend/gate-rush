@@ -10,7 +10,7 @@
 4. **Never break saves.** The save format is **v1** (`SaveGame`, localStorage key `gateRush.save.v1`). Any change needs a versioned migration and a fixture.
 5. **No Unreal migration work** unless explicitly requested.
 6. **Data first.** Gameplay numbers live in `catalog.json` / `scenarios.json` (Unreal DataTable style, rows keyed by `Name`) or in `CONFIG`. Do not hard-code them in systems.
-7. **Simulation and rendering stay separate.** Gameplay never calls `UI.*` or `SoundFX.*`: it emits `Bus` events that the UI and audio subscribe to. Gameplay randomness uses `srand`/`srandi`/`spick` (seeded `SimRNG`); `rand`/`pick` are for cosmetics only. Sim code (`Sim`, `Traffic`, `Staff`, `Eco`, `Contracts`, `Scenario`) must not depend on Three.js objects beyond positions. `src/core/Traffic.js` has no Three.js dependency.
+7. **Simulation and rendering stay separate.** Gameplay never calls `UI.*` or `SoundFX.*`: it emits `Bus` events that the UI and audio subscribe to. Gameplay randomness uses `srand`/`srandi`/`spick` (seeded `SimRNG`); `rand`/`pick` are for cosmetics only. Sim code (`Sim`, `Traffic`, `Staff`, `Eco`, `Contracts`, `Scenario`) must not depend on Three.js objects beyond positions. `src/core/Traffic.js` has no Three.js dependency. Agents keep their state in `agent.body`; gameplay never reads or writes `agent.mesh` (views own it, see `src/render/views.js`).
 8. **Performance is a feature.** The game must run on a 2012 MacBook (Intel HD 4000) on the **Low** tier. See the budget below.
 
 ## Repository map

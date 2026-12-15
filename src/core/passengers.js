@@ -4,19 +4,17 @@
 // =============================================================================
 class SimPassengers {
   spawnParkedCar(slot) {
-    const mesh = makeCar(); mesh.position.copy(slot.pos); scene.add(mesh);
-    const c = { mesh, slot, flight: null, k: 0, path: [], idx: 0, state: 'parked', timer: srand(10, 90), dead: false, abducted: false, dropped: true };
-    slot.car = c; this.cars.push(c); return c;
+    const c = { body: new Body(slot.pos), slot, flight: null, k: 0, path: [], idx: 0, state: 'parked', timer: srand(10, 90), dead: false, abducted: false, dropped: true };
+    slot.car = c; this.cars.push(c); Bus.emit('agent:spawn', 'car', c); return c;
   }
   spawnCar(flight, k) {
     const free = WORLD.parkingSlots.filter(s => !s.car);
     const park = free.length && (!flight || SimRNG.next() < (flight.type === 'express' ? 0.15 : 0.62)); // Express : dépose-minute
     if (!park && !flight) return;
-    const mesh = makeCar(); mesh.position.set(-36, 0.22, 15); scene.add(mesh);
-    const c = { mesh, flight, k, slot: null, state: 'driving', timer: 0, dead: false, abducted: false, dropped: false, idx: 0, speed: srand(7.5, 9.5) };
+    const c = { body: new Body(V3(-36, 0.22, 15)), flight, k, slot: null, state: 'driving', timer: 0, dead: false, abducted: false, dropped: false, idx: 0, speed: srand(7.5, 9.5) };
     if (park) { c.slot = spick(free); c.slot.car = c; c.mode = 'park'; c.path = [V3(17.5, 0, 15), V3(17.5, 0, c.slot.pos.z), V3(c.slot.pos.x, 0, c.slot.pos.z)]; }
     else { c.mode = 'dropoff'; c.stopX = srand(-5, 5); c.path = [V3(-15.5, 0, 15), V3(-14.2, 0, 11.4), V3(c.stopX, 0, 11.4)]; }
-    this.cars.push(c);
+    this.cars.push(c); Bus.emit('agent:spawn', 'car', c);
   }
   updateSpawner(dt) {
     this.carT -= dt; if (this.carT > 0) return;
@@ -43,13 +41,13 @@ class SimPassengers {
     }
   }
   removeCar(c) {
-    if (c.dead) return; c.dead = true; scene.remove(c.mesh);
+    if (c.dead) return; c.dead = true; Bus.emit('agent:despawn', 'car', c);
     if (c.slot && c.slot.car === c) c.slot.car = null;
     if (c.flight && !c.dropped) { c.flight.reserved -= c.k; c.flight.paxTarget -= c.k; c.dropped = true; }
   }
   updateCar(c, dt) {
     if (c.dead || c.abducted) return;
-    const m = c.mesh;
+    const m = c.body;
     const follow = () => { const t = c.path[c.idx]; if (!t) return true; if (this.moveVehicle(m, t.x, t.z, c.speed, dt, false, 8)) c.idx++; return c.idx >= c.path.length; };
     if (c.state === 'driving') {
       if (follow()) {
@@ -71,35 +69,34 @@ class SimPassengers {
   // ---------------------------------------------------------------- passengers
   spawnPassenger(f, start, outdoorPath, opts = {}) {
     const vip = SimRNG.next() < (opts.vipChance ?? f.vipChance ?? this.sc.VipChance);
-    const mesh = makePassenger(vip); mesh.position.copy(start); scene.add(mesh);
-    const p = { id: ++this.paxId, mesh, flight: f, vip, sat: opts.sat ?? CONFIG.pax.baseSat + srand(-6, 6),
+    const p = { id: ++this.paxId, body: new Body(start), flight: f, vip, sat: opts.sat ?? CONFIG.pax.baseSat + srand(-6, 6),
       needs: { vip: vip ? 1 : 0, play: SimRNG.next() < (f.playChance ?? 0.18) ? srand(0.5, 1) : 0, hunger: srand(0.1, 0.9), shopping: Math.min(1, srand(0, 1) * (vip ? 1.4 : 1)), rest: srand(0, 0.6), toilet: SimRNG.next() < 0.55 ? srand(0.3, 0.95) : 0, info: SimRNG.next() < 0.22 ? srand(0.5, 1) : 0 },
       state: 'outside', path: outdoorPath, pathIdx: 0, inside: !!opts.inside, flowStep: 0, waitNeed: null, bridge: null, targetItem: null, slot: -1, timer: 0, waitT: 0, retryT: 0,
       panic: false, panicT: 0, comforted: false, stressed: false, jitter: { x: srand(-0.28, 0.28), z: srand(-0.28, 0.28) }, walkPhase: srand(0, 6), yawT: 0,
-      moving: false, gemTier: -1, bubble: UI.bubbles.acquire(vip ? 'vip' : ''), dead: false };
+      moving: false, gemTier: -1, dead: false };
     if (!outdoorPath) {
       const ex = spick([-0.775, 0.775]); p.path = [V3(ex, 0, 10.35)];
     }
     if (p.path.length === 0 && p.inside) p.state = 'idle';
     else if (p.path) p.path.push(Grid.cellCenter(p.path.length && p.path[p.path.length - 1].x > 0 ? 8 : 7, 8));
-    f.pax.add(p); this.passengers.push(p);
+    f.pax.add(p); this.passengers.push(p); Bus.emit('agent:spawn', 'passenger', p);
     if (vip) { Bus.emit('sfx', 'vip'); if (this.vipFeedT <= 0) { Bus.emit('feed', '👑', `VIP passenger for ${f.code} — spends ×${CONFIG.economy.vipSpendMult}`, 'gold'); this.vipFeedT = 8; } }
     return p;
   }
-  disposePassenger(p) { scene.remove(p.mesh); p.mesh.getObjectByName('gem')?.material.dispose(); UI.bubbles.release(p.bubble); }
+  disposePassenger(p) { Bus.emit('agent:despawn', 'passenger', p); }
   removePassenger(p) { if (p.dead) return; this.detach(p); if (p.flight) p.flight.pax.delete(p); p.dead = true; this.disposePassenger(p); }
   /** Pièce fixe dans laquelle se trouve l'entité (toilettes…) ou null. */
   roomAt(pos) { const c = Grid.clampCell(Grid.worldToCell(pos)), it = Grid.itemAt(c.x, c.z); return it && it.fixed ? it : null; }
-  cellOf(p) { const r = this.roomAt(p.mesh.position); return r ? { ...r.access } : Grid.clampCell(Grid.worldToCell(p.mesh.position)); }
+  cellOf(p) { const r = this.roomAt(p.body.position); return r ? { ...r.access } : Grid.clampCell(Grid.worldToCell(p.body.position)); }
   setPath(p, cells, endPoint = null) {
-    const room = p.inside ? this.roomAt(p.mesh.position) : null;
+    const room = p.inside ? this.roomAt(p.body.position) : null;
     p.path = cells.map(c => { const v = Grid.cellCenter(c.x, c.z); v.x += p.jitter.x; v.z += p.jitter.z; return v; });
     if (room) p.path.unshift(roomDoor(room), accessPos(room));
     if (endPoint) p.path.push(endPoint); p.pathIdx = 0;
   }
   followPath(p, speed, dt) {
     if (!p.path || p.pathIdx >= p.path.length) { p.moving = false; return true; }
-    let move = speed * dt; const pos = p.mesh.position; p.moving = true;
+    let move = speed * dt; const pos = p.body.position; p.moving = true;
     while (move > 0 && p.pathIdx < p.path.length) {
       const t = p.path[p.pathIdx], dx = t.x - pos.x, dz = t.z - pos.z, d = Math.hypot(dx, dz);
       if (d > 0.001) p.yawT = yawChar(dx, dz);
@@ -164,15 +161,15 @@ class SimPassengers {
   }
   endService(p) {
     const it = p.targetItem, def = it.def;
-    it.slots[p.slot] = null; p.slot = -1; p.targetItem = null; p.mesh.position.y = CONFIG.floorY;
+    it.slots[p.slot] = null; p.slot = -1; p.targetItem = null; p.body.position.y = CONFIG.floorY;
     if (CONFIG.pax.flow[p.flowStep] === def.NeedType) p.flowStep++; else if (p.needs[def.NeedType] !== undefined) p.needs[def.NeedType] = 0;
     it.served = (it.served || 0) + 1;
-    if (def.Revenue > 0) it.revenue = (it.revenue || 0) + Eco.earn('shops', def.Revenue * (p.vip ? CONFIG.economy.vipSpendMult : 1) * Combo.mult, p.mesh.position, p.vip ? 'gold' : 'gain');
+    if (def.Revenue > 0) it.revenue = (it.revenue || 0) + Eco.earn('shops', def.Revenue * (p.vip ? CONFIG.economy.vipSpendMult : 1) * Combo.mult, p.body.position, p.vip ? 'gold' : 'gain');
     let gain = def.SatisfactionGain;
-    if (it.type === 'toilets') { if (it.clean < CONFIG.hygiene.dirtyAt) { gain = -8; Bus.emit('float', p.mesh.position, '🤢', 'loss'); } it.clean = Math.max(0, it.clean - CONFIG.hygiene.toiletWear); }
+    if (it.type === 'toilets') { if (it.clean < CONFIG.hygiene.dirtyAt) { gain = -8; Bus.emit('float', p.body.position, '🤢', 'loss'); } it.clean = Math.max(0, it.clean - CONFIG.hygiene.toiletWear); }
     p.sat = clamp(p.sat + gain * (p.stressed && gain > 0 ? 1.6 : 1), 0, 100);
     if ((def.NeedType === 'hunger' || def.NeedType === 'rest') && !p.comforted) { p.comforted = true; this.stats.comforted++; }
-    if (def.NeedType === 'hunger') this.spawnLitter(p.mesh.position);
+    if (def.NeedType === 'hunger') this.spawnLitter(p.body.position);
     if (def.NeedType === 'checkin' && p.flight && !p.bagged && SimRNG.next() < 0.8) { p.bagged = true; p.flight.bags++; }   // bagage déposé au comptoir
     this.pullQueue(it);
     if (it.fixed) { p.state = 'exit_room'; p.path = [roomDoor(it), accessPos(it)]; p.pathIdx = 0; }
@@ -195,7 +192,7 @@ class SimPassengers {
       const ex = spick(Grid.entrance.filter(c => c.z === 8)), path = Grid.findPath(this.cellOf(p), ex);
       this.setPath(p, path || []); const e = Grid.cellCenter(ex.x, 8);
       p.path.push(V3(e.x, 0, 10.4), V3(e.x + srand(-3, 3), 0, 13.5));
-    } else p.path = [V3(p.mesh.position.x + srand(-2, 2), 0, 13.5)];
+    } else p.path = [V3(p.body.position.x + srand(-2, 2), 0, 13.5)];
     p.pathIdx = 0;
   }
   panic(p) {
@@ -230,7 +227,7 @@ class SimPassengers {
   }
   recordSat(s) { this.satEMA = this.satEMA * 0.92 + clamp(s, 0, 100) * 0.08; }
   updatePassenger(p, dt) {
-    if (p.dead || p.state === 'abducted') { if (!p.dead) this.drawPassenger(p, dt); return; }
+    if (p.dead || p.state === 'abducted') return;
     if (p.panic) { p.panicT -= dt; if (p.panicT <= 0) p.panic = false; }
     const P = CONFIG.pax, drainMult = p.vip ? P.vipDrainMult : 1, f = p.flight;
     const speed = (p.panic || p.state === 'leaving' && p.leaveEmoji === '😱' ? P.panicSpeed : P.walkSpeed) * (p.vip ? 1.05 : 1);
@@ -246,7 +243,7 @@ class SimPassengers {
       case 'service':
         if (this.followPath(p, speed * 0.8, dt)) {
           const it = p.targetItem; p.yawT = yawChar(-itemFront(it).x, -itemFront(it).z);
-          if (it.type === 'bench') { p.yawT = yawChar(itemFront(it).x, itemFront(it).z); p.mesh.position.y = CONFIG.floorY + 0.14; }
+          if (it.type === 'bench') { p.yawT = yawChar(itemFront(it).x, itemFront(it).z); p.body.position.y = CONFIG.floorY + 0.14; }
           p.timer -= dt; if (p.timer <= 0) this.endService(p);
         }
         break;
@@ -271,15 +268,14 @@ class SimPassengers {
       case 'leaving': if (this.followPath(p, speed, dt)) this.removePassenger(p); break;
     }
     p.sat = clamp(p.sat, 0, 100);
-    if (!p.dead) this.drawPassenger(p, dt);
   }
   applyAuras(dt) {
     const plants = []; for (const it of Grid.items.values()) if (it.def.ComfortRadius > 0 && Staff.canServe(it)) plants.push({ c: itemCenter(it), r: it.def.ComfortRadius, g: it.def.ComfortPerSec });
     const H = CONFIG.hygiene;
     for (const p of this.passengers) {
       if (!p.inside || p.dead) continue;
-      for (const pl of plants) if (p.mesh.position.distanceTo(pl.c) < pl.r) p.sat = Math.min(100, p.sat + pl.g * dt);
-      let n = 0; for (const l of this.litter) if (p.mesh.position.distanceTo(l.pos) < H.litterRadius && ++n >= 2) break;
+      for (const pl of plants) if (p.body.position.distanceTo(pl.c) < pl.r) p.sat = Math.min(100, p.sat + pl.g * dt);
+      let n = 0; for (const l of this.litter) if (p.body.position.distanceTo(l.pos) < H.litterRadius && ++n >= 2) break;
       if (n) p.sat = Math.max(0, p.sat - H.litterDrain * n * dt);
     }
   }
@@ -292,9 +288,9 @@ class SimPassengers {
     for (let r = 0; r <= 2 && !cell; r++) { const opts = []; for (let x = c0.x - r; x <= c0.x + r; x++) for (let z = c0.z - r; z <= c0.z + r; z++) if (Grid.walkable(x, z) && !Grid.reserved[x][z] && !this.roomAt(Grid.cellCenter(x, z))) opts.push({ x, z }); if (opts.length) cell = spick(opts); }
     if (!cell) return;
     const v = Grid.cellCenter(cell.x, cell.z, CONFIG.floorY + 0.01); v.x += srand(-0.45, 0.45); v.z += srand(-0.45, 0.45);
-    const mesh = makeLitter(); mesh.position.copy(v); mesh.rotation.y = srand(0, 6); scene.add(mesh);
-    this.litter.push({ mesh, pos: v, cell, claimed: null, dead: false });
+    const l = { body: new Body(v), pos: v, cell, claimed: null, dead: false }; l.body.rotation.y = srand(0, 6);
+    this.litter.push(l); Bus.emit('agent:spawn', 'litter', l);
   }
-  removeLitter(l) { if (l.dead) return; l.dead = true; scene.remove(l.mesh); this.litter = this.litter.filter(x => x !== l); }
+  removeLitter(l) { if (l.dead) return; l.dead = true; Bus.emit('agent:despawn', 'litter', l); this.litter = this.litter.filter(x => x !== l); }
 }
 mixin(SimulationEngine, SimPassengers);

@@ -62,10 +62,10 @@ const Events = {
       z.retarget -= dt;
       if (z.retarget <= 0 || !z.target || z.target.dead || ['leaving', 'boarding', 'abducted'].includes(z.target.state)) {
         z.retarget = 1; let best = null, bd = 50;
-        for (const p of Sim.passengers) { if (p.dead || ['leaving', 'boarding', 'abducted'].includes(p.state)) continue; const d = p.mesh.position.distanceTo(m.position); if (d < bd) { bd = d; best = p; } }
+        for (const p of Sim.passengers) { if (p.dead || ['leaving', 'boarding', 'abducted'].includes(p.state)) continue; const d = p.body.position.distanceTo(m.position); if (d < bd) { bd = d; best = p; } }
         z.target = best;
       }
-      const tp = z.target ? z.target.mesh.position : V3(0, 0, 10.4);
+      const tp = z.target ? z.target.body.position : V3(0, 0, 10.4);
       const G = CONFIG.grid, inside = m.position.x > G.origin.x && m.position.x < G.origin.x + G.cols * G.cell && m.position.z < 9.6 && m.position.z > -4.5;
       if (z.pause > 0) z.pause -= dt;
       else {
@@ -77,7 +77,7 @@ const Events = {
       const model = m.children[0]; model.rotation.z = Math.sin(z.t * 3) * 0.12;
       model.getObjectByName('legL').rotation.x = Math.sin(z.t * 6) * 0.4; model.getObjectByName('legR').rotation.x = -Math.sin(z.t * 6) * 0.4;
       model.getObjectByName('armL').rotation.x = Math.PI / 2 + Math.sin(z.t * 4) * 0.15; model.getObjectByName('armR').rotation.x = Math.PI / 2 - Math.sin(z.t * 4) * 0.15;
-      for (const p of Sim.passengers) if (!p.dead && p.mesh.position.distanceTo(m.position) < CONFIG.pax.panicRadius) Sim.panic(p);
+      for (const p of Sim.passengers) if (!p.dead && p.body.position.distanceTo(m.position) < CONFIG.pax.panicRadius) Sim.panic(p);
       UI.bubbles.place(z.bubble, m.position, 1.8, z.pause > 0 ? '👻 BOO!' : '🧟', z.pause > 0 || State.cutaway, 'danger');
     }
     if (this.zombies.some(z => z.dead)) this.zombies = this.zombies.filter(z => !z.dead);
@@ -92,7 +92,7 @@ const Events = {
   },
   ufoTargetPos(t) {
     if (t.kind === 'gate') return V3(t.ref.x, 0.25, t.ref.standZ - 1.5);
-    return t.ref.mesh.position;
+    return t.ref.body.position;
   },
   chooseUfoTarget() {
     const cars = Sim.cars.filter(c => !c.dead && !c.abducted);

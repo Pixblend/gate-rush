@@ -46,16 +46,14 @@ const Staff = {
   spawn(type) {
     const ground = Ground.TYPES.has(type);
     const ctrl = type === 'staff_controller';
-    const def = CATALOG[type], mesh = ground ? makeGroundUnit(type) : makeStaff(type), sp = type === 'staff_manager' ? WORLD.managerSpot : ctrl ? Tower.spawnPos() : ground ? Ground.base(type, this.count(type)) : spick(this.homeSpots(type));
-    if (ctrl) { const hs = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.03, 6, 14, Math.PI), smat(0x111827, 0.4)); hs.position.y = HEAD_Y + 0.02; mesh.children[0].add(hs); }   // casque radio
-    if (type === 'staff_manager' || ground || ctrl) mesh.position.copy(sp); else mesh.position.set(sp.x + srand(-0.2, 0.2), CONFIG.floorY, sp.z + srand(-0.2, 0.2)); scene.add(mesh);
+    const def = CATALOG[type], sp = type === 'staff_manager' ? WORLD.managerSpot : ctrl ? Tower.spawnPos() : ground ? Ground.base(type, this.count(type)) : spick(this.homeSpots(type));
+    const body = new Body(type === 'staff_manager' || ground || ctrl ? sp : V3(sp.x + srand(-0.2, 0.2), CONFIG.floorY, sp.z + srand(-0.2, 0.2)));
     const used = new Set(this.list.map(x => x.name)), free = CONFIG.hr.names.filter(n => !used.has(n));
-    const s = { type, def, mesh, post: null, state: 'idle', path: [], pathIdx: 0, moving: false, yawT: srand(0, 6), walkPhase: srand(0, 6), task: null, timer: 0, thinkT: srand(0, 0.6), inside: true, bubble: UI.bubbles.acquire(''),
+    const s = { type, def, body, post: null, state: 'idle', path: [], pathIdx: 0, moving: false, yawT: srand(0, 6), walkPhase: srand(0, 6), task: null, timer: 0, thinkT: srand(0, 0.6), inside: true,
       name: free.length ? spick(free) : spick(CONFIG.hr.names) + ' ' + (this.list.length + 1), skill: srand(0.55, 0.85), morale: srand(70, 85), wageMult: 1, hiredAt: Sim.time ?? 0, hiredDay: Sim.day ?? 1, tasks: 0, trained: 0, quitWarned: false };
-    mesh.traverse(o => o.userData.staff = s);
     if (ctrl) Tower.arrive(s);
     if (Ground.TYPES.has(type) && type !== 'staff_parking') s.agent = Traffic.register(Ground.isVehicle(type) ? 'vehicle' : 'walker', `${def.Label} ${s.name}`, Ground.isVehicle(type) ? 10 : 5);
-    this.list.push(s); return s;
+    this.list.push(s); Bus.emit('agent:spawn', 'staff', s); return s;
   },
   homeType(type) { return type === 'staff_security' ? 'secroom' : 'closet'; },
   homeSpots(type) { return type === 'staff_security' ? WORLD.secSpots : WORLD.closetSpots; },
@@ -75,7 +73,7 @@ const Staff = {
     Bus.emit('feed', s.def.Icon, `${s.def.Label} sent back to the staff room`, 'neutral');
   },
   hasManager() { return this.list.some(s => s.type === 'staff_manager'); },
-  dispose(s) { if (s.type === 'staff_controller') Tower.leave(s); scene.remove(s.mesh); UI.bubbles.release(s.bubble); if (s.task) s.task.ref.claimed = null; if (s.job) Ground.release(s); if (s.agent) Traffic.unregister(s.agent); },
+  dispose(s) { if (s.type === 'staff_controller') Tower.leave(s); Bus.emit('agent:despawn', 'staff', s); if (s.task) s.task.ref.claimed = null; if (s.job) Ground.release(s); if (s.agent) Traffic.unregister(s.agent); },
   hire(type, noAssign = false) {
     const def = CATALOG[type];
     const max = type === 'staff_manager' ? 1 : type === 'staff_controller' ? WORLD.towerSeats.length : CONFIG.staff.maxPerType;
@@ -83,7 +81,7 @@ const Staff = {
     if (!Eco.canAfford(def.Cost)) { Bus.emit('sfx', 'error'); Bus.emit('feed', '❌', 'Not enough money!', 'bad'); return null; }
     Eco.money -= def.Cost; const s = this.spawn(type);
     Undo.push(`${def.FullName} hired`, () => { if (!this.list.includes(s)) return false; this.dispose(s); this.list.splice(this.list.indexOf(s), 1); Eco.money += def.Cost; this.reassign(); Bus.emit('refreshStaff'); });
-    Bus.emit('sfx', 'pop', 620); Bus.emit('float', s.mesh.position, '-' + fmt$(def.Cost), 'loss');
+    Bus.emit('sfx', 'pop', 620); Bus.emit('float', s.body.position, '-' + fmt$(def.Cost), 'loss');
     Bus.emit('feed', def.Icon, `${def.FullName} hired (-${fmt$(def.Cost)} · ${fmt$(def.UpkeepPerHour)}/h)`, 'neutral');
     if (!noAssign) this.reassign(); Bus.emit('refreshStaff'); return s;
   },
@@ -125,7 +123,7 @@ const Staff = {
     }
   },
   route(s, cell, tail = []) {
-    const pos = s.mesh.position, room = Sim.roomAt(pos), pre = [];
+    const pos = s.body.position, room = Sim.roomAt(pos), pre = [];
     let from = Grid.clampCell(Grid.worldToCell(pos));
     if (room) { pre.push(roomDoor(room), accessPos(room)); from = room.access; }
     const cells = cell ? (Grid.findPath(from, cell) || []) : [];
@@ -133,7 +131,7 @@ const Staff = {
   },
   goPost(s, instant) {
     const p = s.post;
-    if (instant) { s.mesh.position.copy(p.tail[p.tail.length - 1]); s.path = []; s.pathIdx = 0; s.state = 'at_post'; return; }
+    if (instant) { s.body.position.copy(p.tail[p.tail.length - 1]); s.path = []; s.pathIdx = 0; s.state = 'at_post'; return; }
     this.route(s, p.cell, p.tail); s.state = 'to_post';
   },
   goCloset(s) {
@@ -147,7 +145,7 @@ const Staff = {
     if (wc && wc.clean < 60 && !wc.claimed) task = { kind: 'toilets', ref: wc };
     else {
       let best = null, bd = Infinity;
-      for (const l of Sim.litter) { if (l.claimed || l.dead) continue; const d = l.pos.distanceTo(s.mesh.position); if (d < bd) { bd = d; best = l; } }
+      for (const l of Sim.litter) { if (l.claimed || l.dead) continue; const d = l.pos.distanceTo(s.body.position); if (d < bd) { bd = d; best = l; } }
       if (best) task = { kind: 'litter', ref: best };
       else if (wc && wc.clean < 92 && !wc.claimed) task = { kind: 'toilets', ref: wc };
     }
@@ -159,8 +157,8 @@ const Staff = {
   },
   finishTask(s) {
     const t = s.task; s.task = null; s.tasks++; s.skill = Math.min(1, s.skill + CONFIG.hr.xpPerTask);
-    if (t.kind === 'toilets') { t.ref.clean = 100; t.ref.claimed = null; Bus.emit('float', s.mesh.position, '✨ Clean!', 'info'); }
-    else { Sim.removeLitter(t.ref); Bus.emit('float', s.mesh.position, '🧹', 'info'); }
+    if (t.kind === 'toilets') { t.ref.clean = 100; t.ref.claimed = null; Bus.emit('float', s.body.position, '✨ Clean!', 'info'); }
+    else { Sim.removeLitter(t.ref); Bus.emit('float', s.body.position, '🧹', 'info'); }
     if (!this.findTask(s)) this.goCloset(s);
   },
   // ---------- boucle
@@ -172,9 +170,7 @@ const Staff = {
       if (Ground.TYPES.has(s.type)) { Ground.update(s, dt); continue; }
       if (s.type === 'staff_controller') { Tower.update(s, dt); continue; }
       if (s.type === 'staff_manager') {   // reste à son bureau de l'Business Office ; petite animation de travail
-        s.walkPhase += dt; s.mesh.position.set(WORLD.managerSpot.x, 0.3, WORLD.managerSpot.z); s.mesh.rotation.y = Math.sin(s.walkPhase * 0.7) * 0.5;
-        s.mesh.children[0].position.y = Math.abs(Math.sin(s.walkPhase * 3)) * 0.03;
-        const sel = UI.inspItem?.staff === s; UI.bubbles.place(s.bubble, s.mesh.position, 1.9, sel ? `⭐ ${s.name}` : '', sel, 'vip'); continue;
+        s.walkPhase += dt; s.body.position.set(WORLD.managerSpot.x, 0.3, WORLD.managerSpot.z); s.body.rotation.y = Math.sin(s.walkPhase * 0.7) * 0.5; continue;
       }
       switch (s.state) {
         case 'to_post': if (Sim.followPath(s, sp, dt)) s.state = 'at_post'; break;
@@ -192,7 +188,6 @@ const Staff = {
           break;
         case 'working': s.timer -= dt; if (s.timer <= 0) this.finishTask(s); break;
       }
-      this.draw(s, dt);
     }
     // Bulles d'état des postes (visibles en vue intérieure)
     for (const it of Grid.items.values()) {
