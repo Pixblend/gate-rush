@@ -14,7 +14,7 @@ python3 tests/assets.py
 
 ## Making a change
 
-1. See [the Blender pipeline](docs/ASSETS.md) for graphics changes. Edit `template.html` (code), `catalog.json` (items and staff) or `scenarios.json` (modes).
+1. See [the Blender pipeline](docs/ASSETS.md) for graphics changes. Edit `src/` (code, one file per domain) or `template.html` (HTML, CSS, include order), `catalog.json` (items and staff) or `scenarios.json` (modes).
 2. Run `python3 build.py`. Never edit `index.html` by hand.
 3. Play-test: start **Normal**, run it at ×3 for a few game hours, and try **Low** and **High** in Settings › Graphics & performance.
 4. Run the behavior tests (see below) if you touched simulation, traffic, economy, placement or saves.
@@ -27,7 +27,7 @@ Balance values belong in the JSON tables or in `CONFIG`. When you change one, no
 ### Adding an item or a staff type
 
 1. Add a row to `catalog.json`: give it a unique `Name` and fill `Category`, `Menu`, `Cost`, `UpkeepPerHour`, `W`/`D` (cells), and `NeedType`/`ServiceTimeSec` if it serves passengers.
-2. Map its `BrowserModels` in `src/render/airport.js` or use the shared procedural geometries in `template.html`. Name any part that animates.
+2. Map its `BrowserModels` in `src/render/airport.js` or use the shared procedural geometries in `src/render/entities.js`. Name any part that animates.
 3. Check placement rules, undo, selling and save/load with the new item.
 
 ## Tests
