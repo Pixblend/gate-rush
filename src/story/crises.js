@@ -22,7 +22,7 @@ CONFIG.crises = {
     { boarded: 300, gapMin: 6,  gapMax: 14, decide: 0.85 },
     { boarded: 600, gapMin: 3,  gapMax: 10, decide: 0.8 },
   ],
-  modePace: { standard: 1, aliens: 1.4, zombies: 1.4, storm: 1.3, rush: 1.2 },  // > 1 = plus calme (le mode a déjà ses événements)
+  modePace: { standard: 1, aliens: 1.4, zombies: 1.4, storm: 1.3, express: 1.2 },  // > 1 = plus calme (le mode a déjà ses événements)
   retrySec: 8,                       // aucune crise possible : on réessaie vite
   disabledModes: ['tutorial'],       // pas de crise pendant le tutoriel
   streakBonus: 150,                  // prime par crise réussie d'affilée, à partir de la 2e
@@ -38,7 +38,7 @@ const Crises = {
   },
   /** Nom commun de la crise, pour les avis des passagers (« during the strike… »). */
   noun(cat) { return { Strike: 'strike', VIP: 'celebrity circus', Weather: 'weather drama', Scandal: 'scandal', Fire: 'fire scare', Cartel: 'police operation', Airside: 'tarmac chaos', Movie: 'movie-style drama', Viral: 'viral circus' }[cat] ?? 'drama'; },
-  get enabled() { const d = Scenario.def; return !!d && !d.StartEmpty && !CONFIG.crises.disabledModes.includes(d.Name) && !Scenario.ended; },
+  get enabled() { const d = Scenario.def; return !!d && !d.StartEmpty && !CONFIG.crises.disabledModes.includes(d.Name); },
   // ---------------------------------------------------------------- effets en cours (lus par la simulation)
   /** Multiplicateur du temps de service d'un poste (grève, lane fermée…). */
   serviceMult(need) { const s = this.mods?.slow[need]; return s && Sim.time < s.until ? s.mult : 1; },

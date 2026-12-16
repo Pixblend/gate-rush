@@ -44,12 +44,28 @@ with sync_playwright() as pw:
       check(WORLD.bridges.length===5&&A.placed.size===90,'airport coverage');
     }""")
     print('90 asset references, collection, cutaway, bridge seals and ghosts OK',flush=True)
+    import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
+    from export_layout import dump
+    layout=json.loads((Path(__file__).resolve().parents[1]/'layout.json').read_text()); layout.pop('Comment')
+    assert dump(page)==layout, 'layout.json and the 3D world disagree: run tools/export_layout.py'
+    print('layout.json matches the 3D world',flush=True)
     for version in ('0.10','0.11'):
         old=json.loads(Path(__file__).with_name(f"alpha-{version}-save.json").read_text())
         loaded=page.evaluate("d=>{GateRush.SaveGame.restore(d);return GateRush.SaveGame.serialize()}",old)
         for k in ['items','eco','scenario','sim','staff']:
             assert old[k]==loaded[k],k
         print(f'Alpha {version}.0 save imported', flush=True)
+    v2=json.loads(Path(__file__).with_name('save-v2.json').read_text())
+    loaded=page.evaluate("d=>{GateRush.SaveGame.restore(d);const s=GateRush.SaveGame.serialize();return [s,GateRush.Sim.seed,GateRush.SimRNG.s]}",v2)
+    for k in ['items','eco','scenario','sim','staff']:
+        assert v2[k]==loaded[0][k],k
+    assert loaded[0]['v']==2 and loaded[1]==v2['seed'] and loaded[2]==v2['rng'], 'v2 seed and rng'
+    old=json.loads(Path(__file__).with_name('alpha-0.11-save.json').read_text())
+    migrated=page.evaluate("""d=>{ localStorage.removeItem('gateRush.save.v2'); localStorage.setItem('gateRush.save.v1', JSON.stringify(d));
+      const sv=GateRush.SaveGame.stored(); GateRush.SaveGame.restore(sv); GateRush.SaveGame.autosave();
+      return [sv.v, JSON.parse(localStorage.getItem('gateRush.save.v2')).v, !!localStorage.getItem('gateRush.save.v1')]; }""", old)
+    assert migrated==[1,2,True], migrated
+    print('Save v2 fixture restored; v1 save migrated to v2 (v1 kept)', flush=True)
     for tier in ['low','high']:
         for mode in ['standard','tutorial']:
             print(tier, mode, page.evaluate("""([tier,mode])=>{
@@ -70,7 +86,7 @@ with sync_playwright() as pw:
               }
               const d=SaveGame.serialize();SaveGame.restore(JSON.parse(JSON.stringify(d)));
               const restored=SaveGame.serialize();
-              check(d.v===1&&restored.items.length===d.items.length&&restored.staff.length===d.staff.length&&restored.eco.money===d.eco.money,'restore');
+              check(d.v===SaveGame.VERSION&&restored.items.length===d.items.length&&restored.staff.length===d.staff.length&&restored.eco.money===d.eco.money,'restore');
               const r=renderer.render,c=composer.render;
               try {
                 renderer.render=composer.render=()=>{};
@@ -104,11 +120,49 @@ with sync_playwright() as pw:
       try { return run()===run(); } finally { G.SimRNG.fixed=null; G.renderer.render=r; G.composer.render=c; }
     }""")
     assert same, 'same seed and steps must give the same game'
+    fps = page.evaluate("""()=>{   // pas fixes : 20 ou 60 images par seconde donnent la même partie
+      const G=GateRush, r=G.renderer.render, c=G.composer.render; G.renderer.render=G.composer.render=()=>{};
+      const run=ms=>{G.SimRNG.fixed=11; G.Menu.start('standard'); let now=window.testTime||performance.now();
+        for(let t=0;t<120000;t+=ms) tick(now+=ms); window.testTime=now;
+        return JSON.stringify([G.Clock.steps>0, G.Sim.stats, Math.round(G.Eco.money), G.Sim.passengers.map(p=>[p.state, p.body.position.x.toFixed(3), p.body.position.z.toFixed(3)])]);};
+      try { const a=run(50), b=run(1000/60); return a===b || [a.slice(0,300), b.slice(0,300)]; } finally { G.SimRNG.fixed=null; G.renderer.render=r; G.composer.render=c; }
+    }""")
+    assert fps is True, fps
+    print('Same game at 20 and 60 frames per second (fixed step)',flush=True)
     print('Seeded simulation is reproducible',flush=True)
+    import subprocess
+    node = json.loads(subprocess.run(['node', '-e', "import('./tests/node_sim.mjs').then(m=>console.log(JSON.stringify(m.play('standard',7,150))))"],
+        cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True, check=True).stdout)
+    web = page.evaluate("""()=>{ const G=GateRush; G.SimRNG.fixed=7; G.Menu.start('standard'); G.SimRNG.fixed=null;
+      const step=h=>{ if (G.Sim.halted) return; G.Views.snapshot(); G.Sim.update(h); G.Events.update(h); G.Scenario.update(h); G.Story.update(h); };
+      for (let t=0; t<150; t+=0.05) G.Clock.advance(0.05, 1, step);
+      return { mode:'standard', seed:7, steps:G.Clock.steps, time:+G.Sim.time.toFixed(3), stats:G.Sim.stats, money:Math.round(G.Eco.money), crises:G.Crises.handled+G.Crises.failed,
+        passengers:G.Sim.passengers.map(p=>[p.state, p.body.position.x.toFixed(3), p.body.position.z.toFixed(3)]) }; }""")
+    web['steps'] = node['steps']   # compteur global de la page (parties précédentes)
+    assert web == node, ('browser and Node disagree', web, node)
+    print('Node core and browser play the same game',flush=True)
+    modes = page.evaluate("""()=>{
+      const G=GateRush, out={}; G.renderer.render=G.composer.render=()=>{}; G.State.unlocked=true;
+      let now=window.testTime||performance.now();
+      for (const mode of ['aliens','zombies','storm','express']) {
+        G.Menu.start(mode); let zombies=0, ufo=0, storm=0;
+        for(let i=0;i<4000;i++){ tick(now+=50);
+          zombies=Math.max(zombies,G.Events.zombies.length); storm=Math.max(storm,G.Events.storm.w);
+          if(G.Events.ufo){ ufo++; if(i%60===0) G.Events.modules.get('ufo').hit(); }
+          if(i%300===0) for(const z of G.Events.zombies) if(z.rise>=1&&!z.dead) G.Events.modules.get('zombies').bonk(z);
+        }
+        out[mode]={zombies, ufo, storm:+storm.toFixed(2), boarded:G.Sim.stats.boarded, evacuated:G.Sim.stats.evacuated, repelled:G.Sim.stats.ufoRepelled};
+      }
+      window.testTime=now; return out; }""")
+    assert modes['zombies']['zombies']>0 and modes['zombies']['evacuated']>0, modes
+    assert modes['aliens']['ufo']>0 and modes['aliens']['repelled']>0, modes
+    assert modes['storm']['storm']>0.9 and all(m['boarded']>0 for m in modes.values()), modes
+    print('Event modes', modes, flush=True)
     meshless = page.evaluate("""()=>{
       const G=GateRush; G.renderer.render=G.composer.render=()=>{};
       G.Menu.start('standard'); let now=window.testTime||performance.now();
       for(let i=0;i<600;i++) tick(now+=50);
+      G.Views.update(0,1);   // fin d'interpolation : les vues doivent coïncider avec les corps
       const same=a=>a.mesh.position.x===a.body.position.x&&a.mesh.position.z===a.body.position.z;
       if(!G.Sim.passengers.filter(p=>!p.dead&&p.state!=='abducted').every(same)||!G.Staff.list.every(same)) return 'views out of sync';
       // Sans vues (serveur, tests Node) : passagers, voitures et personnel tournent sans mesh

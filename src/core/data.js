@@ -16,6 +16,7 @@ async function loadTable(url, embeddedId) {
 }
 const CATALOG_ROWS = await loadTable('catalog.json', 'catalog-data');
 const SCENARIO_ROWS = await loadTable('scenarios.json', 'scenarios-data');
+const LAYOUT_DATA = JSON.parse(document.getElementById('layout-data').textContent);
 // Histoires (écrites à la main, aucun LLM) : personnalités, phrases et crises
 const PERSONA_ROWS = await loadTable('personas.json', 'personas-data');
 const STORY_ROWS = await loadTable('stories.json', 'stories-data');

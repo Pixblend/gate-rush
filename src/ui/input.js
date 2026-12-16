@@ -2,7 +2,7 @@
 // 13. INPUT, CAMÉRA, CUTAWAY
 // =============================================================================
 function setCutaway(open) {
-  if (State.cutaway === open) return; State.cutaway = open; SoundFX.whoosh(open);
+  if (State.cutaway === open) return; State.cutaway = open; Scenario.view.cutaway = open; SoundFX.whoosh(open);
   UI.$('cam-terminal').classList.toggle('on', open);
 }
 function setOfficeOpen(open) { if (State.officeOpen === open) return; State.officeOpen = open; SoundFX.whoosh(open); UI.$('cam-office').classList.toggle('on', open); }

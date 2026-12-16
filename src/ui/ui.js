@@ -3,6 +3,7 @@
 // =============================================================================
 const State = { officeOpen: false, officeRoof: 0, speed: 1, cutaway: false, roof: 0, tilt: true, night: false, nightW: 0, unlocked: false };
 function unlockModes() { State.unlocked = true; UI.refreshLocks(); }
+Bus.on('tutorialWon', () => { if (!State.unlocked) { unlockModes(); UI.feed('🔓', 'All modes unlocked: Normal, Aliens, Zombies, Storm, Rush', 'gold'); } });
 function toggleNight(force) {
   State.night = force ?? !State.night; SoundFX.whoosh(!State.night);
   const b = document.getElementById('btn-night'); b.textContent = State.night ? '☀️' : '🌙'; b.classList.toggle('on', State.night);

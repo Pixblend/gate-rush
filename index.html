@@ -994,6 +994,9 @@
 <script type="application/json" id="scenarios-data">
 [{"Name": "tutorial", "Label": "Tutorial", "Icon": "🎓", "Description": "Start with an empty terminal and build it step by step. Your first flight lands as soon as you open a check-in desk.", "DurationSec": 0, "StartMoney": 30000, "FlightIntervalSec": 16, "CarIntervalSec": 1.6, "ExpressRatio": 0, "VipChance": 0.06, "PaxMin": 4, "PaxMax": 6, "EventType": "none", "EvacBonusPerPax": 0, "ObjPassengers": 50, "ObjMinSatisfaction": 0, "ObjMoney": 0, "ObjExpressOnTime": 0, "ObjEvacuated": 0, "ObjComforted": 0, "ObjUfoRepelled": 0, "Waves": [], "StartEmpty": true, "MaxFlights": 2, "WindowScale": 1.7, "DelayPenaltyScale": 0, "MaxDelaySec": 90, "Steps": [{"Title": "Open the terminal", "Text": "Choose Terminal on the minimap or press T to lift the roof and see the empty floor.", "GoalType": "cutaway", "GoalItem": "", "GoalCount": 1}, {"Title": "Build a Check-in desk", "Text": "Choose Building in the bottom bar, select Check-in and click an empty tile. The blue dot marks the queue. Press Esc to finish.", "GoalType": "build", "GoalItem": "checkin", "GoalCount": 1}, {"Title": "Assign a check-in agent", "Text": "Desks work at half speed without an agent. Choose Inspect in the bottom bar, click your desk, then press “Assign agent”.", "GoalType": "staffed", "GoalItem": "checkin", "GoalCount": 1}, {"Title": "Add Security", "Text": "After check-in, every traveller must pass Security before reaching the gates. Place a Security checkpoint (Building) between the entrance and the gates.", "GoalType": "build", "GoalItem": "security", "GoalCount": 1}, {"Title": "Staff the checkpoint", "Text": "A lane without an officer runs at half speed. Inspect it and press “Assign officer” (officers rest in the Security room).", "GoalType": "staffed", "GoalItem": "security", "GoalCount": 1}, {"Title": "Board your first passengers", "Text": "Watch them go Check-in → Security → Gate, walk up the jet bridge and into the plane. Board 5 passengers.", "GoalType": "boarded", "GoalItem": "", "GoalCount": 5}, {"Title": "Boarding agents", "Text": "A gate without an agent boards slowly. Hire a Boarding agent from the Staff tab.", "GoalType": "hire", "GoalItem": "staff_boarding", "GoalCount": 1}, {"Title": "Hungry travellers", "Text": "Passengers who have time to spare want food. Build a Café (Business) to earn money and keep them happy.", "GoalType": "build", "GoalItem": "cafe", "GoalCount": 1}, {"Title": "Keep it clean", "Text": "Food makes litter, and litter upsets travellers. Place a Trash bin (Decor) near the café.", "GoalType": "build", "GoalItem": "trash", "GoalCount": 1}, {"Title": "Call the janitor", "Text": "Janitors pick up litter and clean the toilets (right side of the hall). Hire one from the Staff tab.", "GoalType": "hire", "GoalItem": "staff_janitor", "GoalCount": 1}, {"Title": "Somewhere to sit", "Text": "Waiting at the gate is tiring. Place Benches so travellers can rest.", "GoalType": "build", "GoalItem": "bench", "GoalCount": 1}, {"Title": "Shopping time", "Text": "A Duty-Free shop brings big margins — VIP travellers spend 3× more!", "GoalType": "build", "GoalItem": "dutyfree", "GoalCount": 1}, {"Title": "Make it cosy", "Text": "Plants raise the satisfaction of nearby travellers. Place 2 plants.", "GoalType": "build", "GoalItem": "plant", "GoalCount": 2}, {"Title": "Lost passengers", "Text": "Some travellers have no idea where they are going. Build an Info desk (Building) — they will stop there for directions.", "GoalType": "build", "GoalItem": "infodesk", "GoalCount": 1}, {"Title": "Open the info desk", "Text": "An info desk stays closed without an agent. Inspect it and press “Assign agent”.", "GoalType": "staffed", "GoalItem": "infodesk", "GoalCount": 1}, {"Title": "Handle the rush", "Text": "More flights are coming. Build a 2nd Check-in desk to avoid long queues.", "GoalType": "build", "GoalItem": "checkin", "GoalCount": 2}, {"Title": "Second security lane", "Text": "Two check-in desks feed one checkpoint: the queue explodes. Build a 2nd Security lane.", "GoalType": "build", "GoalItem": "security", "GoalCount": 2}, {"Title": "Staff the new lane", "Text": "Assign an officer to the new lane (Inspect → Assign officer).", "GoalType": "staffed", "GoalItem": "security", "GoalCount": 2}, {"Title": "Combo master", "Text": "Board 5 happy passengers in a row to trigger a satisfaction combo (×1.5 revenue).", "GoalType": "combo", "GoalItem": "", "GoalCount": 5}, {"Title": "Run your airport", "Text": "Great job! Board 50 passengers in total to finish the tutorial.", "GoalType": "boarded", "GoalItem": "", "GoalCount": 50}], "StaffBoarding": 0, "StaffSecurity": 0, "StaffInfo": 0, "StaffJanitor": 0, "StaffCheckin": 0, "Contracts": "", "StaffParking": 0, "StaffMechanic": 0, "StaffMarshal": 0, "StaffBaggage": 0, "StaffFuel": 0, "PaxScale": 1.0}, {"Name": "standard", "Label": "Normal", "Icon": "🏝️", "Description": "Grow your airport at your own pace. Growth goals, no timer.", "DurationSec": 0, "StartMoney": 25000, "FlightIntervalSec": 9, "CarIntervalSec": 1.3, "ExpressRatio": 0.15, "VipChance": 0.08, "PaxMin": 5, "PaxMax": 9, "EventType": "none", "EvacBonusPerPax": 0, "ObjPassengers": 150, "ObjMinSatisfaction": 70, "ObjMoney": 50000, "ObjExpressOnTime": 0, "ObjEvacuated": 0, "ObjComforted": 0, "ObjUfoRepelled": 0, "Waves": [], "StartEmpty": false, "MaxFlights": 5, "WindowScale": 1.0, "DelayPenaltyScale": 1.0, "MaxDelaySec": 14, "Steps": [], "StaffBoarding": 3, "StaffSecurity": 1, "StaffInfo": 0, "StaffJanitor": 1, "StaffCheckin": 2, "Contracts": "pelican:1,island:1,sunny:1", "StaffParking": 1, "StaffMechanic": 1, "StaffMarshal": 2, "StaffBaggage": 2, "StaffFuel": 1, "PaxScale": 0.45}, {"Name": "aliens", "Label": "Aliens", "Icon": "🛸", "Description": "UFO Alert on the Apron: a pastel saucer beams up cars and passengers and blocks gates. Click it 3 times to chase it away.", "DurationSec": 300, "StartMoney": 25000, "FlightIntervalSec": 9, "CarIntervalSec": 1.2, "ExpressRatio": 0.2, "VipChance": 0.1, "PaxMin": 5, "PaxMax": 9, "EventType": "ufo", "EvacBonusPerPax": 0, "ObjPassengers": 150, "ObjMinSatisfaction": 50, "ObjMoney": 0, "ObjExpressOnTime": 0, "ObjEvacuated": 0, "ObjComforted": 0, "ObjUfoRepelled": 3, "Waves": [{"AtSec": 20, "Type": "Ufo", "Count": 3}, {"AtSec": 90, "Type": "Ufo", "Count": 4}, {"AtSec": 160, "Type": "Ufo", "Count": 5}, {"AtSec": 230, "Type": "Ufo", "Count": 6}], "StartEmpty": false, "MaxFlights": 5, "WindowScale": 1.0, "DelayPenaltyScale": 1.0, "MaxDelaySec": 14, "Steps": [], "StaffBoarding": 3, "StaffSecurity": 1, "StaffInfo": 0, "StaffJanitor": 1, "StaffCheckin": 2, "Contracts": "pelican:2,island:1,azure:1", "StaffParking": 1, "StaffMechanic": 1, "StaffMarshal": 2, "StaffBaggage": 2, "StaffFuel": 1, "PaxScale": 1.0}, {"Name": "zombies", "Label": "Zombies", "Icon": "🧟", "Description": "Zombie Express Evacuation: toy zombies crawl out of the car parks. Click them and board as many passengers as you can!", "DurationSec": 300, "StartMoney": 25000, "FlightIntervalSec": 8, "CarIntervalSec": 1.1, "ExpressRatio": 0.3, "VipChance": 0.1, "PaxMin": 5, "PaxMax": 9, "EventType": "zombies", "EvacBonusPerPax": 25, "ObjPassengers": 0, "ObjMinSatisfaction": 40, "ObjMoney": 0, "ObjExpressOnTime": 0, "ObjEvacuated": 100, "ObjComforted": 0, "ObjUfoRepelled": 0, "Waves": [{"AtSec": 15, "Type": "Zombies", "Count": 3}, {"AtSec": 70, "Type": "Zombies", "Count": 5}, {"AtSec": 130, "Type": "Zombies", "Count": 7}, {"AtSec": 195, "Type": "Zombies", "Count": 9}, {"AtSec": 250, "Type": "Zombies", "Count": 12}], "StartEmpty": false, "MaxFlights": 5, "WindowScale": 1.0, "DelayPenaltyScale": 1.0, "MaxDelaySec": 14, "Steps": [], "StaffBoarding": 3, "StaffSecurity": 1, "StaffInfo": 0, "StaffJanitor": 1, "StaffCheckin": 2, "Contracts": "pelican:2,island:2", "StaffParking": 1, "StaffMechanic": 1, "StaffMarshal": 2, "StaffBaggage": 2, "StaffFuel": 1, "PaxScale": 1.0}, {"Name": "storm", "Label": "Storm", "Icon": "⛈️", "Description": "Island Storm & Turbulence: diverted flights unload shaken passengers. Comfort them at cafés and benches.", "DurationSec": 330, "StartMoney": 25000, "FlightIntervalSec": 11, "CarIntervalSec": 1.4, "ExpressRatio": 0.1, "VipChance": 0.08, "PaxMin": 4, "PaxMax": 8, "EventType": "storm", "EvacBonusPerPax": 0, "ObjPassengers": 150, "ObjMinSatisfaction": 55, "ObjMoney": 0, "ObjExpressOnTime": 0, "ObjEvacuated": 0, "ObjComforted": 100, "ObjUfoRepelled": 0, "Waves": [{"AtSec": 25, "Type": "Diverted", "Count": 9}, {"AtSec": 95, "Type": "Diverted", "Count": 11}, {"AtSec": 165, "Type": "Diverted", "Count": 13}, {"AtSec": 240, "Type": "Diverted", "Count": 15}], "StartEmpty": false, "MaxFlights": 5, "WindowScale": 1.0, "DelayPenaltyScale": 1.0, "MaxDelaySec": 14, "Steps": [], "StaffBoarding": 3, "StaffSecurity": 1, "StaffInfo": 0, "StaffJanitor": 1, "StaffCheckin": 2, "Contracts": "pelican:2,island:1,sunny:1", "StaffParking": 1, "StaffMechanic": 1, "StaffMarshal": 2, "StaffBaggage": 2, "StaffFuel": 1, "PaxScale": 1.0}, {"Name": "express", "Label": "Rush mode", "Icon": "⚡", "Description": "Rush hour! Timed Express flights pay a punctuality bonus for every on-time departure.", "DurationSec": 360, "StartMoney": 25000, "FlightIntervalSec": 6, "CarIntervalSec": 0.9, "ExpressRatio": 0.75, "VipChance": 0.12, "PaxMin": 4, "PaxMax": 8, "EventType": "none", "EvacBonusPerPax": 0, "ObjPassengers": 170, "ObjMinSatisfaction": 60, "ObjMoney": 0, "ObjExpressOnTime": 15, "ObjEvacuated": 0, "ObjComforted": 0, "ObjUfoRepelled": 0, "Waves": [{"AtSec": 50, "Type": "RushHour", "Count": 10}, {"AtSec": 150, "Type": "RushHour", "Count": 14}, {"AtSec": 260, "Type": "RushHour", "Count": 18}], "StartEmpty": false, "MaxFlights": 5, "WindowScale": 1.0, "DelayPenaltyScale": 1.0, "MaxDelaySec": 14, "Steps": [], "StaffBoarding": 5, "StaffSecurity": 1, "StaffInfo": 0, "StaffJanitor": 1, "StaffCheckin": 2, "Contracts": "polar:3,pelican:1", "StaffParking": 1, "StaffMechanic": 1, "StaffMarshal": 2, "StaffBaggage": 2, "StaffFuel": 1, "PaxScale": 1.0}]
 </script>
+<script type="application/json" id="layout-data">
+{"Comment": "Positions used by the simulation rules (metres). Generated by tools/export_layout.py.", "RW_ARR": -31, "RW_DEP": -22.5, "gates": [{"x": -28, "y": 0.22, "z": -12.5}, {"x": -17, "y": 0.22, "z": -12.5}, {"x": -6, "y": 0.22, "z": -12.5}, {"x": 5, "y": 0.22, "z": -12.5}, {"x": 16, "y": 0.22, "z": -12.5}], "ground": {"LANE": -18.85, "bagDock": {"x": -35.6, "y": 0.25, "z": -9}, "fuelDepot": {"x": 28.2, "y": 0.25, "z": -15.6}, "hangar": {"x": 26.4, "y": 0.25, "z": -7.6}, "rampHut": {"x": 22.6, "y": 0.25, "z": -7.6}, "booth": {"x": 20.25, "y": 0.25, "z": 9.25}}, "lift": {"top": 6.6015999999999995, "bottom": 0.05}, "towerSeats": [{"x": 21.55, "y": 6.8016, "z": -2.4, "r": 0.7853981633974483}, {"x": 20.400000000000002, "y": 6.8016, "z": -4, "r": 3.141592653589793}, {"x": 20.8, "y": 6.8016, "z": -1.95, "r": 0}], "managerSpot": {"x": -20.9, "y": 0, "z": 6.949999999999999}, "secSpots": [{"x": 13.200000000000001, "y": 0.28, "z": 2.4000000000000004}, {"x": 14, "y": 0.28, "z": 2.8000000000000003}, {"x": 13.3, "y": 0.28, "z": 4.15}, {"x": 14.4, "y": 0.28, "z": 3.75}], "closetSpots": [{"x": 13.1, "y": 0.28, "z": 5.6000000000000005}, {"x": 14.200000000000001, "y": 0.28, "z": 6.1000000000000005}, {"x": 13.3, "y": 0.28, "z": 8.5}, {"x": 14.3, "y": 0.28, "z": 8.8}, {"x": 13.8, "y": 0.28, "z": 7.1499999999999995}], "toiletSpots": [{"x": 14.6, "y": 0.28, "z": -3.85}, {"x": 14.6, "y": 0.28, "z": -2.4}, {"x": 14.6, "y": 0.28, "z": -0.95}, {"x": 14.6, "y": 0.28, "z": 0.5}], "parkingSlots": [{"x": 20.875, "y": 0.22, "z": 2}, {"x": 22.325, "y": 0.22, "z": 2}, {"x": 23.775, "y": 0.22, "z": 2}, {"x": 25.225, "y": 0.22, "z": 2}, {"x": 26.675, "y": 0.22, "z": 2}, {"x": 28.125, "y": 0.22, "z": 2}, {"x": 20.875, "y": 0.22, "z": 4.5}, {"x": 22.325, "y": 0.22, "z": 4.5}, {"x": 23.775, "y": 0.22, "z": 4.5}, {"x": 25.225, "y": 0.22, "z": 4.5}, {"x": 26.675, "y": 0.22, "z": 4.5}, {"x": 28.125, "y": 0.22, "z": 4.5}, {"x": 20.875, "y": 0.22, "z": 7}, {"x": 22.325, "y": 0.22, "z": 7}, {"x": 23.775, "y": 0.22, "z": 7}, {"x": 25.225, "y": 0.22, "z": 7}, {"x": 26.675, "y": 0.22, "z": 7}, {"x": 28.125, "y": 0.22, "z": 7}, {"x": 20.875, "y": 0.22, "z": 10.55}, {"x": 22.325, "y": 0.22, "z": 10.55}, {"x": 23.775, "y": 0.22, "z": 10.55}, {"x": 25.225, "y": 0.22, "z": 10.55}, {"x": 26.675, "y": 0.22, "z": 10.55}, {"x": 28.125, "y": 0.22, "z": 10.55}, {"x": 20.875, "y": 0.22, "z": 13.05}, {"x": 22.325, "y": 0.22, "z": 13.05}, {"x": 23.775, "y": 0.22, "z": 13.05}, {"x": 25.225, "y": 0.22, "z": 13.05}, {"x": 26.675, "y": 0.22, "z": 13.05}, {"x": 28.125, "y": 0.22, "z": 13.05}], "bridges": [{"x": -29.7, "z0": -5.57, "doorZ": -9.5}, {"x": -18.7, "z0": -5.57, "doorZ": -9.5}, {"x": -7.7, "z0": -4.69, "doorZ": -9.5}, {"x": 3.3, "z0": -4.69, "doorZ": -9.5}, {"x": 14.3, "z0": -4.69, "doorZ": -9.5}]}
+</script>
 <script type="application/json" id="personas-data">
 [{"Name": "casual", "Kind": "Archetype", "Label": "Casual traveller", "Icon": "🧍", "Description": "Just going somewhere. Mostly fine about it.", "Weight": 3, "PatienceMult": 1.0, "SpendMult": 1.0, "NeedBias": {}, "Excludes": [], "AirlineWeights": {"pelican": 3, "island": 3, "sunny": 1, "polar": 1, "azure": 1}}, {"Name": "business", "Kind": "Archetype", "Label": "Business traveller", "Icon": "💼", "Description": "Time is money. Your queue is costing both.", "Weight": 2, "PatienceMult": 1.25, "SpendMult": 1.2, "NeedBias": {"rest": -0.2, "info": -0.1}, "Excludes": [], "AirlineWeights": {"polar": 6, "azure": 3, "pelican": 1, "island": 1}}, {"Name": "tourist", "Kind": "Archetype", "Label": "Tourist", "Icon": "📸", "Description": "Here for the holiday. The airport is part of the holiday, sadly.", "Weight": 2, "PatienceMult": 1.0, "SpendMult": 1.15, "NeedBias": {"shopping": 0.2, "hunger": 0.1}, "Excludes": [], "AirlineWeights": {"sunny": 4, "island": 3, "pelican": 2, "azure": 1}}, {"Name": "senior", "Kind": "Archetype", "Label": "Senior", "Icon": "🧓", "Description": "Arrived four hours early. On principle.", "Weight": 1, "PatienceMult": 0.85, "SpendMult": 1.0, "NeedBias": {"rest": 0.3, "toilet": 0.2, "info": 0.2}, "Excludes": [], "AirlineWeights": {"island": 2, "pelican": 1, "sunny": 1, "azure": 1}}, {"Name": "backpacker", "Kind": "Archetype", "Label": "Backpacker", "Icon": "🎒", "Description": "Owns one pair of shorts and a lot of opinions about hostels.", "Weight": 1, "PatienceMult": 0.9, "SpendMult": 0.6, "NeedBias": {"rest": 0.2, "shopping": -0.3}, "Excludes": [], "AirlineWeights": {"pelican": 4, "island": 2}}, {"Name": "family", "Kind": "Archetype", "Label": "Parent with kids", "Icon": "👨‍👧", "Description": "Has counted the children three times. Got three different numbers.", "Weight": 1, "PatienceMult": 1.15, "SpendMult": 1.0, "NeedBias": {"play": 0.5, "hunger": 0.2, "toilet": 0.2}, "Excludes": [], "AirlineWeights": {"sunny": 6, "pelican": 1}}, {"Name": "grumpy", "Kind": "Trait", "Label": "Grumpy", "Icon": "😾", "Description": "Woke up annoyed. Planning to stay that way.", "Weight": 3, "PatienceMult": 1.35, "SpendMult": 1.0, "NeedBias": {"hunger": 0.1}, "Excludes": ["cheerful"], "AirlineWeights": {}}, {"Name": "cheerful", "Kind": "Trait", "Label": "Cheerful", "Icon": "😄", "Description": "Finds the bright side of every queue. It is unsettling.", "Weight": 3, "PatienceMult": 0.7, "SpendMult": 1.0, "NeedBias": {}, "Excludes": ["grumpy"], "AirlineWeights": {}}, {"Name": "foodie", "Kind": "Trait", "Label": "Foodie", "Icon": "🥐", "Description": "Rates airports by their croissants. Strictly.", "Weight": 2, "PatienceMult": 1.0, "SpendMult": 1.15, "NeedBias": {"hunger": 0.45}, "Excludes": [], "AirlineWeights": {}}, {"Name": "shopaholic", "Kind": "Trait", "Label": "Shopaholic", "Icon": "🛍️", "Description": "Duty-free is a lifestyle, not a shop.", "Weight": 2, "PatienceMult": 1.0, "SpendMult": 1.4, "NeedBias": {"shopping": 0.5}, "Excludes": ["frugal"], "AirlineWeights": {}}, {"Name": "frugal", "Kind": "Trait", "Label": "Frugal", "Icon": "🪙", "Description": "Brought sandwiches. Brought a thermos. Brought a second thermos.", "Weight": 2, "PatienceMult": 1.0, "SpendMult": 0.6, "NeedBias": {"shopping": -0.4}, "Excludes": ["shopaholic"], "AirlineWeights": {}}, {"Name": "nervous_flyer", "Kind": "Trait", "Label": "Nervous flyer", "Icon": "😰", "Description": "Believes planes stay up through group concentration.", "Weight": 2, "PatienceMult": 1.15, "SpendMult": 1.0, "NeedBias": {"rest": 0.3, "toilet": 0.3, "info": 0.25}, "Excludes": ["frequent_flyer"], "AirlineWeights": {}}, {"Name": "frequent_flyer", "Kind": "Trait", "Label": "Frequent flyer", "Icon": "🏅", "Description": "Has opinions about every lounge on Earth. Will share them.", "Weight": 2, "PatienceMult": 1.2, "SpendMult": 1.0, "NeedBias": {"info": -0.3, "rest": 0.1}, "Excludes": ["nervous_flyer", "first_timer"], "AirlineWeights": {}}, {"Name": "first_timer", "Kind": "Trait", "Label": "First-time flyer", "Icon": "🐣", "Description": "Everything is amazing. Even the trays at security.", "Weight": 1, "PatienceMult": 0.85, "SpendMult": 1.0, "NeedBias": {"info": 0.5, "shopping": 0.1}, "Excludes": ["frequent_flyer"], "AirlineWeights": {}}, {"Name": "influencer", "Kind": "Trait", "Label": "Influencer", "Icon": "🤳", "Description": "Every croissant is content. Every queue is a story.", "Weight": 1, "PatienceMult": 1.0, "SpendMult": 1.2, "NeedBias": {"hunger": 0.2, "shopping": 0.2}, "Excludes": [], "AirlineWeights": {}}, {"Name": "sleepy", "Kind": "Trait", "Label": "Sleepy", "Icon": "😴", "Description": "Took the red-eye to catch the red-eye.", "Weight": 2, "PatienceMult": 0.85, "SpendMult": 1.0, "NeedBias": {"rest": 0.5}, "Excludes": [], "AirlineWeights": {}}, {"Name": "tidy", "Kind": "Trait", "Label": "Neat freak", "Icon": "🧼", "Description": "Notices every crumb. Remembers every crumb.", "Weight": 1, "PatienceMult": 1.1, "SpendMult": 1.0, "NeedBias": {"toilet": 0.2}, "Excludes": [], "AirlineWeights": {}}, {"Name": "chatty", "Kind": "Trait", "Label": "Chatty", "Icon": "🗣️", "Description": "Has told the info desk about their cousin's wedding. Twice.", "Weight": 2, "PatienceMult": 0.9, "SpendMult": 1.0, "NeedBias": {"info": 0.3}, "Excludes": [], "AirlineWeights": {}}, {"Name": "in_a_hurry", "Kind": "Trait", "Label": "Always late", "Icon": "⏱️", "Description": "Left home when the flight was already boarding. A tradition.", "Weight": 2, "PatienceMult": 1.4, "SpendMult": 1.0, "NeedBias": {"rest": -0.3, "shopping": -0.2}, "Excludes": [], "AirlineWeights": {}}]
 </script>
@@ -4912,6 +4915,7 @@ async function loadTable(url, embeddedId) {
 }
 const CATALOG_ROWS = await loadTable('catalog.json', 'catalog-data');
 const SCENARIO_ROWS = await loadTable('scenarios.json', 'scenarios-data');
+const LAYOUT_DATA = JSON.parse(document.getElementById('layout-data').textContent);
 // Histoires (écrites à la main, aucun LLM) : personnalités, phrases et crises
 const PERSONA_ROWS = await loadTable('personas.json', 'personas-data');
 const STORY_ROWS = await loadTable('stories.json', 'stories-data');
@@ -4934,6 +4938,24 @@ const Bus = {
   on(type, fn) { if (!this.handlers.has(type)) this.handlers.set(type, []); this.handlers.get(type).push(fn); return () => this.off(type, fn); },
   off(type, fn) { const h = this.handlers.get(type); if (h) h.splice(h.indexOf(fn) >>> 0, 1); },
   emit(type, ...args) { const h = this.handlers.get(type); if (h) for (const fn of h) fn(...args); },
+};
+// =============================================================================
+// 0c. HORLOGE À PAS FIXE — la simulation avance par pas de STEP secondes, quel que soit
+//     le nombre d'images par seconde et la vitesse (×1, ×2, ×3). Mêmes pas + même graine
+//     = même partie, sur n'importe quelle machine (prérequis du jeu en ligne).
+//     L'affichage interpole entre les deux derniers pas avec alpha (render/views.js).
+//     UE5 : fixed tick d'un UTickableWorldSubsystem.
+// =============================================================================
+const Clock = {
+  STEP: 1 / 20, MAX_STEPS: 12, acc: 0, alpha: 1, steps: 0,
+  /** Ajoute dt × vitesse et lance autant de pas que nécessaire. Retourne le nombre de pas. */
+  advance(dt, speed, step) {
+    this.acc += dt * speed; let n = 0;
+    while (this.acc >= this.STEP - 1e-9 && n < this.MAX_STEPS) { step(this.STEP); this.acc -= this.STEP; n++; this.steps++; }
+    if (n === this.MAX_STEPS) this.acc = 0;   // machine trop lente : on ralentit plutôt que d'accumuler du retard
+    this.alpha = Math.min(1, Math.max(0, this.acc / this.STEP)); return n;
+  },
+  reset() { this.acc = 0; this.alpha = 1; },
 };
 // =============================================================================
 // 1. CONFIG — règles globales (1 unité = 1 mètre)
@@ -5008,6 +5030,22 @@ const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 // Le mesh n'est qu'une vue qui recopie le corps (render/views.js). UE5 : FTransform de l'acteur.
 class Body { constructor(pos) { this.position = pos ? pos.clone() : new THREE.Vector3(); this.rotation = { x: 0, y: 0, z: 0 }; } }
 
+// =============================================================================
+// 1b. LAYOUT — positions du terrain utilisées par les RÈGLES (pistes, portes, dépôts, tour,
+//     postes, parkings, passerelles). Source : layout.json (embarqué par build.py dans
+//     LAYOUT_DATA). Le décor 3D (render/world.js) est dessiné aux mêmes endroits ; tests/smoke.py
+//     vérifie qu'ils concordent (tools/export_layout.py régénère le fichier). UE5 : DataAsset.
+// =============================================================================
+const LAYOUT = (() => {
+  const d = LAYOUT_DATA, v = p => V3(p.x, p.y, p.z), ground = {};
+  for (const [k, val] of Object.entries(d.ground)) ground[k] = typeof val === 'number' ? val : v(val);
+  return {
+    RW_ARR: d.RW_ARR, RW_DEP: d.RW_DEP, gates: d.gates.map(v), ground, lift: { ...d.lift },
+    towerSeats: d.towerSeats.map(s => ({ ...s })), managerSpot: v(d.managerSpot),
+    secSpots: d.secSpots.map(v), closetSpots: d.closetSpots.map(v), toiletSpots: d.toiletSpots.map(v),
+    parkingSlots: d.parkingSlots.map(v), bridges: d.bridges.map(b => ({ ...b })),
+  };
+})();
 // =============================================================================
 // 2. SOUNDFX — Web Audio synthétisé
 // =============================================================================
@@ -6922,20 +6960,15 @@ const WORLD = (() => {
   };
 
   // ---------------------------------------------------------------- animation du décor
-  W.updateBridges = (gates, dt) => W.bridges.forEach((b, i) => {
-    const f = gates[i].flight, target = f && f.plane && f.plane.phase === 'parked' && f.state !== 'departing' ? 1 : 0;
-    b.shade.visible=!!target;
-    const e = THREE.MathUtils.clamp(b.ext + Math.sign(target - b.ext) * dt * 0.8, 0, 1);
-    if (e !== b.ext) { b.ext = e; W.layoutBridge(b); }
-  });
-  W.bagFlow = false;
+  // Passerelles : l'extension b.ext est une règle (core/sim.js, updateBridges) ; ici, seulement leur dessin.
+  W.drawBridges = state => W.bridges.forEach((b, i) => { const s = state[i]; b.shade.visible = !!s.target; if (b.drawnExt !== s.ext) { b.ext = b.drawnExt = s.ext; W.layoutBridge(b); } });
   W.update = dt => {
-    W.t += dt;
+    W.t += dt; W.radar.rotation.y += dt * 1.8;
     W.awning.visible=W.roof.visible;
     W.beacon.material.emissiveIntensity = Math.sin(W.t * 4) > 0.6 ? 3 : 0.2;
     if (W.night <= 0.01) lightMesh.material.emissiveIntensity = 1.2 + Math.sin(W.t * 2) * 0.2;
     { // tapis bagages : avance quand des bagages sont en route vers les avions
-      const C = W.conveyor; C.on = lerp(C.on, W.bagFlow ? 1 : 0, Math.min(1, dt * 2)); C.offset += dt * 1.3 * C.on;
+      const C = W.conveyor; C.on = lerp(C.on, Sim.bagFlow ? 1 : 0, Math.min(1, dt * 2)); C.offset += dt * 1.3 * C.on;
       const P = C.pts, lens = []; let L = 0; for (let k = 1; k < P.length; k++) { const l = Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1]); lens.push(l); L += l; }
       const m4b = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
       for (let i = 0; i < C.N; i++) {
@@ -7070,8 +7103,9 @@ class GridManager {
   exportLayout() { return [...this.items.values()].map((it, i) => ({ Name: `Item_${i}`, Type: it.type, GridX: it.gx, GridZ: it.gz, Rotation: it.rot * 90, AccessX: it.access?.x ?? -1, AccessZ: it.access?.z ?? -1 })); }
 }
 const Grid = new GridManager(CONFIG.grid);
-CONFIG.gates.doorCells.forEach(x => { Grid.reserve(x, 0, 'gate'); WORLD.tiles[x][0].material = WORLD.tileMats.gate; });
-[[7, 8], [8, 8], [7, 7], [8, 7]].forEach(([x, z]) => { Grid.reserve(x, z, 'entrance'); WORLD.tiles[x][z].material = WORLD.tileMats.entrance; });
+const ENTRANCE_CELLS = [[7, 8], [8, 8], [7, 7], [8, 7]];
+CONFIG.gates.doorCells.forEach(x => Grid.reserve(x, 0, 'gate'));
+ENTRANCE_CELLS.forEach(([x, z]) => Grid.reserve(x, z, 'entrance'));
 
 // Helpers spatiaux des meubles (accessPos, places de service, file d'attente)
 const itemFront = it => FRONT[it.rot];
@@ -7082,7 +7116,7 @@ const roomDoor = it => Grid.cellCenter(it.gx, it.access.z);   // point juste à 
 const placeRooms = () => CONFIG.rooms.forEach(r => Grid.placeFixed(r.type, r.gx, r.gz, r.rot));
 function serviceSpot(it, slot) {
   const f = itemFront(it), l = itemLat(it);
-  if (it.type === 'toilets') return [roomDoor(it), WORLD.toiletSpots[slot % WORLD.toiletSpots.length].clone()];
+  if (it.type === 'toilets') return [roomDoor(it), LAYOUT.toiletSpots[slot % LAYOUT.toiletSpots.length].clone()];
   if (it.type === 'bench') { const c = itemCenter(it), o = [-0.85, 0, 0.85][slot] ?? 0; return V3(c.x + l.x * o + f.x * 0.12, CONFIG.floorY, c.z + l.z * o + f.z * 0.12); }
   const a = accessPos(it), cap = it.slots.length, o = cap > 1 ? (slot - (cap - 1) / 2) * 0.85 : 0;
   return V3(a.x + l.x * o - f.x * 0.25, CONFIG.floorY, a.z + l.z * o - f.z * 0.25);
@@ -7144,6 +7178,7 @@ const Combo = {
 // 8. BUILD CONTROLLER — ghost preview, pose élastique, poussière, onde de choc
 // =============================================================================
 // Annuler (Ctrl/Cmd+Z ou bouton ↶) : les 3 dernières actions de gestion — construire, vendre, déplacer, embaucher, licencier
+// Le gameplay propose une action annulable par Bus.emit('undoable', libellé, fonction).
 const Undo = {
   stack: [], MAX: 3, busy: false,
   push(label, undo) { if (this.busy) return; this.stack.push({ label, undo }); if (this.stack.length > this.MAX) this.stack.shift(); UI.refreshUndo?.(); },
@@ -7215,7 +7250,7 @@ const Build = {
     m.position.copy(pos); m.rotation.y = item.rot * Math.PI / 2; this.furnitureRoot.add(m); this.meshes.set(item.id, m);
     if (animate) { m.scale.setScalar(0.05); m.position.y = pos.y + 0.9; this.anims.push({ mesh: m, y: pos.y, t: 0, dur: 0.6 }); }
   },
-  placeFree(type, gx, gz, rot) { const it = Grid.place(type, gx, gz, rot); if (it) this.spawnMesh(it, false); return it; },
+  placeFree(type, gx, gz, rot) { const it = Grid.place(type, gx, gz, rot); if (it) Bus.emit('item:placed', it, false); return it; },
   tryPlace() {
     const type = this.tool, def = CATALOG[type], { x, z } = this.hover;
     if (!Eco.canAfford(def.Cost)) { Bus.emit('sfx', 'error'); Bus.emit('feed', '❌', 'Not enough money!', 'bad'); return; }
@@ -7283,6 +7318,12 @@ const Build = {
   moveClick() { if (this.moving) this.dropMoving(this.hover.x, this.hover.z); else this.pickUp(Grid.itemAt(this.hover.x, this.hover.z)); },
 };
 Build.init();
+Bus.on('undoable', (label, undo) => Undo.push(label, undo));
+Bus.on('item:placed', (it, animate) => Build.spawnMesh(it, animate));
+Bus.on('items:clear', () => {
+  for (const it of Grid.items.values()) { const m = Build.meshes.get(it.id); if (m) Build.furnitureRoot.remove(m); UI.bubbles.release(it.sbubble); }
+  Undo.reset(); Build.meshes.clear(); Build.hoverItem = null; Build.anims = [];
+});
 
 // =============================================================================
 // VFX — construction : pose élastique, poussière, onde de choc. Purement visuel.
@@ -7316,6 +7357,7 @@ Object.assign(Build, {
     }
   },
 });
+Bus.on('juice', (pos, color) => Build.juice(pos, color));   // effets demandés par le gameplay (zombies, soucoupe…)
 // Gate Rush — SimulationCore/Traffic (pur JS, aucune dépendance Three.js)
 // Source unique : build.py insère ce fichier dans index.html. Usage hors navigateur :
 // import { Traffic } from './core/Traffic.js'
@@ -7453,23 +7495,25 @@ export { Traffic };
 class SimulationEngine {
   constructor() {
     this.passengers = []; this.cars = []; this.planes = []; this.flights = [];
-    this.gates = WORLD.gatePositions.map((p, i) => ({ idx: i, x: p.x, standZ: p.z, cell: { x: CONFIG.gates.doorCells[i], z: 0 }, flight: null }));
+    this.gates = LAYOUT.gates.map((p, i) => ({ idx: i, x: p.x, standZ: p.z, cell: { x: CONFIG.gates.doorCells[i], z: 0 }, flight: null }));
+    this.parking = LAYOUT.parkingSlots.map(pos => ({ pos: pos.clone(), car: null }));   // places de parking (état : voiture garée)
+    this.bridges = LAYOUT.bridges.map(b => ({ ...b, ext: 0, target: 0 }));             // passerelles (état : déploiement)
   }
   // ---------------------------------------------------------------- reset
   reset(sc) {
     this.sc = sc;
+    Clock.reset();
     this.seed = SimRNG.seed(SimRNG.fixed ?? Math.random() * 2 ** 32);   // nouvelle partie = nouvelle graine (non sauvegardée en v1)
     this.passengers.forEach(p => this.disposePassenger(p)); this.passengers = [];
     this.cars.forEach(c => Bus.emit('agent:despawn', 'car', c)); this.cars = [];
-    this.planes.forEach(pl => { scene.remove(pl.mesh); UI.bubbles.release(pl.bubble); }); this.planes = []; this.flights = [];
-    this.atcNext = 0; Traffic.reset(); Traffic.build(this.gates, { ...WORLD.ground, RW_ARR: WORLD.RW_ARR, RW_DEP: WORLD.RW_DEP, pushbackZ: CONFIG.gates.pushbackZ }); this.trafficT = 0;
+    this.planes.forEach(pl => Bus.emit('agent:despawn', 'plane', pl)); this.planes = []; this.flights = [];
+    this.atcNext = 0; Traffic.reset(); Traffic.build(this.gates, { ...LAYOUT.ground, RW_ARR: LAYOUT.RW_ARR, RW_DEP: LAYOUT.RW_DEP, pushbackZ: CONFIG.gates.pushbackZ }); this.trafficT = 0;
     this.gates.forEach(g => g.flight = null);
-    for (const it of Grid.items.values()) { const m = Build.meshes.get(it.id); if (m) Build.furnitureRoot.remove(m); }
-    for (const it of Grid.items.values()) UI.bubbles.release(it.sbubble);
-    Undo.reset(); Build.meshes.clear(); Grid.clear(); placeRooms(); Build.hoverItem = null; Build.anims = [];
+    Bus.emit('items:clear');   // vues des objets (meshes, bulles), annulations
+    Grid.clear(); placeRooms();
     (this.litter || []).forEach(l => Bus.emit('agent:despawn', 'litter', l)); this.litter = [];
     this.gates.forEach(g => g.nextBoardT = 0);
-    WORLD.parkingSlots.forEach(s => s.car = null);
+    this.parking.forEach(s => s.car = null);
     Object.assign(this, { time: 0, clockMin: CONFIG.time.startMinutes, day: 1, nextFlightT: 2.5, carT: 0.5, rushT: 0, divertQueue: [], flightLog: [], flightCounter: 382,
       satEMA: 80, satisfaction: 80, halted: false, auraT: 0, alerts: 0, issues: [], alertCooldown: {}, paxId: 0, vipFeedT: 0 });
     this.lastHour = Math.floor(this.clockMin / 60);
@@ -7477,13 +7521,13 @@ class SimulationEngine {
     Eco.reset(sc.StartMoney); Combo.reset(); Contracts.reset(sc);
     // Aménagement de départ (le tutoriel démarre avec un terminal vide)
     if (!sc.StartEmpty) [['checkin', 3, 5], ['checkin', 11, 5], ['security', 7, 3], ['cafe', 12, 1], ['dutyfree', 1, 1], ['bench', 4, 2], ['bench', 10, 3], ['plant', 0, 7], ['plant', 14, 8], ['plant', 6, 6], ['trash', 14, 3], ['trash', 5, 6]]
-      .forEach(([t, x, z]) => { if (!Build.placeFree(t, x, z, 0)) console.warn('starter item not placed', t, x, z); });
+      .forEach(([t, x, z]) => { const it = Grid.place(t, x, z, 0); if (it) Bus.emit('item:placed', it, false); else console.warn('starter item not placed', t, x, z); });
     // Parkings déjà bien remplis
-    WORLD.parkingSlots.forEach(s => { if (SimRNG.next() < 0.85) this.spawnParkedCar(s); });
+    this.parking.forEach(s => { if (SimRNG.next() < 0.85) this.spawnParkedCar(s); });
     // Avions déjà en embarquement + un en approche
     if (!sc.StartEmpty) { [0, 1, 3].forEach(g => this.createFlight(this.gates[g], 'normal', { atGate: true })); this.createFlight(this.gates[2], 'normal'); }
     Staff.reset(sc);
-    WORLD.bridges.forEach((b, i) => { b.ext = this.gates[i].flight?.plane.phase === 'parked' ? 1 : 0; WORLD.layoutBridge(b); });
+    this.bridges.forEach((b, i) => { b.ext = this.gates[i].flight?.plane.phase === 'parked' ? 1 : 0; });
     this.flights.forEach(f => { const k = Math.min(3, f.toSpawn); f.toSpawn -= k; for (let i = 0; i < k; i++) this.spawnPassenger(f, V3(srand(-6, 6), CONFIG.groundY, srand(10.1, 10.5)), null); });
   }
   // ---------------------------------------------------------------- update
@@ -7494,21 +7538,27 @@ class SimulationEngine {
     if (this.clockMin >= 24 * 60) { this.clockMin -= 24 * 60; this.day++; }
     const hour = Math.floor(this.clockMin / 60);
     if (hour !== this.lastHour) { this.lastHour = hour; const up = Eco.onHour(); Bus.emit('float', V3(14.6, 9, -2.5), `-${fmt$(up)} upkeep`, 'loss'); Bus.emit('feed', '🧾', `Hourly upkeep: -${fmt$(up)}`, 'bad'); }
-    WORLD.radar.rotation.y += dt * 1.8;
     this.rushT = Math.max(0, this.rushT - dt); this.vipFeedT -= dt;
     this.updateScheduler(dt); this.updateSpawner(dt);
     this.updateFlights(dt);
     this.planes.forEach(pl => this.updatePlane(pl, dt));
-    WORLD.updateBridges(this.gates, dt);
+    this.updateBridges(dt);
     this.cars.forEach(c => this.updateCar(c, dt));
     this.passengers.forEach(p => this.updatePassenger(p, dt));
     Staff.update(dt);
     this.trafficT += dt; if (this.trafficT >= 1) { Traffic.monitor(this.trafficT, this.trafficHooks()); this.trafficT = 0; }
-    WORLD.bagFlow = this.flights.some(f => f.state === 'boarding' && f.bagsLoaded + f.bagsTransit < f.bags);
+    this.bagFlow = this.flights.some(f => f.state === 'boarding' && f.bagsLoaded + f.bagsTransit < f.bags);
     this.auraT -= dt; if (this.auraT <= 0) { this.auraT = 0.5; this.applyAuras(0.5); }
     this.sweep();
     this.updateSatisfaction(); this.updateAlerts();
     if (Eco.money <= CONFIG.economy.bankruptcyAt) { this.halted = true; Bus.emit('sfx', 'fanfare', false); Bus.emit('openModal', 'modal-bankrupt'); }
+  }
+  /** Passerelles : se déploient vers l'avion garé (0 → 1 en 1,25 s) ; l'embarquement attend ext > 0,98. */
+  updateBridges(dt) {
+    this.bridges.forEach((b, i) => {
+      const f = this.gates[i].flight; b.target = f && f.plane && f.plane.phase === 'parked' && f.state !== 'departing' ? 1 : 0;
+      b.ext = clamp(b.ext + Math.sign(b.target - b.ext) * dt * 0.8, 0, 1);
+    });
   }
   sweep() {
     if (this.passengers.some(p => p.dead)) this.passengers = this.passengers.filter(p => !p.dead);
@@ -7544,7 +7594,7 @@ class SimulationEngine {
     Staff.reassign();
     for (const p of this.passengers) if (p.inside && ['to_service', 'to_gate', 'wait_service'].includes(p.state)) { if (p.state === 'to_gate') this.goGate(p); else this.decide(p); } }
   onItemRemoved(it) {
-    UI.bubbles.release(it.sbubble); it.sbubble = null;
+    Bus.emit('item:removed', it);
     for (const p of this.passengers) if (p.targetItem === it) { p.targetItem = null; p.slot = -1; p.body.position.y = CONFIG.floorY; this.decide(p); }
     it.queue = []; it.slots.fill(null);
   }
@@ -7558,7 +7608,7 @@ class SimulationEngine {
       if (f.blocked) A('ufo' + f.code, '🛸', '', `A saucer is parked over gate G${f.gate.idx + 1}. It did not pay for parking.`, 'Click the saucer 3 times to chase it away.', 'cam:tarmac');
       if (f.state === 'boarding' && !Staff.isGateStaffed(f.gate.idx) && !Staff.hasAssigned('gate' + f.gate.idx)) A('noagent' + f.gate.idx, '🎫', `Gate G${f.gate.idx + 1} has no boarding agent — slow boarding`, `Gate G${f.gate.idx + 1}: no agent, so passengers are boarding by vibes.`, 'Staff → hire a Boarding agent.', 'menu:Staff:staff_boarding');
     });
-    if (Events.zombies.length) A('zombies', '🧟', '', `${Events.zombies.length} zombie(s) wandering about. None of them have a ticket.`, 'Click zombies to bonk them (+$40 each).', 'cam:interior');
+    Events.alerts(A);   // alertes propres au mode (zombies…)
     for (const it of Grid.items.values()) {
       if (it.def.StaffType && !Staff.isStaffed(it) && !Staff.hasAssigned(it.id)) {
         const ag = CATALOG[it.def.StaffType];
@@ -7583,11 +7633,6 @@ function mixin(target, source) {
     Object.defineProperty(target.prototype, k, Object.getOwnPropertyDescriptor(source.prototype, k));
 }
 const Sim = new SimulationEngine();
-
-{ // responsable bagages dans l'entrepôt (animation)
-  const w = makeStaff('wh_worker'); scene.add(w); WORLD.whWorker.mesh = w;
-  const bag = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.3, 0.26), new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.6 })); bag.position.set(0.32, 0.5, 0.12); w.children[0].add(bag); WORLD.whWorker.carry = bag;
-}
 // =============================================================================
 // 9a. VOLS ET AVIONS — création des vols, escale (sol), départs, cinématique des avions
 //     Méthodes de SimulationEngine (voir mixin dans sim.js). État avion : pl.s = {x,y,z,yaw,rz,rx}.
@@ -7621,7 +7666,7 @@ class SimFlights {
         if (!f.delay && this.sc.DelayPenaltyScale > 0) Bus.emit('feed', '⚠️', `Flight ${f.code} is delayed!`, 'bad');
         f.delay += dt;
         f.penaltyAcc += CONFIG.economy.delayPenaltyPerGameMin * CONFIG.time.gameMinPerSimSec * dt * this.sc.DelayPenaltyScale;
-        if (f.penaltyAcc >= 25) { Eco.spend('penalties', f.penaltyAcc, f.plane.mesh.position, 'delay'); f.penaltyAcc = 0; }
+        if (f.penaltyAcc >= 25) { Eco.spend('penalties', f.penaltyAcc, this.planePos(f.plane), 'delay'); f.penaltyAcc = 0; }
       }
       if (f.blocked) continue;
       if (f.plane.phase === 'parked') this.groundService(f, dt);
@@ -7670,10 +7715,10 @@ class SimFlights {
       if (p.state === 'abducted') { f.pax.delete(p); p.flight = null; return; }
       this.sendLeaving(p, '😡'); p.sat = Math.min(p.sat, 15); this.recordSat(p.sat);
     });
-    if (missed.length) { Eco.spend('penalties', missed.length * CONFIG.economy.missedPaxPenalty, f.plane.mesh.position, 'missed'); Combo.break(`${missed.length} missed passenger(s)`); }
+    if (missed.length) { Eco.spend('penalties', missed.length * CONFIG.economy.missedPaxPenalty, this.planePos(f.plane), 'missed'); Combo.break(`${missed.length} missed passenger(s)`); }
     const lostBags = Math.ceil(f.bags - f.bagsLoaded - 0.001);
     if (lostBags > 0) { this.stats.bagsLost = (this.stats.bagsLost || 0) + lostBags; Eco.spend('penalties', lostBags * 30); Bus.emit('feed', '🧳', `${f.code} left ${lostBags} bag(s) behind (-${fmt$(lostBags * 30)})`, 'bad'); }
-    const pos = f.plane.mesh.position;
+    const pos = this.planePos(f.plane);
     const fee = Eco.earn('flights', f.airline ? f.airline.a.Fee * (Staff.hasManager() ? CONFIG.manager.feeMult : 1) : CONFIG.economy.landingFee);
     if (f.airline) f.airline.revenue = (f.airline.revenue || 0) + fee;
     const late = this.time > f.deadline + CONFIG.contracts.lateGraceSec;   // tolérance de quelques secondes
@@ -7690,15 +7735,14 @@ class SimFlights {
   // ---------------------------------------------------------------- planes
   spawnPlane(f, atGate) {
     const livery = f.type === 'diverted' ? 0x64748b : f.airline ? f.airline.a.Color : spick([0x38bdf8, 0xf43f5e, 0xfacc15, 0xa855f7, 0x10b981, 0xf97316]);
-    const mesh = makeAirplane(livery, f.type === 'express'); scene.add(mesh);
     const i = f.gate.idx, agent = Traffic.register('plane', f.code, f.type === 'diverted' ? 30 : 20);
-    // état cinématique pur (x,y,z,yaw…) → le mesh n'est qu'une projection (syncPlane)
-    const pl = { mesh, flight: f, phase: atGate ? 'parked' : 'holding', t: 0, speed: 0, agent, s: { x: -78, y: 12, z: WORLD.RW_ARR, yaw: 0, rz: 0, rx: 0 },
-      bubble: UI.bubbles.acquire('plane'), dead: false, hold: srand(0, 6) };
+    // état cinématique pur (x,y,z,yaw…) → le mesh n'est qu'une vue (render/views.js)
+    const pl = { livery, flight: f, phase: atGate ? 'parked' : 'holding', t: 0, speed: 0, agent, s: { x: -78, y: 12, z: LAYOUT.RW_ARR, yaw: 0, rz: 0, rx: 0 },
+      dead: false, hold: srand(0, 6) };
     if (atGate) { Object.assign(pl.s, { x: f.gate.x, y: 0.25, z: f.gate.standZ, yaw: -Math.PI / 2 }); Traffic.acquire(agent, [`STAND${i}`]); Traffic.agents.get(agent).parked = true; }
-    this.syncPlane(pl); this.planes.push(pl); return pl;
+    this.planes.push(pl); Bus.emit('agent:spawn', 'plane', pl); return pl;
   }
-  syncPlane(pl) { const m = pl.mesh, s = pl.s; m.position.set(s.x, s.y, s.z); m.rotation.set(s.rx, s.yaw, s.rz); }
+  planePos(pl) { return V3(pl.s.x, pl.s.y, pl.s.z); }
   /** Pas cinématique vers (tx,tz) sur l'état pur ; true à l'arrivée */
   stepTo(st, tx, tz, speed, dt, reverse = false, turn = 5) {
     const dx = tx - st.x, dz = tz - st.z, d = Math.hypot(dx, dz), step = speed * dt;
@@ -7706,11 +7750,11 @@ class SimFlights {
     if (d <= step) { st.x = tx; st.z = tz; return true; }
     st.x += dx / d * step; st.z += dz / d * step; return false;
   }
-  moveVehicle(mesh, tx, tz, speed, dt, reverse = false, turn = 5) {
-    const dx = tx - mesh.position.x, dz = tz - mesh.position.z, d = Math.hypot(dx, dz), step = speed * dt;
-    if (d > 0.01) mesh.rotation.y = lerpAngle(mesh.rotation.y, yawVeh(dx, dz) + (reverse ? Math.PI : 0), Math.min(1, dt * turn));
-    if (d <= step) { mesh.position.x = tx; mesh.position.z = tz; return true; }
-    mesh.position.x += dx / d * step; mesh.position.z += dz / d * step; return false;
+  moveVehicle(body, tx, tz, speed, dt, reverse = false, turn = 5) {   // même pas, sur le corps d'un véhicule (voitures)
+    const dx = tx - body.position.x, dz = tz - body.position.z, d = Math.hypot(dx, dz), step = speed * dt;
+    if (d > 0.01) body.rotation.y = lerpAngle(body.rotation.y, yawVeh(dx, dz) + (reverse ? Math.PI : 0), Math.min(1, dt * turn));
+    if (d <= step) { body.position.x = tx; body.position.z = tz; return true; }
+    body.position.x += dx / d * step; body.position.z += dz / d * step; return false;
   }
   /**
    * Avions : chaque segment du graphe airside exige des ressources réservées en tout-ou-rien.
@@ -7725,9 +7769,9 @@ class SimFlights {
     pl.t += dt; if (ag) { ag.legitWait = false; ag.parked = false; }
     switch (pl.phase) {
       case 'holding': {   // circuit d'attente hors de l'île tant que la piste/colonne/poste ne sont pas libres
-        pl.hold += dt * 0.6; Object.assign(st, { x: -86 + Math.cos(pl.hold) * 7, z: WORLD.RW_ARR + Math.sin(pl.hold) * 7, y: 12, yaw: -pl.hold - Math.PI / 2, rz: 0.25, rx: 0 });
+        pl.hold += dt * 0.6; Object.assign(st, { x: -86 + Math.cos(pl.hold) * 7, z: LAYOUT.RW_ARR + Math.sin(pl.hold) * 7, y: 12, yaw: -pl.hold - Math.PI / 2, rz: 0.25, rx: 0 });
         if (ag) ag.legitWait = true;
-        if (dt > 0 && Tower.ready() && Traffic.acquire(A, ['RWY_ARR', `COL${i}`, `STAND${i}`, ...Traffic.zones(-44, g.x + 6)], 'landing clearance')) { Tower.granted(); pl.phase = 'approach'; pl.t = 0; Object.assign(st, { x: -78, z: WORLD.RW_ARR, y: 12, yaw: 0, rz: 0 }); }
+        if (dt > 0 && Tower.ready() && Traffic.acquire(A, ['RWY_ARR', `COL${i}`, `STAND${i}`, ...Traffic.zones(-44, g.x + 6)], 'landing clearance')) { Tower.granted(); pl.phase = 'approach'; pl.t = 0; Object.assign(st, { x: -78, z: LAYOUT.RW_ARR, y: 12, yaw: 0, rz: 0 }); }
         break;
       }
       case 'approach': {
@@ -7746,8 +7790,8 @@ class SimFlights {
       case 'taxi_in': {
         const k = f.marshal?.state === 'working' ? 1.4 : Staff.count('staff_marshal') ? 1 : 0.8;   // placeur présent : roulage plus rapide
         const done = this.stepTo(st, g.x, g.standZ, 4.2 * k, dt);
-        if (st.z - HALF > WORLD.RW_ARR + 3.3) Traffic.release(A, 'RWY_ARR');          // la queue a dégagé la piste d'arrivée
-        if (st.z - HALF > WORLD.RW_DEP + 3.3) { Traffic.release(A, 'RWY_DEP'); Traffic.zones(-44, 40).forEach(r => Traffic.release(A, r)); }   // … puis la piste de départ
+        if (st.z - HALF > LAYOUT.RW_ARR + 3.3) Traffic.release(A, 'RWY_ARR');          // la queue a dégagé la piste d'arrivée
+        if (st.z - HALF > LAYOUT.RW_DEP + 3.3) { Traffic.release(A, 'RWY_DEP'); Traffic.zones(-44, 40).forEach(r => Traffic.release(A, r)); }   // … puis la piste de départ
         if (done) {
           Traffic.release(A, 'RWY_ARR'); Traffic.release(A, 'RWY_DEP'); Traffic.release(A, `XING${i}`); Traffic.release(A, `COL${i}`); Traffic.zones(-44, 40).forEach(r => Traffic.release(A, r));
           pl.phase = 'parked'; st.yaw = -Math.PI / 2; f.state = 'boarding';
@@ -7765,10 +7809,10 @@ class SimFlights {
         if (this.stepTo(st, g.x, CONFIG.gates.pushbackZ, 1.8, dt, true, 0)) { pl.phase = 'taxi_out'; Traffic.release(A, `STAND${i}`); if (g.flight === f) g.flight = null; }
         break;
       case 'taxi_out':   // s'arrête nez sur la piste de départ (jamais sur la piste d'arrivée)…
-        if (this.stepTo(st, g.x, WORLD.RW_DEP + 2.6, 4.5, dt)) { pl.phase = 'lineup'; pl.t = 0; }
+        if (this.stepTo(st, g.x, LAYOUT.RW_DEP + 2.6, 4.5, dt)) { pl.phase = 'lineup'; pl.t = 0; }
         break;
       case 'lineup':     // … puis vire vers l'est en rejoignant l'axe
-        st.yaw = lerpAngle(st.yaw, 0, Math.min(1, dt * 4)); st.z = lerp(st.z, WORLD.RW_DEP, Math.min(1, dt * 4)); st.x += dt * 1.5;
+        st.yaw = lerpAngle(st.yaw, 0, Math.min(1, dt * 4)); st.z = lerp(st.z, LAYOUT.RW_DEP, Math.min(1, dt * 4)); st.x += dt * 1.5;
         if (pl.t > 0.8) { pl.phase = 'takeoff'; pl.speed = 3; pl.t = 0; Traffic.release(A, `COL${i}`); Traffic.release(A, `XING${i}`); }
         break;
       case 'takeoff':
@@ -7776,30 +7820,14 @@ class SimFlights {
         if (st.x > g.x + 14) { st.y += pl.speed * 0.22 * dt; st.rz = Math.min(0.22, st.rz + dt * 0.25); st.rx = Math.sin(pl.t * 8) * 0.1 * storm; }
         Traffic.zones(-44, st.x - 7).forEach(r => Traffic.release(A, r));
         if (st.x > 34) { Traffic.release(A, 'RWY_DEP'); Traffic.zones(-44, 40).forEach(r => Traffic.release(A, r)); }
-        if (st.x > 85) { pl.dead = true; f.state = 'gone'; scene.remove(pl.mesh); UI.bubbles.release(pl.bubble); Traffic.unregister(A); }
+        if (st.x > 85) { pl.dead = true; f.state = 'gone'; Bus.emit('agent:despawn', 'plane', pl); Traffic.unregister(A); }
         break;
       case 'go_around':   // résolution anti-deadlock : remise des gaz puis retour en circuit d'attente
         st.x += 14 * dt; st.y = Math.min(12, st.y + 4 * dt); st.rz = 0.1;
         if (st.y >= 12) { pl.phase = 'holding'; st.rz = 0; }
         break;
     }
-    if (!pl.dead) { this.syncPlane(pl); Traffic.report(A, st.x, st.z, ['approach', 'rollout', 'taxi_in', 'pushback', 'taxi_out', 'lineup', 'takeoff', 'go_around', 'holding'].includes(pl.phase) && !(pl.phase === 'rollout' && st.x >= g.x)); }
-    const m = pl.mesh;
-    // Bulle avion
-    if (!pl.dead) {
-      let html = '', cls = 'plane';
-      const icon = f.type === 'express' ? '⚡' : f.type === 'diverted' ? '⛈️' : '✈️';
-      if (pl.phase === 'holding') html = `🔄 ${f.code} holding — runway busy`;
-      else if (pl.phase === 'rollout' && pl.s.x >= g.x) { html = `✋ ${f.code} waiting to cross`; cls += ' warn'; }
-      else if (pl.phase === 'approach' || pl.phase === 'rollout' || pl.phase === 'taxi_in') html = `🛬 ${f.code} → G${g.idx + 1}`;
-      else if (pl.phase === 'pushback_wait') html = `⏸ ${f.code} awaiting pushback clearance`;
-      else if (pl.phase === 'parked') {
-        if (f.blocked) { html = `🛸 Gate blocked!`; cls += ' warn'; }
-        else if (f.state === 'boarding' && this.time > f.deadline) { html = `⚠️ Delayed +${Math.ceil(this.time - f.deadline)}s · ${f.boarded}/${f.paxTarget}`; cls += ' warn'; }
-        else if (f.state === 'boarding') { const w = this.groundWaiting(f); html = `${icon} ${f.code} · 🧑 ${f.boarded}/${f.paxTarget} · ⏱ ${Math.max(0, Math.ceil(f.deadline - this.time))}s${w ? ` · ⏳ ${w}` : ''}`; if (f.type === 'express') cls += ' express'; }
-      } else if (pl.phase === 'pushback' || pl.phase === 'taxi_out') html = `🛫 ${f.code}`;
-      UI.bubbles.place(pl.bubble, m.position, 6.6, html, !!html && (cls.includes('warn') || pl.phase !== 'parked' || camera.position.distanceTo(m.position) < 19), cls);
-    }
+    if (!pl.dead) { Traffic.report(A, st.x, st.z, ['approach', 'rollout', 'taxi_in', 'pushback', 'taxi_out', 'lineup', 'takeoff', 'go_around', 'holding'].includes(pl.phase) && !(pl.phase === 'rollout' && st.x >= g.x)); }
   }
   unloadDiverted(f) {
     f.deadline = this.time + CONFIG.flights.divertedWindowSec;
@@ -7824,7 +7852,7 @@ class SimPassengers {
     slot.car = c; this.cars.push(c); Bus.emit('agent:spawn', 'car', c); return c;
   }
   spawnCar(flight, k) {
-    const free = WORLD.parkingSlots.filter(s => !s.car);
+    const free = this.parking.filter(s => !s.car);
     const park = free.length && (!flight || SimRNG.next() < (flight.type === 'express' ? 0.15 : 0.62)); // Express : dépose-minute
     if (!park && !flight) return;
     const c = { body: new Body(V3(-36, 0.22, 15)), flight, k, slot: null, state: 'driving', timer: 0, dead: false, abducted: false, dropped: false, idx: 0, speed: srand(7.5, 9.5) };
@@ -8026,7 +8054,7 @@ class SimPassengers {
   }
   startBoarding(p) {
     // Porte → (couloir de jetée) → passerelle inclinée → porte avant gauche de l'avion
-    const g = p.flight.gate, b = WORLD.bridges[g.idx], door = Grid.cellCenter(g.cell.x, 0), Y = CONFIG.floorY;
+    const g = p.flight.gate, b = this.bridges[g.idx], door = Grid.cellCenter(g.cell.x, 0), Y = CONFIG.floorY;
     const pts = [door, V3(door.x, Y, -4.35)];
     if (b.z0 < -5) { const side = g.x < 0 ? -1 : 1; pts.push(V3(side * 13, Y, -5.5), V3(b.x, Y, -5.5)); }
     pts.push(V3(b.x, Y, b.z0), V3(b.x, Y, b.doorZ + 0.25), V3(g.x - CONFIG.plane.doorSide + 0.3, Y, b.doorZ));
@@ -8038,7 +8066,8 @@ class SimPassengers {
     if (p.sat >= C.happyAt) Combo.hit(); else if (p.sat < C.breakAt) Combo.break('unhappy passenger');
     Eco.earn('flights', CONFIG.economy.taxPerPax * (p.vip ? CONFIG.economy.vipTaxMult : 1) * Combo.mult, V3(f.gate.x, 3.5, f.gate.standZ + 3), p.vip ? 'gold' : 'gain');
     this.stats.boarded++; this.recordSat(p.sat);
-    if (Events.type === 'zombies' && this.sc.EvacBonusPerPax) { this.stats.evacuated++; Eco.earn('bonuses', this.sc.EvacBonusPerPax); }
+    if (this.sc.EvacBonusPerPax) {   // modes d'évacuation (zombies)
+      this.stats.evacuated++; Eco.earn('bonuses', this.sc.EvacBonusPerPax); }
     p.flight = null; this.removePassenger(p);
   }
   recordSat(s) { this.satEMA = this.satEMA * 0.92 + clamp(s, 0, 100) * 0.08; }
@@ -8071,7 +8100,7 @@ class SimPassengers {
       case 'to_gate': if (this.followPath(p, speed, dt)) { p.state = 'at_gate'; p.retryT = 2; } break;
       case 'at_gate':
         this.followPath(p, speed, dt);
-        if (f.state === 'boarding' && !f.blocked && f.plane.phase === 'parked' && WORLD.bridges[f.gate.idx].ext > 0.98 && this.time >= f.gate.nextBoardT) {
+        if (f.state === 'boarding' && !f.blocked && f.plane.phase === 'parked' && this.bridges[f.gate.idx].ext > 0.98 && this.time >= f.gate.nextBoardT) {
           // Agent d'embarquement présent : flux rapide ; sinon un passager toutes les 1,5 s
           const ag = Staff.list.find(s => s.post?.key === 'gate' + f.gate.idx && s.state === 'at_post'); if (ag) { ag.tasks++; ag.skill = Math.min(1, ag.skill + CONFIG.hr.xpPerTask * 0.3); }
           f.gate.nextBoardT = this.time + (ag ? CONFIG.staff.boardGapStaffed * Staff.speed(ag) : CONFIG.staff.boardGapUnstaffed);
@@ -8201,7 +8230,7 @@ const Staff = {
   spawn(type) {
     const ground = Ground.TYPES.has(type);
     const ctrl = type === 'staff_controller';
-    const def = CATALOG[type], sp = type === 'staff_manager' ? WORLD.managerSpot : ctrl ? Tower.spawnPos() : ground ? Ground.base(type, this.count(type)) : spick(this.homeSpots(type));
+    const def = CATALOG[type], sp = type === 'staff_manager' ? LAYOUT.managerSpot : ctrl ? Tower.spawnPos() : ground ? Ground.base(type, this.count(type)) : spick(this.homeSpots(type));
     const body = new Body(type === 'staff_manager' || ground || ctrl ? sp : V3(sp.x + srand(-0.2, 0.2), CONFIG.floorY, sp.z + srand(-0.2, 0.2)));
     const used = new Set(this.list.map(x => x.name)), free = CONFIG.hr.names.filter(n => !used.has(n));
     const s = { type, def, body, post: null, state: 'idle', path: [], pathIdx: 0, moving: false, yawT: srand(0, 6), walkPhase: srand(0, 6), task: null, timer: 0, thinkT: srand(0, 0.6), inside: true,
@@ -8211,7 +8240,7 @@ const Staff = {
     this.list.push(s); Bus.emit('agent:spawn', 'staff', s); return s;
   },
   homeType(type) { return type === 'staff_security' ? 'secroom' : 'closet'; },
-  homeSpots(type) { return type === 'staff_security' ? WORLD.secSpots : WORLD.closetSpots; },
+  homeSpots(type) { return type === 'staff_security' ? LAYOUT.secSpots : LAYOUT.closetSpots; },
   assignedTo(it) { return this.list.find(s => s.post && s.post.key === it.id) || null; },
   /** Inspect → « Assign » : prend un agent libre, sinon en embauche un. */
   assignTo(it) {
@@ -8231,11 +8260,11 @@ const Staff = {
   dispose(s) { if (s.type === 'staff_controller') Tower.leave(s); Bus.emit('agent:despawn', 'staff', s); if (s.task) s.task.ref.claimed = null; if (s.job) Ground.release(s); if (s.agent) Traffic.unregister(s.agent); },
   hire(type, noAssign = false) {
     const def = CATALOG[type];
-    const max = type === 'staff_manager' ? 1 : type === 'staff_controller' ? WORLD.towerSeats.length : CONFIG.staff.maxPerType;
+    const max = type === 'staff_manager' ? 1 : type === 'staff_controller' ? Tower.seats.length : CONFIG.staff.maxPerType;
     if (this.count(type) >= max) { Bus.emit('sfx', 'error'); Bus.emit('feed', '🚫', `Max ${max} × ${def.Label}`, 'bad'); return null; }
     if (!Eco.canAfford(def.Cost)) { Bus.emit('sfx', 'error'); Bus.emit('feed', '❌', 'Not enough money!', 'bad'); return null; }
     Eco.money -= def.Cost; const s = this.spawn(type);
-    Undo.push(`${def.FullName} hired`, () => { if (!this.list.includes(s)) return false; this.dispose(s); this.list.splice(this.list.indexOf(s), 1); Eco.money += def.Cost; this.reassign(); Bus.emit('refreshStaff'); });
+    Bus.emit('undoable', `${def.FullName} hired`, () => { if (!this.list.includes(s)) return false; this.dispose(s); this.list.splice(this.list.indexOf(s), 1); Eco.money += def.Cost; this.reassign(); Bus.emit('refreshStaff'); });
     Bus.emit('sfx', 'pop', 620); Bus.emit('float', s.body.position, '-' + fmt$(def.Cost), 'loss');
     Bus.emit('feed', def.Icon, `${def.FullName} hired (-${fmt$(def.Cost)} · ${fmt$(def.UpkeepPerHour)}/h)`, 'neutral');
     if (!noAssign) this.reassign(); Bus.emit('refreshStaff'); return s;
@@ -8245,7 +8274,7 @@ const Staff = {
     const s = mine.find(x => !x.post) || mine[mine.length - 1];
     this.dispose(s); this.list.splice(this.list.indexOf(s), 1);
     Bus.emit('sfx', 'pop', 300); Bus.emit('feed', '👋', `${s.def.FullName} let go`, 'neutral');
-    Undo.push(`${s.def.FullName} let go`, () => { const n = this.spawn(type); Object.assign(n, { name: s.name, skill: s.skill, morale: s.morale, wageMult: s.wageMult, hiredAt: s.hiredAt, hiredDay: s.hiredDay, tasks: s.tasks, trained: s.trained }); this.reassign(); Bus.emit('refreshStaff'); });
+    Bus.emit('undoable', `${s.def.FullName} let go`, () => { const n = this.spawn(type); Object.assign(n, { name: s.name, skill: s.skill, morale: s.morale, wageMult: s.wageMult, hiredAt: s.hiredAt, hiredDay: s.hiredDay, tasks: s.tasks, trained: s.trained }); this.reassign(); Bus.emit('refreshStaff'); });
     this.reassign(); Bus.emit('refreshStaff');
   },
   // ---------- postes
@@ -8325,7 +8354,7 @@ const Staff = {
       if (Ground.TYPES.has(s.type)) { Ground.update(s, dt); continue; }
       if (s.type === 'staff_controller') { Tower.update(s, dt); continue; }
       if (s.type === 'staff_manager') {   // reste à son bureau de l'Business Office ; petite animation de travail
-        s.walkPhase += dt; s.body.position.set(WORLD.managerSpot.x, 0.3, WORLD.managerSpot.z); s.body.rotation.y = Math.sin(s.walkPhase * 0.7) * 0.5; continue;
+        s.walkPhase += dt; s.body.position.set(LAYOUT.managerSpot.x, 0.3, LAYOUT.managerSpot.z); s.body.rotation.y = Math.sin(s.walkPhase * 0.7) * 0.5; continue;
       }
       switch (s.state) {
         case 'to_post': if (Sim.followPath(s, sp, dt)) s.state = 'at_post'; break;
@@ -8343,17 +8372,6 @@ const Staff = {
           break;
         case 'working': s.timer -= dt; if (s.timer <= 0) this.finishTask(s); break;
       }
-    }
-    // Bulles d'état des postes (visibles en vue intérieure)
-    for (const it of Grid.items.values()) {
-      if (it.type === 'toilets') {
-        if (!it.sbubble) it.sbubble = UI.bubbles.acquire('');
-        UI.bubbles.place(it.sbubble, roomDoor(it), 2.7, `🚻 ${Math.round(it.clean)}%${it.clean < CONFIG.hygiene.dirtyAt ? ' 🤢' : ''}`, State.cutaway && it.clean < 75, it.clean < CONFIG.hygiene.dirtyAt ? 'warn' : '');
-        continue;
-      }
-      if (!it.def.StaffType) continue;
-      if (!it.sbubble) it.sbubble = UI.bubbles.acquire('warn');
-      UI.bubbles.place(it.sbubble, itemCenter(it), 2.6, `${CATALOG[it.def.StaffType].Icon}❓ no staff`, State.cutaway && !this.staffed.has(it.id), 'warn');
     }
   },
 };
@@ -8412,11 +8430,32 @@ const Views = {
       make: p => { p.bubble = UI.bubbles.acquire(p.vip ? 'vip' : ''); return makePassenger(p.vip); },
       drop: p => { p.mesh.getObjectByName('gem')?.material.dispose(); UI.bubbles.release(p.bubble); },
       list: () => Sim.passengers, rot: false,                       // l'orientation est lissée par l'animation
-      frozen: p => p.state === 'abducted',                          // la soucoupe anime le mesh elle-même
       draw: (p, dt) => Sim.drawPassenger(p, dt),
     },
-    car: { make: () => makeCar(), list: () => Sim.cars, rot: true, frozen: c => c.abducted },
+    car: { make: () => makeCar(), list: () => Sim.cars, rot: true },
     litter: { make: () => makeLitter(), rot: true },                // immobile : placé une fois
+    plane: {   // avions : état cinématique pl.s = {x,y,z,yaw,rz,rx} → mesh ; bulle de phase
+      make: pl => { pl.bubble = UI.bubbles.acquire('plane'); return makeAirplane(pl.livery, pl.flight.type === 'express'); },
+      drop: pl => UI.bubbles.release(pl.bubble),
+      list: () => Sim.planes,
+      sync: (pl, k = 1) => { const m = pl.mesh, s = pl.s, p = pl.prev && k < 1 ? pl.prev : s;
+        m.position.set(lerp(p.x, s.x, k), lerp(p.y, s.y, k), lerp(p.z, s.z, k)); m.rotation.set(lerp(p.rx, s.rx, k), lerpAngle(p.yaw, s.yaw, k), lerp(p.rz, s.rz, k)); },
+      draw: pl => {
+        const f = pl.flight, g = f.gate, m = pl.mesh;
+        let html = '', cls = 'plane';
+        const icon = f.type === 'express' ? '⚡' : f.type === 'diverted' ? '⛈️' : '✈️';
+        if (pl.phase === 'holding') html = `🔄 ${f.code} holding — runway busy`;
+        else if (pl.phase === 'rollout' && pl.s.x >= g.x) { html = `✋ ${f.code} waiting to cross`; cls += ' warn'; }
+        else if (pl.phase === 'approach' || pl.phase === 'rollout' || pl.phase === 'taxi_in') html = `🛬 ${f.code} → G${g.idx + 1}`;
+        else if (pl.phase === 'pushback_wait') html = `⏸ ${f.code} awaiting pushback clearance`;
+        else if (pl.phase === 'parked') {
+          if (f.blocked) { html = `🛸 Gate blocked!`; cls += ' warn'; }
+          else if (f.state === 'boarding' && Sim.time > f.deadline) { html = `⚠️ Delayed +${Math.ceil(Sim.time - f.deadline)}s · ${f.boarded}/${f.paxTarget}`; cls += ' warn'; }
+          else if (f.state === 'boarding') { const w = Sim.groundWaiting(f); html = `${icon} ${f.code} · 🧑 ${f.boarded}/${f.paxTarget} · ⏱ ${Math.max(0, Math.ceil(f.deadline - Sim.time))}s${w ? ` · ⏳ ${w}` : ''}`; if (f.type === 'express') cls += ' express'; }
+        } else if (pl.phase === 'pushback' || pl.phase === 'taxi_out') html = `🛫 ${f.code}`;
+        UI.bubbles.place(pl.bubble, m.position, 6.6, html, !!html && (cls.includes('warn') || pl.phase !== 'parked' || camera.position.distanceTo(m.position) < 19), cls);
+      },
+    },
     staff: {
       make: s => {
         const m = Ground.TYPES.has(s.type) ? makeGroundUnit(s.type) : makeStaff(s.type);
@@ -8430,17 +8469,46 @@ const Views = {
     },
   },
   spawn(kind, a) {
-    const m = this.kinds[kind].make(a);
-    m.position.copy(a.body.position); m.rotation.y = a.body.rotation.y; scene.add(m); a.mesh = m;
+    const K = this.kinds[kind], m = K.make(a); a.mesh = m;
+    if (K.sync) K.sync(a); else { m.position.copy(a.body.position); m.rotation.y = a.body.rotation.y; } scene.add(m);
   },
   despawn(kind, a) { if (!a.mesh || !a.mesh.parent) return; scene.remove(a.mesh); this.kinds[kind].drop?.(a); },
-  /** Corps → mesh, puis animation. dt = temps de simulation de l'image (0 en pause). */
-  update(dt) {
+  /** Avant chaque pas de simulation : mémorise la pose courante, pour interpoler l'affichage. */
+  snapshot() {
+    for (const K of Object.values(this.kinds)) {
+      if (!K.list) continue;
+      for (const a of K.list()) {
+        const p = a.prev || (a.prev = {}), s = a.s;
+        if (s) { p.x = s.x; p.y = s.y; p.z = s.z; p.yaw = s.yaw; p.rx = s.rx; p.rz = s.rz; }
+        else if (a.body) { const b = a.body.position; p.x = b.x; p.y = b.y; p.z = b.z; p.yaw = a.body.rotation.y; }
+      }
+    }
+  },
+  /** Corps → mesh (interpolé entre le pas précédent et le pas courant, k = alpha), puis animation. dt = temps de simulation de l'image (0 en pause). */
+  update(dt, k = 1) {
+    WORLD.lift.g.position.y = Tower.lift.y;   // cabine de l'ascenseur de la tour
+    WORLD.drawBridges(Sim.bridges);            // passerelles télescopiques
+    // Bulles d'état des postes (visibles en vue intérieure)
+    for (const it of Grid.items.values()) {
+      if (it.type === 'toilets') {
+        if (!it.sbubble) it.sbubble = UI.bubbles.acquire('');
+        UI.bubbles.place(it.sbubble, roomDoor(it), 2.7, `🚻 ${Math.round(it.clean)}%${it.clean < CONFIG.hygiene.dirtyAt ? ' 🤢' : ''}`, State.cutaway && it.clean < 75, it.clean < CONFIG.hygiene.dirtyAt ? 'warn' : '');
+        continue;
+      }
+      if (!it.def.StaffType) continue;
+      if (!it.sbubble) it.sbubble = UI.bubbles.acquire('warn');
+      UI.bubbles.place(it.sbubble, itemCenter(it), 2.6, `${CATALOG[it.def.StaffType].Icon}❓ no staff`, State.cutaway && !Staff.staffed.has(it.id), 'warn');
+    }
+    if (WORLD.boothArm) { const g = Staff.list.find(s => s.type === 'staff_parking'); if (g) WORLD.boothArm.rotation.z = Math.max(0, Math.sin(g.walkPhase * 0.9)) * 1.2; }   // barrière du parking
     for (const K of Object.values(this.kinds)) {
       if (!K.list) continue;
       for (const a of K.list()) {
         if (a.dead || !a.mesh) continue;
-        if (!K.frozen?.(a)) { a.mesh.position.copy(a.body.position); if (typeof K.rot === 'function' ? K.rot(a) : K.rot) a.mesh.rotation.y = a.body.rotation.y; }
+        if (K.sync) { K.sync(a, k); K.draw?.(a, dt); continue; }
+        const b = a.body.position, p = a.prev;
+        if (p && k < 1) a.mesh.position.set(lerp(p.x, b.x, k), lerp(p.y, b.y, k), lerp(p.z, b.z, k)); else a.mesh.position.copy(b);
+        if (a.beamK != null) { a.mesh.rotation.y += dt * 4; a.mesh.scale.setScalar(1 - a.beamK * 0.6); }   // aspiré par une soucoupe
+        else { if (a.mesh.scale.x !== 1) a.mesh.scale.setScalar(1); if (typeof K.rot === 'function' ? K.rot(a) : K.rot) a.mesh.rotation.y = p && k < 1 ? lerpAngle(p.yaw, a.body.rotation.y, k) : a.body.rotation.y; }
         K.draw?.(a, dt);
       }
     }
@@ -8448,6 +8516,14 @@ const Views = {
 };
 Bus.on('agent:spawn', (kind, a) => Views.spawn(kind, a));
 Bus.on('agent:despawn', (kind, a) => Views.despawn(kind, a));
+// Décor lié aux règles : tuiles des portes et de l'entrée (cases réservées par la grille).
+CONFIG.gates.doorCells.forEach(x => WORLD.tiles[x][0].material = WORLD.tileMats.gate);
+ENTRANCE_CELLS.forEach(([x, z]) => WORLD.tiles[x][z].material = WORLD.tileMats.entrance);
+{ // responsable bagages dans l'entrepôt (animation)
+  const w = makeStaff('wh_worker'); scene.add(w); WORLD.whWorker.mesh = w;
+  const bag = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.3, 0.26), new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.6 })); bag.position.set(0.32, 0.5, 0.12); w.children[0].add(bag); WORLD.whWorker.carry = bag;
+}
+Bus.on('item:removed', it => { UI.bubbles.release(it.sbubble); it.sbubble = null; });
 // =============================================================================
 // 9b-bis. GROUND CREW — placeurs, bagagistes (tracteurs), avitailleurs, mécaniciens, gardien de parking
 //         Déplacements en ligne droite sur l'aire de trafic via une voie de service derrière les avions (LANE)
@@ -8455,6 +8531,9 @@ Bus.on('agent:despawn', (kind, a) => Views.despawn(kind, a));
 // Contrôleurs aériens : entrent par la porte de la tour, prennent l'ascenseur, s'installent à un pupitre.
 // Gameplay : délai entre deux clairances (atterrissage / repoussage) selon le nombre de contrôleurs en poste.
 const Tower = {
+  // État : sièges de la vigie et ascenseur (positions dans layout.json ; la cabine 3D suit dans render/views.js)
+  seats: LAYOUT.towerSeats.map(s => ({ ...s, who: null })),
+  lift: { y: 0.05, target: 0.05, top: LAYOUT.lift.top, bottom: LAYOUT.lift.bottom, rider: null, queue: [] },
   GAP: [8, 3, 1.2, 0.4],   // secondes entre clairances pour 0/1/2/3 contrôleurs en poste
   door() { return V3(20.6 - 3.5, 0.25, -3.0); },
   liftPos() { return V3(20.6 - 1.38, 0.25, -3.0); },
@@ -8462,11 +8541,11 @@ const Tower = {
   onDuty() { return Staff.list.filter(s => s.type === 'staff_controller' && s.state === 'at_post').length; },
   ready() { return Sim.time >= (Sim.atcNext || 0); },
   granted() { const n = this.onDuty(); Sim.atcNext = Sim.time + this.GAP[Math.min(3, n)]; const on = Staff.list.filter(s => s.type === 'staff_controller' && s.state === 'at_post'); if (on.length) spick(on).tasks++; },
-  arrive(s) { s.seat = WORLD.towerSeats.find(t => !t.who) || null; if (s.seat) s.seat.who = s; s.state = 'walk_in'; s.path = [this.door(), this.liftPos()]; s.pathIdx = 0; },
-  leave(s) { if (s.seat) s.seat.who = null; const L = WORLD.lift; if (L.rider === s) { L.rider = null; L.target = L.bottom; } L.queue = L.queue.filter(x => x !== s); },
-  tick(dt) { const L = WORLD.lift, dy = L.target - L.y; L.y += Math.sign(dy) * Math.min(Math.abs(dy), dt * 2.6); L.g.position.y = L.y; },   // ascenseur (temps de simulation)
+  arrive(s) { s.seat = Tower.seats.find(t => !t.who) || null; if (s.seat) s.seat.who = s; s.state = 'walk_in'; s.path = [this.door(), this.liftPos()]; s.pathIdx = 0; },
+  leave(s) { if (s.seat) s.seat.who = null; const L = Tower.lift; if (L.rider === s) { L.rider = null; L.target = L.bottom; } L.queue = L.queue.filter(x => x !== s); },
+  tick(dt) { const L = Tower.lift, dy = L.target - L.y; L.y += Math.sign(dy) * Math.min(Math.abs(dy), dt * 2.6); },   // ascenseur (temps de simulation) ; la cabine suit dans render/views.js
   update(s, dt) {
-    const m = s.body, L = WORLD.lift, sp = CONFIG.staff.walkSpeed;
+    const m = s.body, L = Tower.lift, sp = CONFIG.staff.walkSpeed;
     switch (s.state) {
       case 'walk_in': if (Sim.followPath(s, sp, dt)) { s.state = 'wait_lift'; L.queue.includes(s) || L.queue.push(s); } break;
       case 'wait_lift':
@@ -8487,7 +8566,7 @@ const Tower = {
 const Ground = {
   TYPES: new Set(['staff_marshal', 'staff_baggage', 'staff_fuel', 'staff_mechanic', 'staff_parking']),
   base(type, i) {
-    const G = WORLD.ground;
+    const G = LAYOUT.ground;
     if (type === 'staff_baggage') return V3(G.bagDock.x, 0.25, G.bagDock.z - 2.2 + (i % 4) * 1.5);
     if (type === 'staff_fuel') return V3(G.fuelDepot.x + (i % 4) * 1.4, 0.25, G.fuelDepot.z);
     if (type === 'staff_mechanic') return V3(G.hangar.x - (i % 3) * 0.8, 0.25, G.hangar.z);
@@ -8527,7 +8606,7 @@ const Ground = {
     const A = s.agent, ag = Traffic.agents.get(A), m = s.body;
     if (ag) { ag.legitWait = false; ag.parked = false; }
     // libère les nœuds dépassés : croisements à 1,8 m ; postes de service une fois revenu sur la voie
-    const onLane = Math.abs(m.position.z - WORLD.ground.LANE) < 1.3;
+    const onLane = Math.abs(m.position.z - LAYOUT.ground.LANE) < 1.3;
     for (const h of [...(s.heldNodes || [])]) { const n = Traffic.nodes.get(h); if (!n) { s.heldNodes.delete(h); continue; }
       const far = Math.hypot(n.x - m.position.x, n.z - m.position.z) > 1.8;
       if (far && (n.res.startsWith('XING') || (onLane && s.pathNodes[s.pathIdx] !== h && !s.pathNodes.slice(s.pathIdx).includes(h)))) { Traffic.release(A, n.res); s.heldNodes.delete(h); } }
@@ -8569,8 +8648,8 @@ const Ground = {
   },
   /** Résolutions anti-deadlock */
   yieldTo(s) {   // libère ses réservations, recule d'1 m et recalcule un itinéraire en pénalisant le nœud disputé
-    const now = performance.now() / 1000; if (now - (s.yieldAt || 0) > 30) s.yields = 0; s.yieldAt = now;
-    if (++s.yields >= 3) { s.yields = 0; s.ghostT = 2.5; const ag = Traffic.agents.get(s.agent); if (ag) { ag.prio = 99; setTimeout(() => { if (Traffic.agents.get(s.agent)) ag.prio = 10; }, 6000); } return; }
+    const now = Sim.time; if (now - (s.yieldAt || 0) > 30) s.yields = 0; s.yieldAt = now;
+    if (++s.yields >= 3) { s.yields = 0; s.ghostT = 2.5; const ag = Traffic.agents.get(s.agent); if (ag) { ag.prio = 99; s.prioUntil = Sim.time + 6; } return; }
     for (const h of [...(s.heldNodes || [])]) Traffic.release(s.agent, Traffic.nodes.get(h)?.res); s.heldNodes?.clear();
     const m = s.body; m.position.x -= Math.sin(m.rotation.y) * 1.0; m.position.z -= Math.cos(m.rotation.y) * 1.0;
     if (s.target) { const fp = s.path[s.path.length - 1]; Traffic.penalty = new Map([[s.pathNodes[s.pathIdx], 40]]); this.routeTo(s, s.target, s.pathNodes[s.pathNodes.length - 1] === null ? fp : null); Traffic.penalty = null; }
@@ -8609,10 +8688,10 @@ const Ground = {
   },
   update(s, dt) {
     const m = s.body;
+    if (s.prioUntil && Sim.time >= s.prioUntil) { s.prioUntil = 0; const ag = Traffic.agents.get(s.agent); if (ag) ag.prio = 10; }   // fin de la priorité anti-famine
     if (s.type === 'staff_parking') {   // le gardien reste à sa cabine ; la barrière se lève de temps en temps
       s.state = 'at_post'; s.jobText = 'At the car park booth'; s.walkPhase += dt;
-      m.position.copy(WORLD.ground.booth); m.rotation.y = Math.sin(s.walkPhase * 0.5) * 0.6 + Math.PI / 2;
-      if (WORLD.boothArm) WORLD.boothArm.rotation.z = Math.max(0, Math.sin(s.walkPhase * 0.9)) * 1.2;
+      m.position.copy(LAYOUT.ground.booth); m.rotation.y = Math.sin(s.walkPhase * 0.5) * 0.6 + Math.PI / 2;
     } else switch (s.state) {
       case 'idle': case 'at_post':
         s.state = 'idle'; s.jobText = 'Waiting at base'; s.thinkT = (s.thinkT ?? 0) - dt;
@@ -8736,66 +8815,68 @@ const Contracts = {
 };
 
 // =============================================================================
-// 10. EVENT DIRECTOR — zombies, soucoupe, orage, rush
+// 10. DIRECTEUR DES MODES — chaque mode de jeu est un module à part (src/modes/<mode>.js)
+//     qui s'enregistre ici avec Events.register({...}). scenarios.json choisit le mode
+//     (colonne EventType) et ses vagues (Waves[].Type → le module qui déclare ce type).
+//     Un module = des RÈGLES (état + update avec le temps de simulation, aucun mesh) et,
+//     à part, une VUE (meshes, bulles, clic) qui ne change aucune règle.
+//     Créer un mode : copier un module existant, l'ajouter à template.html, ajouter une
+//     ligne dans scenarios.json. Voir ARCHITECTURE.md §0.
 // =============================================================================
 const Events = {
-  type: 'none', zombies: [], ufo: null,
-  storm: { w: 0, target: 0, lightT: 4, flash: 0, bolt: null, boltT: 0 },
-  init() {
-    // Pluie
-    const N = 1500, pos = new Float32Array(N * 6); this.rainData = [];
-    for (let i = 0; i < N; i++) this.rainData.push({ x: rand(-45, 45), y: rand(0, 26), z: rand(-38, 38) });
-    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    this.rain = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0xc7dcf2, transparent: true, opacity: 0 }));
-    this.rain.frustumCulled = false; this.rain.visible = false; scene.add(this.rain);
-    // Nuages d'orage
-    this.clouds = new THREE.Group(); this.cloudMat = new THREE.MeshStandardMaterial({ color: 0x8794a6, roughness: 1, transparent: true, opacity: 0 });
-    for (let i = 0; i < 9; i++) {
-      const c = new THREE.Group(); c.position.set(rand(-40, 40), rand(15, 19), rand(-30, 25));
-      for (let j = 0; j < 5; j++) { const s = new THREE.Mesh(new THREE.SphereGeometry(rand(2.2, 3.6), 12, 10), this.cloudMat); s.position.set(j * 2.6 - 5, rand(-0.6, 0.8), rand(-1.5, 1.5)); s.scale.y = 0.65; c.add(s); }
-      c.userData.v = rand(0.6, 1.4); this.clouds.add(c);
-    }
-    this.clouds.visible = false; scene.add(this.clouds);
+  modules: new Map(), waveOwners: new Map(), type: 'none', active: null,
+  register(mod) {
+    this.modules.set(mod.name, mod); for (const w of mod.waves || []) this.waveOwners.set(w, mod);
+    for (const [kind, view] of Object.entries(mod.views || {})) Views.kinds[kind] = view;   // vues des entités du mode
+    return mod;
   },
+  /** Nouvelle partie : chaque module se vide, puis le mode du scénario démarre. */
   reset(type) {
-    this.type = type;
-    this.zombies.forEach(z => { scene.remove(z.mesh); UI.bubbles.release(z.bubble); }); this.zombies = [];
-    if (this.ufo) { scene.remove(this.ufo.mesh); UI.bubbles.release(this.ufo.bubble); this.ufo = null; }
-    this.storm.target = type === 'storm' ? 1 : 0; this.storm.lightT = 6;
+    for (const m of this.modules.values()) m.reset?.();
+    this.type = type; this.active = this.modules.get(type) || null; this.active?.start?.();
   },
-  trigger(w) {
-    switch (w.Type) {
-      case 'Zombies': this.spawnZombies(w.Count); break;
-      case 'Ufo': this.spawnUfo(w.Count); break;
-      case 'Diverted': Sim.divertQueue.push(w.Count); break;
-      case 'RushHour': {
-        Sim.rushT = 22; const g = Sim.gates.find(g => !g.flight); if (g) Sim.createFlight(g, 'express');
-        Bus.emit('banner', '⚡ RUSH HOUR', `A wave of cars is coming — open more desks!`, 2600); Bus.emit('sfx', 'chime', 2); break;
-      }
-    }
-  },
-  // ---------- zombies
-  spawnZombies(n) {
+  trigger(w) { this.waveOwners.get(w.Type)?.onWave(w); },
+  update(dt) { for (const m of this.modules.values()) m.update?.(dt); },          // règles, temps de simulation
+  alerts(A) { for (const m of this.modules.values()) m.alerts?.(A); },
+  // ---- présentation
+  init() { for (const m of this.modules.values()) m.view?.init?.(); },
+  updateView(dt, simRunning) { for (const m of this.modules.values()) m.view?.update?.(dt, simRunning); },
+  handleClick(raycaster) { for (const m of this.modules.values()) if (m.view?.click?.(raycaster)) return true; return false; },
+  // ---- accès historiques (UI, alertes, tests)
+  get zombies() { return this.modules.get('zombies')?.list ?? []; },
+  get ufo() { return this.modules.get('ufo')?.ufo ?? null; },
+  get storm() { return this.modules.get('storm')?.state ?? { w: 0 }; },
+};
+// =============================================================================
+// MODE ZOMBIES — des zombies-jouets sortent des parkings, effraient les passagers ;
+//     le joueur les assomme d'un clic et évacue les passagers (bonus par évacué).
+//     Données : scenarios.json, EventType 'zombies', vagues 'Zombies', EvacBonusPerPax.
+// =============================================================================
+Events.register({
+  name: 'zombies', waves: ['Zombies'], list: [],
+  reset() { this.list.forEach(z => { z.dead = true; Bus.emit('agent:despawn', 'zombie', z); }); this.list = []; },
+  onWave(w) { this.spawn(w.Count); },
+  spawn(n) {
     for (let i = 0; i < n; i++) {
-      const s = spick(WORLD.parkingSlots), mesh = makeZombie();
-      mesh.position.set(s.pos.x + srand(-0.5, 0.5), -1.3, s.pos.z + 1.2); scene.add(mesh);
-      this.zombies.push({ mesh, rise: 0, life: 60, target: null, retarget: 0, pause: 0, t: srand(0, 6), dead: false, bubble: UI.bubbles.acquire('danger') });
-      Build.juice(V3(mesh.position.x, 0.2, mesh.position.z), 0x86efac);
+      const s = spick(Sim.parking);
+      const z = { body: new Body(V3(s.pos.x + srand(-0.5, 0.5), -1.3, s.pos.z + 1.2)), rise: 0, life: 60, target: null, retarget: 0, pause: 0, t: srand(0, 6), dead: false };
+      this.list.push(z); Bus.emit('agent:spawn', 'zombie', z);
+      Bus.emit('juice', V3(z.body.position.x, 0.2, z.body.position.z), 0x86efac);
     }
     Bus.emit('sfx', 'groan'); Bus.emit('banner', '🧟 ZOMBIE EVACUATION!', `${n} toy zombies crawl out of the car parks — click them!`, 2600);
     Bus.emit('feed', '🧟', `${n} zombies rise from the car parks`, 'bad');
   },
-  bonkZombie(z) {
-    z.dead = true; scene.remove(z.mesh); UI.bubbles.release(z.bubble);
-    Build.juice(V3(z.mesh.position.x, 0.3, z.mesh.position.z), 0xbbf7d0); Bus.emit('sfx', 'bonk');
-    Eco.earn('bonuses', CONFIG.economy.zombieBonk, z.mesh.position, 'gold');
+  bonk(z) {
+    const p = z.body.position; z.dead = true; Bus.emit('agent:despawn', 'zombie', z);
+    Bus.emit('juice', V3(p.x, 0.3, p.z), 0xbbf7d0); Bus.emit('sfx', 'bonk');
+    Eco.earn('bonuses', CONFIG.economy.zombieBonk, p, 'gold');
   },
-  updateZombies(dt) {
-    for (const z of this.zombies) {
-      if (z.dead) continue; const m = z.mesh; z.t += dt;
+  update(dt) {
+    for (const z of this.list) {
+      if (z.dead) continue; const m = z.body; z.t += dt;
       if (z.rise < 1) { z.rise = Math.min(1, z.rise + dt / 0.9); m.position.y = lerp(-1.3, 0.2, elasticOut(z.rise)); continue; }
       z.life -= dt;
-      if (z.life <= 0) { m.position.y -= dt * 1.5; if (m.position.y < -1.4) { z.dead = true; scene.remove(m); UI.bubbles.release(z.bubble); } continue; }
+      if (z.life <= 0) { m.position.y -= dt * 1.5; if (m.position.y < -1.4) { z.dead = true; Bus.emit('agent:despawn', 'zombie', z); } continue; }
       z.retarget -= dt;
       if (z.retarget <= 0 || !z.target || z.target.dead || ['leaving', 'boarding', 'abducted'].includes(z.target.state)) {
         z.retarget = 1; let best = null, bd = 50;
@@ -8811,27 +8892,55 @@ const Events = {
         if (z.target && d < 0.6 && Sim.scare(z.target)) { z.pause = 2.6; z.target = null; }
       }
       m.position.y = (inside ? CONFIG.floorY : CONFIG.groundY) + Math.abs(Math.sin(z.t * 6)) * 0.06;
-      const model = m.children[0]; model.rotation.z = Math.sin(z.t * 3) * 0.12;
-      model.getObjectByName('legL').rotation.x = Math.sin(z.t * 6) * 0.4; model.getObjectByName('legR').rotation.x = -Math.sin(z.t * 6) * 0.4;
-      model.getObjectByName('armL').rotation.x = Math.PI / 2 + Math.sin(z.t * 4) * 0.15; model.getObjectByName('armR').rotation.x = Math.PI / 2 - Math.sin(z.t * 4) * 0.15;
       for (const p of Sim.passengers) if (!p.dead && p.body.position.distanceTo(m.position) < CONFIG.pax.panicRadius) Sim.panic(p);
-      UI.bubbles.place(z.bubble, m.position, 1.8, z.pause > 0 ? '👻 BOO!' : '🧟', z.pause > 0 || State.cutaway, 'danger');
     }
-    if (this.zombies.some(z => z.dead)) this.zombies = this.zombies.filter(z => !z.dead);
+    if (this.list.some(z => z.dead)) this.list = this.list.filter(z => !z.dead);
   },
-  // ---------- soucoupe
-  spawnUfo(quota) {
+  alerts(A) { if (this.list.length) A('zombies', '🧟', '', `${this.list.length} zombie(s) wandering about. None of them have a ticket.`, 'Click zombies to bonk them (+$40 each).', 'cam:interior'); },
+  // ---------------------------------------------------------------- vue
+  views: {
+    zombie: {
+      make: z => { z.bubble = UI.bubbles.acquire('danger'); return makeZombie(); },
+      drop: z => UI.bubbles.release(z.bubble),
+      list: () => Events.modules.get('zombies').list, rot: true,
+      draw: z => {
+        if (z.rise < 1 || z.life <= 0) return;
+        const model = z.mesh.children[0]; model.rotation.z = Math.sin(z.t * 3) * 0.12;
+        model.getObjectByName('legL').rotation.x = Math.sin(z.t * 6) * 0.4; model.getObjectByName('legR').rotation.x = -Math.sin(z.t * 6) * 0.4;
+        model.getObjectByName('armL').rotation.x = Math.PI / 2 + Math.sin(z.t * 4) * 0.15; model.getObjectByName('armR').rotation.x = Math.PI / 2 - Math.sin(z.t * 4) * 0.15;
+        UI.bubbles.place(z.bubble, z.mesh.position, 1.8, z.pause > 0 ? '👻 BOO!' : '🧟', z.pause > 0 || State.cutaway, 'danger');
+      },
+    },
+  },
+  view: {
+    click(raycaster) {
+      const M = Events.modules.get('zombies');
+      for (const z of M.list) if (!z.dead && z.rise >= 1 && z.mesh && raycaster.intersectObject(z.mesh, true).length) { M.bonk(z); return true; }
+      return false;
+    },
+  },
+});
+// =============================================================================
+// MODE ALIENS — une soucoupe enlève voitures et passagers et bloque des portes ;
+//     trois clics la font fuir. Données : scenarios.json, EventType 'ufo', vagues 'Ufo'
+//     (Count = nombre de cibles avant de repartir), ObjUfoRepelled.
+// =============================================================================
+Events.register({
+  name: 'ufo', waves: ['Ufo'], ufo: null,
+  reset() { if (this.ufo) Bus.emit('agent:despawn', 'ufo', this.ufo); this.ufo = null; },
+  onWave(w) { this.spawn(w.Count); },
+  spawn(quota) {
     if (this.ufo) { this.ufo.quota += quota; return; }
-    const mesh = makeUfo(); mesh.position.set(-70, 24, -40); scene.add(mesh);
-    this.ufo = { mesh, state: 'enter', quota, hits: 0, target: null, t: 0, beamT: 0, wob: 0, gateT: 0, bubble: UI.bubbles.acquire('warn') };
+    this.ufo = { body: new Body(V3(-70, 24, -40)), state: 'enter', quota, hits: 0, target: null, t: 0, beamT: 0, wob: 0, gateT: 0, label: '🛸' };
+    Bus.emit('agent:spawn', 'ufo', this.ufo);
     Bus.emit('sfx', 'ufo'); Bus.emit('banner', '🛸 UFO ALERT!', 'It beams up cars & passengers — click it 3 times!', 2600);
     Bus.emit('feed', '🛸', 'Saucer spotted above the apron', 'bad');
   },
-  ufoTargetPos(t) {
+  targetPos(t) {
     if (t.kind === 'gate') return V3(t.ref.x, 0.25, t.ref.standZ - 1.5);
     return t.ref.body.position;
   },
-  chooseUfoTarget() {
+  chooseTarget() {
     const cars = Sim.cars.filter(c => !c.dead && !c.abducted);
     const pax = Sim.passengers.filter(p => !p.dead && !p.inside && (p.state === 'outside' || p.state === 'leaving'));
     const gates = Sim.gates.filter(g => g.flight && g.flight.state === 'boarding' && !g.flight.blocked);
@@ -8842,40 +8951,37 @@ const Events = {
     if (gates.length) return { kind: 'gate', ref: spick(gates) };
     return null;
   },
-  releaseUfoTarget(u) {
+  releaseTarget(u) {
     const t = u.target; if (!t) return;
     if (t.kind === 'gate' && t.ref.flight) t.ref.flight.blocked = false;
-    if (t.kind === 'car' && u.state === 'beam') { t.ref.abducted = false; t.ref.mesh.position.y = 0.22; t.ref.mesh.scale.setScalar(1); }
-    if (t.kind === 'pax' && u.state === 'beam') { const p = t.ref; p.state = p.prevState; p.mesh.scale.setScalar(1); p.mesh.position.y = CONFIG.groundY; }
+    if (t.kind === 'car' && u.state === 'beam') { t.ref.abducted = false; t.ref.body.position.y = 0.22; t.ref.beamK = null; }
+    if (t.kind === 'pax' && u.state === 'beam') { const p = t.ref; p.state = p.prevState; p.body.position.y = CONFIG.groundY; p.beamK = null; }
     u.target = null;
   },
-  hitUfo() {
+  hit() {
     const u = this.ufo; if (!u || u.state === 'leave') return;
-    u.hits++; u.wob = 1; Bus.emit('sfx', 'bonk'); Build.juice(u.mesh.position.clone(), 0xf9a8d4);
+    u.hits++; u.wob = 1; Bus.emit('sfx', 'bonk'); Bus.emit('juice', u.body.position.clone(), 0xf9a8d4);
     if (u.hits >= 3) {
-      this.releaseUfoTarget(u); u.state = 'leave'; u.mesh.getObjectByName('beam').visible = false;
-      Sim.stats.ufoRepelled++; Eco.earn('bonuses', CONFIG.economy.ufoRepelBonus, u.mesh.position, 'gold');
+      this.releaseTarget(u); u.state = 'leave';
+      Sim.stats.ufoRepelled++; Eco.earn('bonuses', CONFIG.economy.ufoRepelBonus, u.body.position, 'gold');
       Bus.emit('banner', '🛸 Saucer repelled!', `+${fmt$(CONFIG.economy.ufoRepelBonus)} bonus`, 1800); Bus.emit('sfx', 'chime', 2);
     }
   },
-  updateUfo(dt) {
+  update(dt) {
     const u = this.ufo; if (!u) return;
-    const m = u.mesh, beam = m.getObjectByName('beam'); u.t += dt;
-    m.getObjectByName('model').rotation.y += dt * 1.6;
-    m.getObjectByName('lights').children.forEach((l, i) => l.material.emissiveIntensity = 0.6 + Math.sin(u.t * 8 + i) * 0.6);
-    u.wob = Math.max(0, u.wob - dt * 2); m.rotation.z = Math.sin(u.t * 30) * 0.25 * u.wob + Math.sin(u.t * 1.6) * 0.05;
+    const m = u.body; u.t += dt; u.wob = Math.max(0, u.wob - dt * 2);
     const fly = (x, y, z, sp) => { const d = V3(x, y, z).sub(m.position), l = d.length(); if (l <= sp * dt) { m.position.set(x, y, z); return true; } m.position.addScaledVector(d, sp * dt / l); return false; };
-    let label = '🛸';
+    u.label = '🛸';
     switch (u.state) {
       case 'enter': if (fly(0, 9, -6, 16)) u.state = 'choose'; break;
       case 'choose':
         if (u.quota <= 0) { u.state = 'leave'; break; }
-        u.target = this.chooseUfoTarget(); u.state = u.target ? 'move' : 'cool'; u.cool = 1.5; break;
+        u.target = this.chooseTarget(); u.state = u.target ? 'move' : 'cool'; u.cool = 1.5; break;
       case 'cool': u.cool -= dt; if (u.cool <= 0) u.state = 'choose'; break;
       case 'move': {
         const t = u.target;
         if (!t || (t.kind !== 'gate' && (t.ref.dead || t.ref.abducted || (t.kind === 'pax' && t.ref.inside))) || (t.kind === 'gate' && !t.ref.flight)) { u.state = 'choose'; break; }
-        const tp = this.ufoTargetPos(t);
+        const tp = this.targetPos(t);
         if (fly(tp.x, 9.5 + Math.sin(u.t * 2) * 0.2, tp.z, 9)) {
           if (t.kind === 'gate') { u.state = 'jam'; u.gateT = 9; t.ref.flight.blocked = true; Bus.emit('feed', '🛸', `The saucer is blocking gate G${t.ref.idx + 1}!`, 'bad'); }
           else {
@@ -8886,11 +8992,11 @@ const Events = {
         }
         break;
       }
-      case 'beam': {
-        const t = u.target, obj = t.ref.mesh; u.beamT += dt; const k = Math.min(1, u.beamT / 2.6);
-        obj.position.y = lerp(u.y0, 6.3, easeInOut(k)); obj.rotation.y += dt * 4; obj.scale.setScalar(1 - k * 0.6);
+      case 'beam': {   // la cible monte dans le rayon ; sa vue tourne et rétrécit selon beamK
+        const t = u.target, obj = t.ref.body; u.beamT += dt; const k = Math.min(1, u.beamT / 2.6);
+        obj.position.y = lerp(u.y0, 6.3, easeInOut(k)); t.ref.beamK = k;
         m.position.x = lerp(m.position.x, obj.position.x, dt * 3); m.position.z = lerp(m.position.z, obj.position.z, dt * 3);
-        label = '🛸 beaming…';
+        u.label = '🛸 beaming…';
         if (k >= 1) {
           if (t.kind === 'car') { Sim.removeCar(t.ref); Bus.emit('feed', '🛸', 'A car got beamed up!', 'bad'); }
           else { Sim.stats.lost++; Sim.recordSat(0); Sim.removePassenger(t.ref); Bus.emit('feed', '🛸', 'A passenger got abducted!', 'bad'); Combo.break('alien abduction'); }
@@ -8899,31 +9005,127 @@ const Events = {
         break;
       }
       case 'jam':
-        u.gateT -= dt; label = `🛸 blocking G${u.target.ref.idx + 1}`;
+        u.gateT -= dt; u.label = `🛸 blocking G${u.target.ref.idx + 1}`;
         m.position.y = 9.5 + Math.sin(u.t * 2) * 0.2;
-        if (u.gateT <= 0) { this.releaseUfoTarget(u); u.quota--; u.state = 'cool'; u.cool = 1.4; }
+        if (u.gateT <= 0) { this.releaseTarget(u); u.quota--; u.state = 'cool'; u.cool = 1.4; }
         break;
       case 'leave':
-        if (fly(75, 34, 40, 18)) { scene.remove(m); UI.bubbles.release(u.bubble); this.ufo = null; return; }
+        if (fly(75, 34, 40, 18)) { u.dead = true; Bus.emit('agent:despawn', 'ufo', u); this.ufo = null; return; }
         break;
     }
-    beam.visible = u.state === 'beam' || u.state === 'jam';
-    if (beam.visible) { const h = Math.max(0.5, m.position.y - 0.25); beam.scale.set(1, h, 1); beam.position.y = -h / 2; beam.material.opacity = 0.25 + Math.sin(u.t * 12) * 0.08; }
-    UI.bubbles.place(u.bubble, m.position, 1.6, `${label} ${'❤️'.repeat(3 - u.hits)}`, true, 'warn');
   },
-  // ---------- orage
-  updateStorm(dt, simRunning) {
-    const s = this.storm;
-    s.w = lerp(s.w, s.target, Math.min(1, dt * 0.6)); if (Math.abs(s.w - s.target) < 0.002) s.w = s.target;
-    const w = s.w;
-    // Nuit : transition douce (~1,5 s), combinée à l'orage
+  // ---------------------------------------------------------------- vue
+  views: {
+    ufo: {
+      make: u => { u.bubble = UI.bubbles.acquire('warn'); return makeUfo(); },
+      drop: u => UI.bubbles.release(u.bubble),
+      list: () => { const u = Events.modules.get('ufo').ufo; return u ? [u] : []; }, rot: false,
+      draw: (u, dt) => {
+        const m = u.mesh, beam = m.getObjectByName('beam');
+        m.getObjectByName('model').rotation.y += dt * 1.6;
+        m.getObjectByName('lights').children.forEach((l, i) => l.material.emissiveIntensity = 0.6 + Math.sin(u.t * 8 + i) * 0.6);
+        m.rotation.z = Math.sin(u.t * 30) * 0.25 * u.wob + Math.sin(u.t * 1.6) * 0.05;
+        beam.visible = u.state === 'beam' || u.state === 'jam';
+        if (beam.visible) { const h = Math.max(0.5, m.position.y - 0.25); beam.scale.set(1, h, 1); beam.position.y = -h / 2; beam.material.opacity = 0.25 + Math.sin(u.t * 12) * 0.08; }
+        UI.bubbles.place(u.bubble, m.position, 1.6, `${u.label} ${'❤️'.repeat(Math.max(0, 3 - u.hits))}`, true, 'warn');
+      },
+    },
+  },
+  view: {
+    click(raycaster) {
+      const M = Events.modules.get('ufo'), u = M.ufo;
+      if (u?.mesh && raycaster.intersectObject(u.mesh.getObjectByName('model'), true).length) { M.hit(); return true; }
+      return false;
+    },
+  },
+});
+// =============================================================================
+// MODE ORAGE — le ciel se couvre, des vols déroutés arrivent avec des passagers
+//     secoués qu'il faut réconforter. Règles : intensité de l'orage (state.w, lue par les
+//     avions) et vagues 'Diverted'. Vue : pluie, nuages, éclairs. La lumière du ciel suit
+//     state.w dans render/environment.js. Données : scenarios.json, EventType 'storm'.
+// =============================================================================
+Events.register({
+  name: 'storm', waves: ['Diverted'], state: { w: 0, target: 0 },
+  reset() { this.state.target = 0; },
+  start() { this.state.target = 1; },
+  onWave(w) { Sim.divertQueue.push(w.Count); },
+  update(dt) {
+    const s = this.state; s.w = lerp(s.w, s.target, Math.min(1, dt * 0.6)); if (Math.abs(s.w - s.target) < 0.002) s.w = s.target;
+  },
+  // ---------------------------------------------------------------- vue
+  view: {
+    lightT: 6, flash: 0, bolt: null, boltT: 0,
+    init() {
+      const N = 1500, pos = new Float32Array(N * 6); this.rainData = [];
+      for (let i = 0; i < N; i++) this.rainData.push({ x: rand(-45, 45), y: rand(0, 26), z: rand(-38, 38) });
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      this.rain = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0xc7dcf2, transparent: true, opacity: 0 }));
+      this.rain.frustumCulled = false; this.rain.visible = false; scene.add(this.rain);
+      this.clouds = new THREE.Group(); this.cloudMat = new THREE.MeshStandardMaterial({ color: 0x8794a6, roughness: 1, transparent: true, opacity: 0 });
+      for (let i = 0; i < 9; i++) {
+        const c = new THREE.Group(); c.position.set(rand(-40, 40), rand(15, 19), rand(-30, 25));
+        for (let j = 0; j < 5; j++) { const s = new THREE.Mesh(new THREE.SphereGeometry(rand(2.2, 3.6), 12, 10), this.cloudMat); s.position.set(j * 2.6 - 5, rand(-0.6, 0.8), rand(-1.5, 1.5)); s.scale.y = 0.65; c.add(s); }
+        c.userData.v = rand(0.6, 1.4); this.clouds.add(c);
+      }
+      this.clouds.visible = false; scene.add(this.clouds);
+    },
+    update(dt, simRunning) {
+      const w = Events.storm.w;
+      this.rain.visible = this.clouds.visible = w > 0.02;
+      if (this.rain.visible) {
+        this.rain.material.opacity = 0.55 * w; this.cloudMat.opacity = 0.85 * w;
+        this.rain.position.set(controls.target.x, 0, controls.target.z);
+        const arr = this.rain.geometry.attributes.position.array, fall = simRunning ? dt * 26 : dt * 6;
+        this.rainData.forEach((d, i) => {
+          d.y -= fall; d.x += fall * 0.12; if (d.y < 0) { d.y += 26; d.x = rand(-45, 45); }
+          arr.set([d.x, d.y, d.z, d.x - 0.12, d.y - 0.75, d.z], i * 6);
+        });
+        this.rain.geometry.attributes.position.needsUpdate = true;
+        this.clouds.children.forEach(c => { c.position.x += c.userData.v * dt; if (c.position.x > 50) c.position.x = -50; });
+      }
+      this.flash = Math.max(0, this.flash - dt * 3.5);
+      document.getElementById('flash').style.opacity = (this.flash * 0.55).toFixed(3);
+      if (w > 0.6 && simRunning) {
+        this.lightT -= dt;
+        if (this.lightT <= 0) {
+          this.lightT = rand(3, 8); this.flash = 1; SoundFX.thunder(0.25);
+          const x0 = rand(-30, 30), z0 = rand(-25, 20), pts = []; let x = x0, z = z0;
+          for (let y = 17; y >= 0; y -= 1.7) { pts.push(V3(x, y, z)); x += rand(-1, 1); z += rand(-1, 1); }
+          if (this.bolt) scene.remove(this.bolt);
+          this.bolt = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xfefce8 })); scene.add(this.bolt); this.boltT = 0.18;
+        }
+      }
+      if (this.bolt) { this.boltT -= dt; if (this.boltT <= 0) { scene.remove(this.bolt); this.bolt.geometry.dispose(); this.bolt = null; } }
+    },
+  },
+});
+// =============================================================================
+// MODE RUSH — vagues d'heures de pointe : vols express et afflux de voitures.
+//     Données : scenarios.json, vagues 'RushHour' (EventType 'none' : pas d'entité propre).
+// =============================================================================
+Events.register({
+  name: 'rush', waves: ['RushHour'],
+  onWave() {
+    Sim.rushT = 22; const g = Sim.gates.find(g => !g.flight); if (g) Sim.createFlight(g, 'express');
+    Bus.emit('banner', '⚡ RUSH HOUR', `A wave of cars is coming — open more desks!`, 2600); Bus.emit('sfx', 'chime', 2);
+  },
+});
+// =============================================================================
+// LUMIÈRE ET AMBIANCE — soleil, ciel, brouillard, mer, exposition, bloom, nuit.
+//     Mélange jour / orage (Events.storm.w) / nuit (State.night, transition ~1,5 s).
+//     Purement visuel. UE5 : Sky Atmosphere + Directional Light + Post Process Volume.
+// =============================================================================
+const Environment = {
+  update(dt) {
+    const w = Events.storm.w;
     State.nightW = lerp(State.nightW, State.night ? 1 : 0, Math.min(1, dt * 1.6)); if (Math.abs(State.nightW - (State.night ? 1 : 0)) < 0.002) State.nightW = State.night ? 1 : 0;
-    const n = State.nightW;
+    const n = State.nightW, flash = Events.modules.get('storm')?.view.flash ?? 0;
     sun.intensity = lerp(lerp(LIGHT.sun, 0.55, w), 0.7, n); sun.color.copy(COLORS.sunClear).lerp(COLORS.sunStorm, w).lerp(COLORS.moon, n);
     rim.intensity = lerp(0.58, 0.28, n);
     const U = WORLD.sky.material.uniforms;
     U.top.value.copy(COLORS.skyTop).lerp(COLORS.skyTopS, w).lerp(COLORS.skyTopN, n); U.mid.value.copy(COLORS.skyMid).lerp(COLORS.skyMidS, w).lerp(COLORS.skyMidN, n); U.bot.value.copy(COLORS.skyBot).lerp(COLORS.skyBotS, w).lerp(COLORS.skyBotN, n);
-    hemi.intensity = lerp(lerp(LIGHT.hemi, 0.45, w), 0.32, n) + s.flash * 2.2;
+    hemi.intensity = lerp(lerp(LIGHT.hemi, 0.45, w), 0.32, n) + flash * 2.2;
     scene.background.copy(COLORS.skyClear).lerp(COLORS.skyStorm, w).lerp(COLORS.skyNight, n);
     scene.fog.color.copy(COLORS.fogClear).lerp(COLORS.fogStorm, w).lerp(COLORS.fogNight, n); scene.fog.density = lerp(lerp(LIGHT.fog, LIGHT.fogStorm, w), LIGHT.fogNight, n * (1 - w));
     WORLD.waterMat.color.copy(COLORS.waterClear).lerp(COLORS.waterStorm, w).lerp(COLORS.waterNight, n);
@@ -8932,45 +9134,13 @@ const Events = {
     // Protect the ivory facade and aircraft paint from broad daylight bloom.
     bloomPass.strength = lerp(.16,.29,n); bloomPass.threshold = lerp(1.22,.93,n);
     WORLD.setNight(n);
-    this.rain.visible = this.clouds.visible = w > 0.02;
-    if (this.rain.visible) {
-      this.rain.material.opacity = 0.55 * w; this.cloudMat.opacity = 0.85 * w;
-      this.rain.position.set(controls.target.x, 0, controls.target.z);
-      const arr = this.rain.geometry.attributes.position.array, fall = simRunning ? dt * 26 : dt * 6;
-      this.rainData.forEach((d, i) => {
-        d.y -= fall; d.x += fall * 0.12; if (d.y < 0) { d.y += 26; d.x = rand(-45, 45); }
-        arr.set([d.x, d.y, d.z, d.x - 0.12, d.y - 0.75, d.z], i * 6);
-      });
-      this.rain.geometry.attributes.position.needsUpdate = true;
-      this.clouds.children.forEach(c => { c.position.x += c.userData.v * dt; if (c.position.x > 50) c.position.x = -50; });
-    }
-    s.flash = Math.max(0, s.flash - dt * 3.5);
-    document.getElementById('flash').style.opacity = (s.flash * 0.55).toFixed(3);
-    if (w > 0.6 && simRunning) {
-      s.lightT -= dt;
-      if (s.lightT <= 0) {
-        s.lightT = rand(3, 8); s.flash = 1; Bus.emit('sfx', 'thunder', 0.25);
-        const x0 = rand(-30, 30), z0 = rand(-25, 20), pts = []; let x = x0, z = z0;
-        for (let y = 17; y >= 0; y -= 1.7) { pts.push(V3(x, y, z)); x += rand(-1, 1); z += rand(-1, 1); }
-        if (s.bolt) scene.remove(s.bolt);
-        s.bolt = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xfefce8 })); scene.add(s.bolt); s.boltT = 0.18;
-      }
-    }
-    if (s.bolt) { s.boltT -= dt; if (s.boltT <= 0) { scene.remove(s.bolt); s.bolt.geometry.dispose(); s.bolt = null; } }
-  },
-  update(dt) { this.updateZombies(dt); this.updateUfo(dt); },
-  handleClick(raycaster) {
-    if (this.ufo) { if (raycaster.intersectObject(this.ufo.mesh.getObjectByName('model'), true).length) { this.hitUfo(); return true; } }
-    for (const z of this.zombies) if (!z.dead && z.rise >= 1 && raycaster.intersectObject(z.mesh, true).length) { this.bonkZombie(z); return true; }
-    return false;
   },
 };
-Events.init();
-
 // =============================================================================
 // 11. SCENARIO MANAGER — objectifs, chrono, vagues, victoire/défaite
 // =============================================================================
 const Scenario = {
+  view: { cutaway: false },   // gestes d'interface utiles au tutoriel (mis à jour par l'interface)
   def: null, elapsed: 0, waves: [], ended: false, objectives: [], checkT: 0,
   step: 0,
   start(name) {
@@ -8996,7 +9166,7 @@ const Scenario = {
   tutorialCheck() {
     const st = this.def?.Steps?.[this.step]; if (!st || this.ended) return;
     let v = 0;
-    if (st.GoalType === 'cutaway') v = State.cutaway ? 1 : 0;
+    if (st.GoalType === 'cutaway') v = this.view.cutaway ? 1 : 0;   // geste d'interface signalé par la vue
     else if (st.GoalType === 'build') v = [...Grid.items.values()].filter(i => i.type === st.GoalItem).length;
     else if (st.GoalType === 'boarded') v = Sim.stats.boarded;
     else if (st.GoalType === 'combo') v = Combo.best;
@@ -9020,7 +9190,7 @@ const Scenario = {
   },
   end(win) {
     this.ended = true; Sim.halted = true; Bus.emit('sfx', 'fanfare', win);
-    if (win && this.def.Name === 'tutorial' && !State.unlocked) { unlockModes(); Bus.emit('feed', '🔓', 'All modes unlocked: Normal, Aliens, Zombies, Storm, Rush', 'gold'); }
+    if (win && this.def.Name === 'tutorial') Bus.emit('tutorialWon');   // l'interface débloque les modes
     const s = Sim.stats;
     Bus.emit('openEnd', win, this.def, [
       ['✈️ Flights operated', s.flights], ['🧳 Boarded', s.boarded], ['😡 Missed', s.missed], ['👻 Lost', s.lost],
@@ -9199,7 +9369,7 @@ CONFIG.crises = {
     { boarded: 300, gapMin: 6,  gapMax: 14, decide: 0.85 },
     { boarded: 600, gapMin: 3,  gapMax: 10, decide: 0.8 },
   ],
-  modePace: { standard: 1, aliens: 1.4, zombies: 1.4, storm: 1.3, rush: 1.2 },  // > 1 = plus calme (le mode a déjà ses événements)
+  modePace: { standard: 1, aliens: 1.4, zombies: 1.4, storm: 1.3, express: 1.2 },  // > 1 = plus calme (le mode a déjà ses événements)
   retrySec: 8,                       // aucune crise possible : on réessaie vite
   disabledModes: ['tutorial'],       // pas de crise pendant le tutoriel
   streakBonus: 150,                  // prime par crise réussie d'affilée, à partir de la 2e
@@ -9215,7 +9385,7 @@ const Crises = {
   },
   /** Nom commun de la crise, pour les avis des passagers (« during the strike… »). */
   noun(cat) { return { Strike: 'strike', VIP: 'celebrity circus', Weather: 'weather drama', Scandal: 'scandal', Fire: 'fire scare', Cartel: 'police operation', Airside: 'tarmac chaos', Movie: 'movie-style drama', Viral: 'viral circus' }[cat] ?? 'drama'; },
-  get enabled() { const d = Scenario.def; return !!d && !d.StartEmpty && !CONFIG.crises.disabledModes.includes(d.Name) && !Scenario.ended; },
+  get enabled() { const d = Scenario.def; return !!d && !d.StartEmpty && !CONFIG.crises.disabledModes.includes(d.Name); },
   // ---------------------------------------------------------------- effets en cours (lus par la simulation)
   /** Multiplicateur du temps de service d'un poste (grève, lane fermée…). */
   serviceMult(need) { const s = this.mods?.slow[need]; return s && Sim.time < s.until ? s.mult : 1; },
@@ -9441,6 +9611,7 @@ Bus.on('pax:review', r => { if (Gazette.reviews) { Gazette.reviews.push(r); if (
 // =============================================================================
 const State = { officeOpen: false, officeRoof: 0, speed: 1, cutaway: false, roof: 0, tilt: true, night: false, nightW: 0, unlocked: false };
 function unlockModes() { State.unlocked = true; UI.refreshLocks(); }
+Bus.on('tutorialWon', () => { if (!State.unlocked) { unlockModes(); UI.feed('🔓', 'All modes unlocked: Normal, Aliens, Zombies, Storm, Rush', 'gold'); } });
 function toggleNight(force) {
   State.night = force ?? !State.night; SoundFX.whoosh(!State.night);
   const b = document.getElementById('btn-night'); b.textContent = State.night ? '☀️' : '🌙'; b.classList.toggle('on', State.night);
@@ -10093,7 +10264,7 @@ const UI = {
 // 13. INPUT, CAMÉRA, CUTAWAY
 // =============================================================================
 function setCutaway(open) {
-  if (State.cutaway === open) return; State.cutaway = open; SoundFX.whoosh(open);
+  if (State.cutaway === open) return; State.cutaway = open; Scenario.view.cutaway = open; SoundFX.whoosh(open);
   UI.$('cam-terminal').classList.toggle('on', open);
 }
 function setOfficeOpen(open) { if (State.officeOpen === open) return; State.officeOpen = open; SoundFX.whoosh(open); UI.$('cam-office').classList.toggle('on', open); }
@@ -10319,11 +10490,23 @@ const Prefs = {
   close() { UI.$('prefs').classList.remove('open'); this.save(); SoundFX.pop(420); },
 };
 // Sauvegarde : auto (navigateur, toutes les 30 s + à la fermeture) et fichier externe .json (export / import)
+// Format v2 : v1 + graine et état du hasard de la simulation (seed, rng).
+// Un fichier v1 (localStorage 'gateRush.save.v1' ou export .json) est migré à la lecture :
+// la partie reprend avec une graine neuve. tests/save-v2.json est la fixture v2.
 const SaveGame = {
-  KEY: 'gateRush.save.v1', VERSION: 1, t: 0,
+  KEY: 'gateRush.save.v2', OLD_KEYS: ['gateRush.save.v1'], VERSION: 2, t: 0,
+  MIGRATIONS: {
+    1: d => ({ ...d, v: 2, seed: null, rng: null }),   // v1 → v2 : pas de graine enregistrée
+  },
+  migrate(d) {
+    if (!d || typeof d.v !== 'number') throw new Error('Incompatible save file');
+    while (d.v < this.VERSION) { const m = this.MIGRATIONS[d.v]; if (!m) throw new Error(`No migration from save v${d.v}`); d = m(d); }
+    if (d.v !== this.VERSION) throw new Error(`Save v${d.v} is newer than this game`);
+    return d;
+  },
   serialize() {
     const S = Sim;
-    return { v: this.VERSION, savedAt: Date.now(), scenario: Scenario.def.Name, label: Scenario.def.Label, elapsed: Scenario.elapsed, step: Scenario.step, unlocked: State.unlocked, night: State.night,
+    return { v: this.VERSION, savedAt: Date.now(), seed: Sim.seed, rng: SimRNG.s, scenario: Scenario.def.Name, label: Scenario.def.Label, elapsed: Scenario.elapsed, step: Scenario.step, unlocked: State.unlocked, night: State.night,
       sim: { time: S.time, clockMin: S.clockMin, day: S.day, satEMA: S.satEMA, satisfaction: S.satisfaction, flightCounter: S.flightCounter, lastHour: S.lastHour, stats: { ...S.stats } },
       eco: { money: Eco.money, start: Eco.start, ledger: { ...Eco.ledger }, history: Eco.history.slice(-120), hourN: Eco.hourN, lastHourNet: Eco.lastHourNet, hourIncome: Eco.hourIncome },
       contracts: Contracts.list.map(c => ({ n: c.a.Name, planes: c.planes, rel: c.rel, flights: c.flights, late: c.late, cancelled: c.cancelled })),
@@ -10332,7 +10515,7 @@ const SaveGame = {
       cam: { p: camera.position.toArray(), t: controls.target.toArray() } };
   },
   restore(d) {
-    if (!d || d.v !== this.VERSION || !SCENARIOS[d.scenario]) throw new Error('Incompatible save file');
+    d = this.migrate(d); if (!SCENARIOS[d.scenario]) throw new Error('Incompatible save file');
     Menu.started = true; State.unlocked = d.unlocked; Menu.close();
     Scenario.start(d.scenario); Scenario.elapsed = d.elapsed || 0; Scenario.step = d.step || 0;
     // terminal : on remplace l'aménagement de départ par celui de la sauvegarde
@@ -10349,10 +10532,14 @@ const SaveGame = {
     camFollow = camTween = null;
     if (d.cam) { camera.position.fromArray(d.cam.p); controls.target.fromArray(d.cam.t); }
     Sim.onGridChanged(); Undo.reset(); Bus.emit('refreshLocks'); Bus.emit('refreshStaff'); setSpeed(1);
+    if (d.seed != null) { Sim.seed = SimRNG.seed(d.seed); if (d.rng) SimRNG.s = d.rng >>> 0; }   // v2 : le hasard reprend où il en était
     Bus.emit('feed', '💾', `Game restored: ${d.label}, day ${d.sim.day}`, 'gold');
   },
   autosave() { if (!Menu.started || !Scenario.def) return; try { localStorage.setItem(this.KEY, JSON.stringify(this.serialize())); } catch (e) { /* stockage indisponible */ } },
-  stored() { try { const t = localStorage.getItem(this.KEY); return t ? JSON.parse(t) : null; } catch (e) { return null; } },
+  stored() {   // sauvegarde v2, sinon ancienne v1 (migrée par restore)
+    for (const k of [this.KEY, ...this.OLD_KEYS]) { try { const t = localStorage.getItem(k); if (t) return JSON.parse(t); } catch (e) { /* illisible : on essaie la suivante */ } }
+    return null;
+  },
   tick(dt) { if (State.menu) return; this.t += dt; if (this.t >= 30) { this.t = 0; this.autosave(); } },
   async exportFile() {
     const d = this.serialize(), name = `GateRush_${d.scenario}_day${d.sim.day}.json`, blob = new Blob([JSON.stringify(d, null, 1)], { type: 'application/json' });
@@ -10827,6 +11014,7 @@ Bus.on('agent:spawn', (kind, a) => { if (kind === 'passenger' && a.mesh) a.mesh.
 // =============================================================================
 // 14. DÉMARRAGE ET BOUCLE PRINCIPALE
 // =============================================================================
+Events.init();   // vues des modes (pluie et nuages de l'orage…)
 UI.init();
 Scenario.start('standard');   // décor vivant derrière le menu principal
 AirportAssets.instanceFixed(WORLD.root);
@@ -10983,7 +11171,7 @@ const CollectionView = (() => {
     draw(){if(aspect!==innerWidth/innerHeight)fit();if(dirty){paint();dirty=false;}}};
 })();
 
-window.GateRush = { version: GAME_VERSION, Bus, SimRNG, Story, Personas, Crises, Gazette, StoryUI, Views, AirportAssets, CollectionView, SaveGame, Undo, Traffic, TrafficOverlay, Prefs, Menu, Contracts, Music, SoundFX, CONFIG, CATALOG, SCENARIOS, Grid, Sim, Eco, Combo, Events, Scenario, Staff, Build, UI, WORLD, State, toggleNight, swapModel, scene, camera, controls, OC, PERF, renderer, composer };
+window.GateRush = { version: GAME_VERSION, Bus, SimRNG, Story, Personas, Crises, Gazette, StoryUI, Clock, LAYOUT, Tower, Views, Environment, AirportAssets, CollectionView, SaveGame, Undo, Traffic, TrafficOverlay, Prefs, Menu, Contracts, Music, SoundFX, CONFIG, CATALOG, SCENARIOS, Grid, Sim, Eco, Combo, Events, Scenario, Staff, Build, UI, WORLD, State, toggleNight, swapModel, scene, camera, controls, OC, PERF, renderer, composer };
 
 let last = performance.now(), hudT = 0, fpsN = 0, fpsT = 0;
 function frame(now) {
@@ -11008,10 +11196,12 @@ function frame(now) {
   fpsN++; fpsT += dt; if (fpsT >= 0.5) { if (Prefs.data.fps) UI.$('fps').textContent = Math.round(fpsN / fpsT) + ' fps'; fpsN = 0; fpsT = 0; }
   const running = State.speed > 0 && !Sim.halted;
   const sdt = running ? dt * State.speed : 0;
-  if (running) { Sim.update(sdt); Events.update(sdt); Scenario.update(sdt); Story.update(sdt); WORLD.update(sdt); }
-  else Sim.planes.forEach(pl => Sim.updatePlane(pl, 0));
-  Views.update(sdt);   // corps des agents → meshes, animations et bulles
-  Events.updateStorm(dt, running);
+  if (running) {   // règles : pas fixes (core/clock.js) ; décor animé : à chaque image
+    Clock.advance(dt, State.speed, h => { if (Sim.halted) return; Views.snapshot(); Sim.update(h); Events.update(h); Scenario.update(h); Story.update(h); });
+    WORLD.update(sdt);
+  }
+  Views.update(sdt, Clock.alpha);   // corps des agents → meshes (interpolés entre deux pas), animations et bulles
+  Events.updateView(dt, running); Environment.update(dt);   // pluie, éclairs, puis lumière jour / orage / nuit
   // Preserve visibility when the overview camera backs away from the island.
   scene.fog.density *= Math.min(1, 38 / Math.max(1,camera.position.distanceTo(controls.target)));
   Build.update(dt);
