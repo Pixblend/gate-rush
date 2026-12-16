@@ -1,0 +1,338 @@
+[
+  {
+    "Name": "casual",
+    "Kind": "Archetype",
+    "Label": "Casual traveller",
+    "Icon": "🧍",
+    "Description": "Just going somewhere. Mostly fine about it.",
+    "Weight": 3,
+    "PatienceMult": 1.0,
+    "SpendMult": 1.0,
+    "NeedBias": {},
+    "Excludes": [],
+    "AirlineWeights": {
+      "pelican": 3,
+      "island": 3,
+      "sunny": 1,
+      "polar": 1,
+      "azure": 1
+    }
+  },
+  {
+    "Name": "business",
+    "Kind": "Archetype",
+    "Label": "Business traveller",
+    "Icon": "💼",
+    "Description": "Time is money. Your queue is costing both.",
+    "Weight": 2,
+    "PatienceMult": 1.25,
+    "SpendMult": 1.2,
+    "NeedBias": {
+      "rest": -0.2,
+      "info": -0.1
+    },
+    "Excludes": [],
+    "AirlineWeights": {
+      "polar": 6,
+      "azure": 3,
+      "pelican": 1,
+      "island": 1
+    }
+  },
+  {
+    "Name": "tourist",
+    "Kind": "Archetype",
+    "Label": "Tourist",
+    "Icon": "📸",
+    "Description": "Here for the holiday. The airport is part of the holiday, sadly.",
+    "Weight": 2,
+    "PatienceMult": 1.0,
+    "SpendMult": 1.15,
+    "NeedBias": {
+      "shopping": 0.2,
+      "hunger": 0.1
+    },
+    "Excludes": [],
+    "AirlineWeights": {
+      "sunny": 4,
+      "island": 3,
+      "pelican": 2,
+      "azure": 1
+    }
+  },
+  {
+    "Name": "senior",
+    "Kind": "Archetype",
+    "Label": "Senior",
+    "Icon": "🧓",
+    "Description": "Arrived four hours early. On principle.",
+    "Weight": 1,
+    "PatienceMult": 0.85,
+    "SpendMult": 1.0,
+    "NeedBias": {
+      "rest": 0.3,
+      "toilet": 0.2,
+      "info": 0.2
+    },
+    "Excludes": [],
+    "AirlineWeights": {
+      "island": 2,
+      "pelican": 1,
+      "sunny": 1,
+      "azure": 1
+    }
+  },
+  {
+    "Name": "backpacker",
+    "Kind": "Archetype",
+    "Label": "Backpacker",
+    "Icon": "🎒",
+    "Description": "Owns one pair of shorts and a lot of opinions about hostels.",
+    "Weight": 1,
+    "PatienceMult": 0.9,
+    "SpendMult": 0.6,
+    "NeedBias": {
+      "rest": 0.2,
+      "shopping": -0.3
+    },
+    "Excludes": [],
+    "AirlineWeights": {
+      "pelican": 4,
+      "island": 2
+    }
+  },
+  {
+    "Name": "family",
+    "Kind": "Archetype",
+    "Label": "Parent with kids",
+    "Icon": "👨‍👧",
+    "Description": "Has counted the children three times. Got three different numbers.",
+    "Weight": 1,
+    "PatienceMult": 1.15,
+    "SpendMult": 1.0,
+    "NeedBias": {
+      "play": 0.5,
+      "hunger": 0.2,
+      "toilet": 0.2
+    },
+    "Excludes": [],
+    "AirlineWeights": {
+      "sunny": 6,
+      "pelican": 1
+    }
+  },
+  {
+    "Name": "grumpy",
+    "Kind": "Trait",
+    "Label": "Grumpy",
+    "Icon": "😾",
+    "Description": "Woke up annoyed. Planning to stay that way.",
+    "Weight": 3,
+    "PatienceMult": 1.35,
+    "SpendMult": 1.0,
+    "NeedBias": {
+      "hunger": 0.1
+    },
+    "Excludes": [
+      "cheerful"
+    ],
+    "AirlineWeights": {}
+  },
+  {
+    "Name": "cheerful",
+    "Kind": "Trait",
+    "Label": "Cheerful",
+    "Icon": "😄",
+    "Description": "Finds the bright side of every queue. It is unsettling.",
+    "Weight": 3,
+    "PatienceMult": 0.7,
+    "SpendMult": 1.0,
+    "NeedBias": {},
+    "Excludes": [
+      "grumpy"
+    ],
+    "AirlineWeights": {}
+  },
+  {
+    "Name": "foodie",
+    "Kind": "Trait",
+    "Label": "Foodie",
+    "Icon": "🥐",
+    "Description": "Rates airports by their croissants. Strictly.",
+    "Weight": 2,
+    "PatienceMult": 1.0,
+    "SpendMult": 1.15,
+    "NeedBias": {
+      "hunger": 0.45
+    },
+    "Excludes": [],
+    "AirlineWeights": {}
+  },
+  {
+    "Name": "shopaholic",
+    "Kind": "Trait",
+    "Label": "Shopaholic",
+    "Icon": "🛍️",
+    "Description": "Duty-free is a lifestyle, not a shop.",
+    "Weight": 2,
+    "PatienceMult": 1.0,
+    "SpendMult": 1.4,
+    "NeedBias": {
+      "shopping": 0.5
+    },
+    "Excludes": [
+      "frugal"
+    ],
+    "AirlineWeights": {}
+  },
+  {
+    "Name": "frugal",
+    "Kind": "Trait",
+    "Label": "Frugal",
+    "Icon": "🪙",
+    "Description": "Brought sandwiches. Brought a thermos. Brought a second thermos.",
+    "Weight": 2,
+    "PatienceMult": 1.0,
+    "SpendMult": 0.6,
+    "NeedBias": {
+      "shopping": -0.4
+    },
+    "Excludes": [
+      "shopaholic"
+    ],
+    "AirlineWeights": {}
+  },
+  {
+    "Name": "nervous_flyer",
+    "Kind": "Trait",
+    "Label": "Nervous flyer",
+    "Icon": "😰",
+    "Description": "Believes planes stay up through group concentration.",
+    "Weight": 2,
+    "PatienceMult": 1.15,
+    "SpendMult": 1.0,
+    "NeedBias": {
+      "rest": 0.3,
+      "toilet": 0.3,
+      "info": 0.25
+    },
+    "Excludes": [
+      "frequent_flyer"
+    ],
+    "AirlineWeights": {}
+  },
+  {
+    "Name": "frequent_flyer",
+    "Kind": "Trait",
+    "Label": "Frequent flyer",
+    "Icon": "🏅",
+    "Description": "Has opinions about every lounge on Earth. Will share them.",
+    "Weight": 2,
+    "PatienceMult": 1.2,
+    "SpendMult": 1.0,
+    "NeedBias": {
+      "info": -0.3,
+      "rest": 0.1
+    },
+    "Excludes": [
+      "nervous_flyer",
+      "first_timer"
+    ],
+    "AirlineWeights": {}
+  },
+  {
+    "Name": "first_timer",
+    "Kind": "Trait",
+    "Label": "First-time flyer",
+    "Icon": "🐣",
+    "Description": "Everything is amazing. Even the trays at security.",
+    "Weight": 1,
+    "PatienceMult": 0.85,
+    "SpendMult": 1.0,
+    "NeedBias": {
+      "info": 0.5,
+      "shopping": 0.1
+    },
+    "Excludes": [
+      "frequent_flyer"
+    ],
+    "AirlineWeights": {}
+  },
+  {
+    "Name": "influencer",
+    "Kind": "Trait",
+    "Label": "Influencer",
+    "Icon": "🤳",
+    "Description": "Every croissant is content. Every queue is a story.",
+    "Weight": 1,
+    "PatienceMult": 1.0,
+    "SpendMult": 1.2,
+    "NeedBias": {
+      "hunger": 0.2,
+      "shopping": 0.2
+    },
+    "Excludes": [],
+    "AirlineWeights": {}
+  },
+  {
+    "Name": "sleepy",
+    "Kind": "Trait",
+    "Label": "Sleepy",
+    "Icon": "😴",
+    "Description": "Took the red-eye to catch the red-eye.",
+    "Weight": 2,
+    "PatienceMult": 0.85,
+    "SpendMult": 1.0,
+    "NeedBias": {
+      "rest": 0.5
+    },
+    "Excludes": [],
+    "AirlineWeights": {}
+  },
+  {
+    "Name": "tidy",
+    "Kind": "Trait",
+    "Label": "Neat freak",
+    "Icon": "🧼",
+    "Description": "Notices every crumb. Remembers every crumb.",
+    "Weight": 1,
+    "PatienceMult": 1.1,
+    "SpendMult": 1.0,
+    "NeedBias": {
+      "toilet": 0.2
+    },
+    "Excludes": [],
+    "AirlineWeights": {}
+  },
+  {
+    "Name": "chatty",
+    "Kind": "Trait",
+    "Label": "Chatty",
+    "Icon": "🗣️",
+    "Description": "Has told the info desk about their cousin's wedding. Twice.",
+    "Weight": 2,
+    "PatienceMult": 0.9,
+    "SpendMult": 1.0,
+    "NeedBias": {
+      "info": 0.3
+    },
+    "Excludes": [],
+    "AirlineWeights": {}
+  },
+  {
+    "Name": "in_a_hurry",
+    "Kind": "Trait",
+    "Label": "Always late",
+    "Icon": "⏱️",
+    "Description": "Left home when the flight was already boarding. A tradition.",
+    "Weight": 2,
+    "PatienceMult": 1.4,
+    "SpendMult": 1.0,
+    "NeedBias": {
+      "rest": -0.3,
+      "shopping": -0.2
+    },
+    "Excludes": [],
+    "AirlineWeights": {}
+  }
+]

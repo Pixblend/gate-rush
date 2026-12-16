@@ -27,6 +27,7 @@ Trois couches, qui ne se parlent que dans un sens :
 | Contrats | `src/core/contracts.js` | Règles |
 | Modes de jeu | `src/modes/director.js` + un fichier par mode (`zombies.js`, `ufo.js`, `storm.js`, `rush.js`) | Règles + vue, dans le même fichier mais séparées |
 | Scénarios, tutoriel, objectifs | `src/modes/scenario.js` | Règles (piloté par `scenarios.json`) |
+| Histoires (personnalités, crises, gazette) | `personas.json`, `stories.json`, `crises.json`, `src/story/*.js`, `src/ui/story-ui.js` | Pur : texte écrit à la main, combiné par des modèles de phrases et un hasard à graine. Aucun LLM. Voir `docs/STORIES.md`. |
 | Construction (commandes du joueur) | `src/construction/build.js` | Présentation + commandes : fantôme, pose, vente, déplacement, annulation |
 | Vues des agents | `src/render/views.js` | Présentation : crée meshes et bulles sur `agent:spawn`, interpole `body` → mesh entre deux pas |
 | Animation | `src/anim/passengers.js`, `src/anim/staff.js` | Présentation (UE5 : AnimBlueprint) |

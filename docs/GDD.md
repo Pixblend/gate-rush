@@ -208,6 +208,14 @@ The Business Manager gives +15 % flight fees and +25 % signing bonuses.
 
 ---
 
+### 4.8 Stories: personalities, crises and the Gazette
+
+All story text is hand-written in `personas.json`, `stories.json` and `crises.json`, then combined with phrase templates and seeded randomness. No LLM runs during play. Details: [STORIES.md](STORIES.md).
+
+- **Personalities.** Each passenger gets a profile (business, tourist, family, senior, backpacker, casual, VIP), two traits (grumpy, foodie, nervous flyer, shopaholic…), a name, a hometown, a job and a one-line backstory. Traits change patience in queues, spending and needs. Passengers think out loud at key moments (bubble + diary) and write a 1–5 star review when they board or storm off. Click a passenger to read their card and follow them.
+- **Live crises, nonstop.** Outside the tutorial a new crisis comes 20–35 s after the last decision, down to 3–10 s at rush level 5 (levels rise at 60, 150, 300 and 600 passengers boarded, and decision time shrinks by up to 20 %). This is the "Gate Rush" pressure. Topics: strikes, VIPs, tornado, earthquake, fog, heatwave, scandals (the CEO and the secretary), fires, cartel smuggling, and airside trouble (bags, seagulls, fuel, mechanics, tower radio), movie nods (snakes on a plane, no pilot, a lost kid to spot in the crowd, a mercenary siege, a stranded traveller living in the terminal, a fake pilot, a lagoon landing, a premonition, a hijacked prison plane, a presidential visit, a vanished daughter, threatening texts, an arrivals hug fest, air-show showoffs, a 1944 plane from a time rift) and viral moments (an unattended bag, an influencer on the tarmac, the King spotted in the VIP lounge). The player picks one of 2–3 reactions before a countdown ends. Reactions show their cost and chance, some need specific staff, and some trigger a follow-up crisis later. Consecutive good outcomes pay a growing "cool head" bonus.
+- **The Gazette.** A newspaper printed every three game hours from what actually happened: lead story, briefs, letters from passengers, numbers, weather, classifieds.
+
 ## 5. Modes and progression
 
 | Mode | Start cash | Length | Objectives | Starting contracts |
