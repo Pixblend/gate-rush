@@ -799,7 +799,7 @@
   /* Bulles de BD : les pensées des passagers, au-dessus de la tête */
   .world-bubble.say { background:#fff; color:#111827; border:2.5px solid #111827; border-radius:16px; padding:5px 10px 6px; max-width:190px; width:max-content;
     white-space:normal; text-align:center; font:700 13px/1.15 "Comic Neue","Comic Sans MS","Chalkboard SE","Marker Felt",system-ui,sans-serif; letter-spacing:.01em;
-    box-shadow:3px 3px 0 rgba(17,24,39,.85); backdrop-filter:none; animation:say-pop .22s cubic-bezier(.3,1.6,.5,1) both; transform-origin:30% 100%; }
+    box-shadow:3px 3px 0 rgba(17,24,39,.85); backdrop-filter:none; z-index:3; animation:say-pop .22s cubic-bezier(.3,1.6,.5,1) both; transform-origin:30% 100%; }
   .world-bubble.say b { font-weight:700; }
   .world-bubble.say::before { content:''; position:absolute; bottom:-13px; left:26%; border-width:13px 10px 0 0; border-style:solid; border-color:#111827 transparent transparent; }
   .world-bubble.say::after { content:''; position:absolute; bottom:-8px; left:calc(26% + 3px); transform:none; border-width:9px 6px 0 0; border-style:solid; border-color:#fff transparent transparent; }
