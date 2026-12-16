@@ -87,6 +87,6 @@ Chaque réaction : `Label`, `Hint` (ce que le joueur voit), `Minigame` (`find_ki
 
 ## Ce qui n'est pas encore fait
 
-- Les personnalités, crises et éditions ne sont pas sauvegardées (format v1 inchangé). Elles repartent à zéro au chargement.
+- Les personnalités, crises et éditions ne sont pas sauvegardées (le format de sauvegarde ne change pas). Elles repartent à zéro au chargement.
 - Les avis ne changent pas encore la note de l'aéroport (les étoiles viennent toujours de la satisfaction).
 - Défis quotidiens : même graine pour tous chaque jour, possible sans serveur IA, plus tard.
