@@ -227,6 +227,7 @@ All story text is hand-written in `personas.json`, `stories.json` and `crises.js
 | Storm | $25,000 | 5 min 30 s | 150 passengers, 100 shaken passengers comforted, satisfaction ≥ 55 % | Pelican ×2, Island, Sunny |
 | Rush mode | $25,000 | 6 min | 170 passengers, 15 express flights on time, satisfaction ≥ 60 % | Polar ×3, Pelican |
 
+- **Sandbox** (main menu): a large empty world with a grid and no money or simulation. The player picks any library model and places it piece after piece (drag for a row), with a drop-and-bounce animation, a dust puff and a synthesized note per piece.
 - "Start new airport" opens Normal. The event modes unlock after the tutorial is finished or skipped.
 - Normal uses `PaxScale` 0.45, so the crowds are smaller and easier to read.
 - **Rating:** the airport card shows one star per 20 % satisfaction, with a bar for progress to the next star. A real star-rating system is planned (§11).

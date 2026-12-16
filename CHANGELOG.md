@@ -4,6 +4,7 @@ All notable changes to the Gate Rush browser alpha (Three.js).
 
 ## Unreleased
 
+- New **Sandbox** in the main menu: a large empty world with a grid. Pick any of the 90 library models from a palette with thumbnails and place it piece after piece; drag to build a straight row. Each piece drops in with a bounce, a dust puff and a synthesized note (a row plays a rising melody). Rotate (R), erase (X), undo (Ctrl/Cmd+Z), clear all. Objects sit on top of runway and apron slabs. Kept in its own browser storage (`gateRush.sandbox.v1`), separate from game saves.
 - Split the game code into one file per domain under `src/` (core, construction, modes, save, animation, VFX, audio, render, UI). `build.py` assembles them; the first split built a byte-identical `index.html`.
 - Added an event bus: gameplay no longer calls the UI or the sound directly.
 - Seeded the simulation's randomness: the same seed and time steps replay the same game. 

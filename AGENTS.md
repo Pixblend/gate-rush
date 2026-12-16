@@ -20,7 +20,7 @@
 | `template.html` | HTML, CSS and the ordered list of `src/` includes |
 | `src/core/` | Gameplay: data, bus, config and seeded RNG, grid, economy, traffic, sim loop, flights, passengers, staff, ground crew, contracts |
 | `src/construction/`, `src/save/` | Player build commands; save v2 with migrations |
-| `src/modes/` | `director.js` (mode registry) and one file per mode (`zombies.js`, `ufo.js`, `storm.js`, `rush.js`), plus `scenario.js` (objectives, tutorial). How to add a mode: `ARCHITECTURE.md` §0 |
+| `src/modes/` | `director.js` (mode registry) and one file per mode (`zombies.js`, `ufo.js`, `storm.js`, `rush.js`), plus `scenario.js` (objectives, tutorial) and `sandbox.js` (creative sandbox: own scene, no simulation, own storage key `gateRush.sandbox.v1`). How to add a mode: `ARCHITECTURE.md` §0 |
 | `layout.json`, `tools/export_layout.py` | Gameplay positions (gates, stands, parking, tower), exported from the world |
 | `tests/node_sim.mjs` | Runs the gameplay core in Node, no browser or 3D |
 | `src/anim/`, `src/fx/`, `src/audio/` | Animation, visual effects, sound and music (presentation only) |
