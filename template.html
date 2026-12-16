@@ -798,6 +798,17 @@
   .gz-rv { margin:0 0 8px; font-size:13px; line-height:1.4; } .gz-rv[data-gz] { cursor:pointer; } .gz-rv[data-gz]:hover { background:rgba(120,90,40,.1); } .gz-rv .st { color:#b45309; letter-spacing:1px; font-size:12px; } .gz-rv i { color:#57534e; font-size:12px; }
   .gz-cr { margin:0; padding-left:0; list-style:none; } .gz-cr li { margin-bottom:4px; line-height:1.35; } .gz-small, .gz-empty { font-size:12px; color:#57534e; font-style:italic; }
   @media (max-width:760px) { .gz-body { grid-template-columns:1fr; } .gz-side { border-left:none; padding-left:0; } }
+
+  /* Bulles de BD : les pensées des passagers, au-dessus de la tête */
+  .world-bubble.say { background:#fff; color:#111827; border:2.5px solid #111827; border-radius:16px; padding:5px 10px 6px; max-width:190px; width:max-content;
+    white-space:normal; text-align:center; font:700 13px/1.15 "Comic Neue","Comic Sans MS","Chalkboard SE","Marker Felt",system-ui,sans-serif; letter-spacing:.01em;
+    box-shadow:3px 3px 0 rgba(17,24,39,.85); backdrop-filter:none; animation:say-pop .22s cubic-bezier(.3,1.6,.5,1) both; transform-origin:30% 100%; }
+  .world-bubble.say b { font-weight:700; }
+  .world-bubble.say::before { content:''; position:absolute; bottom:-13px; left:26%; border-width:13px 10px 0 0; border-style:solid; border-color:#111827 transparent transparent; }
+  .world-bubble.say::after { content:''; position:absolute; bottom:-8px; left:calc(26% + 3px); transform:none; border-width:9px 6px 0 0; border-style:solid; border-color:#fff transparent transparent; }
+  .world-bubble.say.shout { background:#fef08a; border-radius:6px; text-transform:uppercase; font-size:12px; }
+  .world-bubble.say.shout::after { border-color:#fef08a transparent transparent; }
+  @keyframes say-pop { from { opacity:0; scale:.4; } to { opacity:1; scale:1; } }
 </style>
 </head>
 <body>

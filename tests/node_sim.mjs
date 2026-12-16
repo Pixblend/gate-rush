@@ -32,7 +32,7 @@ export function createCore() {
 
 export function play(mode = 'standard', seed = 7, seconds = 150) {
   const G = createCore();
-  G.SimRNG.fixed = seed; G.Scenario.start(mode);
+  G.SimRNG.fixed = seed; G.Scenario.start(mode); if (G.Scenario.def.EmptyTerminal) G.Sim.starterLayout();   // Normal démarre vide
   const step = h => { if (G.Sim.halted) return; G.Sim.update(h); G.Events.update(h); G.Scenario.update(h); G.Story.update(h); };
   for (let t = 0; t < seconds; t += 0.05) G.Clock.advance(0.05, 1, step);
   return { mode, seed, steps: G.Clock.steps, time: +G.Sim.time.toFixed(3), stats: G.Sim.stats, money: Math.round(G.Eco.money), crises: G.Crises.handled + G.Crises.failed,

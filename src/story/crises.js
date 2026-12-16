@@ -49,6 +49,7 @@ const Crises = {
   // ---------------------------------------------------------------- directeur
   update(dt) {
     if (!this.mods || !this.enabled || this.hold) return;
+    if (!Sim.stats.flights && !Sim.flights.length) return;   // terminal vide : les crises attendent le premier vol
     this.elapsed += dt;
     if (this.hunt) { this.hunt.left -= dt; const k = Sim.passengers.find(p => p.id === this.hunt.pid);
       if (!k || k.dead || ['leaving', 'boarding'].includes(k.state) || this.hunt.left <= 0) this.endHunt(false); return; }

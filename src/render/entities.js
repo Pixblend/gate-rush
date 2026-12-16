@@ -56,7 +56,6 @@ const GEO = {
   head: new THREE.SphereGeometry(0.22, 16, 12),
   eye: new THREE.SphereGeometry(0.035, 6, 6),
   bag: new THREE.BoxGeometry(0.22, 0.32, 0.14),
-  gem: new THREE.OctahedronGeometry(0.1, 0),
   crown: new THREE.CylinderGeometry(0.13, 0.11, 0.12, 6),
   arm: new THREE.CapsuleGeometry(0.06, 0.34, 4, 6),
   carBody: new THREE.BoxGeometry(1.5, 0.45, 0.85),
@@ -137,9 +136,6 @@ function makePassenger(vip) {
   else if (t.brief) { const b = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.26, 0.09), smat(0x5b3a1e, 0.45))); b.position.set(0.36, 0.3, 0); g.add(b); }
   if (t.backpack) { const bp = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.4, 0.2), smat(pick([0x2563eb, 0xb45309, 0x15803d]), 0.6))); bp.position.set(0, 0.68, -0.26); g.add(bp); }
   if (t.child && !vip) g.scale.setScalar(0.72);
-  const gem = new THREE.Mesh(GEO.gem, new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x22c55e, emissiveIntensity: 0.45, roughness: 0.3 }));
-  gem.position.y = 1.85; gem.scale.set(1, 1.6, 1); gem.name = 'gem';
-  g.add(gem);
   if (vip) { const crown = new THREE.Mesh(GEO.crown, mat(0xfacc15, 0.25, 0.6)); crown.position.y = HEAD_Y + 0.36; g.add(crown); }
   return wrapEntity('passenger', g);
 }

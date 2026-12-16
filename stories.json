@@ -241,11 +241,11 @@
     "Tag": "casual",
     "Icon": "",
     "Lines": [
-      "{first} is a {job} from {home}, flying to {dest} for a cousin's wedding they have been dreading since March.",
-      "{first} won a weekend in {dest} in a raffle. They have never won anything before and are being very careful with the ticket.",
-      "A {job} from {home}, {first} is off to {dest} to finally {wish}.",
-      "{first} lives in {home} with {pet}. The neighbour is cat-sitting. The neighbour does not know what they have agreed to.",
-      "{first} booked {dest} by accident while trying to book a dentist. They decided to commit."
+      "{first}, {job}, {home}. Off to {dest} for a cousin's wedding. Has been rehearsing a 'happy for you' face since March.",
+      "{first} won this trip to {dest} in a raffle at the swimming pool. Keeps the ticket inside a sock, inside a shoe.",
+      "{first} has wanted to {wish} for eleven years. Booked {dest} at 2 a.m. after one glass of wine. Fully committed.",
+      "{first} left {pet} with the neighbour. The neighbour said 'how hard can it be'. The neighbour will find out.",
+      "{first} meant to book a dentist and booked {dest} instead. Decided the teeth can wait."
     ]
   },
   {
@@ -254,10 +254,10 @@
     "Tag": "business",
     "Icon": "",
     "Lines": [
-      "{first} {last} is a {job} with a 9 a.m. meeting in {dest}. The slides are not finished. The slides are never finished.",
-      "{first} flies {airline} every week and could do this airport with their eyes shut. They sometimes do.",
-      "{first} closes deals in {dest} and opens emails on the jet bridge. Their phone is at 4%.",
-      "{first} has a loyalty card for every airline in Europe and still prefers the train. Don't tell them it's a ferry."
+      "{first} {last}, {job}. Pitch in {dest} at 9:00. Slide 14 still says INSERT NUMBER HERE.",
+      "{first} flies {airline} every Tuesday and knows which floor tile wobbles. It's the third one past security.",
+      "{first} answers emails on the jet bridge and in the toilet queue. Phone battery: 4%. Charger: in the hold.",
+      "{first} {last} has gold status on six airlines and still loses boarding passes in coat pockets."
     ]
   },
   {
@@ -266,10 +266,10 @@
     "Tag": "tourist",
     "Icon": "",
     "Lines": [
-      "{first} has planned this trip to {dest} for two years and printed every booking. Twice. In colour.",
-      "{first} from {home} is off to {dest} with a phrasebook, a sun hat and dangerous levels of optimism.",
-      "{first} wants to {wish}. {dest} seemed like a good place to start.",
-      "{first} has packed four swimsuits for a three-day trip to {dest}. Just in case."
+      "{first} has a ring binder for {dest}. Tabs. Laminated pages. A tab for the tabs.",
+      "{first} from {home} packed a phrasebook, two sun hats and a level of optimism that worries the family.",
+      "{first} is going to {dest} to {wish}, and to post every meal online with the caption 'local cuisine'.",
+      "{first} packed four swimsuits for three days in {dest}. Forgot socks entirely."
     ]
   },
   {
@@ -278,10 +278,10 @@
     "Tag": "senior",
     "Icon": "",
     "Lines": [
-      "{first} {last} has flown since propellers were exciting. They are visiting a grandchild in {dest} who 'does something with computers'.",
-      "{first} arrived at the airport four hours early, as is right and proper. They have brought a flask and a crossword.",
-      "Retired {job} {first} is going to {dest} to {wish}. It's never too late, says their doctor. Their doctor is 31.",
-      "{first} lives in {home} with {pet} and has strong views on boarding by row number."
+      "{first} {last} first flew when stewards handed out cigarettes. Visiting a grandchild in {dest} who 'does apps'.",
+      "{first} arrived four hours early, as God intended. Has a flask, a crossword, and a seat picked out.",
+      "Retired {job} {first} is off to {dest} to {wish}. The doctor said 'go for it'. The doctor is twelve, apparently.",
+      "{first} lives in {home} with {pet} and will explain boarding by row number to anyone who stands still."
     ]
   },
   {
@@ -290,10 +290,10 @@
     "Tag": "backpacker",
     "Icon": "",
     "Lines": [
-      "{first} has been travelling for nine months on a budget of 'vibes'. Next stop: {dest}, via any free sofa.",
-      "{first} from {home} has one backpack, one pair of sandals and a tattoo of a map that is slightly wrong.",
-      "{first} quit their job as a {job} to {wish}. Their mum thinks it's a phase. It might be.",
-      "{first} sleeps on airport benches on purpose. They have ranked them. This one is 'a solid six'."
+      "{first} has been travelling for nine months on a budget of good vibes and free bread. Next: {dest}.",
+      "{first} from {home} owns one backpack, one pair of sandals and a tattoo of a map with Belgium in the wrong place.",
+      "{first} quit being a {job} to {wish}. Mum calls it a phase. Mum also calls every week to check.",
+      "{first} sleeps on airport benches on purpose and keeps a ranking. This terminal is currently fourth."
     ]
   },
   {
@@ -302,10 +302,10 @@
     "Tag": "family",
     "Icon": "",
     "Lines": [
-      "{first} is taking three children to {dest}. Two are excited. One has packed only a toy dinosaur.",
-      "{first} {last} has a spreadsheet for this holiday. The kids have a different spreadsheet. It just says SWIMMING.",
-      "{first} promised the kids {dest} would be 'basically Disneyland'. It is not. Nobody has told them yet.",
-      "{first} has snacks in every pocket and a look in their eyes that says 'just get us on the plane'."
+      "{first} is taking three kids to {dest}. Two are excited. One packed only a plastic stegosaurus.",
+      "{first} {last} made a colour-coded holiday spreadsheet. The kids made one too. It just says POOL.",
+      "{first} told the kids {dest} is 'basically a theme park'. It has one roundabout and a very old goat.",
+      "{first} has raisins in every pocket and the thousand-yard stare of someone who has done this before."
     ]
   },
   {
@@ -314,10 +314,10 @@
     "Tag": "vip",
     "Icon": "",
     "Lines": [
-      "{first} {last} is a famous {job}. You would recognise them if you watched more late-night TV.",
-      "{first} {last} owns half of {home} and would like to buy the other half, starting with your duty-free.",
-      "{first} {last} travels with two phones, a silk eye mask and an assistant who is not here and keeps texting.",
-      "{first} {last} is a tech billionaire flying commercial 'to stay grounded'. They have asked where the helipad is."
+      "{first} {last}, famous {job}. You'd know the face if you stayed up past midnight on channel 7.",
+      "{first} {last} owns half of {home} and is thinking about the other half. Starting with your duty-free.",
+      "{first} {last} travels with two phones, a silk eye mask and an assistant who texts every eleven seconds.",
+      "{first} {last} is a billionaire flying commercial 'to stay humble'. Has asked twice where the helipad is."
     ]
   },
   {
@@ -326,7 +326,7 @@
     "Tag": "any",
     "Icon": "",
     "Lines": [
-      "{first} is heading to {dest}. They would rather not talk about why."
+      "{first} is going to {dest}. Changes the subject when you ask why."
     ]
   },
   {
@@ -335,11 +335,11 @@
     "Tag": "arrive",
     "Icon": "🧳",
     "Lines": [
-      "Right. Bags, passport, dignity. Let's go.",
-      "Ooh, this airport smells like croissants.",
-      "Nice terminal. Very… roofy.",
-      "Here we go. Flight to {dest}!",
-      "Do I have my passport? I have my passport. Do I?"
+      "Passport, tickets, snacks. Passport?!",
+      "It smells of croissants in here!",
+      "Fancy roof. Bet it leaks.",
+      "{dest}, here I come!",
+      "Right. Which way is 'Departures'?"
     ]
   },
   {
@@ -348,9 +348,9 @@
     "Tag": "arrive@nervous_flyer",
     "Icon": "😰",
     "Lines": [
-      "Planes are safe. Planes are safe. Planes are safe.",
-      "I've read that turbulence is 'just bumps'. Bumps in the SKY.",
-      "If I don't look at the planes they can't see me."
+      "Planes are safe. Planes are safe.",
+      "Turbulence is just bumps. SKY bumps.",
+      "Don't look at the planes. Don't look."
     ]
   },
   {
@@ -359,9 +359,9 @@
     "Tag": "arrive@first_timer",
     "Icon": "🐣",
     "Lines": [
-      "My first airport! The floor is so shiny!",
-      "Wait, the planes are THAT big?",
-      "Do I need to tip the pilot?"
+      "The floor is SO shiny!",
+      "Wait, planes are THAT big?!",
+      "Do I tip the pilot? How much?"
     ]
   },
   {
@@ -370,9 +370,9 @@
     "Tag": "arrive@frequent_flyer",
     "Icon": "🏅",
     "Lines": [
-      "Gate Rush. Not bad. Not Singapore, but not bad.",
-      "Let me guess: queue at security.",
-      "Back again. They should name a bench after me."
+      "Small airport. Cute.",
+      "Let me guess. Queue at security.",
+      "My third airport this week."
     ]
   },
   {
@@ -381,11 +381,11 @@
     "Tag": "queue",
     "Icon": "⏳",
     "Lines": [
-      "A queue. How lovely.",
-      "I'll just stand here then.",
-      "Is this the queue or a very slow conga line?",
-      "Shuffle, shuffle, shuffle.",
-      "Queue position: hopeful."
+      "Ooh, a queue. My favourite.",
+      "Shuffle. Shuffle. Shuffle.",
+      "Is this the queue or a conga line?",
+      "I'll just stand here and age.",
+      "Nobody push. I'm British."
     ]
   },
   {
@@ -394,9 +394,9 @@
     "Tag": "queue@grumpy",
     "Icon": "😾",
     "Lines": [
-      "Of course there's a queue. There's always a queue.",
-      "I could have walked to {dest} by now.",
-      "If that man sighs once more I'm sighing back."
+      "Of COURSE there's a queue.",
+      "I could swim to {dest} faster.",
+      "If he sighs again, I'm sighing back."
     ]
   },
   {
@@ -405,9 +405,9 @@
     "Tag": "queue@cheerful",
     "Icon": "😄",
     "Lines": [
-      "A queue means everyone wants to be here! Popular!",
-      "Great chance to make friends!",
-      "I love a good queue. Very civilised."
+      "A queue! We're all friends now!",
+      "Hello, queue buddies!",
+      "Ooh, nice shoes, sir!"
     ]
   },
   {
@@ -416,9 +416,9 @@
     "Tag": "queue@influencer",
     "Icon": "🤳",
     "Lines": [
-      "POV: you're in a queue. #airportlife",
-      "Queue selfie. Queue selfie with a filter.",
-      "Day 1 of the queue. Like and subscribe."
+      "Queue selfie! #wanderlust",
+      "POV: you're in a queue.",
+      "Lighting in here is SO bad."
     ]
   },
   {
@@ -427,11 +427,11 @@
     "Tag": "queue_long",
     "Icon": "🐌",
     "Lines": [
-      "I've aged in this queue.",
-      "Is anyone actually working today?",
-      "I have learned the life story of the man behind me.",
-      "I can see the desk. It's mocking me.",
-      "At this rate I'll miss my flight. And my next birthday."
+      "I've grown a beard in this queue.",
+      "Is anyone actually WORKING?",
+      "I know this man's whole divorce now.",
+      "I can see the desk. It's laughing.",
+      "My flight's boarding. I'm not."
     ]
   },
   {
@@ -440,9 +440,9 @@
     "Tag": "queue_long@in_a_hurry",
     "Icon": "⏱️",
     "Lines": [
-      "NO NO NO. I don't have time for this!",
-      "My flight! My beautiful flight!",
-      "Excuse me, excuse me, I'm VERY late, as usual!"
+      "NO NO NO. I'm SO late!",
+      "Excuse me! Emergency! My flight!",
+      "Sprint mode: blocked."
     ]
   },
   {
@@ -451,9 +451,9 @@
     "Tag": "queue_long@grumpy",
     "Icon": "😤",
     "Lines": [
-      "Writing a strongly worded letter in my head.",
-      "This is going in my review. In capitals.",
-      "I hope the pilot is faster than this desk."
+      "I'm drafting a complaint. In my head.",
+      "This desk is slower than my nan.",
+      "Review: ONE star. Already."
     ]
   },
   {
@@ -462,9 +462,9 @@
     "Tag": "missing_checkin",
     "Icon": "🛂",
     "Lines": [
-      "Where do I check in? Is this a test?",
-      "No desk? Do I just throw my bag at the plane?",
-      "Am I supposed to check myself in? With what?"
+      "Where do I check in?! Nowhere?",
+      "Do I just throw my bag at the plane?",
+      "No desk. Bold choice."
     ]
   },
   {
@@ -473,9 +473,9 @@
     "Tag": "missing_security",
     "Icon": "🛃",
     "Lines": [
-      "No security? Is that… good?",
-      "Where's security? I came prepared to remove my belt!",
-      "I'm ready to be screened. Nobody wants to screen me."
+      "No security? Is that... legal?",
+      "I took my belt off for nothing!",
+      "Nobody wants to scan me. Rude."
     ]
   },
   {
@@ -484,9 +484,9 @@
     "Tag": "missing_hunger",
     "Icon": "🍽️",
     "Lines": [
-      "No food. Not even a sad sandwich.",
-      "I'd sell my seat for a croissant.",
-      "My stomach is louder than the announcements."
+      "Not even a sad sandwich?!",
+      "I'd trade my seat for a croissant.",
+      "My stomach is louder than the PA."
     ]
   },
   {
@@ -495,9 +495,9 @@
     "Tag": "missing_toilet",
     "Icon": "🚻",
     "Lines": [
-      "Where are the toilets? Asking urgently.",
-      "Must… find… loo.",
-      "This is now an emergency with a capital E."
+      "TOILET. WHERE. NOW.",
+      "Must... find... loo.",
+      "Legs crossed. Hope rising."
     ]
   },
   {
@@ -506,9 +506,9 @@
     "Tag": "missing",
     "Icon": "🤷",
     "Lines": [
-      "Is there anything to DO here?",
-      "Nothing open. Classic.",
-      "I'd like to spend money. Nobody will let me."
+      "Nothing to do? Nothing?!",
+      "Let me spend money! PLEASE!",
+      "I've counted the ceiling tiles. 212."
     ]
   },
   {
@@ -517,9 +517,9 @@
     "Tag": "served_checkin",
     "Icon": "🧾",
     "Lines": [
-      "Bag checked. Goodbye, bag. I'll miss you.",
-      "Boarding pass acquired!",
-      "That agent was lovely. Ten out of ten."
+      "Bye bye, bag! Be brave!",
+      "Boarding pass! Mine! Precious!",
+      "She liked my suitcase. I'm glowing."
     ]
   },
   {
@@ -528,9 +528,9 @@
     "Tag": "served_security",
     "Icon": "✅",
     "Lines": [
-      "Through security! I'm basically a spy.",
+      "Through! I'm basically a spy.",
       "They took my water. RIP, water.",
-      "Belt back on. Dignity partly restored."
+      "Belt back on. Dignity: 60%."
     ]
   },
   {
@@ -539,9 +539,9 @@
     "Tag": "served_hunger",
     "Icon": "🥐",
     "Lines": [
-      "That croissant changed my life.",
-      "Mmm. Worth every cent.",
-      "Fuel for the flight. And for my soul."
+      "That croissant just fixed my life.",
+      "Crumbs EVERYWHERE. Worth it.",
+      "Fuelled up. Bring on the flight."
     ]
   },
   {
@@ -550,9 +550,9 @@
     "Tag": "served_hunger@foodie",
     "Icon": "👨‍🍳",
     "Lines": [
-      "Flaky. Buttery. Honest. A five-star croissant.",
-      "I'd come back to this airport just for the café.",
-      "Hmm. A touch too much sugar. Still: eight out of ten."
+      "Flaky. Buttery. Honest. Wow.",
+      "I'd fly back just for that café.",
+      "Bit too sweet. Still eating it."
     ]
   },
   {
@@ -561,9 +561,9 @@
     "Tag": "served_shopping",
     "Icon": "🛍️",
     "Lines": [
-      "Bought a giant chocolate bar. No regrets.",
-      "I didn't need it, but now it's mine.",
-      "Duty-free! Basically free! Right?"
+      "Giant Toblerone. No regrets.",
+      "I didn't need it. Now it's mine.",
+      "Duty-free means free, right?"
     ]
   },
   {
@@ -572,9 +572,9 @@
     "Tag": "served_shopping@shopaholic",
     "Icon": "💳",
     "Lines": [
-      "Three perfumes and a scarf. A light morning.",
-      "I'll need a bigger suitcase. And a bigger plane.",
-      "Retail therapy: session complete."
+      "Three perfumes. Light morning.",
+      "I need a bigger suitcase. Again.",
+      "Card's warm. I'm happy."
     ]
   },
   {
@@ -583,9 +583,9 @@
     "Tag": "served_shopping@frugal",
     "Icon": "🪙",
     "Lines": [
-      "Eight dollars for water? I'll drink the air.",
-      "Looked at everything. Bought nothing. Victory.",
-      "I'll buy one mint. To support the local economy."
+      "$8 for water?! I'll lick the window.",
+      "Looked at everything. Bought nothing!",
+      "One mint. Don't tell anyone."
     ]
   },
   {
@@ -594,9 +594,9 @@
     "Tag": "served_rest",
     "Icon": "💤",
     "Lines": [
-      "Ahh. A bench. Bliss.",
-      "Five minutes. Just five minutes.",
-      "This bench and I have a connection."
+      "Bench. Bliss. Don't wake me.",
+      "Five minutes. Just five.",
+      "This bench gets me."
     ]
   },
   {
@@ -605,9 +605,9 @@
     "Tag": "served_rest@sleepy",
     "Icon": "😴",
     "Lines": [
-      "Zzz… is it boarding? …zzz",
-      "Best nap of my life. On a bench. In an airport.",
-      "I could sleep here forever. Please let me."
+      "zzz... is it boarding? ...zzz",
+      "Best nap ever. In public. Again.",
+      "Wake me in {dest}."
     ]
   },
   {
@@ -616,9 +616,9 @@
     "Tag": "served_toilet",
     "Icon": "🚽",
     "Lines": [
-      "Much better.",
-      "Clean toilets. Underrated luxury.",
-      "A new person. A lighter person."
+      "Ahhh. A new person.",
+      "Clean loos! Who knew?",
+      "Light as a feather now."
     ]
   },
   {
@@ -627,9 +627,9 @@
     "Tag": "served_toilet@tidy",
     "Icon": "🧼",
     "Lines": [
-      "Spotless. I could eat off that floor. I won't.",
-      "Somebody here cares about hygiene. I'm moved.",
-      "Even the soap smelled nice."
+      "Spotless! I could cry.",
+      "Even the soap smells posh.",
+      "Whoever cleans this: marry me."
     ]
   },
   {
@@ -638,9 +638,9 @@
     "Tag": "toilet_dirty",
     "Icon": "🤢",
     "Lines": [
-      "Those toilets… I've seen things.",
-      "I'll hold it until {dest}.",
-      "Who is in charge of the loos? I want a word."
+      "Those toilets... I've seen things.",
+      "I'll hold it till {dest}.",
+      "Who's in charge of the loos?!"
     ]
   },
   {
@@ -649,9 +649,9 @@
     "Tag": "served_play",
     "Icon": "🧸",
     "Lines": [
-      "The kids are happy. I'm happy. Everyone's happy!",
-      "Slide! Slide! SLIDE!",
-      "Finally, five minutes of peace."
+      "SLIDE! SLIDE! SLIDE!",
+      "Kids busy. Five minutes of peace.",
+      "Ball pit. Best thing here."
     ]
   },
   {
@@ -660,9 +660,9 @@
     "Tag": "served_vip",
     "Icon": "👑",
     "Lines": [
-      "The lounge has real cushions. Real ones.",
-      "Champagne at noon? It's the airport, darling.",
-      "Finally, people who understand me."
+      "Real cushions. Real ones!",
+      "Bubbly at noon? Don't mind if I do.",
+      "Finally. MY people."
     ]
   },
   {
@@ -671,9 +671,9 @@
     "Tag": "served_info",
     "Icon": "ℹ️",
     "Lines": [
-      "Lovely info desk. They even drew me a map.",
-      "Gate G{gate}! Of course! It was right there!",
-      "I asked one question and got a life story. Worth it."
+      "They drew me a map! With arrows!",
+      "G{gate}! It was RIGHT THERE.",
+      "One question. Life story. Lovely."
     ]
   },
   {
@@ -682,9 +682,9 @@
     "Tag": "served_info@chatty",
     "Icon": "🗣️",
     "Lines": [
-      "I told them about my cousin's wedding. They loved it. Probably.",
-      "What a nice chat. I'll come back after security.",
-      "Made a new friend at the info desk!"
+      "We talked about my cousin's wedding!",
+      "Made a friend! Her name's Pam!",
+      "I'll pop back after security."
     ]
   },
   {
@@ -693,9 +693,9 @@
     "Tag": "gate_wait",
     "Icon": "🪑",
     "Lines": [
-      "Gate G{gate}. Now we wait.",
-      "Window seat, please. Window seat.",
-      "I'll just watch the planes. Very relaxing."
+      "G{gate}. Now we wait.",
+      "Window seat. Please. Window seat.",
+      "Planes are so pretty from here."
     ]
   },
   {
@@ -704,9 +704,9 @@
     "Tag": "gate_wait@frequent_flyer",
     "Icon": "🏅",
     "Lines": [
-      "I bet they board by zones. I'm always zone 5.",
-      "This gate's chairs are a solid C-minus.",
-      "I'll stand. I always stand. It's a strategy."
+      "Boarding by zones. I'm zone 5. Always.",
+      "These chairs are a C-minus.",
+      "I stand by the gate. It's a strategy."
     ]
   },
   {
@@ -715,9 +715,9 @@
     "Tag": "delay",
     "Icon": "⚠️",
     "Lines": [
-      "Delayed? Delayed?!",
-      "The board says 'soon'. That's not a time.",
-      "At this point I live at gate G{gate}."
+      "DELAYED?! Again?!",
+      "The board says 'soon'. SOON?!",
+      "I live at gate G{gate} now."
     ]
   },
   {
@@ -726,9 +726,9 @@
     "Tag": "panic",
     "Icon": "😱",
     "Lines": [
-      "AAAAH!",
-      "Not today! Not today!",
-      "Run! Wait, where are we running?"
+      "AAAAAAH!",
+      "Not today! NOT TODAY!",
+      "Run! Where? JUST RUN!"
     ]
   },
   {
@@ -737,9 +737,9 @@
     "Tag": "boarding_happy",
     "Icon": "🛫",
     "Lines": [
-      "Bye, Gate Rush! You were lovely!",
-      "Off to {dest}! What a nice airport.",
-      "Ten out of ten, would queue again."
+      "Bye, Gate Rush! Love you!",
+      "{dest}, here I come!",
+      "Would queue here again!"
     ]
   },
   {
@@ -748,8 +748,8 @@
     "Tag": "boarding_happy@nervous_flyer",
     "Icon": "🫣",
     "Lines": [
-      "Okay. Okay. Deep breaths. I'm doing it!",
-      "This airport was so calm I almost forgot to panic."
+      "I'm doing it. I'm DOING it!",
+      "So calm here I forgot to panic."
     ]
   },
   {
@@ -758,9 +758,9 @@
     "Tag": "boarding_grumpy",
     "Icon": "😒",
     "Lines": [
-      "Finally. Took long enough.",
-      "Never again. Well, maybe once more.",
-      "I'll be writing a review. A long one."
+      "Finally. FINALLY.",
+      "Never again. Probably.",
+      "My review will be LONG."
     ]
   },
   {
@@ -769,9 +769,9 @@
     "Tag": "missed",
     "Icon": "😡",
     "Lines": [
-      "I MISSED IT. I MISSED MY FLIGHT.",
-      "Watched my plane leave without me. Beautiful, in a sad way.",
-      "That's it. I'm moving to {dest} by boat."
+      "MY PLANE! COME BACK!",
+      "It left. Without me. It just LEFT.",
+      "Fine. I'll swim to {dest}."
     ]
   },
   {
@@ -780,9 +780,9 @@
     "Tag": "scared",
     "Icon": "😱",
     "Lines": [
-      "Nope. Nope nope nope. Going home.",
+      "Nope. Going home. Bye.",
       "I came for a flight, not a horror film!",
-      "I'll take the train. Forever."
+      "Trains. From now on, trains."
     ]
   },
   {
@@ -791,9 +791,9 @@
     "Tag": "crisis_Strike",
     "Icon": "✊",
     "Lines": [
-      "A strike? Today? Of course it's today.",
-      "Solidarity! But also, my flight.",
-      "I support workers' rights and also my holiday."
+      "A strike? TODAY?!",
+      "Solidarity! But also my flight!",
+      "Pay them! I want my holiday!"
     ]
   },
   {
@@ -802,9 +802,9 @@
     "Tag": "crisis_VIP",
     "Icon": "🤩",
     "Lines": [
-      "Is that who I think it is?!",
-      "I'm not starstruck. I'm just… looking.",
-      "Get a photo! Get a photo!"
+      "Is that... IT IS!",
+      "I'm not staring. I'm looking.",
+      "Photo! Get a photo!"
     ]
   },
   {
@@ -814,8 +814,8 @@
     "Icon": "🌪️",
     "Lines": [
       "Did the building just wobble?",
-      "That sky looks personally offended.",
-      "I'm sure it's fine. It's fine. Is it fine?"
+      "That sky looks furious.",
+      "It's fine. It's fine. Is it fine?"
     ]
   },
   {
@@ -824,9 +824,9 @@
     "Tag": "crisis_Scandal",
     "Icon": "🗞️",
     "Lines": [
-      "Did you see the news? About the CEO?!",
-      "Gossip AND a flight? Best day ever.",
-      "Shocking. Absolutely shocking. Tell me everything."
+      "Did you hear about the CEO?!",
+      "Gossip AND a flight? Best day.",
+      "Shocking! Tell me everything."
     ]
   },
   {
@@ -835,9 +835,9 @@
     "Tag": "crisis_Fire",
     "Icon": "🔥",
     "Lines": [
-      "Is something burning? Smells like toast. Big toast.",
-      "Where's the fire exit? Asking for everyone.",
-      "I smell smoke. I'll walk faster. Casually."
+      "Smells like toast. BIG toast.",
+      "Fire exit! Where's the fire exit?!",
+      "Walking faster. Casually."
     ]
   },
   {
@@ -846,9 +846,9 @@
     "Tag": "crisis_Cartel",
     "Icon": "🕶️",
     "Lines": [
-      "Why is that dog so excited about that suitcase?",
-      "Those men in sunglasses look… suspicious.",
-      "I didn't see anything. I don't know anything."
+      "Why's that dog sniffing my bag?",
+      "Sunglasses indoors. Suspicious.",
+      "I saw nothing. NOTHING."
     ]
   },
   {
@@ -857,10 +857,9 @@
     "Tag": "crisis_Airside",
     "Icon": "🛬",
     "Lines": [
-      "Why is everyone on the tarmac running?",
-      "Is my suitcase on that pile? It's on that pile.",
-      "The plane outside just did something planes shouldn't do.",
-      "I can see my flight from here. It's not moving."
+      "Why is everyone outside running?",
+      "Is that MY suitcase on the pile?",
+      "That plane just did a wrong thing."
     ]
   },
   {
@@ -869,11 +868,9 @@
     "Tag": "crisis_Viral",
     "Icon": "📸",
     "Lines": [
-      "Hold on, I need to film this.",
-      "This is going to get SO many views.",
-      "My phone is at 3% and this is the best thing that ever happened.",
-      "Is this a prank? Where's the camera?",
-      "I'm in the background of a viral video. Mum will be so proud."
+      "Wait, I need to film this!",
+      "This is going VIRAL!",
+      "Phone on 3%. Worth it."
     ]
   },
   {
@@ -882,10 +879,9 @@
     "Tag": "crisis_Movie",
     "Icon": "🎬",
     "Lines": [
-      "This is exactly like a film I saw once. It did not end well for the extras.",
+      "I've seen this film. Badly.",
       "Am I an extra? I feel like an extra.",
-      "Somebody call the hero. There's always a hero.",
-      "I've seen this movie. Stay away from the vents."
+      "Where's the hero? There's always a hero."
     ]
   },
   {
@@ -894,9 +890,9 @@
     "Tag": "topic_queue",
     "Icon": "",
     "Lines": [
-      "Queued so long at the {item} I celebrated a birthday.",
-      "The {item} queue had its own weather system.",
-      "I met my future spouse in the {item} queue. We're now divorced. Still queuing."
+      "The {item} queue had its own postcode.",
+      "I went grey in the {item} queue. Grey!",
+      "Met a man in the {item} queue. Now we're pen pals. That's how long it was."
     ]
   },
   {
@@ -905,9 +901,9 @@
     "Tag": "topic_missing",
     "Icon": "",
     "Lines": [
-      "Couldn't find a {item} anywhere. Is it a myth?",
-      "Would have given money to a {item}. There wasn't one.",
-      "No {item}. I asked three people. One was a plant."
+      "Looked everywhere for a {item}. Found a pot plant.",
+      "I had money in my hand. There was no {item} to give it to.",
+      "Is the {item} a myth? Asking for my whole family."
     ]
   },
   {
@@ -916,9 +912,9 @@
     "Tag": "topic_dirty",
     "Icon": "",
     "Lines": [
-      "The toilets were a crime scene.",
-      "I have seen cleaner festival portaloos.",
-      "Someone please hire a janitor. Or a priest."
+      "The toilets need a janitor. Or an exorcist.",
+      "I've seen cleaner festival portaloos. On day four.",
+      "Went in brave. Came out changed."
     ]
   },
   {
@@ -927,9 +923,9 @@
     "Tag": "topic_delay",
     "Icon": "",
     "Lines": [
-      "My flight was so late they should charge rent.",
-      "The delay was long enough to learn Portuguese.",
-      "Departures? More like Stay-tures."
+      "My flight was so late it should pay rent.",
+      "Long enough delay to learn the harmonica. I did. Sorry, gate G{gate}.",
+      "The departures board just said 'soon' for two hours."
     ]
   },
   {
@@ -938,9 +934,9 @@
     "Tag": "topic_missed",
     "Icon": "",
     "Lines": [
-      "Watched my plane leave without me. Lovely view, though.",
-      "Missed my flight. The airport did not seem sorry.",
-      "They left without me. I'm still here. Send snacks."
+      "Watched my plane leave without me. Great view, at least.",
+      "Missed my flight. Nobody said sorry. Not even the pigeon.",
+      "They left without me. I'm writing this from a bench. Send crisps."
     ]
   },
   {
@@ -949,9 +945,9 @@
     "Tag": "topic_scared",
     "Icon": "",
     "Lines": [
-      "I came to fly, not to be chased.",
-      "Never been so scared in a terminal. Gave it a star for the cardio.",
-      "Would not recommend the surprise horror experience."
+      "Came to fly, got chased. Not in the brochure.",
+      "One star for the free cardio.",
+      "I did not book the horror package."
     ]
   },
   {
@@ -960,9 +956,9 @@
     "Tag": "topic_food",
     "Icon": "",
     "Lines": [
-      "The {item} sells the best croissant on the island.",
+      "The {item} does a croissant I'd fight for.",
       "Came for a flight, stayed for the {item}.",
-      "Ate at the {item}. My taste buds sent a thank-you card."
+      "Ate at the {item}. My mouth wrote a thank-you note."
     ]
   },
   {
@@ -971,9 +967,9 @@
     "Tag": "topic_shop",
     "Icon": "",
     "Lines": [
-      "The {item} has everything. I now own everything.",
-      "Spent my holiday budget at the {item}. Worth it.",
-      "The {item} staff were lovely. My wallet was not."
+      "The {item} had everything. I now own everything.",
+      "Spent the holiday budget at the {item}. Holiday cancelled. Worth it.",
+      "Lovely {item} staff. My bank disagrees."
     ]
   },
   {
@@ -983,8 +979,8 @@
     "Icon": "",
     "Lines": [
       "Napped on a bench like a happy cat.",
-      "Comfiest benches I've ever slept on. In public.",
-      "Rested beautifully. Almost missed the flight. Almost."
+      "Comfiest public bench in Europe. I've tested them.",
+      "Rested so well I nearly missed my flight."
     ]
   },
   {
@@ -993,9 +989,9 @@
     "Tag": "topic_vip",
     "Icon": "",
     "Lines": [
-      "The VIP lounge was adequate. I've had better. In Monaco.",
-      "Cushions: plump. Champagne: cold. Me: delighted.",
-      "Finally, an airport that understands who I am."
+      "The VIP lounge was fine. Monaco's is better. Just saying.",
+      "Cushions plump, bubbly cold, me delighted.",
+      "At last, an airport that knows who I am."
     ]
   },
   {
@@ -1004,9 +1000,9 @@
     "Tag": "topic_smooth",
     "Icon": "",
     "Lines": [
-      "In and out like a dream. Is this even an airport?",
-      "Fastest airport I've ever been through.",
-      "Everything just worked. Suspicious, but nice."
+      "In and out in twenty minutes. Is this a real airport?",
+      "Not one queue. I'm a bit suspicious, honestly.",
+      "Everything just worked. Felt like a cheat code."
     ]
   },
   {
@@ -1015,9 +1011,9 @@
     "Tag": "topic_crisis",
     "Icon": "",
     "Lines": [
-      "There was a whole {crisis} going on and they still got me on my plane.",
-      "Came during the {crisis}. Unforgettable, for better and worse.",
-      "The {crisis} was quite something. I'm telling everyone."
+      "Full-on {crisis} and they still got me on my plane. Heroes.",
+      "I was there for the {crisis}. Dining out on it for years.",
+      "The {crisis}! I've told everyone. Twice."
     ]
   },
   {
@@ -1027,8 +1023,8 @@
     "Icon": "",
     "Lines": [
       "Five stars. Would get stranded here again.",
-      "Gate Rush, I love you.",
-      "My new favourite airport. Sorry, Heathrow."
+      "Gate Rush, marry me.",
+      "My new favourite airport. Sorry, every other airport."
     ]
   },
   {
@@ -1037,9 +1033,9 @@
     "Tag": "stars4",
     "Icon": "",
     "Lines": [
-      "Pretty great overall.",
-      "Nice airport, nice people.",
-      "I'd come back. Maybe with a cushion."
+      "Really good. Bring a cushion.",
+      "Nice people, nice croissants.",
+      "Would fly from here again. Probably will."
     ]
   },
   {
@@ -1048,9 +1044,9 @@
     "Tag": "stars3",
     "Icon": "",
     "Lines": [
-      "It was an airport. I was in it.",
-      "Fine. Just fine.",
-      "Could be worse. Could be better. Was a Tuesday."
+      "It's an airport. I was in it.",
+      "Fine. Very fine. Extremely fine.",
+      "Not bad. Not good. Very beige."
     ]
   },
   {
@@ -1059,9 +1055,9 @@
     "Tag": "stars2",
     "Icon": "",
     "Lines": [
-      "Not my best day.",
-      "I've had better airports. And better Tuesdays.",
-      "Someone should look into this place."
+      "Not my best day. Not my worst. Close, though.",
+      "Someone should look into this place.",
+      "My cat could run this better. My cat is asleep."
     ]
   },
   {
@@ -1070,9 +1066,9 @@
     "Tag": "stars1",
     "Icon": "",
     "Lines": [
-      "Never again.",
-      "One star, and that's for the pigeons.",
-      "If I could give zero stars I would."
+      "Never again. Never, ever again.",
+      "One star, for the pigeons.",
+      "Zero stars if they let me."
     ]
   },
   {
@@ -1081,9 +1077,9 @@
     "Tag": "traffic",
     "Icon": "",
     "Lines": [
-      "{n} PASSENGERS FLY OUT OF GATE RUSH",
-      "BUSY DAY AT THE TERMINAL: {n} TAKE OFF",
-      "ISLAND AIRPORT WAVES OFF {n} TRAVELLERS"
+      "{n} PASSENGERS JET OFF",
+      "BUSY BUSY BUSY: {n} TAKE OFF",
+      "{n} HOLIDAYMAKERS WAVED GOODBYE"
     ]
   },
   {
@@ -1092,8 +1088,8 @@
     "Tag": "traffic",
     "Icon": "",
     "Lines": [
-      "Gate Rush Island saw {n} passengers board since the last edition, on {f} flights. Satisfaction sits at {sat}%.",
-      "The terminal hummed along with {f} departures and {n} passengers in the air. The pigeons report no complaints."
+      "{n} passengers boarded {f} flights since the last edition. Satisfaction sits at {sat}%. The pigeons have no comment.",
+      "{f} departures, {n} people in the air, and only one lost flip-flop. Satisfaction: {sat}%."
     ]
   },
   {
@@ -1102,9 +1098,9 @@
     "Tag": "record_combo",
     "Icon": "",
     "Lines": [
-      "HAPPINESS STREAK HITS {best}!",
-      "{best} HAPPY PASSENGERS IN A ROW — A RECORD",
-      "AIRPORT ON A ROLL: {best}-PASSENGER SMILE STREAK"
+      "{best} HAPPY FACES IN A ROW!",
+      "SMILE STREAK HITS {best}",
+      "{best} CHEERFUL PASSENGERS: NEW RECORD"
     ]
   },
   {
@@ -1113,8 +1109,8 @@
     "Tag": "record_combo",
     "Icon": "",
     "Lines": [
-      "{best} passengers in a row boarded with a smile. Economists call it 'the croissant effect'.",
-      "Staff were seen high-fiving after a streak of {best} happy passengers. One high-five missed. Nobody talks about it."
+      "{best} passengers in a row boarded smiling. Experts blame the croissants.",
+      "Staff high-fived after {best} happy passengers in a row. One high-five missed. The investigation continues."
     ]
   },
   {
@@ -1123,9 +1119,9 @@
     "Tag": "missed_many",
     "Icon": "",
     "Lines": [
-      "{n} PASSENGERS LEFT BEHIND",
-      "PLANES LEAVE WITHOUT {n} TRAVELLERS",
-      "'THEY JUST WAVED': {n} MISS THEIR FLIGHTS"
+      "{n} PASSENGERS LEFT ON THE TARMAC",
+      "PLANES LEAVE {n} BEHIND",
+      "'IT JUST WENT': {n} MISS FLIGHTS"
     ]
   },
   {
@@ -1134,8 +1130,8 @@
     "Tag": "missed_many",
     "Icon": "",
     "Lines": [
-      "{n} passengers watched their flights leave without them. Several are now considering a career at the airport, since they live here anyway.",
-      "Missed connections reached {n} this edition. Experts blame queues; passengers blame 'literally everything'."
+      "{n} passengers watched their flights leave without them. Several have asked about renting a bench.",
+      "{n} missed flights this edition. Passengers blame the queues. The queues decline to comment."
     ]
   },
   {
@@ -1144,9 +1140,9 @@
     "Tag": "profit",
     "Icon": "",
     "Lines": [
-      "AIRPORT RAKES IN {money}",
-      "CASH TILLS RINGING: {money} PROFIT",
-      "GATE RUSH IN THE BLACK BY {money}"
+      "AIRPORT BANKS {money}",
+      "KERCHING! {money} PROFIT",
+      "{money} IN THE TILL"
     ]
   },
   {
@@ -1155,8 +1151,8 @@
     "Tag": "profit",
     "Icon": "",
     "Lines": [
-      "The airport made {money} since the last edition. The finance team has bought a second calculator.",
-      "Profits of {money} were reported. Management celebrated with a modest croissant."
+      "The airport made {money} since the last edition. Finance bought a second calculator, just in case.",
+      "{money} profit. Management celebrated with one modest croissant, shared."
     ]
   },
   {
@@ -1165,9 +1161,9 @@
     "Tag": "loss",
     "Icon": "",
     "Lines": [
-      "AIRPORT LOSES {money}",
-      "RED INK AT GATE RUSH: {money} DOWN",
-      "WHERE DID THE MONEY GO? {money} VANISHES"
+      "AIRPORT {money} DOWN",
+      "WHERE DID {money} GO?",
+      "OUCH: {money} LOSS"
     ]
   },
   {
@@ -1176,8 +1172,8 @@
     "Tag": "loss",
     "Icon": "",
     "Lines": [
-      "The airport lost {money} since the last edition. Accountants were last seen staring at a spreadsheet and whispering 'why'.",
-      "Losses of {money} have the board worried. Rumours of 'cutting the free mints' are unconfirmed."
+      "The airport lost {money}. Accountants were seen staring at a spreadsheet and whispering 'why'.",
+      "{money} in the red. Rumours that the free mints are going are 'not denied'."
     ]
   },
   {
@@ -1186,9 +1182,9 @@
     "Tag": "sat_high",
     "Icon": "",
     "Lines": [
-      "PASSENGERS LOVE GATE RUSH: {sat}% HAPPY",
-      "'BEST AIRPORT EVER', SAYS EVERYONE",
-      "SMILES ALL ROUND AT {sat}% SATISFACTION"
+      "{sat}% HAPPY: PASSENGERS LOVE IT",
+      "'BEST AIRPORT EVER'",
+      "EVERYONE SMILING AT {sat}%"
     ]
   },
   {
@@ -1197,8 +1193,8 @@
     "Tag": "sat_high",
     "Icon": "",
     "Lines": [
-      "Satisfaction hit {sat}%. One passenger reportedly hugged a check-in desk.",
-      "With {sat}% of travellers happy, rival airports are 'taking notes'."
+      "Satisfaction hit {sat}%. A passenger was seen hugging a check-in desk. The desk did not object.",
+      "With {sat}% of travellers happy, rival airports have started 'taking notes'."
     ]
   },
   {
@@ -1207,9 +1203,9 @@
     "Tag": "sat_low",
     "Icon": "",
     "Lines": [
-      "PASSENGERS FUME: SATISFACTION AT {sat}%",
+      "MOOD MELTDOWN: {sat}% HAPPY",
       "'NEVER AGAIN', SAY TRAVELLERS",
-      "TERMINAL MOOD HITS ROCK BOTTOM"
+      "TERMINAL TEMPERS FLARE"
     ]
   },
   {
@@ -1218,8 +1214,8 @@
     "Tag": "sat_low",
     "Icon": "",
     "Lines": [
-      "Satisfaction slid to {sat}%. The complaints box is full, and so is the backup complaints box.",
-      "Travellers rated the airport {sat}% happy. Most of the rest were too tired to fill in the form."
+      "Satisfaction dropped to {sat}%. The complaints box is full. So is the spare complaints box.",
+      "Only {sat}% of travellers left happy. The rest were too tired to fill in the form."
     ]
   },
   {
@@ -1228,9 +1224,9 @@
     "Tag": "ufo",
     "Icon": "",
     "Lines": [
-      "SAUCER SENT PACKING — {n} TIMES!",
+      "SAUCER SENT PACKING ({n}x)",
       "ALIENS 0, GATE RUSH {n}",
-      "UFO REPELLED; LITTLE GREEN MEN 'QUITE CROSS'"
+      "UFO FLEES; ALIENS 'FURIOUS'"
     ]
   },
   {
@@ -1239,8 +1235,8 @@
     "Tag": "ufo",
     "Icon": "",
     "Lines": [
-      "A flying saucer was chased off {n} time(s). Witnesses say it 'looked embarrassed'.",
-      "Staff bonked an alien craft {n} time(s). The aliens have filed a complaint with the galactic ombudsman."
+      "A flying saucer was chased off {n} time(s). Witnesses say it looked embarrassed.",
+      "Staff bonked an alien craft {n} time(s). The aliens are taking it up with their union."
     ]
   },
   {
@@ -1249,9 +1245,9 @@
     "Tag": "zombies",
     "Icon": "",
     "Lines": [
-      "{n} EVACUATED IN TOY ZOMBIE SCARE",
-      "ZOMBIES RISE, PASSENGERS FLEE — {n} SAVED",
-      "'THEY WERE SLOW BUT DETERMINED'"
+      "{n} EVACUATED IN ZOMBIE SCARE",
+      "ZOMBIES SHUFFLE IN, {n} SHUFFLE OUT",
+      "'SLOW, BUT VERY KEEN'"
     ]
   },
   {
@@ -1260,8 +1256,8 @@
     "Tag": "zombies",
     "Icon": "",
     "Lines": [
-      "{n} passengers were evacuated as toy zombies shuffled out of the car parks. None had tickets.",
-      "The zombie situation is 'under control', said someone holding a mop very tightly."
+      "{n} passengers were evacuated as toy zombies crept out of the car parks. None had tickets.",
+      "The zombie situation is 'under control', said a man gripping a mop very tightly."
     ]
   },
   {
@@ -1270,9 +1266,9 @@
     "Tag": "storm",
     "Icon": "",
     "Lines": [
-      "STORM CHAOS: {n} SHAKEN PASSENGERS COMFORTED",
-      "THUNDER, LIGHTNING AND VERY GOOD COFFEE",
-      "DIVERTED FLIGHTS FIND A WARM WELCOME"
+      "STORM: {n} SOGGY PASSENGERS CHEERED UP",
+      "THUNDER, LIGHTNING, GOOD COFFEE",
+      "DIVERTED AND DELIGHTED"
     ]
   },
   {
@@ -1281,8 +1277,8 @@
     "Tag": "storm",
     "Icon": "",
     "Lines": [
-      "{n} rattled passengers were comforted with croissants and benches. 'The coffee was stronger than the wind,' said one.",
-      "As storms raged, the terminal stayed calm. Mostly. One umbrella did not survive."
+      "{n} rattled passengers were cheered up with croissants and benches. 'The coffee was stronger than the wind,' said one.",
+      "The storm raged. The terminal coped. One umbrella did not."
     ]
   },
   {
@@ -1291,9 +1287,9 @@
     "Tag": "rush",
     "Icon": "",
     "Lines": [
-      "{n} EXPRESS FLIGHTS LEAVE ON TIME",
+      "{n} EXPRESS FLIGHTS ON THE DOT",
       "RUSH HOUR? WHAT RUSH HOUR?",
-      "BUSINESS SHUTTLES RUN LIKE CLOCKWORK"
+      "SHUTTLES RUN LIKE A SWISS WATCH"
     ]
   },
   {
@@ -1302,8 +1298,8 @@
     "Tag": "rush",
     "Icon": "",
     "Lines": [
-      "{n} express flights left right on schedule. Business travellers were too busy to notice, which is the highest praise.",
-      "Polar Express reports {n} punctual departures and 'only mild screaming'."
+      "{n} express flights left bang on time. Business travellers were too busy to notice, the highest praise there is.",
+      "Polar Express reports {n} punctual departures and 'only light screaming'."
     ]
   },
   {
@@ -1313,8 +1309,8 @@
     "Icon": "",
     "Lines": [
       "TRAVELLER OF THE HOUR: {name}",
-      "MEET {name}, OFF TO {dest}",
-      "PASSENGER PORTRAIT: {name}"
+      "MEET {name}, BOUND FOR {dest}",
+      "WHO IS {name}?"
     ]
   },
   {
@@ -1323,9 +1319,9 @@
     "Tag": "quiet",
     "Icon": "",
     "Lines": [
-      "QUIET TIMES AT THE ISLAND AIRPORT",
-      "NOTHING HAPPENS; LOCALS DELIGHTED",
-      "SLOW NEWS DAY: PIGEON SPOTTED"
+      "QUIET DAY ON THE ISLAND",
+      "NOTHING HAPPENS; LOCALS THRILLED",
+      "PIGEON CROSSES GATE G2. THAT'S IT."
     ]
   },
   {
@@ -1334,8 +1330,8 @@
     "Tag": "quiet",
     "Icon": "",
     "Lines": [
-      "Not much to report. A pigeon walked across Gate G2. It did not have a ticket.",
-      "The terminal was calm. Experts say this is either very good or the calm before something."
+      "Not much to report. A pigeon walked across gate G2. It did not have a ticket.",
+      "A calm few hours. Either things are going very well, or something is coming."
     ]
   },
   {
@@ -1344,9 +1340,9 @@
     "Tag": "crisis_good",
     "Icon": "",
     "Lines": [
-      "CRISIS AVERTED AT GATE RUSH",
+      "CRISIS? HANDLED.",
       "COOL HEADS SAVE THE DAY",
-      "DRAMA HANDLED 'LIKE PROS'"
+      "'WE'VE GOT THIS', SAYS AIRPORT. THEY HAD IT."
     ]
   },
   {
@@ -1355,9 +1351,9 @@
     "Tag": "crisis_bad",
     "Icon": "",
     "Lines": [
-      "CRISIS GOES BADLY AT GATE RUSH",
-      "OOPS: AIRPORT FUMBLES DRAMA",
-      "'WE'LL DO BETTER NEXT TIME', SAYS AIRPORT"
+      "CRISIS GOES SIDEWAYS",
+      "WHOOPS: AIRPORT FUMBLES IT",
+      "'WE'LL DO BETTER', SAYS RED-FACED AIRPORT"
     ]
   },
   {
@@ -1366,16 +1362,16 @@
     "Tag": "",
     "Icon": "",
     "Lines": [
-      "LOST: one left sock, gate G3. Answers to 'Sock'.",
-      "FOR SALE: slightly used boarding pass. Destination: unclear.",
+      "LOST: left sock, gate G3. Answers to 'Sock'.",
+      "FOR SALE: boarding pass, barely used. Destination unclear.",
       "WANTED: janitor. Must love mops. Mops must love you back.",
-      "FOUND: a very calm tortoise near security. Please collect.",
-      "LESSONS: Learn to queue like a pro. Waiting list: long.",
+      "FOUND: very calm tortoise near security. Please collect.",
+      "LESSONS: Queue like a pro. Waiting list: long.",
       "FREE to good home: 400 tiny shampoo bottles.",
-      "SEEKING: the person who invented the middle seat. We just want to talk.",
-      "FOR HIRE: professional bench-warmer. References available.",
-      "LOST: my dignity, at the security belt. No reward.",
-      "ROOM TO LET: gate G5, cosy, lots of windows, planes."
+      "SEEKING: whoever invented the middle seat. We need to talk.",
+      "SWAP: aisle seat for window seat. Will add a biscuit.",
+      "LOST: my patience, check-in, 3 p.m. Reward if found.",
+      "CLUB: Bench Nappers Anonymous meets daily, gate G5. Bring a scarf."
     ]
   },
   {
@@ -1385,7 +1381,7 @@
     "Icon": "",
     "Lines": [
       "Sunny and golden. Perfect for watching planes and pretending to work.",
-      "Clear skies. Pilots report 'very nice clouds, the few there are'."
+      "Clear skies. Pilots report 'a couple of very nice clouds'."
     ]
   },
   {
@@ -1395,7 +1391,7 @@
     "Icon": "",
     "Lines": [
       "Clear night. Runway lights twinkling like a very organised Christmas.",
-      "Calm night. The moon has been cleared for landing."
+      "Calm night. The moon is cleared for landing."
     ]
   },
   {
@@ -1404,8 +1400,8 @@
     "Tag": "storm",
     "Icon": "",
     "Lines": [
-      "Thunder, lightning and rain sideways. Umbrellas advised; umbrellas will not survive.",
-      "Stormy. Even the seagulls have taken the bus."
+      "Thunder, lightning and sideways rain. Bring an umbrella. Say goodbye to it.",
+      "Stormy. Even the seagulls took the bus."
     ]
   }
 ]

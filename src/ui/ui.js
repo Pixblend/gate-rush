@@ -593,7 +593,14 @@ const UI = {
       if (!b.shown) { b.el.style.display = 'block'; b.shown = true; }
       if (html !== b.html) { b.el.innerHTML = html; b.html = html; }
       if (cls !== undefined && cls !== b.cls) { b.el.className = 'world-bubble ' + cls; b.cls = cls; }
-      b.el.style.transform = `translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px) translate(-50%,-100%)`;
+      let y = s.y;
+      if (cls && cls.startsWith('say')) {   // bulles de BD : on les empile si elles se chevauchent
+        const now = performance.now(); if (now - (this._t || 0) > 8) { this._t = now; this._say = []; }
+        const w = b.el.offsetWidth, h = b.el.offsetHeight;
+        for (let k = 0; k < 6; k++) { const hit = this._say.find(r => Math.abs(r.x - s.x) < (r.w + w) / 2 && y > r.y - r.h - 4 && y - h < r.y + 4); if (!hit) break; y = hit.y - hit.h - 6; }
+        this._say.push({ x: s.x, y, w, h });
+      }
+      b.el.style.transform = `translate(${s.x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;
     },
   },
   refresh() {

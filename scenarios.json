@@ -180,13 +180,14 @@
     "StaffMarshal": 0,
     "StaffBaggage": 0,
     "StaffFuel": 0,
-    "PaxScale": 1.0
+    "PaxScale": 1.0,
+    "EmptyTerminal": false
   },
   {
     "Name": "standard",
     "Label": "Normal",
     "Icon": "🏝️",
-    "Description": "Grow your airport at your own pace. Growth goals, no timer.",
+    "Description": "Start from an empty terminal: build check-in, security and shops, then grow. No timer.",
     "DurationSec": 0,
     "StartMoney": 25000,
     "FlightIntervalSec": 9,
@@ -212,17 +213,18 @@
     "MaxDelaySec": 14,
     "Steps": [],
     "StaffBoarding": 3,
-    "StaffSecurity": 1,
+    "StaffSecurity": 0,
     "StaffInfo": 0,
     "StaffJanitor": 1,
-    "StaffCheckin": 2,
+    "StaffCheckin": 0,
     "Contracts": "pelican:1,island:1,sunny:1",
     "StaffParking": 1,
     "StaffMechanic": 1,
     "StaffMarshal": 2,
     "StaffBaggage": 2,
     "StaffFuel": 1,
-    "PaxScale": 0.45
+    "PaxScale": 0.45,
+    "EmptyTerminal": true
   },
   {
     "Name": "aliens",
@@ -285,7 +287,8 @@
     "StaffMarshal": 2,
     "StaffBaggage": 2,
     "StaffFuel": 1,
-    "PaxScale": 1.0
+    "PaxScale": 1.0,
+    "EmptyTerminal": false
   },
   {
     "Name": "zombies",
@@ -353,7 +356,8 @@
     "StaffMarshal": 2,
     "StaffBaggage": 2,
     "StaffFuel": 1,
-    "PaxScale": 1.0
+    "PaxScale": 1.0,
+    "EmptyTerminal": false
   },
   {
     "Name": "storm",
@@ -416,7 +420,8 @@
     "StaffMarshal": 2,
     "StaffBaggage": 2,
     "StaffFuel": 1,
-    "PaxScale": 1.0
+    "PaxScale": 1.0,
+    "EmptyTerminal": false
   },
   {
     "Name": "express",
@@ -474,6 +479,7 @@
     "StaffMarshal": 2,
     "StaffBaggage": 2,
     "StaffFuel": 1,
-    "PaxScale": 1.0
+    "PaxScale": 1.0,
+    "EmptyTerminal": false
   }
 ]
