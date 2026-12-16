@@ -1,0 +1,479 @@
+[
+  {
+    "Name": "tutorial",
+    "Label": "Tutorial",
+    "Icon": "🎓",
+    "Description": "Start with an empty terminal and build it step by step. Your first flight lands as soon as you open a check-in desk.",
+    "DurationSec": 0,
+    "StartMoney": 30000,
+    "FlightIntervalSec": 16,
+    "CarIntervalSec": 1.6,
+    "ExpressRatio": 0,
+    "VipChance": 0.06,
+    "PaxMin": 4,
+    "PaxMax": 6,
+    "EventType": "none",
+    "EvacBonusPerPax": 0,
+    "ObjPassengers": 50,
+    "ObjMinSatisfaction": 0,
+    "ObjMoney": 0,
+    "ObjExpressOnTime": 0,
+    "ObjEvacuated": 0,
+    "ObjComforted": 0,
+    "ObjUfoRepelled": 0,
+    "Waves": [],
+    "StartEmpty": true,
+    "MaxFlights": 2,
+    "WindowScale": 1.7,
+    "DelayPenaltyScale": 0,
+    "MaxDelaySec": 90,
+    "Steps": [
+      {
+        "Title": "Open the terminal",
+        "Text": "Click the Terminal button (top right, next to the plane) or press T to lift the roof and see the empty floor.",
+        "GoalType": "cutaway",
+        "GoalItem": "",
+        "GoalCount": 1
+      },
+      {
+        "Title": "Build a Check-in desk",
+        "Text": "Open “Building” in the bar on the right, pick Check-in and click a free spot. The blue dot shows where travellers will queue. Your first flight is waiting for it!",
+        "GoalType": "build",
+        "GoalItem": "checkin",
+        "GoalCount": 1
+      },
+      {
+        "Title": "Assign a check-in agent",
+        "Text": "Desks work at half speed without an agent. Click Inspect (top of the right bar), click your desk, then press “Assign agent”.",
+        "GoalType": "staffed",
+        "GoalItem": "checkin",
+        "GoalCount": 1
+      },
+      {
+        "Title": "Add Security",
+        "Text": "After check-in, every traveller must pass Security before reaching the gates. Place a Security checkpoint (Building) between the entrance and the gates.",
+        "GoalType": "build",
+        "GoalItem": "security",
+        "GoalCount": 1
+      },
+      {
+        "Title": "Staff the checkpoint",
+        "Text": "A lane without an officer runs at half speed. Inspect it and press “Assign officer” (officers rest in the Security room).",
+        "GoalType": "staffed",
+        "GoalItem": "security",
+        "GoalCount": 1
+      },
+      {
+        "Title": "Board your first passengers",
+        "Text": "Watch them go Check-in → Security → Gate, walk up the jet bridge and into the plane. Board 5 passengers.",
+        "GoalType": "boarded",
+        "GoalItem": "",
+        "GoalCount": 5
+      },
+      {
+        "Title": "Boarding agents",
+        "Text": "A gate without an agent boards slowly. Hire a Boarding agent from the Staff tab.",
+        "GoalType": "hire",
+        "GoalItem": "staff_boarding",
+        "GoalCount": 1
+      },
+      {
+        "Title": "Hungry travellers",
+        "Text": "Passengers who have time to spare want food. Build a Café (Business) to earn money and keep them happy.",
+        "GoalType": "build",
+        "GoalItem": "cafe",
+        "GoalCount": 1
+      },
+      {
+        "Title": "Keep it clean",
+        "Text": "Food makes litter, and litter upsets travellers. Place a Trash bin (Decor) near the café.",
+        "GoalType": "build",
+        "GoalItem": "trash",
+        "GoalCount": 1
+      },
+      {
+        "Title": "Call the janitor",
+        "Text": "Janitors pick up litter and clean the toilets (right side of the hall). Hire one from the Staff tab.",
+        "GoalType": "hire",
+        "GoalItem": "staff_janitor",
+        "GoalCount": 1
+      },
+      {
+        "Title": "Somewhere to sit",
+        "Text": "Waiting at the gate is tiring. Place Benches so travellers can rest.",
+        "GoalType": "build",
+        "GoalItem": "bench",
+        "GoalCount": 1
+      },
+      {
+        "Title": "Shopping time",
+        "Text": "A Duty-Free shop brings big margins — VIP travellers spend 3× more!",
+        "GoalType": "build",
+        "GoalItem": "dutyfree",
+        "GoalCount": 1
+      },
+      {
+        "Title": "Make it cosy",
+        "Text": "Plants raise the satisfaction of nearby travellers. Place 2 plants.",
+        "GoalType": "build",
+        "GoalItem": "plant",
+        "GoalCount": 2
+      },
+      {
+        "Title": "Lost passengers",
+        "Text": "Some travellers have no idea where they are going. Build an Info desk (Building) — they will stop there for directions.",
+        "GoalType": "build",
+        "GoalItem": "infodesk",
+        "GoalCount": 1
+      },
+      {
+        "Title": "Open the info desk",
+        "Text": "An info desk stays closed without an agent. Inspect it and press “Assign agent”.",
+        "GoalType": "staffed",
+        "GoalItem": "infodesk",
+        "GoalCount": 1
+      },
+      {
+        "Title": "Handle the rush",
+        "Text": "More flights are coming. Build a 2nd Check-in desk to avoid long queues.",
+        "GoalType": "build",
+        "GoalItem": "checkin",
+        "GoalCount": 2
+      },
+      {
+        "Title": "Second security lane",
+        "Text": "Two check-in desks feed one checkpoint: the queue explodes. Build a 2nd Security lane.",
+        "GoalType": "build",
+        "GoalItem": "security",
+        "GoalCount": 2
+      },
+      {
+        "Title": "Staff the new lane",
+        "Text": "Assign an officer to the new lane (Inspect → Assign officer).",
+        "GoalType": "staffed",
+        "GoalItem": "security",
+        "GoalCount": 2
+      },
+      {
+        "Title": "Combo master",
+        "Text": "Board 5 happy passengers in a row to trigger a satisfaction combo (×1.5 revenue).",
+        "GoalType": "combo",
+        "GoalItem": "",
+        "GoalCount": 5
+      },
+      {
+        "Title": "Run your airport",
+        "Text": "Great job! Board 50 passengers in total to finish the tutorial.",
+        "GoalType": "boarded",
+        "GoalItem": "",
+        "GoalCount": 50
+      }
+    ],
+    "StaffBoarding": 0,
+    "StaffSecurity": 0,
+    "StaffInfo": 0,
+    "StaffJanitor": 0,
+    "StaffCheckin": 0,
+    "Contracts": "",
+    "StaffParking": 0,
+    "StaffMechanic": 0,
+    "StaffMarshal": 0,
+    "StaffBaggage": 0,
+    "StaffFuel": 0,
+    "PaxScale": 1.0
+  },
+  {
+    "Name": "standard",
+    "Label": "Normal",
+    "Icon": "🏝️",
+    "Description": "Grow your airport at your own pace. Growth goals, no timer.",
+    "DurationSec": 0,
+    "StartMoney": 25000,
+    "FlightIntervalSec": 9,
+    "CarIntervalSec": 1.3,
+    "ExpressRatio": 0.15,
+    "VipChance": 0.08,
+    "PaxMin": 5,
+    "PaxMax": 9,
+    "EventType": "none",
+    "EvacBonusPerPax": 0,
+    "ObjPassengers": 150,
+    "ObjMinSatisfaction": 70,
+    "ObjMoney": 50000,
+    "ObjExpressOnTime": 0,
+    "ObjEvacuated": 0,
+    "ObjComforted": 0,
+    "ObjUfoRepelled": 0,
+    "Waves": [],
+    "StartEmpty": false,
+    "MaxFlights": 5,
+    "WindowScale": 1.0,
+    "DelayPenaltyScale": 1.0,
+    "MaxDelaySec": 14,
+    "Steps": [],
+    "StaffBoarding": 3,
+    "StaffSecurity": 1,
+    "StaffInfo": 0,
+    "StaffJanitor": 1,
+    "StaffCheckin": 2,
+    "Contracts": "pelican:1,island:1,sunny:1",
+    "StaffParking": 1,
+    "StaffMechanic": 1,
+    "StaffMarshal": 2,
+    "StaffBaggage": 2,
+    "StaffFuel": 1,
+    "PaxScale": 0.45
+  },
+  {
+    "Name": "aliens",
+    "Label": "Aliens",
+    "Icon": "🛸",
+    "Description": "UFO Alert on the Apron: a pastel saucer beams up cars and passengers and blocks gates. Click it 3 times to chase it away.",
+    "DurationSec": 300,
+    "StartMoney": 25000,
+    "FlightIntervalSec": 9,
+    "CarIntervalSec": 1.2,
+    "ExpressRatio": 0.2,
+    "VipChance": 0.1,
+    "PaxMin": 5,
+    "PaxMax": 9,
+    "EventType": "ufo",
+    "EvacBonusPerPax": 0,
+    "ObjPassengers": 150,
+    "ObjMinSatisfaction": 50,
+    "ObjMoney": 0,
+    "ObjExpressOnTime": 0,
+    "ObjEvacuated": 0,
+    "ObjComforted": 0,
+    "ObjUfoRepelled": 3,
+    "Waves": [
+      {
+        "AtSec": 20,
+        "Type": "Ufo",
+        "Count": 3
+      },
+      {
+        "AtSec": 90,
+        "Type": "Ufo",
+        "Count": 4
+      },
+      {
+        "AtSec": 160,
+        "Type": "Ufo",
+        "Count": 5
+      },
+      {
+        "AtSec": 230,
+        "Type": "Ufo",
+        "Count": 6
+      }
+    ],
+    "StartEmpty": false,
+    "MaxFlights": 5,
+    "WindowScale": 1.0,
+    "DelayPenaltyScale": 1.0,
+    "MaxDelaySec": 14,
+    "Steps": [],
+    "StaffBoarding": 3,
+    "StaffSecurity": 1,
+    "StaffInfo": 0,
+    "StaffJanitor": 1,
+    "StaffCheckin": 2,
+    "Contracts": "pelican:2,island:1,azure:1",
+    "StaffParking": 1,
+    "StaffMechanic": 1,
+    "StaffMarshal": 2,
+    "StaffBaggage": 2,
+    "StaffFuel": 1,
+    "PaxScale": 1.0
+  },
+  {
+    "Name": "zombies",
+    "Label": "Zombies",
+    "Icon": "🧟",
+    "Description": "Zombie Express Evacuation: toy zombies crawl out of the car parks. Click them and board as many passengers as you can!",
+    "DurationSec": 300,
+    "StartMoney": 25000,
+    "FlightIntervalSec": 8,
+    "CarIntervalSec": 1.1,
+    "ExpressRatio": 0.3,
+    "VipChance": 0.1,
+    "PaxMin": 5,
+    "PaxMax": 9,
+    "EventType": "zombies",
+    "EvacBonusPerPax": 25,
+    "ObjPassengers": 0,
+    "ObjMinSatisfaction": 40,
+    "ObjMoney": 0,
+    "ObjExpressOnTime": 0,
+    "ObjEvacuated": 100,
+    "ObjComforted": 0,
+    "ObjUfoRepelled": 0,
+    "Waves": [
+      {
+        "AtSec": 15,
+        "Type": "Zombies",
+        "Count": 3
+      },
+      {
+        "AtSec": 70,
+        "Type": "Zombies",
+        "Count": 5
+      },
+      {
+        "AtSec": 130,
+        "Type": "Zombies",
+        "Count": 7
+      },
+      {
+        "AtSec": 195,
+        "Type": "Zombies",
+        "Count": 9
+      },
+      {
+        "AtSec": 250,
+        "Type": "Zombies",
+        "Count": 12
+      }
+    ],
+    "StartEmpty": false,
+    "MaxFlights": 5,
+    "WindowScale": 1.0,
+    "DelayPenaltyScale": 1.0,
+    "MaxDelaySec": 14,
+    "Steps": [],
+    "StaffBoarding": 3,
+    "StaffSecurity": 1,
+    "StaffInfo": 0,
+    "StaffJanitor": 1,
+    "StaffCheckin": 2,
+    "Contracts": "pelican:2,island:2",
+    "StaffParking": 1,
+    "StaffMechanic": 1,
+    "StaffMarshal": 2,
+    "StaffBaggage": 2,
+    "StaffFuel": 1,
+    "PaxScale": 1.0
+  },
+  {
+    "Name": "storm",
+    "Label": "Storm",
+    "Icon": "⛈️",
+    "Description": "Island Storm & Turbulence: diverted flights unload shaken passengers. Comfort them at cafés and benches.",
+    "DurationSec": 330,
+    "StartMoney": 25000,
+    "FlightIntervalSec": 11,
+    "CarIntervalSec": 1.4,
+    "ExpressRatio": 0.1,
+    "VipChance": 0.08,
+    "PaxMin": 4,
+    "PaxMax": 8,
+    "EventType": "storm",
+    "EvacBonusPerPax": 0,
+    "ObjPassengers": 150,
+    "ObjMinSatisfaction": 55,
+    "ObjMoney": 0,
+    "ObjExpressOnTime": 0,
+    "ObjEvacuated": 0,
+    "ObjComforted": 100,
+    "ObjUfoRepelled": 0,
+    "Waves": [
+      {
+        "AtSec": 25,
+        "Type": "Diverted",
+        "Count": 9
+      },
+      {
+        "AtSec": 95,
+        "Type": "Diverted",
+        "Count": 11
+      },
+      {
+        "AtSec": 165,
+        "Type": "Diverted",
+        "Count": 13
+      },
+      {
+        "AtSec": 240,
+        "Type": "Diverted",
+        "Count": 15
+      }
+    ],
+    "StartEmpty": false,
+    "MaxFlights": 5,
+    "WindowScale": 1.0,
+    "DelayPenaltyScale": 1.0,
+    "MaxDelaySec": 14,
+    "Steps": [],
+    "StaffBoarding": 3,
+    "StaffSecurity": 1,
+    "StaffInfo": 0,
+    "StaffJanitor": 1,
+    "StaffCheckin": 2,
+    "Contracts": "pelican:2,island:1,sunny:1",
+    "StaffParking": 1,
+    "StaffMechanic": 1,
+    "StaffMarshal": 2,
+    "StaffBaggage": 2,
+    "StaffFuel": 1,
+    "PaxScale": 1.0
+  },
+  {
+    "Name": "express",
+    "Label": "Rush mode",
+    "Icon": "⚡",
+    "Description": "Rush hour! Timed Express flights pay a punctuality bonus for every on-time departure.",
+    "DurationSec": 360,
+    "StartMoney": 25000,
+    "FlightIntervalSec": 6,
+    "CarIntervalSec": 0.9,
+    "ExpressRatio": 0.75,
+    "VipChance": 0.12,
+    "PaxMin": 4,
+    "PaxMax": 8,
+    "EventType": "none",
+    "EvacBonusPerPax": 0,
+    "ObjPassengers": 170,
+    "ObjMinSatisfaction": 60,
+    "ObjMoney": 0,
+    "ObjExpressOnTime": 15,
+    "ObjEvacuated": 0,
+    "ObjComforted": 0,
+    "ObjUfoRepelled": 0,
+    "Waves": [
+      {
+        "AtSec": 50,
+        "Type": "RushHour",
+        "Count": 10
+      },
+      {
+        "AtSec": 150,
+        "Type": "RushHour",
+        "Count": 14
+      },
+      {
+        "AtSec": 260,
+        "Type": "RushHour",
+        "Count": 18
+      }
+    ],
+    "StartEmpty": false,
+    "MaxFlights": 5,
+    "WindowScale": 1.0,
+    "DelayPenaltyScale": 1.0,
+    "MaxDelaySec": 14,
+    "Steps": [],
+    "StaffBoarding": 5,
+    "StaffSecurity": 1,
+    "StaffInfo": 0,
+    "StaffJanitor": 1,
+    "StaffCheckin": 2,
+    "Contracts": "polar:3,pelican:1",
+    "StaffParking": 1,
+    "StaffMechanic": 1,
+    "StaffMarshal": 2,
+    "StaffBaggage": 2,
+    "StaffFuel": 1,
+    "PaxScale": 1.0
+  }
+]
