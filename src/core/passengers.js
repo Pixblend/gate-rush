@@ -122,7 +122,7 @@ class SimPassengers {
     this.goGate(p);
   }
   goService(p, need) {
-    const items = Grid.byNeed(need).filter(it => Staff.canServe(it)); if (!items.length) return false;
+    const items = Grid.byNeed(need).filter(it => Staff.canServe(it) && !Crises.isClosed(need)); if (!items.length) return false;   // crise : poste fermé
     const from = this.cellOf(p); let best = null, bs = Infinity;
     for (const it of items) {
       const load = (it.slots.filter(Boolean).length + it.queue.length) / Math.max(1, it.slots.length);
@@ -154,7 +154,7 @@ class SimPassengers {
   }
   layoutQueue(it) { it.queue.forEach((q, k) => { q.path = [queueSpot(it, k)]; q.pathIdx = 0; }); }
   startService(it, p, slot) {
-    it.slots[slot] = p; p.slot = slot; p.state = 'service'; p.timer = it.def.ServiceTimeSec * (p.vip ? 0.75 : 1) * srand(0.85, 1.2);
+    it.slots[slot] = p; p.slot = slot; p.state = 'service'; p.timer = it.def.ServiceTimeSec * (p.vip ? 0.75 : 1) * srand(0.85, 1.2) * Crises.serviceMult(it.def.NeedType);   // crise : grève, lane fermée…
     if (it.def.NoStaffMode === 'slow' && !Staff.isStaffed(it)) p.timer *= CONFIG.staff.slowMult;   // poste sans agent : 2× plus lent
     else if (it.def.StaffType) { const ag = Staff.assignedTo(it); if (ag) { p.timer *= Staff.speed(ag); ag.tasks++; ag.skill = Math.min(1, ag.skill + CONFIG.hr.xpPerTask); } }   // efficacité de l'agent
     const sp = serviceSpot(it, slot); p.path = Array.isArray(sp) ? sp : [sp]; p.pathIdx = 0;
@@ -164,7 +164,7 @@ class SimPassengers {
     it.slots[p.slot] = null; p.slot = -1; p.targetItem = null; p.body.position.y = CONFIG.floorY;
     if (CONFIG.pax.flow[p.flowStep] === def.NeedType) p.flowStep++; else if (p.needs[def.NeedType] !== undefined) p.needs[def.NeedType] = 0;
     it.served = (it.served || 0) + 1;
-    if (def.Revenue > 0) it.revenue = (it.revenue || 0) + Eco.earn('shops', def.Revenue * (p.vip ? CONFIG.economy.vipSpendMult : 1) * Combo.mult, p.body.position, p.vip ? 'gold' : 'gain');
+    if (def.Revenue > 0) it.revenue = (it.revenue || 0) + Eco.earn('shops', def.Revenue * (p.vip ? CONFIG.economy.vipSpendMult : 1) * (p.persona?.spend ?? 1) * Combo.mult, p.body.position, p.vip ? 'gold' : 'gain');
     let gain = def.SatisfactionGain;
     if (it.type === 'toilets') { if (it.clean < CONFIG.hygiene.dirtyAt) { gain = -8; Bus.emit('float', p.body.position, '🤢', 'loss'); } it.clean = Math.max(0, it.clean - CONFIG.hygiene.toiletWear); }
     p.sat = clamp(p.sat + gain * (p.stressed && gain > 0 ? 1.6 : 1), 0, 100);
@@ -230,7 +230,7 @@ class SimPassengers {
   updatePassenger(p, dt) {
     if (p.dead || p.state === 'abducted') return;
     if (p.panic) { p.panicT -= dt; if (p.panicT <= 0) p.panic = false; }
-    const P = CONFIG.pax, drainMult = p.vip ? P.vipDrainMult : 1, f = p.flight;
+    const P = CONFIG.pax, drainMult = (p.vip ? P.vipDrainMult : 1) * (p.persona?.patience ?? 1), f = p.flight;   // personnalité : patience en file
     const speed = (p.panic || p.state === 'leaving' && p.leaveEmoji === '😱' ? P.panicSpeed : P.walkSpeed) * (p.vip ? 1.05 : 1);
     const remaining = f ? f.deadline - this.time : 0;
     switch (p.state) {

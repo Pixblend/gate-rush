@@ -78,6 +78,7 @@ class SimulationEngine {
   // ---------------------------------------------------------------- flights
   updateScheduler(dt) {
     this.nextFlightT -= dt;
+    if (Crises.groundStop()) return;   // crise : tornade, brouillard, grève des contrôleurs → aucun nouveau vol
     const free = this.gates.filter(g => !g.flight);
     if (this.divertQueue.length && free.length) {
       const n = this.divertQueue.shift(); this.createFlight(spick(free), 'diverted', { pax: n });

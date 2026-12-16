@@ -11,7 +11,7 @@ try { OC.init(); } catch (e) { console.error('OC layout', e); }
 const GAME_VERSION='0.12.1';
 scene.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(m => { if (m.isMeshStandardMaterial && m.metalness < 0.3 && !m.transparent && m.envMapIntensity === 1) m.envMapIntensity = 0.5; }); });
 /*__COLLECTION_JS__*/
-window.GateRush = { version: GAME_VERSION, Bus, SimRNG, Clock, LAYOUT, Tower, Views, Environment, AirportAssets, CollectionView, Sandbox, SaveGame, Undo, Traffic, TrafficOverlay, Prefs, Menu, Contracts, Music, SoundFX, CONFIG, CATALOG, SCENARIOS, Grid, Sim, Eco, Combo, Events, Scenario, Staff, Build, UI, WORLD, State, toggleNight, swapModel, scene, camera, controls, OC, PERF, renderer, composer };
+window.GateRush = { version: GAME_VERSION, Bus, SimRNG, Story, Personas, Crises, Gazette, StoryUI, Clock, LAYOUT, Tower, Views, Environment, AirportAssets, CollectionView, Sandbox, SaveGame, Undo, Traffic, TrafficOverlay, Prefs, Menu, Contracts, Music, SoundFX, CONFIG, CATALOG, SCENARIOS, Grid, Sim, Eco, Combo, Events, Scenario, Staff, Build, UI, WORLD, State, toggleNight, swapModel, scene, camera, controls, OC, PERF, renderer, composer };
 
 let last = performance.now(), hudT = 0, fpsN = 0, fpsT = 0;
 function frame(now) {
@@ -19,7 +19,6 @@ function frame(now) {
   if (PERF.fpsCap && now - PERF.lastDraw < 1000 / PERF.fpsCap - 2) return; PERF.lastDraw = now;
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (CollectionView.active) { CollectionView.draw(); return; }
-  if (Sandbox.active) { Sandbox.frame(dt, now); return; }
   if (camTween) {
     camTween.t = Math.min(1, camTween.t + dt * (camTween.speed || 2.4)); const e = camTween.smooth ? easeInOut(camTween.t) : 1 - Math.pow(1 - camTween.t, 3);
     if (camTween.obj) { camTween.obj.getWorldPosition(camTween.et); camTween.et.y = 0.6; camTween.ep.copy(camTween.et).add(camTween.off); }   // cible mobile
@@ -38,7 +37,7 @@ function frame(now) {
   const running = State.speed > 0 && !Sim.halted;
   const sdt = running ? dt * State.speed : 0;
   if (running) {   // règles : pas fixes (core/clock.js) ; décor animé : à chaque image
-    Clock.advance(dt, State.speed, h => { if (Sim.halted) return; Views.snapshot(); Sim.update(h); Events.update(h); Scenario.update(h); });
+    Clock.advance(dt, State.speed, h => { if (Sim.halted) return; Views.snapshot(); Sim.update(h); Events.update(h); Scenario.update(h); Story.update(h); });
     WORLD.update(sdt);
   }
   Views.update(sdt, Clock.alpha);   // corps des agents → meshes (interpolés entre deux pas), animations et bulles
@@ -51,7 +50,7 @@ function frame(now) {
   WORLD.awning.visible = WORLD.roof.visible;
   State.officeRoof = lerp(State.officeRoof, State.officeOpen ? 1 : 0, Math.min(1, dt * 8));
   WORLD.officeTop.position.y = State.officeRoof * 6; WORLD.officeTop.visible = State.officeRoof < 0.96;
-  hudT -= dt; if (hudT <= 0) { hudT = 0.2; UI.refresh(); Scenario.tutorialCheck(); OC.update(); }
+  hudT -= dt; if (hudT <= 0) { hudT = 0.2; UI.refresh(); Scenario.tutorialCheck(); OC.update(); StoryUI.refresh(); }
   tiltPass.uniforms.uMax.value = 7 * clamp((camera.position.distanceTo(controls.target) - 10) / 31, 0.32, 1);
   if (!bloomPass.enabled && !State.tilt) renderer.render(scene, camera); else composer.render();
   PERF.sample(now);

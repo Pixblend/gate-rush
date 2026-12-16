@@ -12,19 +12,20 @@ const read = f => readFileSync(root + f, 'utf8');
 const CORE = ['core/bus.js', 'core/clock.js', 'core/config.js', 'core/layout.js', 'core/grid.js', 'core/economy.js',
   'core/Traffic.js', 'core/sim.js', 'core/flights.js', 'core/passengers.js', 'core/staff.js', 'core/ground.js',
   'core/contracts.js', 'modes/director.js', 'modes/zombies.js', 'modes/ufo.js', 'modes/storm.js', 'modes/rush.js',
-  'modes/scenario.js'];
+  'modes/scenario.js', 'story/text.js', 'story/personas.js', 'story/crises.js', 'story/gazette.js'];
 
 export function createCore() {
   const ctx = vm.createContext({ console, Math, JSON, Map, Set, Object, Array, Number, String, Date, Promise });
   vm.runInContext(read('vendor/three-r160.js') + '\n;globalThis.THREE = __T.THREE;', ctx);   // Vector3 et MathUtils seulement
   const rows = n => JSON.parse(read(n));
   ctx.CATALOG_ROWS = rows('catalog.json'); ctx.SCENARIO_ROWS = rows('scenarios.json'); ctx.LAYOUT_DATA = rows('layout.json');
+  ctx.PERSONA_ROWS = rows('personas.json'); ctx.STORY_ROWS = rows('stories.json'); ctx.CRISIS_ROWS = rows('crises.json');
   const code = [
     'const CATALOG = Object.fromEntries(CATALOG_ROWS.map(r => [r.Name, r]));',
     'const SCENARIOS = Object.fromEntries(SCENARIO_ROWS.map(r => [r.Name, r]));',
     'const Views = { kinds: {} };   // pas de vues : aucun mesh, aucune bulle',
     ...CORE.map(f => read('src/' + f).replace(/^export \{[^}]*\};?$/m, '')),
-    '({ Sim, Eco, Events, Scenario, SimRNG, Clock, Staff, Grid, Bus, Traffic })',
+    '({ Sim, Eco, Events, Scenario, SimRNG, Clock, Staff, Grid, Bus, Traffic, Story, Crises })',
   ].join('\n');
   return vm.runInContext(code, ctx, { filename: 'gate-rush-core.js' });
 }
@@ -32,9 +33,9 @@ export function createCore() {
 export function play(mode = 'standard', seed = 7, seconds = 150) {
   const G = createCore();
   G.SimRNG.fixed = seed; G.Scenario.start(mode);
-  const step = h => { if (G.Sim.halted) return; G.Sim.update(h); G.Events.update(h); G.Scenario.update(h); };
+  const step = h => { if (G.Sim.halted) return; G.Sim.update(h); G.Events.update(h); G.Scenario.update(h); G.Story.update(h); };
   for (let t = 0; t < seconds; t += 0.05) G.Clock.advance(0.05, 1, step);
-  return { mode, seed, steps: G.Clock.steps, time: +G.Sim.time.toFixed(3), stats: G.Sim.stats, money: Math.round(G.Eco.money),
+  return { mode, seed, steps: G.Clock.steps, time: +G.Sim.time.toFixed(3), stats: G.Sim.stats, money: Math.round(G.Eco.money), crises: G.Crises.handled + G.Crises.failed,
     passengers: G.Sim.passengers.map(p => [p.state, p.body.position.x.toFixed(3), p.body.position.z.toFixed(3)]) };
 }
 

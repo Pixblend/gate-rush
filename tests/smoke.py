@@ -141,9 +141,9 @@ with sync_playwright() as pw:
     node = json.loads(subprocess.run(['node', '-e', "import('./tests/node_sim.mjs').then(m=>console.log(JSON.stringify(m.play('standard',7,150))))"],
         cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True, check=True).stdout)
     web = page.evaluate("""()=>{ const G=GateRush; G.SimRNG.fixed=7; G.Menu.start('standard'); G.SimRNG.fixed=null;
-      const step=h=>{ if (G.Sim.halted) return; G.Views.snapshot(); G.Sim.update(h); G.Events.update(h); G.Scenario.update(h); };
+      const step=h=>{ if (G.Sim.halted) return; G.Views.snapshot(); G.Sim.update(h); G.Events.update(h); G.Scenario.update(h); G.Story.update(h); };
       for (let t=0; t<150; t+=0.05) G.Clock.advance(0.05, 1, step);
-      return { mode:'standard', seed:7, steps:G.Clock.steps, time:+G.Sim.time.toFixed(3), stats:G.Sim.stats, money:Math.round(G.Eco.money),
+      return { mode:'standard', seed:7, steps:G.Clock.steps, time:+G.Sim.time.toFixed(3), stats:G.Sim.stats, money:Math.round(G.Eco.money), crises:G.Crises.handled+G.Crises.failed,
         passengers:G.Sim.passengers.map(p=>[p.state, p.body.position.x.toFixed(3), p.body.position.z.toFixed(3)]) }; }""")
     web['steps'] = node['steps']   # compteur global de la page (parties précédentes)
     assert web == node, ('browser and Node disagree', web, node)

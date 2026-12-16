@@ -25,7 +25,7 @@ def expand(match):
     assert "</script" not in code.lower(), match.group(1)
     return code[:-1] if code.endswith("\n") else code
 page = INCLUDE.sub(expand, page)
-for name in ("catalog", "scenarios", "layout"):
+for name in ("catalog", "scenarios", "layout", "personas", "stories", "crises"):
     page = inject(page, name.upper(), json.dumps(json.loads(read(name+".json")), ensure_ascii=False))
 manifest = json.loads(read("assets/manifest.json"))
 pack = (base / "assets/airport.grpack").read_bytes()
