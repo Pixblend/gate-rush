@@ -51,6 +51,16 @@ with sync_playwright() as pw:
       S.frame(0.05,0);S.close();check(!S.active&&renderer.toneMappingExposure===exp&&localStorage.getItem('gateRush.save.v2')===gameSave,'sandbox leaves the game alone');
     }""")
     print('90 asset references, collection, sandbox, cutaway, bridge seals and ghosts OK',flush=True)
+    # Le bac à sable doit être piloté par la boucle d'images du jeu (window.tick = la fonction frame de main.js), pas seulement
+    # par un appel direct : les vignettes se peignent et le rendu vise la scène du bac à sable, pas l'aéroport.
+    drawn=page.evaluate("""()=>{const G=GateRush,R=G.renderer,orig=R.render.bind(R),seen=new Set();
+      G.Menu.open();G.Sandbox.enter();R.render=(sc,c)=>{seen.add(sc);return orig(sc,c);};
+      let t=performance.now();for(let i=0;i<40;i++)window.tick(t+=50);R.render=orig;
+      const c=document.querySelector('#sandbox .sbx-tile:not([hidden]) canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,v=new Set();
+      for(let i=0;i<d.length;i+=97)v.add(d[i]);G.Sandbox.close();
+      return {thumb:v.size>4,ownScene:seen.size>0&&!seen.has(G.scene)};}""")
+    assert drawn['thumb'] and drawn['ownScene'], 'sandbox is not driven by the frame loop: %s' % drawn
+    print('Sandbox runs in the frame loop (thumbnails painted, own scene drawn)',flush=True)
     import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
     from export_layout import dump
     layout=json.loads((Path(__file__).resolve().parents[1]/'layout.json').read_text()); layout.pop('Comment')

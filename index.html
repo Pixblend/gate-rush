@@ -11692,6 +11692,7 @@ function frame(now) {
   if (PERF.fpsCap && now - PERF.lastDraw < 1000 / PERF.fpsCap - 2) return; PERF.lastDraw = now;
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (CollectionView.active) { CollectionView.draw(); return; }
+  if (Sandbox.active) { Sandbox.frame(dt, now); return; }   // bac à sable : sa propre scène, le jeu ne tourne pas
   if (camTween) {
     camTween.t = Math.min(1, camTween.t + dt * (camTween.speed || 2.4)); const e = camTween.smooth ? easeInOut(camTween.t) : 1 - Math.pow(1 - camTween.t, 3);
     if (camTween.obj) { camTween.obj.getWorldPosition(camTween.et); camTween.et.y = 0.6; camTween.ep.copy(camTween.et).add(camTween.off); }   // cible mobile
