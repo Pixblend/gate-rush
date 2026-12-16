@@ -6,11 +6,13 @@
 //     un avis écrit (1 à 5 étoiles) en embarquant ou en partant. Phrases : stories.json (Story).
 //     Annonces : 'pax:thought' (p, entrée), 'pax:review' (avis). UE5 : composant UPassengerPersona.
 // =============================================================================
+CONFIG.speech = { maxAtOnce: 5, minGap: 3.2, baseSec: 2.4, perChar: 0.05, maxSec: 6 };   // bulles de BD : combien à la fois, combien de temps
+
 const Personas = {
   traits: PERSONA_ROWS.filter(r => r.Kind === 'Trait'),
   archetypes: PERSONA_ROWS.filter(r => r.Kind === 'Archetype'),
   reviews: [], stats: { reviews: 0, stars: 0 }, t: 0,
-  reset() { this.reviews = []; this.stats = { reviews: 0, stars: 0 }; this.t = 0; },
+  reset() { this.reviews = []; this.stats = { reviews: 0, stars: 0 }; this.t = 0; this.live = []; },
   /** Tirage pondéré (SimRNG : les traits changent la partie). */
   weighted(rows, w) { let tot = 0; for (const r of rows) tot += w(r); let x = SimRNG.next() * tot; for (const r of rows) { x -= w(r); if (x <= 0) return r; } return rows[rows.length - 1]; },
   /** Donne une personnalité à un passager qui vient d'apparaître. */
@@ -47,7 +49,13 @@ const Personas = {
     if (!row) return null;
     const e = { t: Sim.clockMin, day: Sim.day, tag, icon: row.Icon || '💭', text: Story.fill(Story.pick(row.Lines), this.vars(p, extra)) };
     pp.diary.push(e); if (pp.diary.length > 14) pp.diary.shift();
-    pp.bubble = { icon: e.icon, until: Sim.time + 3.2 };
+    // Bulle de BD au-dessus de la tête : quelques-unes à la fois seulement, pour rester lisible
+    const B = CONFIG.speech, live = this.live = (this.live || []).filter(q => q.persona?.bubble && Sim.time < q.persona.bubble.until);
+    const pos = p.body?.position, near = pos && live.some(q => q !== p && q.body && Math.hypot(q.body.position.x - pos.x, q.body.position.z - pos.z) < B.minGap);
+    if ((live.length < B.maxAtOnce && !near) || (/^(crisis_|panic)/.test(tag) && live.length < B.maxAtOnce + 3)) {
+      pp.bubble = { icon: e.icon, text: e.text, shout: /^(crisis_|panic|queue_long|delay|toilet_dirty)/.test(tag), until: Sim.time + Math.min(B.maxSec, B.baseSec + e.text.length * B.perChar) };
+      live.push(p);
+    }
     Bus.emit('pax:thought', p, e); return e;
   },
   mood(p) { const s = p.sat; return s >= 85 ? ['Delighted', '😍'] : s >= 70 ? ['Happy', '🙂'] : s >= 50 ? ['OK', '😐'] : s >= 30 ? ['Annoyed', '😠'] : ['Furious', '🤬']; },

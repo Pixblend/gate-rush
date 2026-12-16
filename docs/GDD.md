@@ -212,7 +212,7 @@ The Business Manager gives +15 % flight fees and +25 % signing bonuses.
 
 All story text is hand-written in `personas.json`, `stories.json` and `crises.json`, then combined with phrase templates and seeded randomness. No LLM runs during play. Details: [STORIES.md](STORIES.md).
 
-- **Personalities.** Each passenger gets a profile (business, tourist, family, senior, backpacker, casual, VIP), two traits (grumpy, foodie, nervous flyer, shopaholic…), a name, a hometown, a job and a one-line backstory. Traits change patience in queues, spending and needs. Passengers think out loud at key moments (bubble + diary) and write a 1–5 star review when they board or storm off. Click a passenger to read their card and follow them.
+- **Personalities.** Each passenger gets a profile (business, tourist, family, senior, backpacker, casual, VIP), two traits (grumpy, foodie, nervous flyer, shopaholic…), a name, a hometown, a job and a one-line backstory. Traits change patience in queues, spending and needs. Passengers think out loud at key moments, in comic-book speech bubbles above their heads (a few at a time, never stacked on top of each other), and every line goes into their diary and write a 1–5 star review when they board or storm off. Click a passenger to read their card and follow them.
 - **Live crises, nonstop.** Outside the tutorial a new crisis comes 20–35 s after the last decision, down to 3–10 s at rush level 5 (levels rise at 60, 150, 300 and 600 passengers boarded, and decision time shrinks by up to 20 %). This is the "Gate Rush" pressure. Topics: strikes, VIPs, tornado, earthquake, fog, heatwave, scandals (the CEO and the secretary), fires, cartel smuggling, and airside trouble (bags, seagulls, fuel, mechanics, tower radio), movie nods (snakes on a plane, no pilot, a lost kid to spot in the crowd, a mercenary siege, a stranded traveller living in the terminal, a fake pilot, a lagoon landing, a premonition, a hijacked prison plane, a presidential visit, a vanished daughter, threatening texts, an arrivals hug fest, air-show showoffs, a 1944 plane from a time rift) and viral moments (an unattended bag, an influencer on the tarmac, the King spotted in the VIP lounge). The player picks one of 2–3 reactions before a countdown ends. Reactions show their cost and chance, some need specific staff, and some trigger a follow-up crisis later. Consecutive good outcomes pay a growing "cool head" bonus.
 - **The Gazette.** A newspaper printed every three game hours from what actually happened: lead story, briefs, letters from passengers, numbers, weather, classifieds.
 
@@ -221,7 +221,7 @@ All story text is hand-written in `personas.json`, `stories.json` and `crises.js
 | Mode | Start cash | Length | Objectives | Starting contracts |
 |---|---|---|---|---|
 | Tutorial | $30,000 | untimed | 20 guided steps, 50 passengers | none (the first plane lands when a desk opens) |
-| Normal | $25,000 | untimed | 150 passengers, satisfaction ≥ 70 %, $50,000 cash | Pelican, Island, Sunny |
+| Normal | $25,000 | untimed, starts with an empty terminal (planes land once a check-in desk and a security checkpoint are open) | 150 passengers, satisfaction ≥ 70 %, $50,000 cash | Pelican, Island, Sunny |
 | Aliens | $25,000 | 5 min | 150 passengers, satisfaction ≥ 50 %, UFO repelled 3 times | Pelican ×2, Island, Azure |
 | Zombies | $25,000 | 5 min | 100 passengers evacuated, satisfaction ≥ 40 % | Pelican ×2, Island ×2 |
 | Storm | $25,000 | 5 min 30 s | 150 passengers, 100 shaken passengers comforted, satisfaction ≥ 55 % | Pelican ×2, Island, Sunny |
@@ -346,7 +346,7 @@ The details are in [`ARCHITECTURE.md`](../ARCHITECTURE.md). The agent and contri
 
 ### 10.2 Known issues
 
-- **Normal mode runs at a loss at the start.** The opening layout costs about $820/h (rents + wages), while the minimum contract income is about $405/h after `PaxScale` 0.45. The player has to sign contracts or cut costs quickly. Options:
+- **Normal mode runs at a loss at the start.** Normal now starts empty, so the opening costs depend on what the player builds. The old starter layout cost about $820/h (rents + wages), while the minimum contract income is about $405/h after `PaxScale` 0.45. The player has to sign contracts or cut costs quickly. Options:
   - lower the base upkeep in Normal;
   - start with one more contract;
   - scale wages with `PaxScale`.

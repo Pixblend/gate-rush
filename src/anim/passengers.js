@@ -1,5 +1,5 @@
 // =============================================================================
-// ANIMATION — passagers : marche, orientation, pierre d'humeur (gem), bulles façon Sims
+// ANIMATION — passagers : marche, orientation, bulles d'état et bulles de BD (pensées)
 //     Lit l'état du passager, ne change aucune règle de jeu. UE5 : AnimBlueprint + widget.
 // =============================================================================
 class SimPassengerAnim {
@@ -15,9 +15,6 @@ class SimPassengerAnim {
         model.getObjectByName('legL').rotation.x = Math.sin(p.walkPhase) * 0.6; model.getObjectByName('legR').rotation.x = -Math.sin(p.walkPhase) * 0.6; model.getObjectByName('armL').rotation.x = -Math.sin(p.walkPhase) * 0.5;
       } else { m.position.y = base; model.getObjectByName('legL').rotation.x = 0; model.getObjectByName('legR').rotation.x = 0; }
     }
-    const gem = model.getObjectByName('gem'); gem.rotation.y += dt * 2.5;
-    const tier = p.sat >= 70 ? 2 : p.sat >= 40 ? 1 : 0;
-    if (tier !== p.gemTier) { p.gemTier = tier; const c = [0xef4444, 0xfacc15, 0x22c55e][tier]; gem.material.color.setHex(c); gem.material.emissive.setHex(c); }
     // Bulles façon Sims
     let html = '', show = State.cutaway;
     const ico = p.targetItem?.def.Icon ?? '';
@@ -32,12 +29,13 @@ class SimPassengerAnim {
       case 'abducted': html = '😵'; show = true; break;
     }
     if (p.panic) { html = '😱'; show = true; }
-    const pb = p.persona?.bubble;   // pensée récente (personnalité) : petite bulle façon Sims
-    if (pb && Sim.time < pb.until && !p.panic && p.state !== 'leaving') { html = '💭' + pb.icon; }
-    if (p.lostKid) { html = '🎈'; show = true; }   // crise « enfant perdu » : le ballon rouge trahit sa cachette
-    if (UI.inspItem?.pax === p && p.persona) { html = `⭐ ${p.persona.first} ${pb && Sim.time < pb.until ? pb.icon : ''}`; show = true; }
-    if (p.vip && html) html = '👑' + html;
-    UI.bubbles.place(p.bubble, m.position, 1.95, html, show && !!html, p.vip ? 'vip' : p.panic ? 'warn' : '');
+    const pb = p.persona?.bubble;   // pensée récente (personnalité) : bulle de BD avec la phrase, si le passager est visible
+    let cls = p.vip ? 'vip' : p.panic ? 'warn' : '';
+    if (pb && Sim.time < pb.until && p.state !== 'leaving' && (State.cutaway || !p.inside)) { html = `<b>${pb.text.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</b>`; show = true; cls = 'say' + (pb.shout ? ' shout' : ''); }
+    if (p.lostKid) { html = '🎈'; show = true; cls = ''; }   // crise « enfant perdu » : le ballon rouge trahit sa cachette
+    if (UI.inspItem?.pax === p && p.persona && !cls.startsWith('say')) { html = `⭐ ${p.persona.first}`; show = true; }
+    if (p.vip && html && !cls.startsWith('say')) html = '👑' + html;
+    UI.bubbles.place(p.bubble, m.position, 1.95, html, show && !!html, cls);
   }
 }
 mixin(SimulationEngine, SimPassengerAnim);

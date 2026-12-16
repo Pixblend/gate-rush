@@ -88,7 +88,7 @@ with sync_playwright() as pw:
             print(tier, mode, page.evaluate("""([tier,mode])=>{
               const {Menu,State,Sim,Scenario,SaveGame,PERF,Build,Grid,Eco,CATALOG,Undo,Staff,renderer,composer}=GateRush;
               const check=(v,msg)=>{if(!v)throw Error(msg)};
-              PERF.apply(tier); Menu.start(mode);
+              PERF.apply(tier); Menu.start(mode); if (Scenario.def.EmptyTerminal) Sim.starterLayout();   // Normal démarre vide : on pose l'aménagement classique pour jouer
               const key=key=>document.body.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true}));
               key(' ');check(!State.speed,'pause');key('1');check(State.speed===1,'resume');
               if(mode==='tutorial'){
@@ -131,7 +131,7 @@ with sync_playwright() as pw:
     same = page.evaluate("""()=>{
       const G=GateRush, r=G.renderer.render, c=G.composer.render;
       G.renderer.render=G.composer.render=()=>{};
-      const run=()=>{G.SimRNG.fixed=7; G.Menu.start('standard'); let now=window.testTime||performance.now();
+      const run=()=>{G.SimRNG.fixed=7; G.Menu.start('standard'); G.Sim.starterLayout(); let now=window.testTime||performance.now();
         for(let i=0;i<3000;i++) tick(now+=50); window.testTime=now;
         return JSON.stringify([G.Sim.stats, Math.round(G.Eco.money), G.Sim.passengers.map(p=>[p.state, p.mesh.position.x.toFixed(3), p.mesh.position.z.toFixed(3)])]);};
       try { return run()===run(); } finally { G.SimRNG.fixed=null; G.renderer.render=r; G.composer.render=c; }
@@ -139,7 +139,7 @@ with sync_playwright() as pw:
     assert same, 'same seed and steps must give the same game'
     fps = page.evaluate("""()=>{   // pas fixes : 20 ou 60 images par seconde donnent la même partie
       const G=GateRush, r=G.renderer.render, c=G.composer.render; G.renderer.render=G.composer.render=()=>{};
-      const run=ms=>{G.SimRNG.fixed=11; G.Menu.start('standard'); let now=window.testTime||performance.now();
+      const run=ms=>{G.SimRNG.fixed=11; G.Menu.start('standard'); G.Sim.starterLayout(); let now=window.testTime||performance.now();
         for(let t=0;t<120000;t+=ms) tick(now+=ms); window.testTime=now;
         return JSON.stringify([G.Clock.steps>0, G.Sim.stats, Math.round(G.Eco.money), G.Sim.passengers.map(p=>[p.state, p.body.position.x.toFixed(3), p.body.position.z.toFixed(3)])]);};
       try { const a=run(50), b=run(1000/60); return a===b || [a.slice(0,300), b.slice(0,300)]; } finally { G.SimRNG.fixed=null; G.renderer.render=r; G.composer.render=c; }
@@ -150,7 +150,7 @@ with sync_playwright() as pw:
     import subprocess
     node = json.loads(subprocess.run(['node', '-e', "import('./tests/node_sim.mjs').then(m=>console.log(JSON.stringify(m.play('standard',7,150))))"],
         cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True, check=True).stdout)
-    web = page.evaluate("""()=>{ const G=GateRush; G.SimRNG.fixed=7; G.Menu.start('standard'); G.SimRNG.fixed=null;
+    web = page.evaluate("""()=>{ const G=GateRush; G.SimRNG.fixed=7; G.Menu.start('standard'); G.Sim.starterLayout(); G.SimRNG.fixed=null;
       const step=h=>{ if (G.Sim.halted) return; G.Views.snapshot(); G.Sim.update(h); G.Events.update(h); G.Scenario.update(h); G.Story.update(h); };
       for (let t=0; t<150; t+=0.05) G.Clock.advance(0.05, 1, step);
       return { mode:'standard', seed:7, steps:G.Clock.steps, time:+G.Sim.time.toFixed(3), stats:G.Sim.stats, money:Math.round(G.Eco.money), crises:G.Crises.handled+G.Crises.failed,
@@ -162,7 +162,7 @@ with sync_playwright() as pw:
       const G=GateRush, out={}; G.renderer.render=G.composer.render=()=>{}; G.State.unlocked=true;
       let now=window.testTime||performance.now();
       for (const mode of ['aliens','zombies','storm','express']) {
-        G.Menu.start(mode); let zombies=0, ufo=0, storm=0;
+        G.Menu.start(mode); if (G.Scenario.def.EmptyTerminal) G.Sim.starterLayout(); let zombies=0, ufo=0, storm=0;
         for(let i=0;i<4000;i++){ tick(now+=50);
           zombies=Math.max(zombies,G.Events.zombies.length); storm=Math.max(storm,G.Events.storm.w);
           if(G.Events.ufo){ ufo++; if(i%60===0) G.Events.modules.get('ufo').hit(); }
@@ -177,7 +177,7 @@ with sync_playwright() as pw:
     print('Event modes', modes, flush=True)
     meshless = page.evaluate("""()=>{
       const G=GateRush; G.renderer.render=G.composer.render=()=>{};
-      G.Menu.start('standard'); let now=window.testTime||performance.now();
+      G.Menu.start('standard'); G.Sim.starterLayout(); let now=window.testTime||performance.now();
       for(let i=0;i<600;i++) tick(now+=50);
       G.Views.update(0,1);   // fin d'interpolation : les vues doivent coïncider avec les corps
       const same=a=>a.mesh.position.x===a.body.position.x&&a.mesh.position.z===a.body.position.z;

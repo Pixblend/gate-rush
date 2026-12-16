@@ -9,6 +9,11 @@ class SimulationEngine {
     this.bridges = LAYOUT.bridges.map(b => ({ ...b, ext: 0, target: 0 }));             // passerelles (état : déploiement)
   }
   // ---------------------------------------------------------------- reset
+  /** Aménagement de départ classique (2 check-in, 1 sécurité, café, boutique…). Les tests l'utilisent aussi en mode terminal vide. */
+  starterLayout() {
+    [['checkin', 3, 5], ['checkin', 11, 5], ['security', 7, 3], ['cafe', 12, 1], ['dutyfree', 1, 1], ['bench', 4, 2], ['bench', 10, 3], ['plant', 0, 7], ['plant', 14, 8], ['plant', 6, 6], ['trash', 14, 3], ['trash', 5, 6]]
+      .forEach(([t, x, z]) => { const it = Grid.place(t, x, z, 0); if (it) Bus.emit('item:placed', it, false); else console.warn('starter item not placed', t, x, z); });
+  }
   reset(sc) {
     this.sc = sc;
     Clock.reset();
@@ -29,12 +34,12 @@ class SimulationEngine {
     this.stats = { boarded: 0, missed: 0, lost: 0, expressOnTime: 0, evacuated: 0, comforted: 0, ufoRepelled: 0, flights: 0 };
     Eco.reset(sc.StartMoney); Combo.reset(); Contracts.reset(sc);
     // Aménagement de départ (le tutoriel démarre avec un terminal vide)
-    if (!sc.StartEmpty) [['checkin', 3, 5], ['checkin', 11, 5], ['security', 7, 3], ['cafe', 12, 1], ['dutyfree', 1, 1], ['bench', 4, 2], ['bench', 10, 3], ['plant', 0, 7], ['plant', 14, 8], ['plant', 6, 6], ['trash', 14, 3], ['trash', 5, 6]]
-      .forEach(([t, x, z]) => { const it = Grid.place(t, x, z, 0); if (it) Bus.emit('item:placed', it, false); else console.warn('starter item not placed', t, x, z); });
+    this.emptyHint = false;
+    if (!sc.StartEmpty && !sc.EmptyTerminal) this.starterLayout();
     // Parkings déjà bien remplis
     this.parking.forEach(s => { if (SimRNG.next() < 0.85) this.spawnParkedCar(s); });
     // Avions déjà en embarquement + un en approche
-    if (!sc.StartEmpty) { [0, 1, 3].forEach(g => this.createFlight(this.gates[g], 'normal', { atGate: true })); this.createFlight(this.gates[2], 'normal'); }
+    if (!sc.StartEmpty && !sc.EmptyTerminal) { [0, 1, 3].forEach(g => this.createFlight(this.gates[g], 'normal', { atGate: true })); this.createFlight(this.gates[2], 'normal'); }
     Staff.reset(sc);
     this.bridges.forEach((b, i) => { b.ext = this.gates[i].flight?.plane.phase === 'parked' ? 1 : 0; });
     this.flights.forEach(f => { const k = Math.min(3, f.toSpawn); f.toSpawn -= k; for (let i = 0; i < k; i++) this.spawnPassenger(f, V3(srand(-6, 6), CONFIG.groundY, srand(10.1, 10.5)), null); });
@@ -85,11 +90,14 @@ class SimulationEngine {
       Bus.emit('banner', '⛈️ Diverted flight!', `${n} shaken passengers are landing — comfort them`, 2600); return;
     }
     if (this.sc.StartEmpty && !Grid.byNeed('checkin').length) { this.nextFlightT = Math.min(this.nextFlightT, 0.5); return; }   // tutoriel : 1er avion dès le 1er check-in
+    if (this.sc.EmptyTerminal && (!Grid.byNeed('checkin').length || !Grid.byNeed('security').length)) {   // terminal vide : on attend check-in + sécurité
+      if (!this.emptyHint && this.time > 1.5) { this.emptyHint = true; Bus.emit('banner', '🏗️ An empty terminal', 'Build a check-in desk and a security checkpoint: the first planes land as soon as both are open', 5000); }
+      this.nextFlightT = Math.min(this.nextFlightT, 0.5); return; }
     if (!this.sc.StartEmpty && Contracts.active()) { Contracts.update(dt, free); return; }   // trafic piloté par les contrats
     if (this.nextFlightT > 0) return;
     const active = this.flights.filter(f => f.state === 'inbound' || f.state === 'boarding').length;
     if (!free.length || active >= this.sc.MaxFlights) { this.nextFlightT = 1; return; }
-    if (this.sc.StartEmpty && this.stats.flights === 0 && active === 0) Bus.emit('banner', '🛬 First flight inbound!', 'Passengers are on their way — watch them check in', 2400);
+    if ((this.sc.StartEmpty || this.sc.EmptyTerminal) && this.stats.flights === 0 && active === 0) Bus.emit('banner', '🛬 First flight inbound!', 'Passengers are on their way — watch them check in', 2400);
     this.createFlight(spick(free), SimRNG.next() < this.sc.ExpressRatio ? 'express' : 'normal');
     this.nextFlightT = this.sc.FlightIntervalSec * srand(0.8, 1.2);
   }

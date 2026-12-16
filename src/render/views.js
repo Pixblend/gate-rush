@@ -9,7 +9,7 @@ const Views = {
   kinds: {
     passenger: {
       make: p => { p.bubble = UI.bubbles.acquire(p.vip ? 'vip' : ''); return makePassenger(p.vip); },
-      drop: p => { p.mesh.getObjectByName('gem')?.material.dispose(); UI.bubbles.release(p.bubble); },
+      drop: p => { UI.bubbles.release(p.bubble); },
       list: () => Sim.passengers, rot: false,                       // l'orientation est lissée par l'animation
       draw: (p, dt) => Sim.drawPassenger(p, dt),
     },
