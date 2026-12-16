@@ -2,6 +2,7 @@
 // 8. BUILD CONTROLLER — ghost preview, pose élastique, poussière, onde de choc
 // =============================================================================
 // Annuler (Ctrl/Cmd+Z ou bouton ↶) : les 3 dernières actions de gestion — construire, vendre, déplacer, embaucher, licencier
+// Le gameplay propose une action annulable par Bus.emit('undoable', libellé, fonction).
 const Undo = {
   stack: [], MAX: 3, busy: false,
   push(label, undo) { if (this.busy) return; this.stack.push({ label, undo }); if (this.stack.length > this.MAX) this.stack.shift(); UI.refreshUndo?.(); },
@@ -73,7 +74,7 @@ const Build = {
     m.position.copy(pos); m.rotation.y = item.rot * Math.PI / 2; this.furnitureRoot.add(m); this.meshes.set(item.id, m);
     if (animate) { m.scale.setScalar(0.05); m.position.y = pos.y + 0.9; this.anims.push({ mesh: m, y: pos.y, t: 0, dur: 0.6 }); }
   },
-  placeFree(type, gx, gz, rot) { const it = Grid.place(type, gx, gz, rot); if (it) this.spawnMesh(it, false); return it; },
+  placeFree(type, gx, gz, rot) { const it = Grid.place(type, gx, gz, rot); if (it) Bus.emit('item:placed', it, false); return it; },
   tryPlace() {
     const type = this.tool, def = CATALOG[type], { x, z } = this.hover;
     if (!Eco.canAfford(def.Cost)) { Bus.emit('sfx', 'error'); Bus.emit('feed', '❌', 'Not enough money!', 'bad'); return; }
@@ -141,4 +142,10 @@ const Build = {
   moveClick() { if (this.moving) this.dropMoving(this.hover.x, this.hover.z); else this.pickUp(Grid.itemAt(this.hover.x, this.hover.z)); },
 };
 Build.init();
+Bus.on('undoable', (label, undo) => Undo.push(label, undo));
+Bus.on('item:placed', (it, animate) => Build.spawnMesh(it, animate));
+Bus.on('items:clear', () => {
+  for (const it of Grid.items.values()) { const m = Build.meshes.get(it.id); if (m) Build.furnitureRoot.remove(m); UI.bubbles.release(it.sbubble); }
+  Undo.reset(); Build.meshes.clear(); Build.hoverItem = null; Build.anims = [];
+});
 

@@ -855,20 +855,15 @@ const WORLD = (() => {
   };
 
   // ---------------------------------------------------------------- animation du décor
-  W.updateBridges = (gates, dt) => W.bridges.forEach((b, i) => {
-    const f = gates[i].flight, target = f && f.plane && f.plane.phase === 'parked' && f.state !== 'departing' ? 1 : 0;
-    b.shade.visible=!!target;
-    const e = THREE.MathUtils.clamp(b.ext + Math.sign(target - b.ext) * dt * 0.8, 0, 1);
-    if (e !== b.ext) { b.ext = e; W.layoutBridge(b); }
-  });
-  W.bagFlow = false;
+  // Passerelles : l'extension b.ext est une règle (core/sim.js, updateBridges) ; ici, seulement leur dessin.
+  W.drawBridges = state => W.bridges.forEach((b, i) => { const s = state[i]; b.shade.visible = !!s.target; if (b.drawnExt !== s.ext) { b.ext = b.drawnExt = s.ext; W.layoutBridge(b); } });
   W.update = dt => {
-    W.t += dt;
+    W.t += dt; W.radar.rotation.y += dt * 1.8;
     W.awning.visible=W.roof.visible;
     W.beacon.material.emissiveIntensity = Math.sin(W.t * 4) > 0.6 ? 3 : 0.2;
     if (W.night <= 0.01) lightMesh.material.emissiveIntensity = 1.2 + Math.sin(W.t * 2) * 0.2;
     { // tapis bagages : avance quand des bagages sont en route vers les avions
-      const C = W.conveyor; C.on = lerp(C.on, W.bagFlow ? 1 : 0, Math.min(1, dt * 2)); C.offset += dt * 1.3 * C.on;
+      const C = W.conveyor; C.on = lerp(C.on, Sim.bagFlow ? 1 : 0, Math.min(1, dt * 2)); C.offset += dt * 1.3 * C.on;
       const P = C.pts, lens = []; let L = 0; for (let k = 1; k < P.length; k++) { const l = Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1]); lens.push(l); L += l; }
       const m4b = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
       for (let i = 0; i < C.N; i++) {

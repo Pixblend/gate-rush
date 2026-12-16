@@ -30,3 +30,4 @@ Object.assign(Build, {
     }
   },
 });
+Bus.on('juice', (pos, color) => Build.juice(pos, color));   // effets demandés par le gameplay (zombies, soucoupe…)

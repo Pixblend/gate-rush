@@ -92,8 +92,9 @@ class GridManager {
   exportLayout() { return [...this.items.values()].map((it, i) => ({ Name: `Item_${i}`, Type: it.type, GridX: it.gx, GridZ: it.gz, Rotation: it.rot * 90, AccessX: it.access?.x ?? -1, AccessZ: it.access?.z ?? -1 })); }
 }
 const Grid = new GridManager(CONFIG.grid);
-CONFIG.gates.doorCells.forEach(x => { Grid.reserve(x, 0, 'gate'); WORLD.tiles[x][0].material = WORLD.tileMats.gate; });
-[[7, 8], [8, 8], [7, 7], [8, 7]].forEach(([x, z]) => { Grid.reserve(x, z, 'entrance'); WORLD.tiles[x][z].material = WORLD.tileMats.entrance; });
+const ENTRANCE_CELLS = [[7, 8], [8, 8], [7, 7], [8, 7]];
+CONFIG.gates.doorCells.forEach(x => Grid.reserve(x, 0, 'gate'));
+ENTRANCE_CELLS.forEach(([x, z]) => Grid.reserve(x, z, 'entrance'));
 
 // Helpers spatiaux des meubles (accessPos, places de service, file d'attente)
 const itemFront = it => FRONT[it.rot];
@@ -104,7 +105,7 @@ const roomDoor = it => Grid.cellCenter(it.gx, it.access.z);   // point juste à 
 const placeRooms = () => CONFIG.rooms.forEach(r => Grid.placeFixed(r.type, r.gx, r.gz, r.rot));
 function serviceSpot(it, slot) {
   const f = itemFront(it), l = itemLat(it);
-  if (it.type === 'toilets') return [roomDoor(it), WORLD.toiletSpots[slot % WORLD.toiletSpots.length].clone()];
+  if (it.type === 'toilets') return [roomDoor(it), LAYOUT.toiletSpots[slot % LAYOUT.toiletSpots.length].clone()];
   if (it.type === 'bench') { const c = itemCenter(it), o = [-0.85, 0, 0.85][slot] ?? 0; return V3(c.x + l.x * o + f.x * 0.12, CONFIG.floorY, c.z + l.z * o + f.z * 0.12); }
   const a = accessPos(it), cap = it.slots.length, o = cap > 1 ? (slot - (cap - 1) / 2) * 0.85 : 0;
   return V3(a.x + l.x * o - f.x * 0.25, CONFIG.floorY, a.z + l.z * o - f.z * 0.25);

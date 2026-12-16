@@ -1,8 +1,20 @@
+// Format v2 : v1 + graine et état du hasard de la simulation (seed, rng).
+// Un fichier v1 (localStorage 'gateRush.save.v1' ou export .json) est migré à la lecture :
+// la partie reprend avec une graine neuve. tests/save-v2.json est la fixture v2.
 const SaveGame = {
-  KEY: 'gateRush.save.v1', VERSION: 1, t: 0,
+  KEY: 'gateRush.save.v2', OLD_KEYS: ['gateRush.save.v1'], VERSION: 2, t: 0,
+  MIGRATIONS: {
+    1: d => ({ ...d, v: 2, seed: null, rng: null }),   // v1 → v2 : pas de graine enregistrée
+  },
+  migrate(d) {
+    if (!d || typeof d.v !== 'number') throw new Error('Incompatible save file');
+    while (d.v < this.VERSION) { const m = this.MIGRATIONS[d.v]; if (!m) throw new Error(`No migration from save v${d.v}`); d = m(d); }
+    if (d.v !== this.VERSION) throw new Error(`Save v${d.v} is newer than this game`);
+    return d;
+  },
   serialize() {
     const S = Sim;
-    return { v: this.VERSION, savedAt: Date.now(), scenario: Scenario.def.Name, label: Scenario.def.Label, elapsed: Scenario.elapsed, step: Scenario.step, unlocked: State.unlocked, night: State.night,
+    return { v: this.VERSION, savedAt: Date.now(), seed: Sim.seed, rng: SimRNG.s, scenario: Scenario.def.Name, label: Scenario.def.Label, elapsed: Scenario.elapsed, step: Scenario.step, unlocked: State.unlocked, night: State.night,
       sim: { time: S.time, clockMin: S.clockMin, day: S.day, satEMA: S.satEMA, satisfaction: S.satisfaction, flightCounter: S.flightCounter, lastHour: S.lastHour, stats: { ...S.stats } },
       eco: { money: Eco.money, start: Eco.start, ledger: { ...Eco.ledger }, history: Eco.history.slice(-120), hourN: Eco.hourN, lastHourNet: Eco.lastHourNet, hourIncome: Eco.hourIncome },
       contracts: Contracts.list.map(c => ({ n: c.a.Name, planes: c.planes, rel: c.rel, flights: c.flights, late: c.late, cancelled: c.cancelled })),
@@ -11,7 +23,7 @@ const SaveGame = {
       cam: { p: camera.position.toArray(), t: controls.target.toArray() } };
   },
   restore(d) {
-    if (!d || d.v !== this.VERSION || !SCENARIOS[d.scenario]) throw new Error('Incompatible save file');
+    d = this.migrate(d); if (!SCENARIOS[d.scenario]) throw new Error('Incompatible save file');
     Menu.started = true; State.unlocked = d.unlocked; Menu.close();
     Scenario.start(d.scenario); Scenario.elapsed = d.elapsed || 0; Scenario.step = d.step || 0;
     // terminal : on remplace l'aménagement de départ par celui de la sauvegarde
@@ -28,10 +40,14 @@ const SaveGame = {
     camFollow = camTween = null;
     if (d.cam) { camera.position.fromArray(d.cam.p); controls.target.fromArray(d.cam.t); }
     Sim.onGridChanged(); Undo.reset(); Bus.emit('refreshLocks'); Bus.emit('refreshStaff'); setSpeed(1);
+    if (d.seed != null) { Sim.seed = SimRNG.seed(d.seed); if (d.rng) SimRNG.s = d.rng >>> 0; }   // v2 : le hasard reprend où il en était
     Bus.emit('feed', '💾', `Game restored: ${d.label}, day ${d.sim.day}`, 'gold');
   },
   autosave() { if (!Menu.started || !Scenario.def) return; try { localStorage.setItem(this.KEY, JSON.stringify(this.serialize())); } catch (e) { /* stockage indisponible */ } },
-  stored() { try { const t = localStorage.getItem(this.KEY); return t ? JSON.parse(t) : null; } catch (e) { return null; } },
+  stored() {   // sauvegarde v2, sinon ancienne v1 (migrée par restore)
+    for (const k of [this.KEY, ...this.OLD_KEYS]) { try { const t = localStorage.getItem(k); if (t) return JSON.parse(t); } catch (e) { /* illisible : on essaie la suivante */ } }
+    return null;
+  },
   tick(dt) { if (State.menu) return; this.t += dt; if (this.t >= 30) { this.t = 0; this.autosave(); } },
   async exportFile() {
     const d = this.serialize(), name = `GateRush_${d.scenario}_day${d.sim.day}.json`, blob = new Blob([JSON.stringify(d, null, 1)], { type: 'application/json' });

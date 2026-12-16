@@ -299,9 +299,9 @@ The details are in [`ARCHITECTURE.md`](../ARCHITECTURE.md). The agent and contri
 
 ### 9.2 Save system
 
-- Save format **v1**, stored in localStorage. It autosaves every 30 s and on page hide, and can be exported and imported as `.json`.
+- Save format **v2** (adds the random seed; v1 saves are migrated), stored in localStorage. It autosaves every 30 s and on page hide, and can be exported and imported as `.json`.
 - Planes and passengers in flight are not saved; traffic restarts on load.
-- Any change to the format needs a migration (v1 → v2).
+- Any change to the format needs a migration (v2 → v3).
 
 ### 9.3 Performance budget
 
@@ -355,7 +355,6 @@ The details are in [`ARCHITECTURE.md`](../ARCHITECTURE.md). The agent and contri
 - Catering trucks.
 - A real star rating (several criteria).
 - Heat maps (queues, satisfaction, litter).
-- Save format v2 with migration.
 - Bring the scenery ring into play: a playable second runway, remote stands served by bus, cargo flights.
 
 ### Gate Rush Beta (PC, Unreal Engine 5)

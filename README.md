@@ -240,7 +240,7 @@ Every staff member has a **salary**, a **skill** level and a **morale** level (e
 - **Autosave** in your browser every 30 seconds and when you close the page. Pick up where you left off with **Continue** on the main menu.
 - **Performance**: Preferences → Graphics & performance → **Low / Mid / High**. Pick Low on older computers.
 - **Save file**: Preferences → System → ⬇️ Export / ⬆️ Import (`.json`), to keep a backup or move to another computer.
-- What gets saved: the mode, cash and accounts, your layout, staff, contracts, day and time, stats, night mode and camera. Planes and passengers in progress are not saved; traffic restarts when you load.
+- What gets saved: the mode, cash and accounts, your layout, staff, contracts, day and time, stats, night mode and camera. Planes and passengers in progress are not saved; traffic restarts when you load. Saves from older builds (format v1) are converted automatically.
 
 <img src="docs/screenshots/ui-preferences.png" width="420" alt="Preferences">
 
@@ -281,14 +281,14 @@ When you publish, ship `index.html` **and** any JSON files you changed: the game
 
 ### Tests
 
-Run `python3 tests/assets.py` to check the embedded geometry and offline build. Run `CHROME=/path/to/chromium python3 tests/smoke.py` with Python Playwright installed. The smoke test uses the real Three.js scene and renders the collection and advances the game clock without drawing intermediate frames. It checks Normal and Tutorial on Low and High, including placement, undo, save restoration and boarding. This is a simulation test and does not measure FPS.
+Run `python3 tests/assets.py` to check the embedded geometry and offline build. Run `CHROME=/path/to/chromium python3 tests/smoke.py` with Python Playwright installed. The smoke test uses the real Three.js scene and renders the collection and advances the game clock without drawing intermediate frames. It checks Normal and Tutorial on Low and High, including placement, undo, save restoration and boarding. This is a simulation test and does not measure FPS. Run `node tests/node_sim.mjs` to play the gameplay core alone, without a browser.
 
 
 The *AirPort Mania Skills* library provides a test harness (Playwright with a mocked Three.js) and 9 behavior tests covering runway exclusivity, gridlock, the passenger flow, plane phase transitions, placement, the economy and saving.
 
 ## 12. Roadmap
 
-- **Alpha (in progress)**: balancing Normal mode, arrivals and baggage claim, passport control, catering, a star rating system, heat maps, save format v2.
+- **Alpha (in progress)**: balancing Normal mode, arrivals and baggage claim, passport control, catering, a star rating system, heat maps.
 - **Gate Rush Beta (PC)**: port the validated systems to Unreal Engine 5, modular assets (Blender, Substance), a CommonUI interface, and a PC release.
 
 ---

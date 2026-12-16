@@ -5,6 +5,9 @@
 // Contrôleurs aériens : entrent par la porte de la tour, prennent l'ascenseur, s'installent à un pupitre.
 // Gameplay : délai entre deux clairances (atterrissage / repoussage) selon le nombre de contrôleurs en poste.
 const Tower = {
+  // État : sièges de la vigie et ascenseur (positions dans layout.json ; la cabine 3D suit dans render/views.js)
+  seats: LAYOUT.towerSeats.map(s => ({ ...s, who: null })),
+  lift: { y: 0.05, target: 0.05, top: LAYOUT.lift.top, bottom: LAYOUT.lift.bottom, rider: null, queue: [] },
   GAP: [8, 3, 1.2, 0.4],   // secondes entre clairances pour 0/1/2/3 contrôleurs en poste
   door() { return V3(20.6 - 3.5, 0.25, -3.0); },
   liftPos() { return V3(20.6 - 1.38, 0.25, -3.0); },
@@ -12,11 +15,11 @@ const Tower = {
   onDuty() { return Staff.list.filter(s => s.type === 'staff_controller' && s.state === 'at_post').length; },
   ready() { return Sim.time >= (Sim.atcNext || 0); },
   granted() { const n = this.onDuty(); Sim.atcNext = Sim.time + this.GAP[Math.min(3, n)]; const on = Staff.list.filter(s => s.type === 'staff_controller' && s.state === 'at_post'); if (on.length) spick(on).tasks++; },
-  arrive(s) { s.seat = WORLD.towerSeats.find(t => !t.who) || null; if (s.seat) s.seat.who = s; s.state = 'walk_in'; s.path = [this.door(), this.liftPos()]; s.pathIdx = 0; },
-  leave(s) { if (s.seat) s.seat.who = null; const L = WORLD.lift; if (L.rider === s) { L.rider = null; L.target = L.bottom; } L.queue = L.queue.filter(x => x !== s); },
-  tick(dt) { const L = WORLD.lift, dy = L.target - L.y; L.y += Math.sign(dy) * Math.min(Math.abs(dy), dt * 2.6); L.g.position.y = L.y; },   // ascenseur (temps de simulation)
+  arrive(s) { s.seat = Tower.seats.find(t => !t.who) || null; if (s.seat) s.seat.who = s; s.state = 'walk_in'; s.path = [this.door(), this.liftPos()]; s.pathIdx = 0; },
+  leave(s) { if (s.seat) s.seat.who = null; const L = Tower.lift; if (L.rider === s) { L.rider = null; L.target = L.bottom; } L.queue = L.queue.filter(x => x !== s); },
+  tick(dt) { const L = Tower.lift, dy = L.target - L.y; L.y += Math.sign(dy) * Math.min(Math.abs(dy), dt * 2.6); },   // ascenseur (temps de simulation) ; la cabine suit dans render/views.js
   update(s, dt) {
-    const m = s.body, L = WORLD.lift, sp = CONFIG.staff.walkSpeed;
+    const m = s.body, L = Tower.lift, sp = CONFIG.staff.walkSpeed;
     switch (s.state) {
       case 'walk_in': if (Sim.followPath(s, sp, dt)) { s.state = 'wait_lift'; L.queue.includes(s) || L.queue.push(s); } break;
       case 'wait_lift':
@@ -37,7 +40,7 @@ const Tower = {
 const Ground = {
   TYPES: new Set(['staff_marshal', 'staff_baggage', 'staff_fuel', 'staff_mechanic', 'staff_parking']),
   base(type, i) {
-    const G = WORLD.ground;
+    const G = LAYOUT.ground;
     if (type === 'staff_baggage') return V3(G.bagDock.x, 0.25, G.bagDock.z - 2.2 + (i % 4) * 1.5);
     if (type === 'staff_fuel') return V3(G.fuelDepot.x + (i % 4) * 1.4, 0.25, G.fuelDepot.z);
     if (type === 'staff_mechanic') return V3(G.hangar.x - (i % 3) * 0.8, 0.25, G.hangar.z);
@@ -77,7 +80,7 @@ const Ground = {
     const A = s.agent, ag = Traffic.agents.get(A), m = s.body;
     if (ag) { ag.legitWait = false; ag.parked = false; }
     // libère les nœuds dépassés : croisements à 1,8 m ; postes de service une fois revenu sur la voie
-    const onLane = Math.abs(m.position.z - WORLD.ground.LANE) < 1.3;
+    const onLane = Math.abs(m.position.z - LAYOUT.ground.LANE) < 1.3;
     for (const h of [...(s.heldNodes || [])]) { const n = Traffic.nodes.get(h); if (!n) { s.heldNodes.delete(h); continue; }
       const far = Math.hypot(n.x - m.position.x, n.z - m.position.z) > 1.8;
       if (far && (n.res.startsWith('XING') || (onLane && s.pathNodes[s.pathIdx] !== h && !s.pathNodes.slice(s.pathIdx).includes(h)))) { Traffic.release(A, n.res); s.heldNodes.delete(h); } }
@@ -119,8 +122,8 @@ const Ground = {
   },
   /** Résolutions anti-deadlock */
   yieldTo(s) {   // libère ses réservations, recule d'1 m et recalcule un itinéraire en pénalisant le nœud disputé
-    const now = performance.now() / 1000; if (now - (s.yieldAt || 0) > 30) s.yields = 0; s.yieldAt = now;
-    if (++s.yields >= 3) { s.yields = 0; s.ghostT = 2.5; const ag = Traffic.agents.get(s.agent); if (ag) { ag.prio = 99; setTimeout(() => { if (Traffic.agents.get(s.agent)) ag.prio = 10; }, 6000); } return; }
+    const now = Sim.time; if (now - (s.yieldAt || 0) > 30) s.yields = 0; s.yieldAt = now;
+    if (++s.yields >= 3) { s.yields = 0; s.ghostT = 2.5; const ag = Traffic.agents.get(s.agent); if (ag) { ag.prio = 99; s.prioUntil = Sim.time + 6; } return; }
     for (const h of [...(s.heldNodes || [])]) Traffic.release(s.agent, Traffic.nodes.get(h)?.res); s.heldNodes?.clear();
     const m = s.body; m.position.x -= Math.sin(m.rotation.y) * 1.0; m.position.z -= Math.cos(m.rotation.y) * 1.0;
     if (s.target) { const fp = s.path[s.path.length - 1]; Traffic.penalty = new Map([[s.pathNodes[s.pathIdx], 40]]); this.routeTo(s, s.target, s.pathNodes[s.pathNodes.length - 1] === null ? fp : null); Traffic.penalty = null; }
@@ -159,10 +162,10 @@ const Ground = {
   },
   update(s, dt) {
     const m = s.body;
+    if (s.prioUntil && Sim.time >= s.prioUntil) { s.prioUntil = 0; const ag = Traffic.agents.get(s.agent); if (ag) ag.prio = 10; }   // fin de la priorité anti-famine
     if (s.type === 'staff_parking') {   // le gardien reste à sa cabine ; la barrière se lève de temps en temps
       s.state = 'at_post'; s.jobText = 'At the car park booth'; s.walkPhase += dt;
-      m.position.copy(WORLD.ground.booth); m.rotation.y = Math.sin(s.walkPhase * 0.5) * 0.6 + Math.PI / 2;
-      if (WORLD.boothArm) WORLD.boothArm.rotation.z = Math.max(0, Math.sin(s.walkPhase * 0.9)) * 1.2;
+      m.position.copy(LAYOUT.ground.booth); m.rotation.y = Math.sin(s.walkPhase * 0.5) * 0.6 + Math.PI / 2;
     } else switch (s.state) {
       case 'idle': case 'at_post':
         s.state = 'idle'; s.jobText = 'Waiting at base'; s.thinkT = (s.thinkT ?? 0) - dt;

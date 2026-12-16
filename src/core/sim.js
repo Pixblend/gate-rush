@@ -4,23 +4,25 @@
 class SimulationEngine {
   constructor() {
     this.passengers = []; this.cars = []; this.planes = []; this.flights = [];
-    this.gates = WORLD.gatePositions.map((p, i) => ({ idx: i, x: p.x, standZ: p.z, cell: { x: CONFIG.gates.doorCells[i], z: 0 }, flight: null }));
+    this.gates = LAYOUT.gates.map((p, i) => ({ idx: i, x: p.x, standZ: p.z, cell: { x: CONFIG.gates.doorCells[i], z: 0 }, flight: null }));
+    this.parking = LAYOUT.parkingSlots.map(pos => ({ pos: pos.clone(), car: null }));   // places de parking (état : voiture garée)
+    this.bridges = LAYOUT.bridges.map(b => ({ ...b, ext: 0, target: 0 }));             // passerelles (état : déploiement)
   }
   // ---------------------------------------------------------------- reset
   reset(sc) {
     this.sc = sc;
+    Clock.reset();
     this.seed = SimRNG.seed(SimRNG.fixed ?? Math.random() * 2 ** 32);   // nouvelle partie = nouvelle graine (non sauvegardée en v1)
     this.passengers.forEach(p => this.disposePassenger(p)); this.passengers = [];
     this.cars.forEach(c => Bus.emit('agent:despawn', 'car', c)); this.cars = [];
-    this.planes.forEach(pl => { scene.remove(pl.mesh); UI.bubbles.release(pl.bubble); }); this.planes = []; this.flights = [];
-    this.atcNext = 0; Traffic.reset(); Traffic.build(this.gates, { ...WORLD.ground, RW_ARR: WORLD.RW_ARR, RW_DEP: WORLD.RW_DEP, pushbackZ: CONFIG.gates.pushbackZ }); this.trafficT = 0;
+    this.planes.forEach(pl => Bus.emit('agent:despawn', 'plane', pl)); this.planes = []; this.flights = [];
+    this.atcNext = 0; Traffic.reset(); Traffic.build(this.gates, { ...LAYOUT.ground, RW_ARR: LAYOUT.RW_ARR, RW_DEP: LAYOUT.RW_DEP, pushbackZ: CONFIG.gates.pushbackZ }); this.trafficT = 0;
     this.gates.forEach(g => g.flight = null);
-    for (const it of Grid.items.values()) { const m = Build.meshes.get(it.id); if (m) Build.furnitureRoot.remove(m); }
-    for (const it of Grid.items.values()) UI.bubbles.release(it.sbubble);
-    Undo.reset(); Build.meshes.clear(); Grid.clear(); placeRooms(); Build.hoverItem = null; Build.anims = [];
+    Bus.emit('items:clear');   // vues des objets (meshes, bulles), annulations
+    Grid.clear(); placeRooms();
     (this.litter || []).forEach(l => Bus.emit('agent:despawn', 'litter', l)); this.litter = [];
     this.gates.forEach(g => g.nextBoardT = 0);
-    WORLD.parkingSlots.forEach(s => s.car = null);
+    this.parking.forEach(s => s.car = null);
     Object.assign(this, { time: 0, clockMin: CONFIG.time.startMinutes, day: 1, nextFlightT: 2.5, carT: 0.5, rushT: 0, divertQueue: [], flightLog: [], flightCounter: 382,
       satEMA: 80, satisfaction: 80, halted: false, auraT: 0, alerts: 0, issues: [], alertCooldown: {}, paxId: 0, vipFeedT: 0 });
     this.lastHour = Math.floor(this.clockMin / 60);
@@ -28,13 +30,13 @@ class SimulationEngine {
     Eco.reset(sc.StartMoney); Combo.reset(); Contracts.reset(sc);
     // Aménagement de départ (le tutoriel démarre avec un terminal vide)
     if (!sc.StartEmpty) [['checkin', 3, 5], ['checkin', 11, 5], ['security', 7, 3], ['cafe', 12, 1], ['dutyfree', 1, 1], ['bench', 4, 2], ['bench', 10, 3], ['plant', 0, 7], ['plant', 14, 8], ['plant', 6, 6], ['trash', 14, 3], ['trash', 5, 6]]
-      .forEach(([t, x, z]) => { if (!Build.placeFree(t, x, z, 0)) console.warn('starter item not placed', t, x, z); });
+      .forEach(([t, x, z]) => { const it = Grid.place(t, x, z, 0); if (it) Bus.emit('item:placed', it, false); else console.warn('starter item not placed', t, x, z); });
     // Parkings déjà bien remplis
-    WORLD.parkingSlots.forEach(s => { if (SimRNG.next() < 0.85) this.spawnParkedCar(s); });
+    this.parking.forEach(s => { if (SimRNG.next() < 0.85) this.spawnParkedCar(s); });
     // Avions déjà en embarquement + un en approche
     if (!sc.StartEmpty) { [0, 1, 3].forEach(g => this.createFlight(this.gates[g], 'normal', { atGate: true })); this.createFlight(this.gates[2], 'normal'); }
     Staff.reset(sc);
-    WORLD.bridges.forEach((b, i) => { b.ext = this.gates[i].flight?.plane.phase === 'parked' ? 1 : 0; WORLD.layoutBridge(b); });
+    this.bridges.forEach((b, i) => { b.ext = this.gates[i].flight?.plane.phase === 'parked' ? 1 : 0; });
     this.flights.forEach(f => { const k = Math.min(3, f.toSpawn); f.toSpawn -= k; for (let i = 0; i < k; i++) this.spawnPassenger(f, V3(srand(-6, 6), CONFIG.groundY, srand(10.1, 10.5)), null); });
   }
   // ---------------------------------------------------------------- update
@@ -45,21 +47,27 @@ class SimulationEngine {
     if (this.clockMin >= 24 * 60) { this.clockMin -= 24 * 60; this.day++; }
     const hour = Math.floor(this.clockMin / 60);
     if (hour !== this.lastHour) { this.lastHour = hour; const up = Eco.onHour(); Bus.emit('float', V3(14.6, 9, -2.5), `-${fmt$(up)} upkeep`, 'loss'); Bus.emit('feed', '🧾', `Hourly upkeep: -${fmt$(up)}`, 'bad'); }
-    WORLD.radar.rotation.y += dt * 1.8;
     this.rushT = Math.max(0, this.rushT - dt); this.vipFeedT -= dt;
     this.updateScheduler(dt); this.updateSpawner(dt);
     this.updateFlights(dt);
     this.planes.forEach(pl => this.updatePlane(pl, dt));
-    WORLD.updateBridges(this.gates, dt);
+    this.updateBridges(dt);
     this.cars.forEach(c => this.updateCar(c, dt));
     this.passengers.forEach(p => this.updatePassenger(p, dt));
     Staff.update(dt);
     this.trafficT += dt; if (this.trafficT >= 1) { Traffic.monitor(this.trafficT, this.trafficHooks()); this.trafficT = 0; }
-    WORLD.bagFlow = this.flights.some(f => f.state === 'boarding' && f.bagsLoaded + f.bagsTransit < f.bags);
+    this.bagFlow = this.flights.some(f => f.state === 'boarding' && f.bagsLoaded + f.bagsTransit < f.bags);
     this.auraT -= dt; if (this.auraT <= 0) { this.auraT = 0.5; this.applyAuras(0.5); }
     this.sweep();
     this.updateSatisfaction(); this.updateAlerts();
     if (Eco.money <= CONFIG.economy.bankruptcyAt) { this.halted = true; Bus.emit('sfx', 'fanfare', false); Bus.emit('openModal', 'modal-bankrupt'); }
+  }
+  /** Passerelles : se déploient vers l'avion garé (0 → 1 en 1,25 s) ; l'embarquement attend ext > 0,98. */
+  updateBridges(dt) {
+    this.bridges.forEach((b, i) => {
+      const f = this.gates[i].flight; b.target = f && f.plane && f.plane.phase === 'parked' && f.state !== 'departing' ? 1 : 0;
+      b.ext = clamp(b.ext + Math.sign(b.target - b.ext) * dt * 0.8, 0, 1);
+    });
   }
   sweep() {
     if (this.passengers.some(p => p.dead)) this.passengers = this.passengers.filter(p => !p.dead);
@@ -94,7 +102,7 @@ class SimulationEngine {
     Staff.reassign();
     for (const p of this.passengers) if (p.inside && ['to_service', 'to_gate', 'wait_service'].includes(p.state)) { if (p.state === 'to_gate') this.goGate(p); else this.decide(p); } }
   onItemRemoved(it) {
-    UI.bubbles.release(it.sbubble); it.sbubble = null;
+    Bus.emit('item:removed', it);
     for (const p of this.passengers) if (p.targetItem === it) { p.targetItem = null; p.slot = -1; p.body.position.y = CONFIG.floorY; this.decide(p); }
     it.queue = []; it.slots.fill(null);
   }
@@ -108,7 +116,7 @@ class SimulationEngine {
       if (f.blocked) A('ufo' + f.code, '🛸', '', `A saucer is parked over gate G${f.gate.idx + 1}. It did not pay for parking.`, 'Click the saucer 3 times to chase it away.', 'cam:tarmac');
       if (f.state === 'boarding' && !Staff.isGateStaffed(f.gate.idx) && !Staff.hasAssigned('gate' + f.gate.idx)) A('noagent' + f.gate.idx, '🎫', `Gate G${f.gate.idx + 1} has no boarding agent — slow boarding`, `Gate G${f.gate.idx + 1}: no agent, so passengers are boarding by vibes.`, 'Staff → hire a Boarding agent.', 'menu:Staff:staff_boarding');
     });
-    if (Events.zombies.length) A('zombies', '🧟', '', `${Events.zombies.length} zombie(s) wandering about. None of them have a ticket.`, 'Click zombies to bonk them (+$40 each).', 'cam:interior');
+    Events.alerts(A);   // alertes propres au mode (zombies…)
     for (const it of Grid.items.values()) {
       if (it.def.StaffType && !Staff.isStaffed(it) && !Staff.hasAssigned(it.id)) {
         const ag = CATALOG[it.def.StaffType];
@@ -133,8 +141,3 @@ function mixin(target, source) {
     Object.defineProperty(target.prototype, k, Object.getOwnPropertyDescriptor(source.prototype, k));
 }
 const Sim = new SimulationEngine();
-
-{ // responsable bagages dans l'entrepôt (animation)
-  const w = makeStaff('wh_worker'); scene.add(w); WORLD.whWorker.mesh = w;
-  const bag = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.3, 0.26), new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.6 })); bag.position.set(0.32, 0.5, 0.12); w.children[0].add(bag); WORLD.whWorker.carry = bag;
-}
